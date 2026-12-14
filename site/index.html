@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr Antibiotik — канал</title>
+<meta name="description" content="Офіційний сайт каналу Mr Antibiotik: ігрові стріми українською, статистика WN8 World of Tanks, моди, мерч, донати на підтримку ЗСУ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070d;--panel:#0b1120;--line:#16314a;--ink:#e6f6ff;--mute:#8aa3b8;--cy:#00f0ff;--mg:#ff2bd6;--yl:#f4ff3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+#bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,240,255,.035) 0 1px,transparent 1px 3px)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+nav{position:sticky;top:0;z-index:40;background:rgba(5,7,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
+.logo{font-weight:900;font-size:18px;text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo b{color:var(--cy)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;padding:8px 12px;border-radius:8px}
+.links a:hover,.links a:focus-visible{color:var(--cy);background:rgba(0,240,255,.08);outline:none}
+@media(max-width:760px){.links{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="8" width="22" height="10" rx="5" fill="none" stroke="#00f0ff" stroke-width="2"/><path d="M13 8h6a5 5 0 0 1 0 10h-6z" fill="#ff2bd6"/></svg>MR<b>ANTIBIOTIK</b></a>
+    <div class="links">
+      <a href="#about">Про мене</a><a href="#wn8">WN8</a><a href="#mods">Моди</a><a href="#merch">Мерч</a><a href="#links">Платформи</a><a href="#donate">Донати</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{min-height:calc(100svh - 61px);display:grid;align-items:center;padding:40px 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hud{order:-1;max-width:420px;margin:0 auto}}
+.tag{display:inline-flex;gap:8px;align-items:center;color:var(--cy);font-size:14px;border:1px solid var(--line);padding:6px 12px;border-radius:99px;background:rgba(0,240,255,.05)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--mg);box-shadow:0 0 10px var(--mg);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.glitch{position:relative;font-size:clamp(44px,9vw,96px);font-weight:900;margin:18px 0 6px;text-shadow:0 0 24px rgba(0,240,255,.35)}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden}
+.glitch::before{color:var(--mg);transform:translate(3px,0);clip-path:inset(0 0 60% 0);animation:g1 3.2s infinite steps(1);opacity:.8}
+.glitch::after{color:var(--cy);transform:translate(-3px,0);clip-path:inset(55% 0 0 0);animation:g2 2.7s infinite steps(1);opacity:.8}
+@keyframes g1{0%,88%{clip-path:inset(0 0 100% 0)}90%{clip-path:inset(10% 0 55% 0)}94%{clip-path:inset(40% 0 30% 0)}97%{clip-path:inset(70% 0 5% 0)}}
+@keyframes g2{0%,85%{clip-path:inset(100% 0 0 0)}87%{clip-path:inset(60% 0 10% 0)}92%{clip-path:inset(20% 0 60% 0)}}
+.type{font-size:clamp(18px,2.4vw,24px);color:var(--mute);min-height:1.6em}
+.type b{color:var(--ink)}
+.caret{display:inline-block;width:10px;height:1.1em;background:var(--cy);vertical-align:-3px;margin-left:3px;animation:blink 1s infinite}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.bt{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font:700 16px "Exo 2",sans-serif;text-decoration:none;border:1px solid var(--cy);color:var(--cy);background:rgba(0,240,255,.06);cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background .2s,color .2s}
+.bt:hover,.bt:focus-visible{background:var(--cy);color:#05070d;outline:none}
+.bt.mg{border-color:var(--mg);color:var(--mg);background:rgba(255,43,214,.07)}
+.bt.mg:hover,.bt.mg:focus-visible{background:var(--mg);color:#05070d}
+.hud{position:relative;aspect-ratio:1;width:100%}
+.hud svg{width:100%;height:100%;overflow:visible}
+.spin{transform-origin:200px 200px;animation:spin 18s linear infinite}
+.spin2{transform-origin:200px 200px;animation:spin 11s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sweep{transform-origin:200px 200px;animation:spin 4s linear infinite}
+.float{animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag mono"><i></i>STREAM ONLINE: Twitch · YouTube · TikTok</span>
+      <h1 class="glitch" data-t="MR ANTIBIOTIK">MR ANTIBIOTIK</h1>
+      <p class="type" id="type"></p>
+      <div class="cta">
+        <a class="bt" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">▶ Дивитись стрім</a>
+        <a class="bt mg" href="#donate">Підтримати</a>
+        <a class="bt" href="#wn8">Моя статистика WN8</a>
+      </div>
+    </div>
+    <div class="hud" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="rg"><stop offset="0" stop-color="#00f0ff" stop-opacity=".25"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#00f0ff" stop-opacity="0"/><stop offset="1" stop-color="#00f0ff" stop-opacity=".45"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="190" fill="url(#rg)"/>
+        <g class="spin"><circle cx="200" cy="200" r="180" fill="none" stroke="#00f0ff" stroke-width="2" stroke-dasharray="4 10" opacity=".7"/></g>
+        <g class="spin2"><circle cx="200" cy="200" r="150" fill="none" stroke="#ff2bd6" stroke-width="3" stroke-dasharray="90 40 10 40" opacity=".8"/></g>
+        <circle cx="200" cy="200" r="118" fill="none" stroke="#16314a" stroke-width="1"/>
+        <circle cx="200" cy="200" r="70" fill="none" stroke="#16314a" stroke-width="1"/>
+        <path d="M200 20v360M20 200h360" stroke="#16314a"/>
+        <g class="sweep"><path d="M200 200L200 82A118 118 0 0 1 302 141z" fill="url(#sw)"/></g>
+        <g class="float">
+          <g transform="rotate(-30 200 200)">
+            <rect x="130" y="176" width="140" height="48" rx="24" fill="#0b1120" stroke="#00f0ff" stroke-width="3"/>
+            <path d="M200 176h46a24 24 0 0 1 0 48h-46z" fill="#ff2bd6"/>
+            <rect x="142" y="184" width="44" height="7" rx="3.5" fill="#e6f6ff" opacity=".6"/>
+          </g>
+        </g>
+        <circle cx="282" cy="120" r="5" fill="#f4ff3a"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+        <circle cx="120" cy="290" r="4" fill="#ff2bd6"><animate attributeName="opacity" values=".2;1;.2" dur="2.1s" repeatCount="indefinite"/></circle>
+        <text x="24" y="30" fill="#00f0ff" font-family="JetBrains Mono" font-size="13">SYS://MEDIC.ONLINE</text>
+        <text x="270" y="388" fill="#ff2bd6" font-family="JetBrains Mono" font-size="13">HP 100%</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+section{padding:84px 0}
+.sh{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.sh h2{font-size:clamp(32px,5vw,52px)}
+.sh .mono{color:var(--mg);font-size:14px}
+.sh p{flex-basis:100%;margin:0;color:var(--mute);max-width:62ch}
+.pn{background:linear-gradient(180deg,rgba(11,17,32,.92),rgba(11,17,32,.75));border:1px solid var(--line);position:relative;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.pn::before{content:"";position:absolute;left:0;top:0;width:40px;height:2px;background:var(--cy)}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.about .pn{padding:28px}
+.about p{margin:0 0 14px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{padding:20px}
+.stat b{display:block;font:700 clamp(28px,4vw,40px) "JetBrains Mono",monospace;color:var(--cy)}
+.stat span{color:var(--mute);font-size:14px}
+.games{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.games span{border:1px solid var(--line);padding:6px 12px;font-weight:600;font-size:14px;color:var(--cy)}
+</style>
+<section id="about">
+  <div class="wrap">
+    <div class="sh rv"><h2>Про мене</h2><span class="mono">// 01_PROFILE</span></div>
+    <div class="about">
+      <div class="pn rv">
+        <p>Я Руслан — ветеран, бойовий медик (2022–2023). Зараз лікую нудьгу: ігрові стріми українською, спілкування та фанові каточки.</p>
+        <p>Основне — <b>World of Tanks</b>, також PUBG та Elden Ring. Без російського контенту, без токсичності, з гумором і нормальним чатом.</p>
+        <p>Разом до перемоги — частина донатів іде на підтримку ЗСУ.</p>
+        <div class="games"><span>World of Tanks</span><span>PUBG</span><span>Elden Ring</span></div>
+      </div>
+      <div class="stats">
+        <div class="pn stat rv"><b data-n="5850">0</b><span>підписників YouTube</span></div>
+        <div class="pn stat rv"><b data-n="3">0</b><span>платформи одночасно</span></div>
+        <div class="pn stat rv"><b>2022</b><span>рік, коли пішов медиком</span></div>
+        <div class="pn stat rv"><b>UA</b><span>мова кожного стріму</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
+@media(max-width:900px){.wn{grid-template-columns:minmax(0,1fr)}}
+.who{padding:24px;display:flex;flex-direction:column;gap:14px}
+.who h3{font-size:22px}
+.who p{margin:0;color:var(--mute);font-size:15px}
+.who form{display:flex;gap:8px}
+.who input{flex:1;min-height:48px;padding:0 14px;font:16px "JetBrains Mono",monospace;color:var(--ink);background:#05070d;border:1px solid var(--line)}
+.who input:focus-visible{outline:2px solid var(--cy);outline-offset:0}
+.who .bt{justify-content:center}
+.me{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--cy)}
+.me button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);font:600 14px "Exo 2";padding:8px 12px;cursor:pointer;min-height:40px}
+.board{padding:24px}
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:18px}
+.ring{width:150px;height:150px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font:700 32px "JetBrains Mono",monospace;display:block;line-height:1}
+.ring small{color:var(--mute);font-size:13px}
+.pname h3{font-size:26px}
+.pname .lvl{display:inline-block;margin-top:8px;padding:4px 10px;font-weight:700;font-size:14px;color:#05070d}
+.pname p{margin:8px 0 0;color:var(--mute);font-size:14px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:560px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp div{border:1px solid var(--line);padding:12px;background:rgba(5,7,13,.6)}
+.kp b{display:block;font:700 22px "JetBrains Mono",monospace}
+.kp span{color:var(--mute);font-size:13px}
+.tk{display:grid;gap:8px}
+.tk .r{display:grid;grid-template-columns:minmax(0,1.4fr) 56px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px}
+.tk .r .bar{height:8px;background:#0f1b2c;position:relative}
+.tk .r .bar i{position:absolute;inset:0 auto 0 0;display:block}
+.tk .r .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.tk .r .v{font:700 15px "JetBrains Mono",monospace;text-align:right}
+.tk .r .t{color:var(--mute);font-size:13px}
+.note{color:var(--mute);font-size:13px;margin:14px 0 0}
+.msg{padding:12px 14px;border-left:3px solid var(--yl);background:rgba(244,255,58,.06);font-size:14px;display:none}
+.msg.on{display:block}
+.scale{display:flex;height:10px;margin-top:16px}
+.scale i{flex:1}
+</style>
+<section id="wn8">
+  <div class="wrap">
+    <div class="sh rv"><h2>Статистика WN8</h2><span class="mono">// 02_WOT_STATS · EU</span>
+      <p>Моя статистика World of Tanks наживо. Увійди через свій акаунт Wargaming або введи нікнейм — і побачиш свій WN8, як на wn8pro чи tomato.gg.</p></div>
+    <div class="wn">
+      <div class="pn who rv">
+        <h3>Перевір себе</h3>
+        <p>Вхід відбувається на офіційному сайті Wargaming. Пароль бачить лише WG, сайт отримує тільки нікнейм та ID акаунта.</p>
+        <button class="bt" id="login" type="button">Увійти через Wargaming</button>
+        <div class="me" id="me" hidden></div>
+        <p class="mono" style="color:var(--mg)">або без входу:</p>
+        <form id="sf">
+          <input id="q" type="text" placeholder="Нікнейм (EU)" autocomplete="off" aria-label="Нікнейм гравця">
+          <button class="bt" type="submit">Знайти</button>
+        </form>
+        <button class="bt mg" id="mine" type="button">Показати Mr_Antibiotik</button>
+        <div class="msg" id="msg"></div>
+      </div>
+      <div class="pn board rv" id="board">
+        <div class="top">
+          <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#0f1b2c" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#00f0ff" stroke-width="10" stroke-dasharray="0 327" stroke-linecap="butt" style="transition:stroke-dasharray 1.2s"/></svg><div><span><b id="wnv">—</b><small>WN8</small></span></div></div>
+          <div class="pname"><h3 id="pn">—</h3><span class="lvl" id="lvl">—</span><p id="since"></p></div>
+        </div>
+        <div class="kp">
+          <div><b id="kb">—</b><span>боїв</span></div>
+          <div><b id="kw">—</b><span>перемог</span></div>
+          <div><b id="kd">—</b><span>сер. шкода</span></div>
+          <div><b id="kf">—</b><span>фрагів за бій</span></div>
+        </div>
+        <h3 style="font-size:18px;margin-bottom:12px">Топ-танки за WN8 <span class="mono" style="color:var(--mute);font-size:13px">(від 50 боїв)</span></h3>
+        <div class="tk" id="tk"></div>
+        <div class="scale" id="scale"></div>
+        <p class="note" id="src"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.mod{padding:22px;display:flex;flex-direction:column;gap:10px}
+.mod .ic{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--cy);color:var(--cy);font:700 16px "JetBrains Mono"}
+.mod h3{font-size:20px}
+.mod p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.mod .bt{align-self:flex-start;min-height:44px;font-size:15px}
+.pack{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px;margin-bottom:20px}
+@media(max-width:800px){.pack{grid-template-columns:minmax(0,1fr)}}
+.pack h3{font-size:clamp(26px,3.4vw,36px)}
+.pack p{color:var(--mute);margin:12px 0 18px}
+.pack ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pack li{display:flex;gap:10px;align-items:baseline}
+.pack li::before{content:"▸";color:var(--mg)}
+.soon{display:inline-block;font:700 12px "JetBrains Mono";color:var(--yl);border:1px solid var(--yl);padding:2px 8px;margin-left:8px;vertical-align:middle}
+</style>
+<section id="mods">
+  <div class="wrap">
+    <div class="sh rv"><h2>Моди</h2><span class="mono">// 03_MODPACK</span>
+      <p>Збірка, з якою я граю на стрімі. Тільки чесні моди, дозволені правилами гри.</p></div>
+    <div class="pn pack rv">
+      <div>
+        <h3>Модпак Mr Antibiotik <span class="soon">СКОРО</span></h3>
+        <p>Один архів — розпакував у папку гри і граєш як на стрімі. Готую першу версію.</p>
+        <button class="bt mg" type="button" id="packbtn">Завантажити модпак</button>
+      </div>
+      <ul id="packlist"></ul>
+    </div>
+    <div class="grid3" id="modgrid"></div>
+  </div>
+</section>
+
+<style>
+.merch{padding:22px;text-align:center}
+.merch svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto 14px}
+.merch h3{font-size:20px}
+.merch p{color:var(--mute);margin:6px 0 0;font-size:14px}
+.mbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 28px;margin-top:20px}
+.mbar p{margin:0;font-size:18px;font-weight:600}
+</style>
+<section id="merch">
+  <div class="wrap">
+    <div class="sh rv"><h2>Мерч <span class="soon">СКОРО</span></h2><span class="mono">// 04_MERCH</span>
+      <p>Макети першої лінійки. Коли запустимо продаж — першими дізнаються в Telegram.</p></div>
+    <div class="grid3" id="merchgrid"></div>
+    <div class="pn mbar rv">
+      <p>Хочеш щось із цього? Пиши, яке подобається найбільше.</p>
+      <a class="bt" href="https://t.me/Mr_Antibiotik_YouTube" target="_blank" rel="noopener">Дізнатися першим у Telegram</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.pl{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;transition:transform .2s}
+.pl:hover,.pl:focus-visible{transform:translateY(-3px);outline:none}
+.pl:hover::before,.pl:focus-visible::before{width:100%;opacity:.12;height:100%}
+.pl .ic{flex:none;width:44px;height:44px;display:grid;place-items:center;font:800 15px "Exo 2";color:#05070d}
+.pl b{display:block;font-size:18px}
+.pl small{display:block;color:var(--mute);font-size:14px}
+.pl .go{margin-left:auto;color:var(--cy);font:700 13px "JetBrains Mono";white-space:nowrap}
+button.pl{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid var(--line)}
+</style>
+<section id="links">
+  <div class="wrap">
+    <div class="sh rv"><h2>Де дивитись</h2><span class="mono">// 05_PLATFORMS</span></div>
+    <div class="grid3" id="plat"></div>
+  </div>
+</section>
+
+<section id="donate">
+  <div class="wrap">
+    <div class="sh rv"><h2>Підтримати</h2><span class="mono">// 06_DONATE</span>
+      <p>Кожен донат — це паливо для стрімів і допомога моїй бригаді. Дякую кожному.</p></div>
+    <div class="grid3" id="don"></div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+<footer>
+  <div class="wrap"><span>© Mr Antibiotik · Слава Україні!</span><span class="mono">WN8 рахується за офіційним API Wargaming</span></div>
+</footer>
+
+<script>
+{
+/* =================== НАЛАШТУВАННЯ =================== */
+const CFG={
+  APP_ID:'',               // application_id з developers.wargaming.net (тип Browser). Порожньо — показується зразок.
+  API:'https://api.worldoftanks.eu/wot/',
+  MY_NICK:'Mr_Antibiotik',
+  EXPECTED:'wn8exp.json',  // таблиця очікуваних значень WN8 поруч із цим файлом
+  PACK_URL:''              // посилання на архів модпака. Порожньо — кнопка «скоро».
+};
+const PACK=['Приціл з індикатором пробиття','Сесійна статистика','Розширена міні-мапа','Лічильник засвіту','Таймер перезаряджання'];
+const MODS=[
+  {t:'XP',n:'Приціл',d:'Зручний приціл, з яким я граю на стрімі. Назва й посилання з\'являться тут.',u:''},
+  {t:'ST',n:'Сесійна статистика',d:'Показує WN8 і шкоду за поточну сесію прямо в ангарі.',u:''},
+  {t:'MM',n:'Міні-мапа',d:'Розширена міні-мапа з лініями огляду та артою.',u:''},
+  {t:'DM',n:'Панель шкоди',d:'Лог отриманої та нанесеної шкоди з калібром і типом снаряда.',u:''}
+];
+const MERCH=[
+  {n:'Футболка «Антибіотик»',d:'Чорна, неоновий принт капсули',s:'tee'},
+  {n:'Худі «Бойовий медик»',d:'Оверсайз, принт на спині',s:'hoodie'},
+  {n:'Чашка стрімера',d:'Для чаю між каточками',s:'mug'},
+  {n:'Наліпки',d:'Набір для ноутбука й шолома',s:'sticker'}
+];
+const PLAT=[
+  {n:'Twitch',s:'mr_antibiotik',u:'https://www.twitch.tv/mr_antibiotik',c:'#a970ff',t:'Tw'},
+  {n:'YouTube',s:'@mr_antibiotik',u:'https://www.youtube.com/@mr_antibiotik',c:'#ff3b30',t:'▶'},
+  {n:'TikTok',s:'@mr_antibiotik_',u:'https://www.tiktok.com/@mr_antibiotik_',c:'#ff2d55',t:'Tt'},
+  {n:'Instagram',s:'@mr_antibiotik_',u:'https://www.instagram.com/mr_antibiotik_/',c:'#f77737',t:'Ig'},
+  {n:'Telegram',s:'@Mr_Antibiotik_YouTube',u:'https://t.me/Mr_Antibiotik_YouTube',c:'#2aabee',t:'Tg'},
+  {n:'Discord',s:'Спільнота каналу',u:'https://discord.gg/QnDAN5tGGj',c:'#5865f2',t:'Dc'}
+];
+const DON=[
+  {n:'Donatello',s:'Можна самому поставити музику',u:'https://donatello.to/Mr_Antibiotik',c:'#c8f03c',t:'D'},
+  {n:'Donatik',s:'Посилання на музику кидайте в донаті',u:'https://antibiotik.donatik.io/uk',c:'#f4ff3a',t:'Dk'},
+  {n:'Карта Monobank',s:'4441 1110 7350 0542',cp:'4441111073500542',c:'#e6f6ff',t:'mb'},
+  {n:'PayPal',s:'ruslan.doroshenko.1999@gmail.com',cp:'ruslan.doroshenko.1999@gmail.com',c:'#5aa9ff',t:'P'},
+  {n:'Спонсорство YouTube',s:'Щомісячна підтримка каналу',u:'https://www.youtube.com/channel/UCwUh-jjOCO8iYfj8lG2Pz-w/join',c:'#ff3b30',t:'▶'},
+  {n:'Підписка Twitch',s:'Рівень «Пеніцилін» і вище',u:'https://www.twitch.tv/subs/mr_antibiotik',c:'#a970ff',t:'Tw'}
+];
+/* ==================================================== */
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=(n,d=0)=>Number(n).toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const sess={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- background grid + particles ---------- */
+const cv=$('bg'),cx=cv.getContext('2d');let W=0,H=0,P=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(70,Math.floor(W/18))},()=>({x:Math.random()*W,y:Math.random()*H,v:.2+Math.random()*.6,r:Math.random()*1.6+.4,c:Math.random()<.2?'#ff2bd6':'#00f0ff'}))}
+let off=0;
+function frame(){
+  cx.clearRect(0,0,W,H);
+  const hz=H*.62;
+  cx.strokeStyle='rgba(0,240,255,.10)';cx.lineWidth=1;
+  for(let i=0;i<14;i++){const t=((i+off)/14),y=hz+(H-hz)*t*t;cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+  for(let i=-12;i<=12;i++){cx.beginPath();cx.moveTo(W/2+i*20,hz);cx.lineTo(W/2+i*W/6,H);cx.stroke()}
+  for(const p of P){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.fillStyle=p.c;cx.globalAlpha=.55;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+  cx.globalAlpha=1;off=(off+.004)%1;
+  if(!reduce)requestAnimationFrame(frame);
+}
+size();addEventListener('resize',size);frame();
+
+/* ---------- typing ---------- */
+const lines=['Ветеран. Бойовий медик. Стрімер.','World of Tanks · PUBG · Elden Ring','Стріми українською — щовечора.','Разом до перемоги 🇺🇦'];
+const ty=$('type');let li=0;
+function typeLine(){
+  const s=lines[li];let i=0;
+  if(reduce){ty.innerHTML='<b>'+esc(s)+'</b>';return}
+  const step=()=>{ty.innerHTML='<b>'+esc(s.slice(0,i))+'</b><span class="caret"></span>';if(i++<s.length)setTimeout(step,45);else setTimeout(()=>{li=(li+1)%lines.length;typeLine()},2200)};
+  step();
+}
+typeLine();
+
+/* ---------- reveal + counters ---------- */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);const b=e.target.querySelector('[data-n]');if(b)count(b)}},{threshold:.15});
+function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+/* ---------- static lists ---------- */
+const card=x=>x.cp
+  ?`<button class="pn pl rv" type="button" data-cp="${esc(x.cp)}"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">КОПІЮВАТИ</span></button>`
+  :`<a class="pn pl rv" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">ВІДКРИТИ ›</span></a>`;
+$('plat').innerHTML=PLAT.map(card).join('');
+$('don').innerHTML=DON.map(card).join('');
+$('don').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const g=b.querySelector('.go');try{await navigator.clipboard.writeText(b.dataset.cp);g.textContent='СКОПІЙОВАНО ✓'}catch(err){g.textContent='СКОПІЮЙТЕ ВРУЧНУ'}setTimeout(()=>{g.textContent='КОПІЮВАТИ'},2000)});
+$('packlist').innerHTML=PACK.map(s=>`<li>${esc(s)}</li>`).join('');
+$('modgrid').innerHTML=MODS.map(m=>`<div class="pn mod rv"><span class="ic">${esc(m.t)}</span><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>${m.u?`<a class="bt" href="${esc(m.u)}" target="_blank" rel="noopener">Завантажити</a>`:'<span class="soon">СКОРО</span>'}</div>`).join('');
+const pb=$('packbtn');
+if(CFG.PACK_URL){pb.outerHTML=`<a class="bt mg" href="${esc(CFG.PACK_URL)}" target="_blank" rel="noopener">Завантажити модпак</a>`}
+else pb.addEventListener('click',()=>{pb.textContent='Модпак ще готується — слідкуй у Telegram'});
+
+const logo='<g transform="translate(-34 -12)"><rect x="0" y="0" width="68" height="24" rx="12" fill="none" stroke="#00f0ff" stroke-width="2.5"/><path d="M34 0h22a12 12 0 0 1 0 24H34z" fill="#ff2bd6"/></g>';
+const shapes={
+  tee:`<svg viewBox="0 0 200 200"><path d="M60 30l-40 22 14 34 18-8v92h96V78l18 8 14-34-40-22c-6 12-18 18-30 18s-24-6-30-18z" fill="#0d1526" stroke="#16314a" stroke-width="2"/><g transform="translate(100 100)">${logo}</g><text x="100" y="140" text-anchor="middle" fill="#e6f6ff" font-family="Exo 2" font-weight="900" font-size="13">MR ANTIBIOTIK</text></svg>`,
+  hoodie:`<svg viewBox="0 0 200 200"><path d="M70 26c6-8 54-8 60 0l46 30-12 40-14-6v94H50V90l-14 6-12-40z" fill="#0d1526" stroke="#16314a" stroke-width="2"/><path d="M76 28c4 22 44 22 48 0" fill="none" stroke="#00f0ff" stroke-width="2"/><rect x="72" y="130" width="56" height="26" fill="none" stroke="#16314a" stroke-width="2"/><g transform="translate(100 100)">${logo}</g></svg>`,
+  mug:`<svg viewBox="0 0 200 200"><rect x="46" y="50" width="96" height="110" rx="8" fill="#0d1526" stroke="#16314a" stroke-width="2"/><path d="M142 76h14a20 20 0 0 1 0 40h-14" fill="none" stroke="#16314a" stroke-width="8"/><g transform="translate(94 96)">${logo}</g><text x="94" y="134" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono" font-size="11">GG WP</text></svg>`,
+  sticker:`<svg viewBox="0 0 200 200"><g transform="rotate(-12 70 80)"><rect x="24" y="40" width="96" height="80" rx="10" fill="#0d1526" stroke="#00f0ff" stroke-width="2"/><g transform="translate(72 80)">${logo}</g></g><circle cx="140" cy="128" r="40" fill="#0d1526" stroke="#ff2bd6" stroke-width="2"/><text x="140" y="133" text-anchor="middle" fill="#ff2bd6" font-family="Exo 2" font-weight="900" font-size="16">MEDIC</text></svg>`
+};
+$('merchgrid').innerHTML=MERCH.map(m=>`<div class="pn merch rv">${shapes[m.s]}<h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div>`).join('');
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- WN8 ---------- */
+const LV=[[300,'#930d0d','Дуже погано'],[450,'#cd3333','Погано'],[650,'#cc7a00','Нижче середнього'],[900,'#ccb800','Середньо'],[1200,'#849b24','Вище середнього'],[1600,'#4d7326','Добре'],[2000,'#4099bf','Дуже добре'],[2450,'#3972c6','Чудово'],[2900,'#793db6','Унікум'],[1e9,'#401070','Супер-унікум']];
+const lv=w=>LV.find(l=>w<l[0]);
+$('scale').innerHTML=LV.map(l=>`<i style="background:${l[1]}" title="${esc(l[2])}"></i>`).join('');
+
+function wn8(a,e){ // a,e: {dmg,spot,frag,def,win} — середні фактичні та очікувані
+  const rD=a.dmg/e.dmg,rS=a.spot/e.spot,rF=a.frag/e.frag,rDf=a.def/e.def,rW=a.win/e.win;
+  const W=Math.max(0,(rW-.71)/(1-.71));
+  const D=Math.max(0,(rD-.22)/(1-.22));
+  const F=Math.max(0,Math.min(D+.2,(rF-.12)/(1-.12)));
+  const S=Math.max(0,Math.min(D+.1,(rS-.38)/(1-.38)));
+  const Df=Math.max(0,Math.min(D+.1,(rDf-.10)/(1-.10)));
+  return 980*D+210*D*F+155*F*S+75*Df*F+145*Math.min(1.8,W);
+}
+
+let EXP=null;
+async function loadExp(){
+  if(EXP)return EXP;
+  const r=await fetch(CFG.EXPECTED,{cache:'no-cache'});
+  if(!r.ok)throw new Error('Не знайдено файл очікуваних значень '+CFG.EXPECTED);
+  const j=await r.json();const m=new Map();
+  for(const x of (j.data||j))m.set(+x.IDNum,{dmg:+x.expDamage,spot:+x.expSpot,frag:+x.expFrag,def:+x.expDef,win:+x.expWinRate});
+  return EXP=m;
+}
+async function api(method,params){
+  const q=new URLSearchParams({application_id:CFG.APP_ID,...params});
+  const r=await fetch(CFG.API+method+'?'+q);
+  const j=await r.json();
+  if(j.status!=='ok')throw new Error((j.error&&j.error.message)||'Помилка API Wargaming');
+  return j.data;
+}
+async function findId(nick){
+  const d=await api('account/list/',{search:nick,type:'exact'});
+  if(!d||!d.length)throw new Error('Гравця «'+nick+'» не знайдено на сервері EU');
+  return {id:d[0].account_id,nick:d[0].nickname};
+}
+async function compute(id){
+  const [info,tanks,exp]=await Promise.all([
+    api('account/info/',{account_id:id,fields:'nickname,statistics.all,last_battle_time'}),
+    api('tanks/stats/',{account_id:id,fields:'tank_id,all.battles,all.wins,all.damage_dealt,all.frags,all.spotted,all.dropped_capture_points'}),
+    loadExp()
+  ]);
+  const acc=info[id];if(!acc)throw new Error('Профіль прихований або не існує');
+  const list=(tanks[id]||[]).filter(t=>t.all.battles>0);
+  let A={dmg:0,spot:0,frag:0,def:0,win:0},E={dmg:0,spot:0,frag:0,def:0,win:0},per=[];
+  for(const t of list){
+    const e=EXP.get(t.tank_id);if(!e)continue;const b=t.all.battles,s=t.all;
+    A.dmg+=s.damage_dealt;A.spot+=s.spotted;A.frag+=s.frags;A.def+=s.dropped_capture_points;A.win+=s.wins*100;
+    E.dmg+=e.dmg*b;E.spot+=e.spot*b;E.frag+=e.frag*b;E.def+=e.def*b;E.win+=e.win*b;
+    if(b>=50)per.push({id:t.tank_id,b,wr:s.wins/b*100,w:wn8({dmg:s.damage_dealt/b,spot:s.spotted/b,frag:s.frags/b,def:s.dropped_capture_points/b,win:s.wins/b*100},e)});
+  }
+  per.sort((x,y)=>y.w-x.w);per=per.slice(0,6);
+  if(per.length){const v=await api('encyclopedia/vehicles/',{tank_id:per.map(p=>p.id).join(','),fields:'short_name,tier'});for(const p of per){const x=v[p.id];p.n=x?x.short_name:('#'+p.id);p.tier=x?x.tier:''}}
+  const st=acc.statistics.all;
+  return {nick:acc.nickname,total:wn8(A,E),battles:st.battles,wr:st.battles?st.wins/st.battles*100:0,dmg:st.battles?st.damage_dealt/st.battles:0,frags:st.battles?st.frags/st.battles:0,tanks:per,live:true};
+}
+const SAMPLE={nick:'Mr_Antibiotik',total:1642,battles:18450,wr:52.8,dmg:1734,frags:0.98,live:false,tanks:[
+  {n:'EBR 105',tier:10,b:412,wr:55.1,w:2380},{n:'AMX 13 105',tier:10,b:356,wr:54.2,w:2210},{n:"Leopard 1",tier:10,b:288,wr:53.9,w:2050},
+  {n:'Kpz 07 P(E)',tier:10,b:190,wr:53.1,w:1890},{n:"Rheinmetall Panzerwagen",tier:10,b:240,wr:52.4,w:1720},{n:'Progetto 65',tier:10,b:150,wr:51.7,w:1610}]};
+
+function render(s){
+  const l=lv(s.total),max=3200;
+  $('wnv').textContent=fmt(Math.round(s.total));$('wnv').style.color=l[1];
+  $('arc').setAttribute('stroke',l[1]);
+  requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,s.total/max)*327).toFixed(1)+' 327'));
+  $('pn').textContent=s.nick;$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=s.total>=2900||s.total<450?'#fff':'#05070d';
+  $('kb').textContent=fmt(s.battles);$('kw').textContent=fmt(s.wr,2)+'%';$('kd').textContent=fmt(Math.round(s.dmg));$('kf').textContent=fmt(s.frags,2);
+  const top=Math.max(...s.tanks.map(t=>t.w),1);
+  $('tk').innerHTML=s.tanks.length?s.tanks.map(t=>{const c=lv(t.w);return `<div class="r"><span class="n">${esc(t.n)} <span class="t">${t.tier?'· '+esc(t.tier)+' рів.':''}</span></span><span class="t">${fmt(t.b)} б.</span><span class="bar"><i style="width:${(t.w/top*100).toFixed(1)}%;background:${c[1]}"></i></span><span class="v" style="color:${c[1]}">${fmt(Math.round(t.w))}</span></div>`}).join(''):'<p class="note">Немає танків із 50+ боями.</p>';
+  // різниця з минулим візитом
+  let since='';
+  if(s.live){const k='wn8snap_'+s.nick,old=store.get(k);if(old&&old.battles<s.battles){const db=s.battles-old.battles,dw=s.total-old.total;since=`З минулого візиту: +${fmt(db)} боїв, WN8 ${dw>=0?'+':''}${fmt(dw,1)}`}store.set(k,{battles:s.battles,total:s.total})}
+  $('since').textContent=since;
+  $('src').textContent=s.live?'Дані: офіційний API Wargaming (EU). WN8 рахується на сайті за стандартною формулою.':'Зразок даних для показу. Живу статистику буде ввімкнено після підключення ключа Wargaming API.';
+}
+const msg=t=>{const m=$('msg');m.textContent=t||'';m.classList.toggle('on',!!t)};
+async function show(nick,id){
+  if(!CFG.APP_ID){render({...SAMPLE,nick:nick||SAMPLE.nick});msg(nick&&nick!==SAMPLE.nick?'Живий пошук запрацює після підключення ключа Wargaming API. Поки показано зразок.':'');return}
+  msg('Завантажую статистику…');
+  try{if(!id){const f=await findId(nick);id=f.id}render(await compute(id));msg('')}
+  catch(err){msg(err.message)}
+}
+
+// вхід через Wargaming (OpenID)
+const here=location.origin+location.pathname;
+const qs=new URLSearchParams(location.search);
+if(qs.get('status')==='ok'&&qs.get('account_id')){
+  sess.set('wg',{id:+qs.get('account_id'),nick:qs.get('nickname')||''});
+  history.replaceState(null,'',here+'#wn8');
+}else if(qs.get('status')==='error'){history.replaceState(null,'',here+'#wn8');msg('Вхід скасовано або не вдався.')}
+function meUI(){
+  const u=sess.get('wg'),me=$('me'),lb=$('login');
+  if(u){me.hidden=false;lb.hidden=true;me.innerHTML=`<span>● ${esc(u.nick)}</span><button type="button" id="out">Вийти</button>`;$('out').addEventListener('click',()=>{sess.del('wg');meUI();show(CFG.MY_NICK)})}
+  else{me.hidden=true;lb.hidden=false}
+}
+$('login').addEventListener('click',()=>{
+  if(!CFG.APP_ID){msg('Вхід через Wargaming запрацює після підключення ключа API.');return}
+  location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:here});
+});
+$('sf').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(/^[A-Za-z0-9_]{3,24}$/.test(v))show(v);else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});
+$('mine').addEventListener('click',()=>show(CFG.MY_NICK));
+meUI();
+const u=sess.get('wg');
+if(u)show(u.nick,u.id);else show(CFG.MY_NICK);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr Antibiotik — посилання</title>
+<meta name="claude:search" content="Сторінка-візитка стрімера Mr Antibiotik у стилі link in bio: усі платформи, де йдуть стріми, і способи підтримати донатом. Темна оливкова сторінка з капсулою-антибіотиком і лінією пульсу, великі кнопки-посилання під телефон. Аналог Linktree або Taplink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141a0f;--card:#1e2717;--line:#33402a;--ink:#eef2e6;--mute:#a9b59b;--acc:#c8f03c;--red:#ff5a4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(120% 80% at 50% 0%,#2c3a1c 0%,var(--bg) 70%);padding:36px 0 20px;text-align:center}
+.hero svg{width:min(78%,300px);height:auto;display:block;margin:0 auto 18px}
+.ecg{stroke-dasharray:600;stroke-dashoffset:600;animation:beat 3s linear infinite}
+@keyframes beat{to{stroke-dashoffset:-600}}
+.hero h1{font-size:clamp(30px,8vw,44px);font-weight:800}
+.hero p{color:var(--mute);margin:10px auto 0;max-width:34ch}
+.live{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-weight:700;font-size:14px;color:var(--acc)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <svg viewBox="0 0 300 150" aria-hidden="true">
+      <g transform="rotate(-18 150 70)">
+        <rect x="60" y="42" width="180" height="62" rx="31" fill="#eef2e6"/>
+        <path d="M150 42h59a31 31 0 0 1 0 62h-59z" fill="#c8f03c"/>
+        <rect x="74" y="52" width="60" height="9" rx="4.5" fill="#fff" opacity=".7"/>
+      </g>
+      <path class="ecg" d="M0 128h90l10-14 12 30 14-56 12 52 10-12h152" fill="none" stroke="#ff5a4e" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+    <h1>Mr Antibiotik</h1>
+    <p>Я Руслан — ветеран, бойовий медик (2022–2023). Ігрові стріми українською, спілкування та фанові каточки. Разом до перемоги — підтримуємо ЗСУ!</p>
+    <span class="live"><i></i>Стрімлю одночасно на Twitch, YouTube і TikTok</span>
+  </div>
+</header>
+
+<style>
+section{padding:18px 0 8px}
+section h2{font-size:20px;margin:0 0 12px}
+.list{display:grid;gap:10px}
+.btn{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:transform .15s,border-color .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--acc);outline:none}
+.ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:800 15px Unbounded,sans-serif;color:#141a0f}
+.btn b{display:block;font-size:17px}
+.btn small{display:block;color:var(--mute);font-size:13px}
+.btn .go{margin-left:auto;color:var(--mute);font-size:20px}
+.don .btn{background:#26331a}
+button.btn{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.btn .go.cp{font-size:13px;font-weight:700;color:var(--acc);white-space:nowrap}
+.note{color:var(--mute);font-size:14px;margin:14px 0 0}
+</style>
+<main class="wrap">
+  <section>
+    <h2>Де дивитись</h2>
+    <div class="list" id="plat"></div>
+  </section>
+  <section class="don">
+    <h2>Підтримати донатом</h2>
+    <div class="list" id="don"></div>  </section>
+</main>
+
+<style>
+footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 36px}
+</style>
+<footer>Слава Україні! Дякую кожному, хто дивиться і підтримує.</footer>
+
+<script>
+{
+// ===== НАЛАШТУВАННЯ: вставте свої посилання. Порожнє url — кнопка не показується =====
+const platforms=[
+  {n:'TikTok',s:'@mr_antibiotik_',u:'https://www.tiktok.com/@mr_antibiotik_',c:'#ff2d55',t:'Tt'},
+  {n:'YouTube',s:'@mr_antibiotik',u:'https://www.youtube.com/@mr_antibiotik',c:'#ff3b30',t:'▶'},
+  {n:'Twitch',s:'mr_antibiotik',u:'https://www.twitch.tv/mr_antibiotik',c:'#a970ff',t:'Tw'},
+  {n:'Instagram',s:'@mr_antibiotik_',u:'https://www.instagram.com/mr_antibiotik_/',c:'#f77737',t:'Ig'},
+  {n:'Telegram',s:'@Mr_Antibiotik_YouTube',u:'https://t.me/Mr_Antibiotik_YouTube',c:'#2aabee',t:'Tg'},
+  {n:'Discord',s:'Спільнота каналу',u:'https://discord.gg/QnDAN5tGGj',c:'#5865f2',t:'Dc'}
+];
+const donations=[
+  {n:'Donatello',s:'Можна самому поставити музику',u:'https://donatello.to/Mr_Antibiotik',c:'#c8f03c',t:'D'},
+  {n:'Donatik',s:'Посилання на музику кидайте в донаті',u:'https://antibiotik.donatik.io/uk',c:'#ffd23c',t:'Dk'},
+  {n:'Карта Monobank',s:'4441 1110 7350 0542',cp:'4441111073500542',c:'#eef2e6',t:'mb'},
+  {n:'PayPal',s:'ruslan.doroshenko.1999@gmail.com',cp:'ruslan.doroshenko.1999@gmail.com',c:'#5aa9ff',t:'P'},
+  {n:'Спонсорство YouTube',s:'Щомісячна підтримка каналу',u:'https://www.youtube.com/channel/UCwUh-jjOCO8iYfj8lG2Pz-w/join',c:'#ff3b30',t:'▶'},
+  {n:'Підписка Twitch',s:'Рівень «Пеніцилін» і вище',u:'https://www.twitch.tv/subs/mr_antibiotik',c:'#a970ff',t:'Tw'}
+];
+// ====================================================================================
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ok=u=>/^https:\/\//.test(u);
+const row=x=>`<a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">›</span></a>`;
+const cpRow=x=>`<button class="btn" type="button" data-cp="${esc(x.cp)}"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go cp">Копіювати</span></button>`;
+const any=x=>x.cp?cpRow(x):row(x);
+const show=x=>x.cp||ok(x.u||'');
+document.getElementById('plat').innerHTML=platforms.filter(show).map(any).join('');
+const don=document.getElementById('don');
+don.innerHTML=donations.filter(show).map(any).join('');
+don.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-cp]');if(!b)return;
+  const lab=b.querySelector('.cp');
+  try{await navigator.clipboard.writeText(b.dataset.cp);lab.textContent='Скопійовано ✓'}
+  catch(err){lab.textContent='Виділіть і скопіюйте вручну'}
+  setTimeout(()=>{lab.textContent='Копіювати'},2000);
+});
+}
+</script>
+</body>
+</html>

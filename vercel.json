@@ -1,6 +1,7 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/site/index.html" },
-    { "source": "/wn8exp.json", "destination": "/site/wn8exp.json" }
+  "routes": [
+    { "src": "/", "dest": "/site/index.html" },
+    { "src": "/index.html", "dest": "/site/index.html" },
+    { "src": "/wn8exp.json", "dest": "/site/wn8exp.json" }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/site/index.html" },
+    { "source": "/wn8exp.json", "destination": "/site/wn8exp.json" }
+  ]
+}

@@ -193,8 +193,12 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .note{color:var(--mute);font-size:13px;margin:14px 0 0}
 .scale{display:flex;height:6px;margin-top:16px;border-radius:3px;overflow:hidden}
 .scale i{flex:1}
+.scl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--mute)}
+.scl span{display:inline-flex;align-items:center;gap:6px}
+.scl i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .empty{padding:30px 0;text-align:center!important;color:var(--mute)}
 .morebtn{display:flex;margin:14px auto 0}
+.wp{display:inline-block;min-width:58px;text-align:center;padding:3px 8px;border-radius:7px;font-weight:600}
 .kp .sk b,.skl{display:block;border-radius:8px;background:linear-gradient(90deg,rgba(243,236,226,.05),rgba(243,236,226,.13),rgba(243,236,226,.05));background-size:200% 100%;animation:sh 1.4s infinite}
 .skl{height:14px;width:60%}
 .kp .sk span{display:block;height:10px;width:50%;margin-top:8px;border-radius:6px;background:rgba(243,236,226,.06)}
@@ -458,10 +462,12 @@ const LV=[[300,'#930d0d','Дуже погано'],[450,'#cd3333','Погано']
 const lv=w=>LV.find(l=>w<l[0]);
 const LVT=['#ff7a6e','#f08a78','#f0a048','#e6d04a','#b8d45a','#86c25a','#6cc4ea','#86a8f2','#b892f0','#d6a6ff'];
 const lvt=w=>LVT[LV.findIndex(l=>w<l[0])];
+const onLv=w=>{const i=LV.findIndex(l=>w<l[0]);return i>=2&&i<=4?'#17130f':'#ffffff'};
 const TYPES={heavyTank:'ТТ',mediumTank:'СТ',lightTank:'ЛТ','AT-SPG':'ПТ',SPG:'САУ'};
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
 const PERIODS=[['session','Сесія'],['d1','24 год'],['d7','7 днів'],['d30','30 днів'],['b1000','1000 боїв'],['all','Весь час']];
-$('scale').innerHTML=LV.map(l=>`<i style="background:${l[1]}" title="${esc(l[2])}"></i>`).join('');
+$('scale').innerHTML=LV.map((l,i)=>`<i style="background:${l[1]}" title="${esc(l[2])}"></i>`).join('');
+$('scale').insertAdjacentHTML('afterend','<div class="scl">'+LV.map((l,i)=>`<span><i style="background:${l[1]}"></i>${i?fmt(LV[i-1][0]):'0'}${l[0]<1e9?'–'+fmt(l[0]-1):'+'} ${esc(l[2])}</span>`).join('')+'</div>');
 $('ft').innerHTML+=ROM.slice(1,12).map((r,i)=>`<option value="${i+1}">${r} рівень</option>`).join('');
 
 function wn8(a,e){
@@ -562,7 +568,7 @@ function render(){
   const p=S.p;if(!p)return;
   S.all=agg(p.now.tanks,p.veh);
   const W=S.all.w;
-  if(W!=null){const l=lv(W);$('wnv').textContent=fmt(Math.round(W));$('wnv').style.color=lvt(W);$('arc').setAttribute('stroke',l[1]);requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,W/3200)*327).toFixed(1)+' 327'));$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=W>=2900||W<450?'#fff':'#05070d'}
+  if(W!=null){const l=lv(W);$('wnv').textContent=fmt(Math.round(W));$('wnv').style.color=lvt(W);$('arc').setAttribute('stroke',l[1]);requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,W/3200)*327).toFixed(1)+' 327'));$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=onLv(W)}
   else{$('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');$('lvl').textContent='WN8 недоступний';$('lvl').style.background='rgba(243,236,226,.12)';$('lvl').style.color='#f3ece2'}
   $('pn').textContent=p.nick;
   if(W!=null){$('tw8').textContent=fmt(Math.round(W));$('tw8').style.color=lvt(W);$('tw8l').textContent='WN8 '+p.nick+' · '+lv(W)[2]}
@@ -611,7 +617,7 @@ function table(){
   $('more').textContent=S.more?'Згорнути таблицю':'Показати всі танки ('+fmt(tot)+')';
   $('tb').innerHTML=rows.slice(0,lim).map(r=>{
     const c=r.w!=null?lvt(r.w):'';
-    const main=`<tr class="t" tabindex="0" data-id="${r.id}"><td>${esc(r.n)}<small>${esc(TYPES[r.type]||'')}</small></td><td>${ROM[r.tier]||'—'}</td><td>${fmt(r.b)}</td><td style="color:${c}">${r.w!=null?fmt(Math.round(r.w)):'—'}</td><td>${fmt(r.wr,1)}%</td><td>${fmt(Math.round(r.dpg))}</td><td>${fmt(r.fr,2)}</td><td>${fmt(r.sp,2)}</td><td>${fmt(r.sv,0)}%</td><td>${fmt(Math.round(r.xp))}</td><td>${fmt(r.dr,2)}</td></tr>`;
+    const main=`<tr class="t" tabindex="0" data-id="${r.id}"><td>${esc(r.n)}<small>${esc(TYPES[r.type]||'')}</small></td><td>${ROM[r.tier]||'—'}</td><td>${fmt(r.b)}</td><td>${r.w!=null?`<span class="wp" style="background:${lv(r.w)[1]};color:${onLv(r.w)}">${fmt(Math.round(r.w))}</span>`:'—'}</td><td>${fmt(r.wr,1)}%</td><td>${fmt(Math.round(r.dpg))}</td><td>${fmt(r.fr,2)}</td><td>${fmt(r.sp,2)}</td><td>${fmt(r.sv,0)}%</td><td>${fmt(Math.round(r.xp))}</td><td>${fmt(r.dr,2)}</td></tr>`;
     return main+(S.open===r.id?detail(r):'');
   }).join('');
 }

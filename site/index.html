@@ -4,348 +4,329 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mr Antibiotik — канал</title>
-<meta name="description" content="Офіційний сайт каналу Mr Antibiotik: ігрові стріми українською, статистика WN8 World of Tanks, моди, мерч, донати на підтримку ЗСУ.">
+<meta name="description" content="Сайт каналу Mr Antibiotik: ігрові стріми українською, статистика WN8 World of Tanks за сесію, 24 години, 7 і 30 днів, 1000 боїв, моди, мерч і донати.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#05070d;--panel:#0b1120;--line:#16314a;--ink:#e6f6ff;--mute:#8aa3b8;--cy:#00f0ff;--mg:#ff2bd6;--yl:#f4ff3a}
+:root{color-scheme:dark;--bg:#0d0b09;--bg2:#15110d;--ink:#f3ece2;--mute:#b5a895;--line:rgba(243,236,226,.13);--glass:rgba(52,42,33,.62);--glass2:rgba(243,236,226,.06);--cream:#f3ece2;--dark:#17130f;--up:#a6d38f;--dn:#ec9282}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
-a{color:inherit}
-.mono{font-family:"JetBrains Mono",monospace}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-#bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
-body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,240,255,.035) 0 1px,transparent 1px 3px)}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
-.rv.on{opacity:1;transform:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;border:1px solid transparent;transition:transform .2s,background .2s,color .2s}
+.pill.cr{background:var(--cream);color:var(--dark)}.pill.cr:hover{background:#fff}
+.pill.ol{border-color:rgba(243,236,226,.45);color:var(--ink);background:transparent}.pill.ol:hover{background:rgba(243,236,226,.1)}
+.pill:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-
 <style>
-nav{position:sticky;top:0;z-index:40;background:rgba(5,7,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
-.logo{font-weight:900;font-size:18px;text-decoration:none;display:flex;gap:8px;align-items:center}
-.logo b{color:var(--cy)}
-.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.links a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;padding:8px 12px;border-radius:8px}
-.links a:hover,.links a:focus-visible{color:var(--cy);background:rgba(0,240,255,.08);outline:none}
-@media(max-width:760px){.links{display:none}}
-</style>
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="8" width="22" height="10" rx="5" fill="none" stroke="#00f0ff" stroke-width="2"/><path d="M13 8h6a5 5 0 0 1 0 10h-6z" fill="#ff2bd6"/></svg>MR<b>ANTIBIOTIK</b></a>
-    <div class="links">
-      <a href="#about">Про мене</a><a href="#wn8">WN8</a><a href="#mods">Моди</a><a href="#merch">Мерч</a><a href="#links">Платформи</a><a href="#donate">Донати</a>
-    </div>
-  </div>
-</nav>
-
-<style>
-.hero{min-height:calc(100svh - 61px);display:grid;align-items:center;padding:40px 0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hud{order:-1;max-width:420px;margin:0 auto}}
-.tag{display:inline-flex;gap:8px;align-items:center;color:var(--cy);font-size:14px;border:1px solid var(--line);padding:6px 12px;border-radius:99px;background:rgba(0,240,255,.05)}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--mg);box-shadow:0 0 10px var(--mg);animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.2}}
-.glitch{position:relative;font-size:clamp(44px,9vw,96px);font-weight:900;margin:18px 0 6px;text-shadow:0 0 24px rgba(0,240,255,.35)}
-.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden}
-.glitch::before{color:var(--mg);transform:translate(3px,0);clip-path:inset(0 0 60% 0);animation:g1 3.2s infinite steps(1);opacity:.8}
-.glitch::after{color:var(--cy);transform:translate(-3px,0);clip-path:inset(55% 0 0 0);animation:g2 2.7s infinite steps(1);opacity:.8}
-@keyframes g1{0%,88%{clip-path:inset(0 0 100% 0)}90%{clip-path:inset(10% 0 55% 0)}94%{clip-path:inset(40% 0 30% 0)}97%{clip-path:inset(70% 0 5% 0)}}
-@keyframes g2{0%,85%{clip-path:inset(100% 0 0 0)}87%{clip-path:inset(60% 0 10% 0)}92%{clip-path:inset(20% 0 60% 0)}}
-.type{font-size:clamp(18px,2.4vw,24px);color:var(--mute);min-height:1.6em}
-.type b{color:var(--ink)}
-.caret{display:inline-block;width:10px;height:1.1em;background:var(--cy);vertical-align:-3px;margin-left:3px;animation:blink 1s infinite}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.bt{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font:700 16px "Exo 2",sans-serif;text-decoration:none;border:1px solid var(--cy);color:var(--cy);background:rgba(0,240,255,.06);cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background .2s,color .2s}
-.bt:hover,.bt:focus-visible{background:var(--cy);color:#05070d;outline:none}
-.bt.mg{border-color:var(--mg);color:var(--mg);background:rgba(255,43,214,.07)}
-.bt.mg:hover,.bt.mg:focus-visible{background:var(--mg);color:#05070d}
-.hud{position:relative;aspect-ratio:1;width:100%}
-.hud svg{width:100%;height:100%;overflow:visible}
-.spin{transform-origin:200px 200px;animation:spin 18s linear infinite}
-.spin2{transform-origin:200px 200px;animation:spin 11s linear infinite reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sweep{transform-origin:200px 200px;animation:spin 4s linear infinite}
-.float{animation:fl 4s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-8px)}}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0;z-index:-1}
+.scene svg{width:100%;height:100%;display:block}
+.fog{animation:drift 38s linear infinite}
+.fog2{animation:drift 60s linear infinite reverse}
+@keyframes drift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+.hero>.wrap{width:100%}
+.bar{display:flex;align-items:center;gap:12px;padding:18px}
+.brand{display:flex;align-items:center;gap:10px;font:600 26px "Cormorant Garamond",Georgia,serif;color:var(--cream);white-space:nowrap}
+@media(max-width:520px){.brand{font-size:21px;gap:6px}.brand svg{width:24px}.mid .pill{padding:0 12px}}
+.mid{margin:0 auto;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(23,19,15,.55);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);position:relative}
+.mid .pill{min-height:38px;padding:0 16px;font-size:14px}
+.mid .mn{background:transparent;color:var(--ink);border:0}
+.menu{position:absolute;top:calc(100% + 8px);left:0;min-width:220px;padding:8px;border-radius:16px;background:rgba(30,25,20,.92);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:grid;z-index:30}
+.menu[hidden]{display:none}
+.menu a{padding:11px 14px;border-radius:10px;font-size:15px}
+.menu a:hover{background:rgba(243,236,226,.08)}
+.watch{margin-left:0}
+@media(max-width:700px){.watch{display:none}.mid{margin-right:0}}
+.copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 0 120px}
+.copy .live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);padding:6px 14px;border-radius:999px;background:rgba(23,19,15,.45);border:1px solid var(--line);margin-bottom:22px}
+.copy .live i{width:8px;height:8px;border-radius:50%;background:#e0604f;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.copy h1{font-size:clamp(44px,7.4vw,88px);max-width:15ch;color:var(--cream);text-shadow:0 2px 30px rgba(20,14,8,.35)}
+.copy p{max-width:46ch;margin:18px auto 28px;font-size:clamp(16px,1.8vw,19px);color:#efe5d6}
+.copy .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-cue span{width:1px;height:28px;background:linear-gradient(var(--mute),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 </style>
 <header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <span class="tag mono"><i></i>STREAM ONLINE: Twitch · YouTube · TikTok</span>
-      <h1 class="glitch" data-t="MR ANTIBIOTIK">MR ANTIBIOTIK</h1>
-      <p class="type" id="type"></p>
-      <div class="cta">
-        <a class="bt" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">▶ Дивитись стрім</a>
-        <a class="bt mg" href="#donate">Підтримати</a>
-        <a class="bt" href="#wn8">Моя статистика WN8</a>
-      </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb99e"/><stop offset=".55" stop-color="#a58d74"/><stop offset="1" stop-color="#6d5947"/></linearGradient>
+        <radialGradient id="sun" cx=".72" cy=".2" r=".5"><stop offset="0" stop-color="#fbeed8" stop-opacity=".9"/><stop offset="1" stop-color="#fbeed8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a48f79"/><stop offset="1" stop-color="#8a7562"/></linearGradient>
+        <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c6651"/><stop offset="1" stop-color="#5a4838"/></linearGradient>
+        <linearGradient id="r3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b4736"/><stop offset=".5" stop-color="#3b2e23"/><stop offset="1" stop-color="#2c221a"/></linearGradient>
+        <linearGradient id="r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b14"/><stop offset="1" stop-color="#0d0b09"/></linearGradient>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0d0b09" stop-opacity="0"/><stop offset="1" stop-color="#0d0b09"/></linearGradient>
+        <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .06 0 0 0 .55 0"/></filter>
+      </defs>
+      <rect width="1440" height="900" fill="url(#sky)"/>
+      <rect width="1440" height="900" fill="url(#sun)"/>
+      <g filter="url(#blur)" opacity=".55" class="fog2"><ellipse cx="1050" cy="170" rx="260" ry="50" fill="#f4e7d3"/><ellipse cx="420" cy="120" rx="200" ry="36" fill="#efe0ca"/><ellipse cx="1300" cy="260" rx="200" ry="40" fill="#efe0ca"/></g>
+      <path d="M0 900 L0.0 519.5 L20.6 533.9 L41.1 526.8 L61.7 506.7 L82.3 499.5 L102.9 487.2 L123.4 481.6 L144.0 475.8 L164.6 452.2 L185.1 437.4 L205.7 435.0 L226.3 404.0 L246.9 387.0 L267.4 352.2 L288.0 350.3 L308.6 356.3 L329.1 357.8 L349.7 391.1 L370.3 412.3 L390.9 415.5 L411.4 432.0 L432.0 455.0 L452.6 473.3 L473.1 472.3 L493.7 480.3 L514.3 496.0 L534.9 497.3 L555.4 504.3 L576.0 502.5 L596.6 486.9 L617.1 455.5 L637.7 422.7 L658.3 387.3 L678.9 358.6 L699.4 326.4 L720.0 299.2 L740.6 301.6 L761.1 290.8 L781.7 296.5 L802.3 300.8 L822.9 339.6 L843.4 367.1 L864.0 387.0 L884.6 425.9 L905.1 463.2 L925.7 483.0 L946.3 495.6 L966.9 481.7 L987.4 477.3 L1008.0 456.6 L1028.6 431.1 L1049.1 420.4 L1069.7 412.5 L1090.3 399.3 L1110.9 379.6 L1131.4 367.3 L1152.0 342.1 L1172.6 334.6 L1193.1 340.3 L1213.7 336.2 L1234.3 344.7 L1254.9 373.6 L1275.4 402.0 L1296.0 426.1 L1316.6 440.3 L1337.1 456.0 L1357.7 467.0 L1378.3 479.8 L1398.9 482.7 L1419.4 490.5 L1440.0 504.3 L1440 900 Z" fill="url(#r1)" opacity=".9"/>
+      <g filter="url(#blur)" opacity=".5" class="fog"><ellipse cx="700" cy="520" rx="520" ry="46" fill="#d9c7ae"/></g>
+      <path d="M0 900 L0.0 587.6 L16.0 567.9 L32.0 514.2 L48.0 487.1 L64.0 483.4 L80.0 455.2 L96.0 431.9 L112.0 403.2 L128.0 399.8 L144.0 391.3 L160.0 387.7 L176.0 378.8 L192.0 401.0 L208.0 422.0 L224.0 461.7 L240.0 502.6 L256.0 532.1 L272.0 544.7 L288.0 559.4 L304.0 563.8 L320.0 560.5 L336.0 561.0 L352.0 574.2 L368.0 567.1 L384.0 562.8 L400.0 565.4 L416.0 529.1 L432.0 493.4 L448.0 436.3 L464.0 378.6 L480.0 341.4 L496.0 301.0 L512.0 297.3 L528.0 318.1 L544.0 331.1 L560.0 351.4 L576.0 415.9 L592.0 454.2 L608.0 489.6 L624.0 527.2 L640.0 549.7 L656.0 573.3 L672.0 577.5 L688.0 610.5 L704.0 616.7 L720.0 591.6 L736.0 605.8 L752.0 596.8 L768.0 580.2 L784.0 575.0 L800.0 567.1 L816.0 573.4 L832.0 548.4 L848.0 541.0 L864.0 500.1 L880.0 485.1 L896.0 450.7 L912.0 403.2 L928.0 378.8 L944.0 370.8 L960.0 354.4 L976.0 345.1 L992.0 341.6 L1008.0 355.0 L1024.0 381.6 L1040.0 383.9 L1056.0 431.9 L1072.0 440.2 L1088.0 492.2 L1104.0 504.0 L1120.0 551.8 L1136.0 563.4 L1152.0 567.7 L1168.0 570.3 L1184.0 569.8 L1200.0 558.5 L1216.0 537.8 L1232.0 520.4 L1248.0 513.2 L1264.0 506.1 L1280.0 471.9 L1296.0 428.1 L1312.0 427.5 L1328.0 406.8 L1344.0 406.2 L1360.0 390.2 L1376.0 427.4 L1392.0 433.8 L1408.0 484.5 L1424.0 501.9 L1440.0 524.3 L1440 900 Z" fill="url(#r2)"/>
+      <g filter="url(#blur)" opacity=".35" class="fog2"><ellipse cx="400" cy="640" rx="480" ry="40" fill="#c7b296"/></g>
+      <path d="M0 900 L0.0 607.6 L13.1 595.2 L26.2 562.7 L39.3 552.3 L52.4 538.9 L65.5 506.8 L78.5 503.4 L91.6 543.8 L104.7 526.9 L117.8 538.2 L130.9 587.8 L144.0 584.4 L157.1 622.9 L170.2 630.3 L183.3 659.2 L196.4 655.5 L209.5 688.9 L222.5 705.1 L235.6 691.0 L248.7 698.5 L261.8 692.1 L274.9 661.4 L288.0 686.2 L301.1 668.8 L314.2 638.6 L327.3 599.1 L340.4 597.8 L353.5 534.1 L366.5 495.0 L379.6 455.0 L392.7 410.2 L405.8 396.2 L418.9 367.0 L432.0 395.5 L445.1 404.3 L458.2 460.3 L471.3 497.6 L484.4 504.3 L497.5 545.1 L510.5 582.6 L523.6 641.3 L536.7 632.4 L549.8 641.2 L562.9 612.3 L576.0 593.0 L589.1 550.1 L602.2 508.8 L615.3 485.2 L628.4 464.5 L641.5 475.4 L654.5 479.9 L667.6 518.5 L680.7 550.5 L693.8 592.8 L706.9 611.5 L720.0 616.5 L733.1 669.1 L746.2 691.1 L759.3 702.4 L772.4 698.2 L785.5 711.3 L798.5 691.8 L811.6 718.0 L824.7 703.1 L837.8 686.7 L850.9 674.8 L864.0 710.2 L877.1 719.2 L890.2 683.3 L903.3 717.3 L916.4 699.8 L929.5 684.5 L942.5 683.6 L955.6 695.2 L968.7 689.1 L981.8 640.7 L994.9 650.8 L1008.0 605.5 L1021.1 607.2 L1034.2 553.4 L1047.3 533.2 L1060.4 489.0 L1073.5 420.8 L1086.5 402.5 L1099.6 344.4 L1112.7 321.8 L1125.8 348.0 L1138.9 340.2 L1152.0 375.3 L1165.1 419.6 L1178.2 467.6 L1191.3 488.4 L1204.4 523.9 L1217.5 598.4 L1230.5 607.8 L1243.6 663.1 L1256.7 678.0 L1269.8 662.4 L1282.9 662.5 L1296.0 652.2 L1309.1 637.4 L1322.2 610.5 L1335.3 582.1 L1348.4 557.9 L1361.5 547.0 L1374.5 506.7 L1387.6 488.0 L1400.7 493.3 L1413.8 474.6 L1426.9 490.6 L1440.0 543.7 L1440 900 Z" fill="url(#r3)"/>
+      <path d="M0 900 L0.0 804.9 L11.1 798.1 L22.2 808.6 L33.2 801.3 L44.3 799.5 L55.4 811.1 L66.5 826.3 L77.5 815.6 L88.6 805.7 L99.7 777.0 L110.8 779.9 L121.8 763.4 L132.9 753.3 L144.0 744.2 L155.1 739.6 L166.2 754.1 L177.2 737.4 L188.3 722.6 L199.4 709.7 L210.5 678.4 L221.5 677.1 L232.6 686.7 L243.7 691.3 L254.8 697.7 L265.8 700.7 L276.9 674.4 L288.0 696.1 L299.1 703.8 L310.2 706.3 L321.2 706.3 L332.3 730.9 L343.4 731.5 L354.5 774.8 L365.5 782.4 L376.6 778.0 L387.7 774.2 L398.8 800.6 L409.8 793.9 L420.9 811.7 L432.0 817.9 L443.1 812.5 L454.2 813.9 L465.2 822.5 L476.3 815.6 L487.4 803.7 L498.5 806.8 L509.5 824.7 L520.6 798.7 L531.7 802.0 L542.8 826.2 L553.8 815.6 L564.9 824.2 L576.0 819.0 L587.1 810.4 L598.2 830.4 L609.2 799.6 L620.3 807.7 L631.4 801.7 L642.5 818.7 L653.5 805.6 L664.6 805.5 L675.7 814.1 L686.8 791.9 L697.8 793.6 L708.9 800.8 L720.0 768.3 L731.1 764.5 L742.2 767.9 L753.2 782.7 L764.3 770.2 L775.4 747.1 L786.5 739.9 L797.5 724.6 L808.6 727.0 L819.7 706.9 L830.8 727.3 L841.8 732.1 L852.9 731.2 L864.0 718.8 L875.1 721.3 L886.2 682.0 L897.2 688.2 L908.3 712.1 L919.4 708.3 L930.5 700.9 L941.5 726.9 L952.6 721.5 L963.7 733.4 L974.8 717.9 L985.8 717.3 L996.9 730.5 L1008.0 725.7 L1019.1 743.3 L1030.2 774.2 L1041.2 761.4 L1052.3 757.8 L1063.4 764.1 L1074.5 770.9 L1085.5 793.7 L1096.6 779.0 L1107.7 777.7 L1118.8 773.2 L1129.8 807.5 L1140.9 788.3 L1152.0 778.2 L1163.1 766.4 L1174.2 756.1 L1185.2 747.4 L1196.3 752.3 L1207.4 720.7 L1218.5 705.7 L1229.5 711.9 L1240.6 693.4 L1251.7 710.0 L1262.8 667.3 L1273.8 670.9 L1284.9 670.6 L1296.0 652.3 L1307.1 673.1 L1318.2 660.3 L1329.2 661.7 L1340.3 680.2 L1351.4 679.6 L1362.5 705.5 L1373.5 710.1 L1384.6 743.5 L1395.7 752.4 L1406.8 752.7 L1417.8 749.3 L1428.9 770.9 L1440.0 782.5 L1440 900 Z" fill="url(#r4)"/>
+      <rect width="1440" height="900" fill="url(#fade)"/>
+      <rect width="1440" height="900" filter="url(#grain)" opacity=".5"/>
+    </svg>
+  </div>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g transform="rotate(-35 15 15)"><rect x="3" y="10" width="24" height="10" rx="5" fill="none" stroke="#f3ece2" stroke-width="1.8"/><path d="M15 10h7a5 5 0 0 1 0 10h-7z" fill="#f3ece2"/></g></svg>Mr Antibiotik</a>
+    <div class="mid">
+      <button class="pill mn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Меню</button>
+      <a class="pill cr" href="#donate">Підтримати</a>
+      <nav class="menu" id="menu" hidden>
+        <a href="#wn8">Статистика WN8</a><a href="#about">Про мене</a><a href="#mods">Моди</a><a href="#merch">Мерч</a><a href="#links">Де дивитись</a><a href="#donate">Донати</a>
+      </nav>
     </div>
-    <div class="hud" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <defs>
-          <radialGradient id="rg"><stop offset="0" stop-color="#00f0ff" stop-opacity=".25"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/></radialGradient>
-          <linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#00f0ff" stop-opacity="0"/><stop offset="1" stop-color="#00f0ff" stop-opacity=".45"/></linearGradient>
-        </defs>
-        <circle cx="200" cy="200" r="190" fill="url(#rg)"/>
-        <g class="spin"><circle cx="200" cy="200" r="180" fill="none" stroke="#00f0ff" stroke-width="2" stroke-dasharray="4 10" opacity=".7"/></g>
-        <g class="spin2"><circle cx="200" cy="200" r="150" fill="none" stroke="#ff2bd6" stroke-width="3" stroke-dasharray="90 40 10 40" opacity=".8"/></g>
-        <circle cx="200" cy="200" r="118" fill="none" stroke="#16314a" stroke-width="1"/>
-        <circle cx="200" cy="200" r="70" fill="none" stroke="#16314a" stroke-width="1"/>
-        <path d="M200 20v360M20 200h360" stroke="#16314a"/>
-        <g class="sweep"><path d="M200 200L200 82A118 118 0 0 1 302 141z" fill="url(#sw)"/></g>
-        <g class="float">
-          <g transform="rotate(-30 200 200)">
-            <rect x="130" y="176" width="140" height="48" rx="24" fill="#0b1120" stroke="#00f0ff" stroke-width="3"/>
-            <path d="M200 176h46a24 24 0 0 1 0 48h-46z" fill="#ff2bd6"/>
-            <rect x="142" y="184" width="44" height="7" rx="3.5" fill="#e6f6ff" opacity=".6"/>
-          </g>
-        </g>
-        <circle cx="282" cy="120" r="5" fill="#f4ff3a"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
-        <circle cx="120" cy="290" r="4" fill="#ff2bd6"><animate attributeName="opacity" values=".2;1;.2" dur="2.1s" repeatCount="indefinite"/></circle>
-        <text x="24" y="30" fill="#00f0ff" font-family="JetBrains Mono" font-size="13">SYS://MEDIC.ONLINE</text>
-        <text x="270" y="388" fill="#ff2bd6" font-family="JetBrains Mono" font-size="13">HP 100%</text>
-      </svg>
+    <a class="pill ol watch" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">Дивитись стрім</a>
+  </div>
+  <div class="wrap copy">
+    <span class="live"><i></i>Стріми на Twitch, YouTube і TikTok</span>
+    <h1>Ігрові стріми українською від бойового медика</h1>
+    <p>World of Tanks, PUBG та Elden Ring. Спокійна атмосфера, чесна гра і підтримка ЗСУ з кожного стріму.</p>
+    <div class="row">
+      <a class="pill cr" href="#wn8">Моя статистика WN8 <span aria-hidden="true">→</span></a>
+      <a class="pill ol" href="#links">Де дивитись</a>
     </div>
   </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
 </header>
-
 <style>
-section{padding:84px 0}
-.sh{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:30px}
-.sh h2{font-size:clamp(32px,5vw,52px)}
-.sh .mono{color:var(--mg);font-size:14px}
-.sh p{flex-basis:100%;margin:0;color:var(--mute);max-width:62ch}
-.pn{background:linear-gradient(180deg,rgba(11,17,32,.92),rgba(11,17,32,.75));border:1px solid var(--line);position:relative;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
-.pn::before{content:"";position:absolute;left:0;top:0;width:40px;height:2px;background:var(--cy)}
-.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
-@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
-.about .pn{padding:28px}
-.about p{margin:0 0 14px;font-size:17px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stat{padding:20px}
-.stat b{display:block;font:700 clamp(28px,4vw,40px) "JetBrains Mono",monospace;color:var(--cy)}
-.stat span{color:var(--mute);font-size:14px}
-.games{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.games span{border:1px solid var(--line);padding:6px 12px;font-weight:600;font-size:14px;color:var(--cy)}
-</style>
-<section id="about">
-  <div class="wrap">
-    <div class="sh rv"><h2>Про мене</h2><span class="mono">// 01_PROFILE</span></div>
-    <div class="about">
-      <div class="pn rv">
-        <p>Я Руслан — ветеран, бойовий медик (2022–2023). Зараз лікую нудьгу: ігрові стріми українською, спілкування та фанові каточки.</p>
-        <p>Основне — <b>World of Tanks</b>, також PUBG та Elden Ring. Без російського контенту, без токсичності, з гумором і нормальним чатом.</p>
-        <p>Разом до перемоги — частина донатів іде на підтримку ЗСУ.</p>
-        <div class="games"><span>World of Tanks</span><span>PUBG</span><span>Elden Ring</span></div>
-      </div>
-      <div class="stats">
-        <div class="pn stat rv"><b data-n="5850">0</b><span>підписників YouTube</span></div>
-        <div class="pn stat rv"><b data-n="3">0</b><span>платформи одночасно</span></div>
-        <div class="pn stat rv"><b>2022</b><span>рік, коли пішов медиком</span></div>
-        <div class="pn stat rv"><b>UA</b><span>мова кожного стріму</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.find{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding:20px;margin-bottom:16px;align-items:center}
-@media(max-width:860px){.find{grid-template-columns:minmax(0,1fr)}}
-.find form{display:flex;gap:8px}
-.find input{flex:1;min-height:48px;padding:0 14px;font:16px "JetBrains Mono",monospace;color:var(--ink);background:#05070d;border:1px solid var(--line)}
-.find input:focus-visible,.flt select:focus-visible,.flt input:focus-visible{outline:2px solid var(--cy);outline-offset:0}
-.find .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.find p{margin:0;color:var(--mute);font-size:14px}
-.me{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--cy)}
-.me button{background:none;border:1px solid var(--line);color:var(--mute);font:600 14px "Exo 2",sans-serif;padding:8px 12px;cursor:pointer;min-height:40px}
-.msg{padding:12px 14px;border-left:3px solid var(--yl);background:rgba(244,255,58,.06);font-size:14px;display:none;margin-bottom:16px}
+#wn8{position:relative;margin-top:-90px;z-index:2;padding-bottom:40px}
+.win{overflow:hidden}
+.tb{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(23,19,15,.35)}
+.dots{display:flex;gap:7px;flex:none}.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.url{flex:1;max-width:360px;margin:0 auto;text-align:center;font-size:13px;color:var(--mute);background:rgba(243,236,226,.06);border-radius:8px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .sp{width:51px;flex:none}
+@media(max-width:520px){.tb .sp{display:none}}
+.wbody{padding:22px}
+@media(max-width:520px){.wbody{padding:16px}}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.find form{display:flex;gap:8px;flex:1 1 300px}
+.find input{flex:1;min-height:44px;padding:0 16px;border-radius:999px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:rgba(243,236,226,.07);border:1px solid var(--line)}
+.find input::placeholder{color:var(--mute)}
+.me{display:flex;align-items:center;gap:10px;font-weight:500}
+.me button{background:none;border:1px solid var(--line);color:var(--mute);font:500 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.hint{flex-basis:100%;margin:0;color:var(--mute);font-size:13px}
+.msg{padding:12px 16px;border-radius:12px;background:rgba(243,236,226,.08);font-size:14px;display:none;margin-bottom:16px}
 .msg.on{display:block}
-.board{padding:22px}
-.top{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:18px}
-.ring{width:140px;height:140px;flex:none;position:relative}
+.top{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:20px}
+.ring{width:128px;height:128px;flex:none;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.ring b{font:700 30px "JetBrains Mono",monospace;display:block;line-height:1}
-.ring small{color:var(--mute);font-size:13px}
-.pname h3{font-size:clamp(24px,3vw,32px)}
-.lvl{display:inline-block;margin-top:8px;padding:4px 10px;font-weight:700;font-size:14px;color:#05070d}
+.ring b{font:600 28px Inter,system-ui,sans-serif;display:block;line-height:1;font-variant-numeric:tabular-nums}
+.ring small{color:var(--mute);font-size:12px}
+.pname h3{font-size:clamp(30px,4vw,42px)}
+.lvl{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;font-weight:600;font-size:13px;color:#17130f}
 .pname p{margin:8px 0 0;color:var(--mute);font-size:14px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 14px;padding:0 4px}
-.tabs button{flex:none;min-height:44px;padding:6px 14px;background:rgba(5,7,13,.7);border:1px solid var(--line);color:var(--mute);font:700 15px "Exo 2",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
-.tabs button small{font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
-.tabs button[aria-selected=true]{border-color:var(--cy);color:var(--cy);background:rgba(0,240,255,.08)}
-.tabs button:focus-visible{outline:2px solid var(--cy)}
-.base{color:var(--mute);font-size:13px;margin:0 0 14px}
-.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;padding-bottom:4px}
+.tabs button{flex:none;background:none;border:0;padding:4px 0;cursor:pointer;color:rgba(243,236,226,.38);font:500 clamp(26px,3.4vw,36px) "Cormorant Garamond",Georgia,serif;display:flex;align-items:baseline;gap:8px;min-height:44px;transition:color .2s}
+.tabs button small{font:500 12px Inter,system-ui,sans-serif;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--cream)}
+.tabs button:hover{color:rgba(243,236,226,.7)}
+.base{color:var(--mute);font-size:13px;margin:0 0 16px}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
 @media(max-width:900px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kp div{border:1px solid var(--line);padding:12px;background:rgba(5,7,13,.6)}
-.kp b{display:block;font:700 22px "JetBrains Mono",monospace}
+.kp div{background:rgba(23,19,15,.45);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kp b{display:block;font:600 22px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .kp span{color:var(--mute);font-size:13px}
-.kp i{display:block;font:600 12px "JetBrains Mono",monospace;font-style:normal;margin-top:2px}
-.up{color:#4be37a}.dn{color:#ff5a6a}
+.kp i{display:inline-block;font-style:normal;font-size:12px;font-weight:500;margin-top:6px;padding:2px 8px;border-radius:999px;background:rgba(243,236,226,.07)}
+.up{color:var(--up)}.dn{color:var(--dn)}
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
-.flt select,.flt input{min-height:44px;padding:0 10px;font:16px "Exo 2",sans-serif;color:var(--ink);background:#05070d;border:1px solid var(--line)}
+.flt select,.flt input{min-height:44px;padding:0 14px;border-radius:999px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:rgba(243,236,226,.07);border:1px solid var(--line)}
+.flt select option{background:#1e1914}
 .flt input[type=search]{flex:1 1 160px}
-.flt input[type=number]{width:96px}
+.flt input[type=number]{width:90px}
 .flt label{color:var(--mute);font-size:14px;display:flex;gap:6px;align-items:center}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
-th{font:600 13px "Exo 2",sans-serif;color:var(--mute);text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
-th:first-child,td:first-child{text-align:left}
-th[aria-sort]{color:var(--cy)}
-td{padding:9px 8px;border-bottom:1px solid rgba(22,49,74,.6);text-align:right;font-family:"JetBrains Mono",monospace;font-size:14px;white-space:nowrap}
-td:first-child{font-family:"Exo 2",sans-serif;font-weight:700;font-size:15px}
-td:first-child small{color:var(--mute);font-weight:500;margin-left:6px;font-size:12px}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:rgba(23,19,15,.35)}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{font:500 13px Inter,system-ui,sans-serif;color:var(--mute);text-align:right;padding:12px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+th:first-child,td:first-child{text-align:left;padding-left:16px}
+th[aria-sort]{color:var(--cream)}
+td{padding:11px 10px;border-bottom:1px solid rgba(243,236,226,.06);text-align:right;font:14px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{font-weight:600;font-size:15px}
+td:first-child small{color:var(--mute);font-weight:400;margin-left:6px;font-size:12px}
 tbody tr.t{cursor:pointer}
-tbody tr.t:hover,tbody tr.t:focus-visible{background:rgba(0,240,255,.05);outline:none}
-tr.det td{white-space:normal;text-align:left;font-family:"Exo 2",sans-serif;background:rgba(0,240,255,.03)}
-tr.det .in{position:sticky;left:8px;max-width:calc(100vw - 90px)}
-.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;padding:6px 0}
+tbody tr.t:hover,tbody tr.t:focus-visible{background:rgba(243,236,226,.05);outline:none}
+tr.det td{white-space:normal;text-align:left;background:rgba(243,236,226,.03)}
+tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;padding:6px 0}
 .dg div{font-size:14px}
-.dg b{font-family:"JetBrains Mono",monospace}
-.dg .bar{height:6px;background:#0f1b2c;margin-top:6px;position:relative}
-.dg .bar i{position:absolute;inset:0 auto 0 0}
-.dg .bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:50%}
-.need{margin-top:10px;font-size:14px;color:var(--mute)}
-.need b{color:var(--ink)}
+.dg .bar{height:6px;border-radius:3px;background:rgba(243,236,226,.08);margin-top:8px;position:relative}
+.dg .bar i{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.dg .bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--cream);left:50%}
+.need{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.need b{color:var(--cream)}
 .note{color:var(--mute);font-size:13px;margin:14px 0 0}
-.scale{display:flex;height:8px;margin-top:16px}
+.scale{display:flex;height:6px;margin-top:16px;border-radius:3px;overflow:hidden}
 .scale i{flex:1}
-.empty{padding:30px 0;text-align:center;color:var(--mute)}
+.empty{padding:30px 0;text-align:center!important;color:var(--mute)}
+.kp .sk b,.skl{display:block;border-radius:8px;background:linear-gradient(90deg,rgba(243,236,226,.05),rgba(243,236,226,.13),rgba(243,236,226,.05));background-size:200% 100%;animation:sh 1.4s infinite}
+.skl{height:14px;width:60%}
+.kp .sk span{display:block;height:10px;width:50%;margin-top:8px;border-radius:6px;background:rgba(243,236,226,.06)}
+@keyframes sh{to{background-position:-200% 0}}
 </style>
 <section id="wn8">
   <div class="wrap">
-    <div class="sh rv"><h2>Статистика WN8</h2><span class="mono">// 02_WOT_STATS · EU</span>
-      <p>Як на tomato.gg: WN8 за сесію, добу, тиждень, місяць, останні 1000 боїв і за весь час, плюс детальна таблиця по кожному танку. Увійди через Wargaming або введи нікнейм.</p></div>
-    <div class="pn find rv">
-      <div>
-        <form id="sf">
-          <input id="q" type="text" placeholder="Нікнейм гравця (EU)" autocomplete="off" aria-label="Нікнейм гравця">
-          <button class="bt" type="submit">Знайти</button>
-        </form>
+    <div class="glass win rv">
+      <div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">mrantibiotik · статистика WN8 · EU</span><span class="sp"></span></div>
+      <div class="wbody">
+        <div class="find">
+          <form id="sf">
+            <input id="q" type="text" placeholder="Нікнейм гравця" autocomplete="off" aria-label="Нікнейм гравця">
+            <button class="pill cr" type="submit">Знайти</button>
+          </form>
+          <button class="pill ol" id="login" type="button">Увійти через Wargaming</button>
+          <span class="me" id="me" hidden></span>
+          <button class="pill ol" id="mine" type="button">Mr_Antibiotik</button>
+          <p class="hint">Вхід на офіційному сайті Wargaming: пароль бачить лише WG, сюди приходять тільки нікнейм та ID.</p>
+        </div>
+        <div class="msg" id="msg"></div>
+        <div id="board">
+          <div class="top">
+            <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(243,236,226,.1)" stroke-width="8"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#f3ece2" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 327" style="transition:stroke-dasharray 1.2s"/></svg><div><span><b id="wnv">—</b><small>WN8 загалом</small></span></div></div>
+            <div class="pname"><h3 id="pn">Завантаження…</h3><span class="lvl" id="lvl">—</span><p id="pinfo"></p></div>
+          </div>
+          <div class="tabs" id="tabs" role="tablist"></div>
+          <p class="base" id="base"></p>
+          <div class="kp" id="kp"></div>
+          <div class="flt" id="flt">
+            <input type="search" id="fq" placeholder="Пошук танка" aria-label="Пошук танка">
+            <select id="ft" aria-label="Рівень"><option value="">Усі рівні</option></select>
+            <select id="fy" aria-label="Тип"><option value="">Усі типи</option><option value="heavyTank">ТТ</option><option value="mediumTank">СТ</option><option value="lightTank">ЛТ</option><option value="AT-SPG">ПТ-САУ</option><option value="SPG">САУ</option></select>
+            <label>від <input type="number" id="fb" min="0" value="1" inputmode="numeric" aria-label="Мінімум боїв"> боїв</label>
+          </div>
+          <div class="tscroll"><table id="tbl"><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+          <div class="scale" id="scale"></div>
+          <p class="note" id="src"></p>
+        </div>
       </div>
-      <div class="row">
-        <button class="bt" id="login" type="button">Увійти через Wargaming</button>
-        <span class="me" id="me" hidden></span>
-        <button class="bt mg" id="mine" type="button">Mr_Antibiotik</button>
-      </div>
-      <p>Вхід відбувається на офіційному сайті Wargaming: пароль бачить лише WG, сайт отримує тільки нікнейм та ID.</p>
     </div>
-    <div class="msg" id="msg"></div>
-    <div class="pn board rv" id="board">
-      <div class="top">
-        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#0f1b2c" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#00f0ff" stroke-width="10" stroke-dasharray="0 327" style="transition:stroke-dasharray 1.2s"/></svg><div><span><b id="wnv">—</b><small>WN8 загалом</small></span></div></div>
-        <div class="pname"><h3 id="pn">Завантаження…</h3><span class="lvl" id="lvl">—</span><p id="pinfo"></p></div>
+  </div>
+</section>
+<style>
+section{padding:80px 0}
+.sh{margin-bottom:30px;max-width:640px}
+.sh .ey{display:block;color:var(--mute);font-size:14px;margin-bottom:10px}
+.sh h2{font-size:clamp(38px,5.4vw,60px);color:var(--cream)}
+.sh p{margin:14px 0 0;color:var(--mute);font-size:17px}
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.about .glass{padding:28px}
+.about p{margin:0 0 14px;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tags span{padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--ink);background:var(--glass2)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nums .glass{padding:22px}
+.nums b{display:block;font:500 clamp(36px,4.6vw,52px)/1 "Cormorant Garamond",Georgia,serif;color:var(--cream)}
+.nums span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.pack{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px;margin-bottom:14px}
+@media(max-width:800px){.pack{grid-template-columns:minmax(0,1fr)}}
+.pack h3{font-size:clamp(30px,3.6vw,40px)}
+.pack p{color:var(--mute);margin:12px 0 20px}
+.pack ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pack li{display:flex;gap:10px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pack li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cream);flex:none;transform:translateY(-2px)}
+.soon{display:inline-block;font:500 12px Inter,system-ui,sans-serif;color:var(--dark);background:var(--cream);padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.mod{padding:22px;display:flex;flex-direction:column;gap:10px}
+.mod .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--glass2);border:1px solid var(--line);font:600 14px Inter,system-ui,sans-serif;color:var(--cream)}
+.mod h3{font-size:26px}
+.mod p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.merch{padding:20px;text-align:center}
+.merch svg{width:100%;max-width:210px;height:auto;display:block;margin:0 auto 12px}
+.merch h3{font-size:24px}
+.merch p{color:var(--mute);margin:6px 0 0;font-size:14px}
+.mbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 28px;margin-top:14px}
+.mbar p{margin:0;font-size:18px}
+.lk{display:flex;align-items:center;gap:14px;padding:16px 18px;transition:transform .2s,background .2s;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer}
+.lk:hover{transform:translateY(-2px);background:rgba(64,52,41,.72)}
+.lk .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:600 14px Inter,system-ui,sans-serif;color:var(--dark)}
+.lk b{display:block;font-size:17px;font-weight:600}
+.lk small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.lk .go{margin-left:auto;flex:none;font-size:13px;color:var(--cream);padding:6px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+<main>
+<section id="about">
+  <div class="wrap">
+    <div class="sh rv"><span class="ey">Про мене</span><h2>Руслан, ветеран і бойовий медик</h2></div>
+    <div class="about">
+      <div class="glass rv">
+        <p>Служив бойовим медиком у 2022–2023. Зараз стрімлю ігри українською: спілкування, фанові каточки й нормальний чат без токсичності.</p>
+        <p>Основна гра — World of Tanks, також PUBG та Elden Ring. Без російського контенту.</p>
+        <p>Разом до перемоги: частина донатів іде на підтримку ЗСУ.</p>
+        <div class="tags"><span>World of Tanks</span><span>PUBG</span><span>Elden Ring</span></div>
       </div>
-      <div class="tabs" id="tabs" role="tablist"></div>
-      <p class="base" id="base"></p>
-      <div class="kp" id="kp"></div>
-      <div class="flt" id="flt">
-        <input type="search" id="fq" placeholder="Пошук танка" aria-label="Пошук танка">
-        <select id="ft" aria-label="Рівень"><option value="">Усі рівні</option></select>
-        <select id="fy" aria-label="Тип"><option value="">Усі типи</option><option value="heavyTank">ТТ</option><option value="mediumTank">СТ</option><option value="lightTank">ЛТ</option><option value="AT-SPG">ПТ-САУ</option><option value="SPG">САУ</option></select>
-        <label>від <input type="number" id="fb" min="0" value="1" inputmode="numeric" aria-label="Мінімум боїв"> боїв</label>
+      <div class="nums">
+        <div class="glass rv"><b data-n="5850">0</b><span>підписників YouTube</span></div>
+        <div class="glass rv"><b data-n="3">0</b><span>платформи одночасно</span></div>
+        <div class="glass rv"><b>2022</b><span>пішов бойовим медиком</span></div>
+        <div class="glass rv"><b>UA</b><span>мова кожного стріму</span></div>
       </div>
-      <div class="scroll"><table id="tbl"><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
-      <div class="scale" id="scale"></div>
-      <p class="note" id="src"></p>
     </div>
   </div>
 </section>
 
-<style>
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.mod{padding:22px;display:flex;flex-direction:column;gap:10px}
-.mod .ic{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--cy);color:var(--cy);font:700 16px "JetBrains Mono"}
-.mod h3{font-size:20px}
-.mod p{margin:0;color:var(--mute);font-size:15px;flex:1}
-.mod .bt{align-self:flex-start;min-height:44px;font-size:15px}
-.pack{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px;margin-bottom:20px}
-@media(max-width:800px){.pack{grid-template-columns:minmax(0,1fr)}}
-.pack h3{font-size:clamp(26px,3.4vw,36px)}
-.pack p{color:var(--mute);margin:12px 0 18px}
-.pack ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.pack li{display:flex;gap:10px;align-items:baseline}
-.pack li::before{content:"▸";color:var(--mg)}
-.soon{display:inline-block;font:700 12px "JetBrains Mono";color:var(--yl);border:1px solid var(--yl);padding:2px 8px;margin-left:8px;vertical-align:middle}
-</style>
 <section id="mods">
   <div class="wrap">
-    <div class="sh rv"><h2>Моди</h2><span class="mono">// 03_MODPACK</span>
-      <p>Збірка, з якою я граю на стрімі. Тільки чесні моди, дозволені правилами гри.</p></div>
-    <div class="pn pack rv">
+    <div class="sh rv"><span class="ey">Моди</span><h2>Збірка, з якою я граю на стрімі</h2><p>Тільки чесні моди, дозволені правилами гри.</p></div>
+    <div class="glass pack rv">
       <div>
-        <h3>Модпак Mr Antibiotik <span class="soon">СКОРО</span></h3>
-        <p>Один архів — розпакував у папку гри і граєш як на стрімі. Готую першу версію.</p>
-        <button class="bt mg" type="button" id="packbtn">Завантажити модпак</button>
+        <h3>Модпак Mr Antibiotik<span class="soon">Скоро</span></h3>
+        <p>Один архів: розпакував у папку гри і граєш як на стрімі. Готую першу версію.</p>
+        <button class="pill cr" type="button" id="packbtn">Завантажити модпак</button>
       </div>
       <ul id="packlist"></ul>
     </div>
-    <div class="grid3" id="modgrid"></div>
+    <div class="grid" id="modgrid"></div>
   </div>
 </section>
 
-<style>
-.merch{padding:22px;text-align:center}
-.merch svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto 14px}
-.merch h3{font-size:20px}
-.merch p{color:var(--mute);margin:6px 0 0;font-size:14px}
-.mbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 28px;margin-top:20px}
-.mbar p{margin:0;font-size:18px;font-weight:600}
-</style>
 <section id="merch">
   <div class="wrap">
-    <div class="sh rv"><h2>Мерч <span class="soon">СКОРО</span></h2><span class="mono">// 04_MERCH</span>
-      <p>Макети першої лінійки. Коли запустимо продаж — першими дізнаються в Telegram.</p></div>
-    <div class="grid3" id="merchgrid"></div>
-    <div class="pn mbar rv">
-      <p>Хочеш щось із цього? Пиши, яке подобається найбільше.</p>
-      <a class="bt" href="https://t.me/Mr_Antibiotik_YouTube" target="_blank" rel="noopener">Дізнатися першим у Telegram</a>
+    <div class="sh rv"><span class="ey">Мерч</span><h2>Перша лінійка<span class="soon">Скоро</span></h2><p>Макети. Коли запустимо продаж, першими дізнаються в Telegram.</p></div>
+    <div class="grid" id="merchgrid"></div>
+    <div class="glass mbar rv">
+      <p>Хочеш щось із цього? Напиши, що подобається найбільше.</p>
+      <a class="pill cr" href="https://t.me/Mr_Antibiotik_YouTube" target="_blank" rel="noopener">Написати в Telegram</a>
     </div>
   </div>
 </section>
 
-<style>
-.pl{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;transition:transform .2s}
-.pl:hover,.pl:focus-visible{transform:translateY(-3px);outline:none}
-.pl:hover::before,.pl:focus-visible::before{width:100%;opacity:.12;height:100%}
-.pl .ic{flex:none;width:44px;height:44px;display:grid;place-items:center;font:800 15px "Exo 2";color:#05070d}
-.pl b{display:block;font-size:18px}
-.pl small{display:block;color:var(--mute);font-size:14px}
-.pl .go{margin-left:auto;color:var(--cy);font:700 13px "JetBrains Mono";white-space:nowrap}
-button.pl{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid var(--line)}
-</style>
 <section id="links">
   <div class="wrap">
-    <div class="sh rv"><h2>Де дивитись</h2><span class="mono">// 05_PLATFORMS</span></div>
-    <div class="grid3" id="plat"></div>
+    <div class="sh rv"><span class="ey">Платформи</span><h2>Де дивитись</h2></div>
+    <div class="grid" id="plat"></div>
   </div>
 </section>
 
 <section id="donate">
   <div class="wrap">
-    <div class="sh rv"><h2>Підтримати</h2><span class="mono">// 06_DONATE</span>
-      <p>Кожен донат — це паливо для стрімів і допомога моїй бригаді. Дякую кожному.</p></div>
-    <div class="grid3" id="don"></div>
+    <div class="sh rv"><span class="ey">Донати</span><h2>Підтримати канал</h2><p>Кожен донат — це паливо для стрімів і допомога моїй бригаді. Дякую кожному.</p></div>
+    <div class="grid" id="don"></div>
   </div>
 </section>
-
-<style>
-footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-</style>
+</main>
 <footer>
-  <div class="wrap"><span>© Mr Antibiotik · Слава Україні!</span><span class="mono">WN8 рахується за офіційним API Wargaming</span></div>
+  <div class="wrap"><span>© Mr Antibiotik · Слава Україні!</span><span>Статистика: офіційний API Wargaming</span></div>
 </footer>
-
 <script>
 {
 /* =================== НАЛАШТУВАННЯ =================== */
@@ -364,26 +345,26 @@ const MODS=[
   {t:'DM',n:'Панель шкоди',d:'Лог отриманої та нанесеної шкоди з калібром і типом снаряда.',u:''}
 ];
 const MERCH=[
-  {n:'Футболка «Антибіотик»',d:'Чорна, неоновий принт капсули',s:'tee'},
+  {n:'Футболка «Антибіотик»',d:'Темна, кремовий принт капсули',s:'tee'},
   {n:'Худі «Бойовий медик»',d:'Оверсайз, принт на спині',s:'hoodie'},
   {n:'Чашка стрімера',d:'Для чаю між каточками',s:'mug'},
   {n:'Наліпки',d:'Набір для ноутбука й шолома',s:'sticker'}
 ];
 const PLAT=[
-  {n:'Twitch',s:'mr_antibiotik',u:'https://www.twitch.tv/mr_antibiotik',c:'#a970ff',t:'Tw'},
-  {n:'YouTube',s:'@mr_antibiotik',u:'https://www.youtube.com/@mr_antibiotik',c:'#ff3b30',t:'▶'},
-  {n:'TikTok',s:'@mr_antibiotik_',u:'https://www.tiktok.com/@mr_antibiotik_',c:'#ff2d55',t:'Tt'},
-  {n:'Instagram',s:'@mr_antibiotik_',u:'https://www.instagram.com/mr_antibiotik_/',c:'#f77737',t:'Ig'},
-  {n:'Telegram',s:'@Mr_Antibiotik_YouTube',u:'https://t.me/Mr_Antibiotik_YouTube',c:'#2aabee',t:'Tg'},
-  {n:'Discord',s:'Спільнота каналу',u:'https://discord.gg/QnDAN5tGGj',c:'#5865f2',t:'Dc'}
+  {n:'Twitch',s:'mr_antibiotik',u:'https://www.twitch.tv/mr_antibiotik',c:'#c7b2e6',t:'Tw'},
+  {n:'YouTube',s:'@mr_antibiotik',u:'https://www.youtube.com/@mr_antibiotik',c:'#e9a99a',t:'▶'},
+  {n:'TikTok',s:'@mr_antibiotik_',u:'https://www.tiktok.com/@mr_antibiotik_',c:'#e8b4bd',t:'Tt'},
+  {n:'Instagram',s:'@mr_antibiotik_',u:'https://www.instagram.com/mr_antibiotik_/',c:'#e9c09a',t:'Ig'},
+  {n:'Telegram',s:'@Mr_Antibiotik_YouTube',u:'https://t.me/Mr_Antibiotik_YouTube',c:'#a9cfe3',t:'Tg'},
+  {n:'Discord',s:'Спільнота каналу',u:'https://discord.gg/QnDAN5tGGj',c:'#b8bde8',t:'Dc'}
 ];
 const DON=[
-  {n:'Donatello',s:'Можна самому поставити музику',u:'https://donatello.to/Mr_Antibiotik',c:'#c8f03c',t:'D'},
-  {n:'Donatik',s:'Посилання на музику кидайте в донаті',u:'https://antibiotik.donatik.io/uk',c:'#f4ff3a',t:'Dk'},
-  {n:'Карта Monobank',s:'4441 1110 7350 0542',cp:'4441111073500542',c:'#e6f6ff',t:'mb'},
-  {n:'PayPal',s:'ruslan.doroshenko.1999@gmail.com',cp:'ruslan.doroshenko.1999@gmail.com',c:'#5aa9ff',t:'P'},
-  {n:'Спонсорство YouTube',s:'Щомісячна підтримка каналу',u:'https://www.youtube.com/channel/UCwUh-jjOCO8iYfj8lG2Pz-w/join',c:'#ff3b30',t:'▶'},
-  {n:'Підписка Twitch',s:'Рівень «Пеніцилін» і вище',u:'https://www.twitch.tv/subs/mr_antibiotik',c:'#a970ff',t:'Tw'}
+  {n:'Donatello',s:'Можна самому поставити музику',u:'https://donatello.to/Mr_Antibiotik',c:'#d8e3a6',t:'D'},
+  {n:'Donatik',s:'Посилання на музику кидайте в донаті',u:'https://antibiotik.donatik.io/uk',c:'#eadfa0',t:'Dk'},
+  {n:'Карта Monobank',s:'4441 1110 7350 0542',cp:'4441111073500542',c:'#f3ece2',t:'mb'},
+  {n:'PayPal',s:'ruslan.doroshenko.1999@gmail.com',cp:'ruslan.doroshenko.1999@gmail.com',c:'#b2cce6',t:'P'},
+  {n:'Спонсорство YouTube',s:'Щомісячна підтримка каналу',u:'https://www.youtube.com/channel/UCwUh-jjOCO8iYfj8lG2Pz-w/join',c:'#e9a99a',t:'▶'},
+  {n:'Підписка Twitch',s:'Рівень «Пеніцилін» і вище',u:'https://www.twitch.tv/subs/mr_antibiotik',c:'#c7b2e6',t:'Tw'}
 ];
 /* ==================================================== */
 
@@ -394,58 +375,42 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const sess={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 
-/* ---------- background grid + particles ---------- */
-const cv=$('bg'),cx=cv.getContext('2d');let W=0,H=0,P=[];
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(70,Math.floor(W/18))},()=>({x:Math.random()*W,y:Math.random()*H,v:.2+Math.random()*.6,r:Math.random()*1.6+.4,c:Math.random()<.2?'#ff2bd6':'#00f0ff'}))}
-let off=0;
-function frame(){
-  cx.clearRect(0,0,W,H);
-  const hz=H*.62;
-  cx.strokeStyle='rgba(0,240,255,.10)';cx.lineWidth=1;
-  for(let i=0;i<14;i++){const t=((i+off)/14),y=hz+(H-hz)*t*t;cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
-  for(let i=-12;i<=12;i++){cx.beginPath();cx.moveTo(W/2+i*20,hz);cx.lineTo(W/2+i*W/6,H);cx.stroke()}
-  for(const p of P){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.fillStyle=p.c;cx.globalAlpha=.55;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
-  cx.globalAlpha=1;off=(off+.004)%1;
-  if(!reduce)requestAnimationFrame(frame);
-}
-size();addEventListener('resize',size);frame();
+/* ---------- меню ---------- */
+const mb=$('mbtn'),mn=$('menu');
+mb.addEventListener('click',e=>{e.stopPropagation();const o=mn.hidden;mn.hidden=!o;mb.setAttribute('aria-expanded',String(o))});
+mn.addEventListener('click',()=>{mn.hidden=true;mb.setAttribute('aria-expanded','false')});
+document.addEventListener('click',e=>{if(!mn.hidden&&!mn.contains(e.target)){mn.hidden=true;mb.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden){mn.hidden=true;mb.setAttribute('aria-expanded','false');mb.focus()}});
 
-/* ---------- typing ---------- */
-const lines=['Ветеран. Бойовий медик. Стрімер.','World of Tanks · PUBG · Elden Ring','Стріми українською — щовечора.','Разом до перемоги 🇺🇦'];
-const ty=$('type');let li=0;
-function typeLine(){
-  const s=lines[li];let i=0;
-  if(reduce){ty.innerHTML='<b>'+esc(s)+'</b>';return}
-  const step=()=>{ty.innerHTML='<b>'+esc(s.slice(0,i))+'</b><span class="caret"></span>';if(i++<s.length)setTimeout(step,45);else setTimeout(()=>{li=(li+1)%lines.length;typeLine()},2200)};
-  step();
-}
-typeLine();
+/* ---------- поява блоків + лічильники ---------- */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);const b=e.target.querySelector('[data-n]');if(b)count(b)}},{threshold:.12});
+function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
-/* ---------- reveal + counters ---------- */
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);const b=e.target.querySelector('[data-n]');if(b)count(b)}},{threshold:.15});
-function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+/* ---------- паралакс гір ---------- */
+const scene=document.querySelector('.scene svg');
+if(!reduce&&scene){let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,innerHeight);scene.style.transform=`translateY(${y*.25}px) scale(${1+y/innerHeight*.06})`;tk=false})},{passive:true})}
 
-/* ---------- static lists ---------- */
+/* ---------- списки ---------- */
 const card=x=>x.cp
-  ?`<button class="pn pl rv" type="button" data-cp="${esc(x.cp)}"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">КОПІЮВАТИ</span></button>`
-  :`<a class="pn pl rv" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">ВІДКРИТИ ›</span></a>`;
+  ?`<button class="glass lk rv" type="button" data-cp="${esc(x.cp)}"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">Копіювати</span></button>`
+  :`<a class="glass lk rv" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">Відкрити</span></a>`;
 $('plat').innerHTML=PLAT.map(card).join('');
 $('don').innerHTML=DON.map(card).join('');
-$('don').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const g=b.querySelector('.go');try{await navigator.clipboard.writeText(b.dataset.cp);g.textContent='СКОПІЙОВАНО ✓'}catch(err){g.textContent='СКОПІЮЙТЕ ВРУЧНУ'}setTimeout(()=>{g.textContent='КОПІЮВАТИ'},2000)});
+$('don').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const g=b.querySelector('.go');try{await navigator.clipboard.writeText(b.dataset.cp);g.textContent='Скопійовано'}catch(err){g.textContent='Скопіюйте вручну'}setTimeout(()=>{g.textContent='Копіювати'},2000)});
 $('packlist').innerHTML=PACK.map(s=>`<li>${esc(s)}</li>`).join('');
-$('modgrid').innerHTML=MODS.map(m=>`<div class="pn mod rv"><span class="ic">${esc(m.t)}</span><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>${m.u?`<a class="bt" href="${esc(m.u)}" target="_blank" rel="noopener">Завантажити</a>`:'<span class="soon">СКОРО</span>'}</div>`).join('');
+$('modgrid').innerHTML=MODS.map(m=>`<div class="glass mod rv"><span class="ic">${esc(m.t)}</span><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>${m.u?`<a class="pill ol" href="${esc(m.u)}" target="_blank" rel="noopener">Завантажити</a>`:'<span><span class="soon" style="margin:0">Скоро</span></span>'}</div>`).join('');
 const pb=$('packbtn');
-if(CFG.PACK_URL){pb.outerHTML=`<a class="bt mg" href="${esc(CFG.PACK_URL)}" target="_blank" rel="noopener">Завантажити модпак</a>`}
-else pb.addEventListener('click',()=>{pb.textContent='Модпак ще готується — слідкуй у Telegram'});
+if(CFG.PACK_URL){pb.outerHTML=`<a class="pill cr" href="${esc(CFG.PACK_URL)}" target="_blank" rel="noopener">Завантажити модпак</a>`}
+else pb.addEventListener('click',()=>{pb.textContent='Ще готується — слідкуй у Telegram'});
 
-const logo='<g transform="translate(-34 -12)"><rect x="0" y="0" width="68" height="24" rx="12" fill="none" stroke="#00f0ff" stroke-width="2.5"/><path d="M34 0h22a12 12 0 0 1 0 24H34z" fill="#ff2bd6"/></g>';
+const logo='<g transform="translate(-30 -11) "><rect x="0" y="0" width="60" height="22" rx="11" fill="none" stroke="#f3ece2" stroke-width="2"/><path d="M30 0h19a11 11 0 0 1 0 22H30z" fill="#f3ece2"/></g>';
 const shapes={
-  tee:`<svg viewBox="0 0 200 200"><path d="M60 30l-40 22 14 34 18-8v92h96V78l18 8 14-34-40-22c-6 12-18 18-30 18s-24-6-30-18z" fill="#0d1526" stroke="#16314a" stroke-width="2"/><g transform="translate(100 100)">${logo}</g><text x="100" y="140" text-anchor="middle" fill="#e6f6ff" font-family="Exo 2" font-weight="900" font-size="13">MR ANTIBIOTIK</text></svg>`,
-  hoodie:`<svg viewBox="0 0 200 200"><path d="M70 26c6-8 54-8 60 0l46 30-12 40-14-6v94H50V90l-14 6-12-40z" fill="#0d1526" stroke="#16314a" stroke-width="2"/><path d="M76 28c4 22 44 22 48 0" fill="none" stroke="#00f0ff" stroke-width="2"/><rect x="72" y="130" width="56" height="26" fill="none" stroke="#16314a" stroke-width="2"/><g transform="translate(100 100)">${logo}</g></svg>`,
-  mug:`<svg viewBox="0 0 200 200"><rect x="46" y="50" width="96" height="110" rx="8" fill="#0d1526" stroke="#16314a" stroke-width="2"/><path d="M142 76h14a20 20 0 0 1 0 40h-14" fill="none" stroke="#16314a" stroke-width="8"/><g transform="translate(94 96)">${logo}</g><text x="94" y="134" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono" font-size="11">GG WP</text></svg>`,
-  sticker:`<svg viewBox="0 0 200 200"><g transform="rotate(-12 70 80)"><rect x="24" y="40" width="96" height="80" rx="10" fill="#0d1526" stroke="#00f0ff" stroke-width="2"/><g transform="translate(72 80)">${logo}</g></g><circle cx="140" cy="128" r="40" fill="#0d1526" stroke="#ff2bd6" stroke-width="2"/><text x="140" y="133" text-anchor="middle" fill="#ff2bd6" font-family="Exo 2" font-weight="900" font-size="16">MEDIC</text></svg>`
+  tee:`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M60 30l-40 22 14 34 18-8v92h96V78l18 8 14-34-40-22c-6 12-18 18-30 18s-24-6-30-18z" fill="#2a221b" stroke="#5a4838" stroke-width="1.5"/><g transform="translate(100 100)">${logo}</g><text x="100" y="138" text-anchor="middle" fill="#f3ece2" font-family="Cormorant Garamond,serif" font-weight="600" font-size="15">Mr Antibiotik</text></svg>`,
+  hoodie:`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M70 26c6-8 54-8 60 0l46 30-12 40-14-6v94H50V90l-14 6-12-40z" fill="#c9b49a" stroke="#8a7562" stroke-width="1.5"/><path d="M76 28c4 22 44 22 48 0" fill="none" stroke="#6d5947" stroke-width="2"/><rect x="72" y="130" width="56" height="26" rx="4" fill="none" stroke="#8a7562" stroke-width="1.5"/><g transform="translate(100 100)"><rect x="-30" y="-11" width="60" height="22" rx="11" fill="none" stroke="#2a221b" stroke-width="2"/><path d="M0 -11h19a11 11 0 0 1 0 22H0z" fill="#2a221b"/></g></svg>`,
+  mug:`<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="46" y="50" width="96" height="110" rx="10" fill="#f3ece2"/><path d="M142 76h14a20 20 0 0 1 0 40h-14" fill="none" stroke="#f3ece2" stroke-width="8"/><g transform="translate(94 96)"><rect x="-30" y="-11" width="60" height="22" rx="11" fill="none" stroke="#2a221b" stroke-width="2"/><path d="M0 -11h19a11 11 0 0 1 0 22H0z" fill="#2a221b"/></g><text x="94" y="134" text-anchor="middle" fill="#2a221b" font-family="Inter,sans-serif" font-weight="600" font-size="11">GG WP</text></svg>`,
+  sticker:`<svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-10 70 80)"><rect x="24" y="40" width="96" height="80" rx="14" fill="#2a221b" stroke="#f3ece2" stroke-width="1.5"/><g transform="translate(72 80)">${logo}</g></g><circle cx="140" cy="128" r="40" fill="#f3ece2"/><text x="140" y="134" text-anchor="middle" fill="#2a221b" font-family="Cormorant Garamond,serif" font-weight="600" font-size="20">Medic</text></svg>`
 };
-$('merchgrid').innerHTML=MERCH.map(m=>`<div class="pn merch rv">${shapes[m.s]}<h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div>`).join('');
+$('merchgrid').innerHTML=MERCH.map(m=>`<div class="glass merch rv">${shapes[m.s]}<h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div>`).join('');
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* ---------- WN8 ---------- */
@@ -513,11 +478,14 @@ const dd=s=>s?new Date(s*1000).toLocaleDateString('uk-UA'):'—';
 
 // дані через сервер на Vercel, а без нього — напряму з API Wargaming (без історії)
 async function getPlayer(q){
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
+  const slow=setTimeout(()=>msg('Сервер статистики прокидається, ще кілька секунд…'),3500);
   try{
-    const r=await fetch('/api/player?'+new URLSearchParams(q));
+    const r=await fetch('/api/player?'+new URLSearchParams(q),{signal:ac.signal});
     const ct=r.headers.get('content-type')||'';
     if(ct.includes('json')){const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error||'Помилка'),{fatal:true});return j}
   }catch(e){if(e.fatal)throw e}
+  finally{clearTimeout(to);clearTimeout(slow)}
   return direct(q);
 }
 async function api(method,params){
@@ -554,7 +522,7 @@ function render(){
   S.all=agg(p.now.tanks,p.veh);
   const W=S.all.w;
   if(W!=null){const l=lv(W);$('wnv').textContent=fmt(Math.round(W));$('wnv').style.color=l[1];$('arc').setAttribute('stroke',l[1]);requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,W/3200)*327).toFixed(1)+' 327'));$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=W>=2900||W<450?'#fff':'#05070d'}
-  else{$('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');$('lvl').textContent='WN8 недоступний';$('lvl').style.background='#16314a';$('lvl').style.color='#e6f6ff'}
+  else{$('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');$('lvl').textContent='WN8 недоступний';$('lvl').style.background='rgba(243,236,226,.12)';$('lvl').style.color='#f3ece2'}
   $('pn').textContent=p.nick;
   $('pinfo').textContent=`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}${p.wgr?' · рейтинг WG '+fmt(p.wgr):''}`;
   // вкладки
@@ -616,7 +584,15 @@ $('tb').addEventListener('click',e=>{const t=e.target.closest('tr.t');if(!t)retu
 $('tb').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target.closest('tr.t');if(!t)return;const id=+t.dataset.id;S.open=S.open===id?null:id;table()});
 ['fq','ft','fy','fb'].forEach(i=>$(i).addEventListener('input',table));
 
+function skeleton(){
+  if(S.p)return;
+  $('kp').innerHTML=Array(10).fill('<div class="sk"><b>&nbsp;</b><span>&nbsp;</span></div>').join('');
+  $('tabs').innerHTML=PERIODS.map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===S.per}" disabled>${esc(n)}</button>`).join('');
+  $('th').innerHTML=COLS.map(([c,n])=>`<th>${esc(n)}</th>`).join('');
+  $('tb').innerHTML=Array(5).fill(`<tr><td colspan="${COLS.length}"><span class="skl"></span></td></tr>`).join('');
+}
 async function show(q){
+  skeleton();
   msg('Завантажую статистику…');
   try{
     const [p]=await Promise.all([getPlayer(q),loadExp()]);

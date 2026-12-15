@@ -3,7 +3,17 @@ const WG_ID = process.env.WG_APP_ID || '4e4175ecdae38d650775029d51b92d54';
 const WG = 'https://api.worldoftanks.eu/wot/';
 const RURL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
 const RTOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
-const hasDB = !!(RURL && RTOK);
+const TCP = process.env.REDIS_URL || process.env.STORAGE_URL || process.env.STORAGE_REDIS_URL || '';
+const hasDB = !!((RURL && RTOK) || TCP);
+let client = null;
+function tcp() {
+  if (!client) {
+    const Redis = require('ioredis');
+    client = new Redis(TCP, { maxRetriesPerRequest: 2, connectTimeout: 8000 });
+    client.on('error', () => {});
+  }
+  return client;
+}
 const H = 3600e3;
 const MIN_GAP = H;      // не частіше одного знімка на годину від відвідувань
 const MAX_SNAPS = 400;  // скільки знімків тримати на гравця
@@ -24,6 +34,10 @@ async function wg(method, params) {
 }
 
 async function redis(cmds) {
+  if (!(RURL && RTOK)) {
+    const out = await tcp().pipeline(cmds.map(([op, ...args]) => [op.toLowerCase(), ...args])).exec();
+    return out.map(([err, v]) => { if (err) throw err; return v; });
+  }
   const r = await fetch(RURL.replace(/\/$/, '') + '/pipeline', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + RTOK, 'Content-Type': 'application/json' },

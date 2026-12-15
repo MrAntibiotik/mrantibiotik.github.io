@@ -156,79 +156,107 @@ section{padding:84px 0}
 </section>
 
 <style>
-.wn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
-@media(max-width:900px){.wn{grid-template-columns:minmax(0,1fr)}}
-.who{padding:24px;display:flex;flex-direction:column;gap:14px}
-.who h3{font-size:22px}
-.who p{margin:0;color:var(--mute);font-size:15px}
-.who form{display:flex;gap:8px}
-.who input{flex:1;min-height:48px;padding:0 14px;font:16px "JetBrains Mono",monospace;color:var(--ink);background:#05070d;border:1px solid var(--line)}
-.who input:focus-visible{outline:2px solid var(--cy);outline-offset:0}
-.who .bt{justify-content:center}
+.find{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding:20px;margin-bottom:16px;align-items:center}
+@media(max-width:860px){.find{grid-template-columns:minmax(0,1fr)}}
+.find form{display:flex;gap:8px}
+.find input{flex:1;min-height:48px;padding:0 14px;font:16px "JetBrains Mono",monospace;color:var(--ink);background:#05070d;border:1px solid var(--line)}
+.find input:focus-visible,.flt select:focus-visible,.flt input:focus-visible{outline:2px solid var(--cy);outline-offset:0}
+.find .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.find p{margin:0;color:var(--mute);font-size:14px}
 .me{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--cy)}
-.me button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);font:600 14px "Exo 2";padding:8px 12px;cursor:pointer;min-height:40px}
-.board{padding:24px}
-.top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:18px}
-.ring{width:150px;height:150px;flex:none;position:relative}
+.me button{background:none;border:1px solid var(--line);color:var(--mute);font:600 14px "Exo 2",sans-serif;padding:8px 12px;cursor:pointer;min-height:40px}
+.msg{padding:12px 14px;border-left:3px solid var(--yl);background:rgba(244,255,58,.06);font-size:14px;display:none;margin-bottom:16px}
+.msg.on{display:block}
+.board{padding:22px}
+.top{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:18px}
+.ring{width:140px;height:140px;flex:none;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.ring b{font:700 32px "JetBrains Mono",monospace;display:block;line-height:1}
+.ring b{font:700 30px "JetBrains Mono",monospace;display:block;line-height:1}
 .ring small{color:var(--mute);font-size:13px}
-.pname h3{font-size:26px}
-.pname .lvl{display:inline-block;margin-top:8px;padding:4px 10px;font-weight:700;font-size:14px;color:#05070d}
+.pname h3{font-size:clamp(24px,3vw,32px)}
+.lvl{display:inline-block;margin-top:8px;padding:4px 10px;font-weight:700;font-size:14px;color:#05070d}
 .pname p{margin:8px 0 0;color:var(--mute);font-size:14px}
-.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
-@media(max-width:560px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 14px;padding:0 4px}
+.tabs button{flex:none;min-height:44px;padding:6px 14px;background:rgba(5,7,13,.7);border:1px solid var(--line);color:var(--mute);font:700 15px "Exo 2",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.tabs button small{font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.tabs button[aria-selected=true]{border-color:var(--cy);color:var(--cy);background:rgba(0,240,255,.08)}
+.tabs button:focus-visible{outline:2px solid var(--cy)}
+.base{color:var(--mute);font-size:13px;margin:0 0 14px}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+@media(max-width:900px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kp div{border:1px solid var(--line);padding:12px;background:rgba(5,7,13,.6)}
 .kp b{display:block;font:700 22px "JetBrains Mono",monospace}
 .kp span{color:var(--mute);font-size:13px}
-.tk{display:grid;gap:8px}
-.tk .r{display:grid;grid-template-columns:minmax(0,1.4fr) 56px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px}
-.tk .r .bar{height:8px;background:#0f1b2c;position:relative}
-.tk .r .bar i{position:absolute;inset:0 auto 0 0;display:block}
-.tk .r .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.tk .r .v{font:700 15px "JetBrains Mono",monospace;text-align:right}
-.tk .r .t{color:var(--mute);font-size:13px}
+.kp i{display:block;font:600 12px "JetBrains Mono",monospace;font-style:normal;margin-top:2px}
+.up{color:#4be37a}.dn{color:#ff5a6a}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.flt select,.flt input{min-height:44px;padding:0 10px;font:16px "Exo 2",sans-serif;color:var(--ink);background:#05070d;border:1px solid var(--line)}
+.flt input[type=search]{flex:1 1 160px}
+.flt input[type=number]{width:96px}
+.flt label{color:var(--mute);font-size:14px;display:flex;gap:6px;align-items:center}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+th{font:600 13px "Exo 2",sans-serif;color:var(--mute);text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+th:first-child,td:first-child{text-align:left}
+th[aria-sort]{color:var(--cy)}
+td{padding:9px 8px;border-bottom:1px solid rgba(22,49,74,.6);text-align:right;font-family:"JetBrains Mono",monospace;font-size:14px;white-space:nowrap}
+td:first-child{font-family:"Exo 2",sans-serif;font-weight:700;font-size:15px}
+td:first-child small{color:var(--mute);font-weight:500;margin-left:6px;font-size:12px}
+tbody tr.t{cursor:pointer}
+tbody tr.t:hover,tbody tr.t:focus-visible{background:rgba(0,240,255,.05);outline:none}
+tr.det td{white-space:normal;text-align:left;font-family:"Exo 2",sans-serif;background:rgba(0,240,255,.03)}
+tr.det .in{position:sticky;left:8px;max-width:calc(100vw - 90px)}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;padding:6px 0}
+.dg div{font-size:14px}
+.dg b{font-family:"JetBrains Mono",monospace}
+.dg .bar{height:6px;background:#0f1b2c;margin-top:6px;position:relative}
+.dg .bar i{position:absolute;inset:0 auto 0 0}
+.dg .bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:50%}
+.need{margin-top:10px;font-size:14px;color:var(--mute)}
+.need b{color:var(--ink)}
 .note{color:var(--mute);font-size:13px;margin:14px 0 0}
-.msg{padding:12px 14px;border-left:3px solid var(--yl);background:rgba(244,255,58,.06);font-size:14px;display:none}
-.msg.on{display:block}
-.scale{display:flex;height:10px;margin-top:16px}
+.scale{display:flex;height:8px;margin-top:16px}
 .scale i{flex:1}
+.empty{padding:30px 0;text-align:center;color:var(--mute)}
 </style>
 <section id="wn8">
   <div class="wrap">
     <div class="sh rv"><h2>Статистика WN8</h2><span class="mono">// 02_WOT_STATS · EU</span>
-      <p>Моя статистика World of Tanks наживо. Увійди через свій акаунт Wargaming або введи нікнейм — і побачиш свій WN8, як на wn8pro чи tomato.gg.</p></div>
-    <div class="wn">
-      <div class="pn who rv">
-        <h3>Перевір себе</h3>
-        <p>Вхід відбувається на офіційному сайті Wargaming. Пароль бачить лише WG, сайт отримує тільки нікнейм та ID акаунта.</p>
-        <button class="bt" id="login" type="button">Увійти через Wargaming</button>
-        <div class="me" id="me" hidden></div>
-        <p class="mono" style="color:var(--mg)">або без входу:</p>
+      <p>Як на tomato.gg: WN8 за сесію, добу, тиждень, місяць, останні 1000 боїв і за весь час, плюс детальна таблиця по кожному танку. Увійди через Wargaming або введи нікнейм.</p></div>
+    <div class="pn find rv">
+      <div>
         <form id="sf">
-          <input id="q" type="text" placeholder="Нікнейм (EU)" autocomplete="off" aria-label="Нікнейм гравця">
+          <input id="q" type="text" placeholder="Нікнейм гравця (EU)" autocomplete="off" aria-label="Нікнейм гравця">
           <button class="bt" type="submit">Знайти</button>
         </form>
-        <button class="bt mg" id="mine" type="button">Показати Mr_Antibiotik</button>
-        <div class="msg" id="msg"></div>
       </div>
-      <div class="pn board rv" id="board">
-        <div class="top">
-          <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#0f1b2c" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#00f0ff" stroke-width="10" stroke-dasharray="0 327" stroke-linecap="butt" style="transition:stroke-dasharray 1.2s"/></svg><div><span><b id="wnv">—</b><small>WN8</small></span></div></div>
-          <div class="pname"><h3 id="pn">—</h3><span class="lvl" id="lvl">—</span><p id="since"></p></div>
-        </div>
-        <div class="kp">
-          <div><b id="kb">—</b><span>боїв</span></div>
-          <div><b id="kw">—</b><span>перемог</span></div>
-          <div><b id="kd">—</b><span>сер. шкода</span></div>
-          <div><b id="kf">—</b><span>фрагів за бій</span></div>
-        </div>
-        <h3 style="font-size:18px;margin-bottom:12px">Топ-танки за WN8 <span class="mono" style="color:var(--mute);font-size:13px">(від 50 боїв)</span></h3>
-        <div class="tk" id="tk"></div>
-        <div class="scale" id="scale"></div>
-        <p class="note" id="src"></p>
+      <div class="row">
+        <button class="bt" id="login" type="button">Увійти через Wargaming</button>
+        <span class="me" id="me" hidden></span>
+        <button class="bt mg" id="mine" type="button">Mr_Antibiotik</button>
       </div>
+      <p>Вхід відбувається на офіційному сайті Wargaming: пароль бачить лише WG, сайт отримує тільки нікнейм та ID.</p>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="pn board rv" id="board">
+      <div class="top">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#0f1b2c" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#00f0ff" stroke-width="10" stroke-dasharray="0 327" style="transition:stroke-dasharray 1.2s"/></svg><div><span><b id="wnv">—</b><small>WN8 загалом</small></span></div></div>
+        <div class="pname"><h3 id="pn">Завантаження…</h3><span class="lvl" id="lvl">—</span><p id="pinfo"></p></div>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <p class="base" id="base"></p>
+      <div class="kp" id="kp"></div>
+      <div class="flt" id="flt">
+        <input type="search" id="fq" placeholder="Пошук танка" aria-label="Пошук танка">
+        <select id="ft" aria-label="Рівень"><option value="">Усі рівні</option></select>
+        <select id="fy" aria-label="Тип"><option value="">Усі типи</option><option value="heavyTank">ТТ</option><option value="mediumTank">СТ</option><option value="lightTank">ЛТ</option><option value="AT-SPG">ПТ-САУ</option><option value="SPG">САУ</option></select>
+        <label>від <input type="number" id="fb" min="0" value="1" inputmode="numeric" aria-label="Мінімум боїв"> боїв</label>
+      </div>
+      <div class="scroll"><table id="tbl"><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="scale" id="scale"></div>
+      <p class="note" id="src"></p>
     </div>
   </div>
 </section>
@@ -325,7 +353,7 @@ const CFG={
   APP_ID:'4e4175ecdae38d650775029d51b92d54', // application_id з developers.wargaming.net
   API:'https://api.worldoftanks.eu/wot/',
   MY_NICK:'Mr_Antibiotik',
-  EXPECTED:['wn8exp.json','https://static.modxvm.com/wn8-data-exp/json/wg/wn8exp.json'], // таблиця очікуваних значень WN8: спершу локальна копія, потім джерело (оновлюється щодня)
+  EXPECTED:['/api/exp','https://static.modxvm.com/wn8-data-exp/json/wg/wn8exp.json'], // таблиця очікуваних значень WN8 (XVM, оновлюється щодня)
   PACK_URL:''              // посилання на архів модпака. Порожньо — кнопка «скоро».
 };
 const PACK=['Приціл з індикатором пробиття','Сесійна статистика','Розширена міні-мапа','Лічильник засвіту','Таймер перезаряджання'];
@@ -423,9 +451,13 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* ---------- WN8 ---------- */
 const LV=[[300,'#930d0d','Дуже погано'],[450,'#cd3333','Погано'],[650,'#cc7a00','Нижче середнього'],[900,'#ccb800','Середньо'],[1200,'#849b24','Вище середнього'],[1600,'#4d7326','Добре'],[2000,'#4099bf','Дуже добре'],[2450,'#3972c6','Чудово'],[2900,'#793db6','Унікум'],[1e9,'#401070','Супер-унікум']];
 const lv=w=>LV.find(l=>w<l[0]);
+const TYPES={heavyTank:'ТТ',mediumTank:'СТ',lightTank:'ЛТ','AT-SPG':'ПТ',SPG:'САУ'};
+const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+const PERIODS=[['session','Сесія'],['d1','24 год'],['d7','7 днів'],['d30','30 днів'],['b1000','1000 боїв'],['all','Весь час']];
 $('scale').innerHTML=LV.map(l=>`<i style="background:${l[1]}" title="${esc(l[2])}"></i>`).join('');
+$('ft').innerHTML+=ROM.slice(1,11).map((r,i)=>`<option value="${i+1}">${r} рівень</option>`).join('');
 
-function wn8(a,e){ // a,e: {dmg,spot,frag,def,win} — середні фактичні та очікувані
+function wn8(a,e){
   const rD=a.dmg/e.dmg,rS=a.spot/e.spot,rF=a.frag/e.frag,rDf=a.def/e.def,rW=a.win/e.win;
   const W=Math.max(0,(rW-.71)/(1-.71));
   const D=Math.max(0,(rD-.22)/(1-.22));
@@ -434,89 +466,165 @@ function wn8(a,e){ // a,e: {dmg,spot,frag,def,win} — середні факти
   const Df=Math.max(0,Math.min(D+.1,(rDf-.10)/(1-.10)));
   return 980*D+210*D*F+155*F*S+75*Df*F+145*Math.min(1.8,W);
 }
+// шкода за бій, потрібна для цільового WN8 при інших показниках без змін
+function needDmg(avg,e,target){
+  if(wn8({...avg,dmg:20000},e)<target)return null;
+  let lo=0,hi=20000;
+  for(let i=0;i<40;i++){const m=(lo+hi)/2;if(wn8({...avg,dmg:m},e)>=target)hi=m;else lo=m}
+  return hi;
+}
 
 let EXP=null;
 async function loadExp(){
   if(EXP!==null)return EXP;
-  let j;
-  for(const u of CFG.EXPECTED){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;j=await r.json();if(j&&(j.data||j).length)break;j=null}catch(e){j=null}}
+  let j=null;
+  for(const u of CFG.EXPECTED){try{const r=await fetch(u);if(!r.ok)continue;j=await r.json();if(j&&(j.data||j).length)break;j=null}catch(e){j=null}}
   if(!j)return EXP=false;
   const m=new Map();
   for(const x of (j.data||j))m.set(+x.IDNum,{dmg:+x.expDamage,spot:+x.expSpot,frag:+x.expFrag,def:+x.expDef,win:+x.expWinRate});
   return EXP=m;
 }
+
+// масив на танк: [бої, перемоги, шкода, фраги, засвіт, захист, вижив, досвід, отримана шкода]
+function diff(now,base){
+  const o={};
+  for(const id in now){const a=now[id],b=base&&base[id];const d=b?a.map((v,i)=>v-b[i]):a.slice();if(d[0]>0)o[id]=d}
+  return o;
+}
+function agg(tanks,veh){
+  const T=[0,0,0,0,0,0,0,0,0],A={dmg:0,spot:0,frag:0,def:0,win:0},E={dmg:0,spot:0,frag:0,def:0,win:0},rows=[];
+  let tier=0;
+  for(const id in tanks){
+    const s=tanks[id],b=s[0];for(let i=0;i<9;i++)T[i]+=s[i];
+    const v=(veh&&veh[id])||['#'+id,0,'',''];tier+=v[1]*b;
+    const avg={dmg:s[2]/b,spot:s[4]/b,frag:s[3]/b,def:s[5]/b,win:s[1]/b*100};
+    const e=EXP?EXP.get(+id):null;let w=null;
+    if(e){A.dmg+=s[2];A.spot+=s[4];A.frag+=s[3];A.def+=s[5];A.win+=s[1]*100;E.dmg+=e.dmg*b;E.spot+=e.spot*b;E.frag+=e.frag*b;E.def+=e.def*b;E.win+=e.win*b;w=wn8(avg,e)}
+    rows.push({id:+id,n:v[0],tier:v[1],type:v[2],b,w,wr:avg.win,dpg:avg.dmg,fr:avg.frag,sp:avg.spot,sv:s[6]/b*100,xp:s[7]/b,dr:s[8]?s[2]/s[8]:0,avg,e});
+  }
+  const b=T[0];
+  return {b,w:E.dmg?wn8(A,E):null,wr:b?T[1]/b*100:0,dpg:b?T[2]/b:0,fr:b?T[3]/b:0,sp:b?T[4]/b:0,sv:b?T[6]/b*100:0,xp:b?T[7]/b:0,tier:b?tier/b:0,dr:T[8]?T[2]/T[8]:0,rows};
+}
+
+const S={p:null,per:'all',sort:{k:'b',d:-1},open:null,all:null,cur:null};
+const msg=t=>{const m=$('msg');m.textContent=t||'';m.classList.toggle('on',!!t)};
+const dt=t=>new Date(t).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const dd=s=>s?new Date(s*1000).toLocaleDateString('uk-UA'):'—';
+
+// дані через сервер на Vercel, а без нього — напряму з API Wargaming (без історії)
+async function getPlayer(q){
+  try{
+    const r=await fetch('/api/player?'+new URLSearchParams(q));
+    const ct=r.headers.get('content-type')||'';
+    if(ct.includes('json')){const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error||'Помилка'),{fatal:true});return j}
+  }catch(e){if(e.fatal)throw e}
+  return direct(q);
+}
 async function api(method,params){
-  const q=new URLSearchParams({application_id:CFG.APP_ID,...params});
-  const r=await fetch(CFG.API+method+'?'+q);
+  const r=await fetch(CFG.API+method+'?'+new URLSearchParams({application_id:CFG.APP_ID,...params}));
   const j=await r.json();
   if(j.status!=='ok')throw new Error((j.error&&j.error.message)||'Помилка API Wargaming');
   return j.data;
 }
-async function findId(nick){
-  const d=await api('account/list/',{search:nick,type:'exact'});
-  if(!d||!d.length)throw new Error('Гравця «'+nick+'» не знайдено на сервері EU');
-  return {id:d[0].account_id,nick:d[0].nickname};
-}
-async function compute(id){
-  const [info,tanks,exp]=await Promise.all([
-    api('account/info/',{account_id:id,fields:'nickname,statistics.all,last_battle_time'}),
-    api('tanks/stats/',{account_id:id,fields:'tank_id,all.battles,all.wins,all.damage_dealt,all.frags,all.spotted,all.dropped_capture_points'}),
-    loadExp()
+async function direct(q){
+  let id=q.id;
+  if(!id){const d=await api('account/list/',{search:q.nick,type:'exact'});if(!d||!d.length)throw new Error('Гравця «'+q.nick+'» не знайдено на сервері EU');id=d[0].account_id}
+  const [info,st]=await Promise.all([
+    api('account/info/',{account_id:id,fields:'nickname,last_battle_time,created_at,global_rating'}),
+    api('tanks/stats/',{account_id:id,fields:'tank_id,all.battles,all.wins,all.damage_dealt,all.frags,all.spotted,all.dropped_capture_points,all.survived_battles,all.xp,all.damage_received'})
   ]);
-  const acc=info[id];if(!acc)throw new Error('Профіль прихований або не існує');
-  const list=(tanks[id]||[]).filter(t=>t.all.battles>0);
-  const st=acc.statistics.all;
-  if(!exp){
-    let top=list.filter(t=>t.all.battles>=50).sort((x,y)=>y.all.battles-x.all.battles).slice(0,6).map(t=>({id:t.tank_id,b:t.all.battles,wr:t.all.wins/t.all.battles*100,w:null}));
-    if(top.length){const v=await api('encyclopedia/vehicles/',{tank_id:top.map(p=>p.id).join(','),fields:'short_name,tier'});for(const p of top){const x=v[p.id];p.n=x?x.short_name:('#'+p.id);p.tier=x?x.tier:''}}
-    return {nick:acc.nickname,total:null,battles:st.battles,wr:st.battles?st.wins/st.battles*100:0,dmg:st.battles?st.damage_dealt/st.battles:0,frags:st.battles?st.frags/st.battles:0,tanks:top,live:true};
-  }
-  let A={dmg:0,spot:0,frag:0,def:0,win:0},E={dmg:0,spot:0,frag:0,def:0,win:0},per=[];
-  for(const t of list){
-    const e=EXP.get(t.tank_id);if(!e)continue;const b=t.all.battles,s=t.all;
-    A.dmg+=s.damage_dealt;A.spot+=s.spotted;A.frag+=s.frags;A.def+=s.dropped_capture_points;A.win+=s.wins*100;
-    E.dmg+=e.dmg*b;E.spot+=e.spot*b;E.frag+=e.frag*b;E.def+=e.def*b;E.win+=e.win*b;
-    if(b>=50)per.push({id:t.tank_id,b,wr:s.wins/b*100,w:wn8({dmg:s.damage_dealt/b,spot:s.spotted/b,frag:s.frags/b,def:s.dropped_capture_points/b,win:s.wins/b*100},e)});
-  }
-  per.sort((x,y)=>y.w-x.w);per=per.slice(0,6);
-  if(per.length){const v=await api('encyclopedia/vehicles/',{tank_id:per.map(p=>p.id).join(','),fields:'short_name,tier'});for(const p of per){const x=v[p.id];p.n=x?x.short_name:('#'+p.id);p.tier=x?x.tier:''}}
-  return {nick:acc.nickname,total:wn8(A,E),battles:st.battles,wr:st.battles?st.wins/st.battles*100:0,dmg:st.battles?st.damage_dealt/st.battles:0,frags:st.battles?st.frags/st.battles:0,tanks:per,live:true};
+  const a=info[id];if(!a)throw new Error('Акаунт не знайдено або приховано');
+  const tanks={};let total=0;
+  for(const t of (st[id]||[])){const x=t.all;if(!x.battles)continue;tanks[t.tank_id]=[x.battles,x.wins,x.damage_dealt,x.frags,x.spotted,x.dropped_capture_points,x.survived_battles,x.xp,x.damage_received];total+=x.battles}
+  const ids=Object.keys(tanks),veh={};
+  for(let i=0;i<ids.length;i+=100){const ch=ids.slice(i,i+100);const v=await api('encyclopedia/vehicles/',{tank_id:ch.join(','),fields:'short_name,tier,type,nation'});for(const k of ch){const x=v[k];veh[k]=x?[x.short_name,x.tier,x.type,x.nation]:['#'+k,0,'','']}}
+  return {id,nick:a.nickname,created:a.created_at,lastBattle:a.last_battle_time,wgr:a.global_rating,history:false,first:null,now:{t:Date.now(),total,tanks},base:{},snaps:{},veh};
 }
-const SAMPLE={nick:'Mr_Antibiotik',total:1642,battles:18450,wr:52.8,dmg:1734,frags:0.98,live:false,tanks:[
-  {n:'EBR 105',tier:10,b:412,wr:55.1,w:2380},{n:'AMX 13 105',tier:10,b:356,wr:54.2,w:2210},{n:"Leopard 1",tier:10,b:288,wr:53.9,w:2050},
-  {n:'Kpz 07 P(E)',tier:10,b:190,wr:53.1,w:1890},{n:"Rheinmetall Panzerwagen",tier:10,b:240,wr:52.4,w:1720},{n:'Progetto 65',tier:10,b:150,wr:51.7,w:1610}]};
 
-function render(s){
-  if(s.total===null){
-    $('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');
-    $('pn').textContent=s.nick;$('lvl').textContent='WN8 скоро';$('lvl').style.background='#16314a';$('lvl').style.color='#e6f6ff';
-    $('kb').textContent=fmt(s.battles);$('kw').textContent=fmt(s.wr,2)+'%';$('kd').textContent=fmt(Math.round(s.dmg));$('kf').textContent=fmt(s.frags,2);
-    const tb=Math.max(...s.tanks.map(t=>t.b),1);
-    $('tk').innerHTML=s.tanks.length?s.tanks.map(t=>`<div class="r"><span class="n">${esc(t.n)} <span class="t">${t.tier?'· '+esc(t.tier)+' рів.':''}</span></span><span class="t">${fmt(t.wr,1)}%</span><span class="bar"><i style="width:${(t.b/tb*100).toFixed(1)}%;background:#00f0ff"></i></span><span class="v">${fmt(t.b)}</span></div>`).join(''):'<p class="note">Немає танків із 50+ боями.</p>';
-    $('since').textContent='';
-    $('src').textContent='Дані: офіційний API Wargaming (EU). Розрахунок WN8 буде ввімкнено, щойно додамо таблицю очікуваних значень. Зараз топ-танки показано за кількістю боїв.';
-    return;
-  }
-  const l=lv(s.total),max=3200;
-  $('wnv').textContent=fmt(Math.round(s.total));$('wnv').style.color=l[1];
-  $('arc').setAttribute('stroke',l[1]);
-  requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,s.total/max)*327).toFixed(1)+' 327'));
-  $('pn').textContent=s.nick;$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=s.total>=2900||s.total<450?'#fff':'#05070d';
-  $('kb').textContent=fmt(s.battles);$('kw').textContent=fmt(s.wr,2)+'%';$('kd').textContent=fmt(Math.round(s.dmg));$('kf').textContent=fmt(s.frags,2);
-  const top=Math.max(...s.tanks.map(t=>t.w),1);
-  $('tk').innerHTML=s.tanks.length?s.tanks.map(t=>{const c=lv(t.w);return `<div class="r"><span class="n">${esc(t.n)} <span class="t">${t.tier?'· '+esc(t.tier)+' рів.':''}</span></span><span class="t">${fmt(t.b)} б.</span><span class="bar"><i style="width:${(t.w/top*100).toFixed(1)}%;background:${c[1]}"></i></span><span class="v" style="color:${c[1]}">${fmt(Math.round(t.w))}</span></div>`}).join(''):'<p class="note">Немає танків із 50+ боями.</p>';
-  // різниця з минулим візитом
-  let since='';
-  if(s.live){const k='wn8snap_'+s.nick,old=store.get(k);if(old&&old.battles<s.battles){const db=s.battles-old.battles,dw=s.total-old.total;since=`З минулого візиту: +${fmt(db)} боїв, WN8 ${dw>=0?'+':''}${fmt(dw,1)}`}store.set(k,{battles:s.battles,total:s.total})}
-  $('since').textContent=since;
-  $('src').textContent=s.live?'Дані: офіційний API Wargaming (EU). WN8 рахується на сайті за стандартною формулою.':'Зразок даних для показу. Живу статистику буде ввімкнено після підключення ключа Wargaming API.';
+function periodData(k){
+  const p=S.p;
+  if(k==='all')return {tanks:p.now.tanks,info:null};
+  const b=p.base&&p.base[k];
+  if(!b)return null;
+  return {tanks:diff(p.now.tanks,p.snaps[b.t]),info:b};
 }
-const msg=t=>{const m=$('msg');m.textContent=t||'';m.classList.toggle('on',!!t)};
-async function show(nick,id){
-  if(!CFG.APP_ID){render({...SAMPLE,nick:nick||SAMPLE.nick});msg(nick&&nick!==SAMPLE.nick?'Живий пошук запрацює після підключення ключа Wargaming API. Поки показано зразок.':'');return}
+
+function render(){
+  const p=S.p;if(!p)return;
+  S.all=agg(p.now.tanks,p.veh);
+  const W=S.all.w;
+  if(W!=null){const l=lv(W);$('wnv').textContent=fmt(Math.round(W));$('wnv').style.color=l[1];$('arc').setAttribute('stroke',l[1]);requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,W/3200)*327).toFixed(1)+' 327'));$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=W>=2900||W<450?'#fff':'#05070d'}
+  else{$('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');$('lvl').textContent='WN8 недоступний';$('lvl').style.background='#16314a';$('lvl').style.color='#e6f6ff'}
+  $('pn').textContent=p.nick;
+  $('pinfo').textContent=`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}${p.wgr?' · рейтинг WG '+fmt(p.wgr):''}`;
+  // вкладки
+  $('tabs').innerHTML=PERIODS.map(([k,n])=>{const d=periodData(k);const b=d?Object.values(d.tanks).reduce((s,x)=>s+x[0],0):null;return `<button type="button" role="tab" data-p="${k}" aria-selected="${k===S.per}">${esc(n)}<small>${b==null?'—':fmt(b)+' б.'}</small></button>`}).join('');
+  const d=periodData(S.per);
+  if(!d){
+    $('base').textContent=p.history?'Для цього періоду ще немає знімка. Історія збирається щодня, перший знімок щойно зроблено.':'Історія періодів працює лише через сервер на Vercel (з базою даних). Зараз показано тільки «Весь час».';
+    $('kp').innerHTML='';$('tb').innerHTML='';$('th').innerHTML='';$('flt').hidden=true;S.cur=null;return;
+  }
+  $('flt').hidden=false;
+  const st=S.per==='all'?S.all:agg(d.tanks,p.veh);S.cur=st;
+  $('base').textContent=d.info?`Від знімка ${dt(d.info.t)} до зараз${d.info.partial?' · історія коротша за період, показано все з першого знімка':''}`:`Усі бої акаунта${p.first?' · історія на сайті з '+dt(p.first):''}`;
+  const del=(v,a,dig,pct)=>{if(S.per==='all'||v==null||a==null||!st.b)return '';const x=v-a;if(Math.abs(x)<1e-9)return '';return `<i class="${x>0?'up':'dn'}">${x>0?'▲':'▼'} ${fmt(Math.abs(x),dig)}${pct?' п.п.':''}</i>`};
+  const wc=st.w!=null&&st.b?lv(st.w)[1]:'';
+  const K=[
+    ['WN8',st.w!=null&&st.b?fmt(Math.round(st.w)):'—',del(st.w,S.all.w,0),wc],
+    ['Бої',fmt(st.b),''],
+    ['Перемоги',st.b?fmt(st.wr,2)+'%':'—',del(st.wr,S.all.wr,2,1)],
+    ['Шкода за бій',st.b?fmt(Math.round(st.dpg)):'—',del(st.dpg,S.all.dpg,0)],
+    ['Фраги за бій',st.b?fmt(st.fr,2):'—',del(st.fr,S.all.fr,2)],
+    ['Засвіт за бій',st.b?fmt(st.sp,2):'—',del(st.sp,S.all.sp,2)],
+    ['Виживання',st.b?fmt(st.sv,1)+'%':'—',del(st.sv,S.all.sv,1,1)],
+    ['Досвід за бій',st.b?fmt(Math.round(st.xp)):'—',del(st.xp,S.all.xp,0)],
+    ['Шкода / отримана',st.b?fmt(st.dr,2):'—',del(st.dr,S.all.dr,2)],
+    ['Середній рівень',st.b?fmt(st.tier,2):'—',del(st.tier,S.all.tier,2)]
+  ];
+  $('kp').innerHTML=K.map(k=>`<div><b${k[3]?` style="color:${k[3]}"`:''}>${k[1]}</b><span>${esc(k[0])}</span>${k[2]}</div>`).join('');
+  table();
+  $('src').textContent=(EXP?'WN8 рахується за таблицею очікуваних значень XVM (оновлюється щодня). ':'Таблиця очікуваних значень недоступна — WN8 не рахується. ')+'Дані: офіційний API Wargaming (EU), усі режими боїв. Знімки статистики сайт робить щодня.';
+}
+
+const COLS=[['n','Танк'],['tier','Рів.'],['b','Бої'],['w','WN8'],['wr','Перемоги'],['dpg','Шкода'],['fr','Фраги'],['sp','Засвіт'],['sv','Вижив.'],['xp','Досвід'],['dr','Шк./отр.']];
+function table(){
+  const st=S.cur;if(!st)return;
+  const q=$('fq').value.trim().toLowerCase(),ft=+$('ft').value||0,fy=$('fy').value,fb=Math.max(0,+$('fb').value||0);
+  let rows=st.rows.filter(r=>(!q||String(r.n).toLowerCase().includes(q))&&(!ft||r.tier===ft)&&(!fy||r.type===fy)&&r.b>=fb);
+  const {k,d}=S.sort;
+  rows.sort((a,b)=>{const x=a[k],y=b[k];if(k==='n')return d*String(x).localeCompare(String(y));return d*((x==null?-1:x)-(y==null?-1:y))});
+  $('th').innerHTML=COLS.map(([c,n])=>`<th data-k="${c}"${S.sort.k===c?` aria-sort="${d>0?'ascending':'descending'}"`:''}>${esc(n)}${S.sort.k===c?(d>0?' ▲':' ▼'):''}</th>`).join('');
+  if(!rows.length){$('tb').innerHTML=`<tr><td colspan="${COLS.length}" class="empty">${st.b?'Немає танків за цими фільтрами':'За цей період боїв не було'}</td></tr>`;return}
+  $('tb').innerHTML=rows.slice(0,300).map(r=>{
+    const c=r.w!=null?lv(r.w)[1]:'';
+    const main=`<tr class="t" tabindex="0" data-id="${r.id}"><td>${esc(r.n)}<small>${esc(TYPES[r.type]||'')}</small></td><td>${ROM[r.tier]||'—'}</td><td>${fmt(r.b)}</td><td style="color:${c}">${r.w!=null?fmt(Math.round(r.w)):'—'}</td><td>${fmt(r.wr,1)}%</td><td>${fmt(Math.round(r.dpg))}</td><td>${fmt(r.fr,2)}</td><td>${fmt(r.sp,2)}</td><td>${fmt(r.sv,0)}%</td><td>${fmt(Math.round(r.xp))}</td><td>${fmt(r.dr,2)}</td></tr>`;
+    return main+(S.open===r.id?detail(r):'');
+  }).join('');
+}
+function detail(r){
+  if(!r.e)return `<tr class="det"><td colspan="${COLS.length}"><div class="in">Для цього танка немає очікуваних значень WN8.</div></td></tr>`;
+  const m=[['Шкода',r.avg.dmg,r.e.dmg,0],['Фраги',r.avg.frag,r.e.frag,2],['Засвіт',r.avg.spot,r.e.spot,2],['Захист бази',r.avg.def,r.e.def,2],['Перемоги, %',r.avg.win,r.e.win,1]];
+  const box=m.map(([n,a,e,dg])=>{const q=e?a/e:0;const w=Math.min(100,q*50);return `<div>${esc(n)}: <b>${fmt(a,dg)}</b> / очік. ${fmt(e,dg)}<div class="bar"><i style="width:${w}%;background:${q>=1?'#4be37a':'#ff5a6a'}"></i><s></s></div></div>`}).join('');
+  const nxt=LV.find(l=>r.w<l[0]);let need='';
+  if(nxt&&nxt[0]<1e9){const x=needDmg(r.avg,r.e,nxt[0]);if(x)need=`<p class="need">Щоб вийти на ${fmt(nxt[0])} WN8 («${esc(LV[LV.indexOf(nxt)+1]?LV[LV.indexOf(nxt)+1][2]:nxt[2])}»), за інших рівних треба в середньому <b>${fmt(Math.round(x))}</b> шкоди за бій.</p>`}
+  return `<tr class="det"><td colspan="${COLS.length}"><div class="in"><div class="dg">${box}</div>${need}</div></td></tr>`;
+}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.per=b.dataset.p;S.open=null;render()});
+$('th').addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(!t)return;const k=t.dataset.k;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:k==='n'?1:-1};table()});
+$('tb').addEventListener('click',e=>{const t=e.target.closest('tr.t');if(!t)return;const id=+t.dataset.id;S.open=S.open===id?null:id;table()});
+$('tb').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target.closest('tr.t');if(!t)return;const id=+t.dataset.id;S.open=S.open===id?null:id;table()});
+['fq','ft','fy','fb'].forEach(i=>$(i).addEventListener('input',table));
+
+async function show(q){
   msg('Завантажую статистику…');
-  try{if(!id){const f=await findId(nick);id=f.id}render(await compute(id));msg('')}
-  catch(err){msg(err.message)}
+  try{
+    const [p]=await Promise.all([getPlayer(q),loadExp()]);
+    S.p=p;S.open=null;
+    if(S.per!=='all'&&!periodData(S.per))S.per='all';
+    render();
+    msg(p.dbError?'Історія тимчасово недоступна: '+p.dbError:(!EXP?'Не вдалося завантажити таблицю WN8 — інші показники працюють.':''));
+  }catch(err){msg(err.message)}
 }
 
 // вхід через Wargaming (OpenID)
@@ -528,18 +636,15 @@ if(qs.get('status')==='ok'&&qs.get('account_id')){
 }else if(qs.get('status')==='error'){history.replaceState(null,'',here+'#wn8');msg('Вхід скасовано або не вдався.')}
 function meUI(){
   const u=sess.get('wg'),me=$('me'),lb=$('login');
-  if(u){me.hidden=false;lb.hidden=true;me.innerHTML=`<span>● ${esc(u.nick)}</span><button type="button" id="out">Вийти</button>`;$('out').addEventListener('click',()=>{sess.del('wg');meUI();show(CFG.MY_NICK)})}
+  if(u){me.hidden=false;lb.hidden=true;me.innerHTML=`<span>● ${esc(u.nick)}</span><button type="button" id="out">Вийти</button>`;$('out').addEventListener('click',()=>{sess.del('wg');meUI();show({nick:CFG.MY_NICK})})}
   else{me.hidden=true;lb.hidden=false}
 }
-$('login').addEventListener('click',()=>{
-  if(!CFG.APP_ID){msg('Вхід через Wargaming запрацює після підключення ключа API.');return}
-  location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:here});
-});
-$('sf').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(/^[A-Za-z0-9_]{3,24}$/.test(v))show(v);else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});
-$('mine').addEventListener('click',()=>show(CFG.MY_NICK));
+$('login').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:here})});
+$('sf').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(/^[A-Za-z0-9_]{3,24}$/.test(v))show({nick:v});else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});
+$('mine').addEventListener('click',()=>show({nick:CFG.MY_NICK}));
 meUI();
-const u=sess.get('wg');
-if(u)show(u.nick,u.id);else show(CFG.MY_NICK);
+const u0=sess.get('wg');
+if(u0)show({id:u0.id});else show({nick:CFG.MY_NICK});
 }
 </script>
 </body>

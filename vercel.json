@@ -2,6 +2,9 @@
   "routes": [
     { "src": "/", "dest": "/site/index.html" },
     { "src": "/index.html", "dest": "/site/index.html" },
-    { "src": "/wn8exp.json", "dest": "/site/wn8exp.json" }
+    { "handle": "filesystem" }
+  ],
+  "crons": [
+    { "path": "/api/cron", "schedule": "0 3 * * *" }
   ]
 }

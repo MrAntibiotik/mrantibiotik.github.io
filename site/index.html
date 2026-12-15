@@ -58,15 +58,15 @@ a{color:inherit;text-decoration:none}
 .scroll-cue span{width:1px;height:28px;background:linear-gradient(var(--mute),transparent);animation:cue 2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 </style>
-<header class="hero" id="top">
+<header class="hero" id="top" data-title="">
   <div class="scene" aria-hidden="true"></div>
   <div class="wrap bar">
-    <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g transform="rotate(-35 15 15)"><rect x="3" y="10" width="24" height="10" rx="5" fill="none" stroke="#f3ece2" stroke-width="1.8"/><path d="M15 10h7a5 5 0 0 1 0 10h-7z" fill="#f3ece2"/></g></svg>Mr Antibiotik</a>
+    <a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g transform="rotate(-35 15 15)"><rect x="3" y="10" width="24" height="10" rx="5" fill="none" stroke="#f3ece2" stroke-width="1.8"/><path d="M15 10h7a5 5 0 0 1 0 10h-7z" fill="#f3ece2"/></g></svg>Mr Antibiotik</a>
     <div class="mid">
       <button class="pill mn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Меню</button>
       <a class="pill cr" href="#donate">Підтримати</a>
       <nav class="menu" id="menu" hidden>
-        <a href="#wn8">Статистика WN8</a><a href="#about">Про мене</a><a href="#mods">Моди</a><a href="#merch">Мерч</a><a href="#links">Де дивитись</a><a href="#donate">Донати</a>
+        <a href="#home">Головна</a><a href="#wn8">Статистика WN8</a><a href="#about">Про мене</a><a href="#mods">Моди</a><a href="#merch">Мерч</a><a href="#links">Де дивитись</a><a href="#donate">Донати</a>
         <button type="button" id="desk" class="mi"></button>
       </nav>
     </div>
@@ -82,9 +82,49 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  <div class="ptitle"><a href="#">← Головна</a><h1 id="ptl"></h1></div>
 </header>
 <style>
-#wn8{position:relative;margin-top:-90px;z-index:2;padding-bottom:40px}
+.tiles-wrap{position:relative;z-index:2;margin-top:-110px;padding:0 0 70px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;gap:6px;padding:20px;min-height:150px;transition:background .2s,transform .2s}
+.tile:hover{background:rgba(52,42,33,.97);transform:translateY(-2px)}
+.tile .ti{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(243,236,226,.08);color:var(--cream);margin-bottom:6px}
+.tile .ti svg{width:22px;height:22px}
+.tile .tt{font:500 26px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--cream)}
+.tile .ts{font-size:14px;color:var(--mute)}
+.tile.big{grid-column:span 2;grid-row:span 2;justify-content:flex-start}
+@media(max-width:860px){.tile.big{grid-row:auto}}
+.tile .tv{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tile .tv b{font:500 clamp(48px,7vw,76px)/1 "Cormorant Garamond",Georgia,serif}
+.tile .tv small{color:var(--mute);font-size:14px}
+.tile .ta{font-size:14px;color:var(--cream)}
+.hero .ptitle{display:none}
+.hero.mini{min-height:0}
+.hero.mini .copy,.hero.mini .scroll-cue{display:none}
+.hero.mini .ptitle{display:block;padding:26px 18px 46px;max-width:1180px;margin:0 auto;width:100%}
+.ptitle a{display:inline-flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;padding:6px 14px;border-radius:999px;background:rgba(23,19,15,.5);border:1px solid var(--line);margin-bottom:16px}
+.ptitle h1{font-size:clamp(42px,7vw,72px);color:var(--cream);text-shadow:0 2px 24px rgba(20,14,8,.4)}
+.hero.mini .scene{background-position:center 30%}
+[data-view][hidden]{display:none!important}
+[data-view]:not(#home){padding-top:34px}
+[data-view] .sh .ey,[data-view] .sh h2{display:none}
+.menu a[aria-current=page]{background:rgba(243,236,226,.12)}
+</style>
+<section id="home" data-view="home" class="tiles-wrap">
+  <div class="wrap tiles">
+    <a class="glass tile big" href="#wn8"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Статистика WN8</span><span class="ts">Сесія, 24 год, 7 і 30 днів, 1000 боїв, кожен танк</span><span class="tv"><b id="tw8">—</b><small id="tw8l">WN8 Mr_Antibiotik</small></span><span class="ta">Відкрити →</span></a>
+    <a class="glass tile" href="#links"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 2-5 2z" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Де дивитись</span><span class="ts">Twitch, YouTube, TikTok, Telegram, Discord</span></a>
+    <a class="glass tile" href="#donate"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="tt">Підтримати</span><span class="ts">Donatello, Donatik, Monobank, PayPal</span></a>
+    <a class="glass tile" href="#about"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Про мене</span><span class="ts">Ветеран, бойовий медик, стрімер</span></a>
+    <a class="glass tile" href="#mods"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-9 9H5v-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6l6 6" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="tt">Моди</span><span class="ts">Модпак і збірка зі стріму</span></a>
+    <a class="glass tile" href="#merch"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-1 1.5-2.3 2-4 2s-3-.5-4-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="tt">Мерч</span><span class="ts">Перша лінійка скоро</span></a>
+  </div>
+</section>
+
+<style>
+#wn8{position:relative;z-index:2;padding-bottom:60px}
 .win{overflow:hidden}
 .tb{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(23,19,15,.35)}
 .dots{display:flex;gap:7px;flex:none}.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
@@ -154,12 +194,13 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .scale{display:flex;height:6px;margin-top:16px;border-radius:3px;overflow:hidden}
 .scale i{flex:1}
 .empty{padding:30px 0;text-align:center!important;color:var(--mute)}
+.morebtn{display:flex;margin:14px auto 0}
 .kp .sk b,.skl{display:block;border-radius:8px;background:linear-gradient(90deg,rgba(243,236,226,.05),rgba(243,236,226,.13),rgba(243,236,226,.05));background-size:200% 100%;animation:sh 1.4s infinite}
 .skl{height:14px;width:60%}
 .kp .sk span{display:block;height:10px;width:50%;margin-top:8px;border-radius:6px;background:rgba(243,236,226,.06)}
 @keyframes sh{to{background-position:-200% 0}}
 </style>
-<section id="wn8">
+<section id="wn8" data-view="wn8" hidden>
   <div class="wrap">
     <div class="glass win rv">
       <div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">mrantibiotik · статистика WN8 · EU</span><span class="sp"></span></div>
@@ -190,6 +231,7 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
             <label>від <input type="number" id="fb" min="0" value="1" inputmode="numeric" aria-label="Мінімум боїв"> боїв</label>
           </div>
           <div class="tscroll"><table id="tbl"><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+          <button class="pill ol morebtn" id="more" type="button" hidden></button>
           <div class="scale" id="scale"></div>
           <p class="note" id="src"></p>
         </div>
@@ -242,7 +284,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </style>
 <main>
-<section id="about">
+<section id="about" data-view="about" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Про мене</span><h2>Руслан, ветеран і бойовий медик</h2></div>
     <div class="about">
@@ -262,7 +304,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section id="mods">
+<section id="mods" data-view="mods" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Моди</span><h2>Збірка, з якою я граю на стрімі</h2><p>Тільки чесні моди, дозволені правилами гри.</p></div>
     <div class="glass pack rv">
@@ -277,7 +319,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section id="merch">
+<section id="merch" data-view="merch" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Мерч</span><h2>Перша лінійка<span class="soon">Скоро</span></h2><p>Макети. Коли запустимо продаж, першими дізнаються в Telegram.</p></div>
     <div class="grid" id="merchgrid"></div>
@@ -288,14 +330,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section id="links">
+<section id="links" data-view="links" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Платформи</span><h2>Де дивитись</h2></div>
     <div class="grid" id="plat"></div>
   </div>
 </section>
 
-<section id="donate">
+<section id="donate" data-view="donate" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Донати</span><h2>Підтримати канал</h2><p>Кожен донат — це паливо для стрімів і допомога моїй бригаді. Дякую кожному.</p></div>
     <div class="grid" id="don"></div>
@@ -370,6 +412,22 @@ dk.addEventListener('click',()=>{const on=!isDesk();try{localStorage.setItem('de
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);const b=e.target.querySelector('[data-n]');if(b)count(b)}},{threshold:0,rootMargin:'0px 0px -8% 0px'}):{observe(el){el.classList.add('on');const b=el.querySelector('[data-n]');if(b)count(b)},unobserve(){}};
 function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
+/* ---------- сторінки ---------- */
+const VIEWS={home:'',wn8:'Статистика WN8',about:'Про мене',mods:'Моди',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
+const hero=$('top');
+function route(){
+  const h=location.hash.slice(1);
+  const v=Object.prototype.hasOwnProperty.call(VIEWS,h)&&h?h:'home';
+  document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
+  hero.classList.toggle('mini',v!=='home');
+  $('ptl').textContent=VIEWS[v]||'';
+  document.title=v==='home'?'Mr Antibiotik — канал':VIEWS[v]+' · Mr Antibiotik';
+  document.querySelectorAll('.menu a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('[data-view="'+v+'"] .rv').forEach(el=>{el.classList.add('on');const b=el.querySelector('[data-n]');if(b&&!b.dataset.done){b.dataset.done=1;count(b)}});
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
 /* ---------- списки ---------- */
 const card=x=>x.cp
   ?`<button class="glass lk rv" type="button" data-cp="${esc(x.cp)}"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">Копіювати</span></button>`
@@ -393,10 +451,13 @@ const shapes={
 $('merchgrid').innerHTML=MERCH.map(m=>`<div class="glass merch rv">${shapes[m.s]}<h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div>`).join('');
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 clearTimeout(window.__rvT);
+route();
 
 /* ---------- WN8 ---------- */
 const LV=[[300,'#930d0d','Дуже погано'],[450,'#cd3333','Погано'],[650,'#cc7a00','Нижче середнього'],[900,'#ccb800','Середньо'],[1200,'#849b24','Вище середнього'],[1600,'#4d7326','Добре'],[2000,'#4099bf','Дуже добре'],[2450,'#3972c6','Чудово'],[2900,'#793db6','Унікум'],[1e9,'#401070','Супер-унікум']];
 const lv=w=>LV.find(l=>w<l[0]);
+const LVT=['#ff7a6e','#f08a78','#f0a048','#e6d04a','#b8d45a','#86c25a','#6cc4ea','#86a8f2','#b892f0','#d6a6ff'];
+const lvt=w=>LVT[LV.findIndex(l=>w<l[0])];
 const TYPES={heavyTank:'ТТ',mediumTank:'СТ',lightTank:'ЛТ','AT-SPG':'ПТ',SPG:'САУ'};
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
 const PERIODS=[['session','Сесія'],['d1','24 год'],['d7','7 днів'],['d30','30 днів'],['b1000','1000 боїв'],['all','Весь час']];
@@ -452,7 +513,7 @@ function agg(tanks,veh){
   return {b,w:E.dmg?wn8(A,E):null,wr:b?T[1]/b*100:0,dpg:b?T[2]/b:0,fr:b?T[3]/b:0,sp:b?T[4]/b:0,sv:b?T[6]/b*100:0,xp:b?T[7]/b:0,tier:b?tier/b:0,dr:T[8]?T[2]/T[8]:0,rows};
 }
 
-const S={p:null,per:'all',sort:{k:'b',d:-1},open:null,all:null,cur:null};
+const S={p:null,per:'all',sort:{k:'b',d:-1},open:null,all:null,cur:null,more:false};
 const msg=t=>{const m=$('msg');m.textContent=t||'';m.classList.toggle('on',!!t)};
 const dt=t=>new Date(t).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const dd=s=>s?new Date(s*1000).toLocaleDateString('uk-UA'):'—';
@@ -501,9 +562,10 @@ function render(){
   const p=S.p;if(!p)return;
   S.all=agg(p.now.tanks,p.veh);
   const W=S.all.w;
-  if(W!=null){const l=lv(W);$('wnv').textContent=fmt(Math.round(W));$('wnv').style.color=l[1];$('arc').setAttribute('stroke',l[1]);requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,W/3200)*327).toFixed(1)+' 327'));$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=W>=2900||W<450?'#fff':'#05070d'}
+  if(W!=null){const l=lv(W);$('wnv').textContent=fmt(Math.round(W));$('wnv').style.color=lvt(W);$('arc').setAttribute('stroke',l[1]);requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,W/3200)*327).toFixed(1)+' 327'));$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=W>=2900||W<450?'#fff':'#05070d'}
   else{$('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');$('lvl').textContent='WN8 недоступний';$('lvl').style.background='rgba(243,236,226,.12)';$('lvl').style.color='#f3ece2'}
   $('pn').textContent=p.nick;
+  if(W!=null){$('tw8').textContent=fmt(Math.round(W));$('tw8').style.color=lvt(W);$('tw8l').textContent='WN8 '+p.nick+' · '+lv(W)[2]}
   $('pinfo').textContent=`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}${p.wgr?' · рейтинг WG '+fmt(p.wgr):''}`;
   // вкладки
   $('tabs').innerHTML=PERIODS.map(([k,n])=>{const d=periodData(k);const b=d?Object.values(d.tanks).reduce((s,x)=>s+x[0],0):null;return `<button type="button" role="tab" data-p="${k}" aria-selected="${k===S.per}">${esc(n)}<small>${b==null?'—':fmt(b)+' б.'}</small></button>`}).join('');
@@ -516,7 +578,7 @@ function render(){
   const st=S.per==='all'?S.all:agg(d.tanks,p.veh);S.cur=st;
   $('base').textContent=d.info?`Від знімка ${dt(d.info.t)} до зараз${d.info.partial?' · історія коротша за період, показано все з першого знімка':''}`:`Усі бої акаунта${p.first?' · історія на сайті з '+dt(p.first):''}`;
   const del=(v,a,dig,pct)=>{if(S.per==='all'||v==null||a==null||!st.b)return '';const x=v-a;if(Math.abs(x)<1e-9)return '';return `<i class="${x>0?'up':'dn'}">${x>0?'▲':'▼'} ${fmt(Math.abs(x),dig)}${pct?' п.п.':''}</i>`};
-  const wc=st.w!=null&&st.b?lv(st.w)[1]:'';
+  const wc=st.w!=null&&st.b?lvt(st.w):'';
   const K=[
     ['WN8',st.w!=null&&st.b?fmt(Math.round(st.w)):'—',del(st.w,S.all.w,0),wc],
     ['Бої',fmt(st.b),''],
@@ -543,8 +605,11 @@ function table(){
   rows.sort((a,b)=>{const x=a[k],y=b[k];if(k==='n')return d*String(x).localeCompare(String(y));return d*((x==null?-1:x)-(y==null?-1:y))});
   $('th').innerHTML=COLS.map(([c,n])=>`<th data-k="${c}"${S.sort.k===c?` aria-sort="${d>0?'ascending':'descending'}"`:''}>${esc(n)}${S.sort.k===c?(d>0?' ▲':' ▼'):''}</th>`).join('');
   if(!rows.length){$('tb').innerHTML=`<tr><td colspan="${COLS.length}" class="empty">${st.b?'Немає танків за цими фільтрами':'За цей період боїв не було'}</td></tr>`;return}
-  $('tb').innerHTML=rows.slice(0,300).map(r=>{
-    const c=r.w!=null?lv(r.w)[1]:'';
+  const lim=S.more?400:10,tot=rows.length;
+  $('more').hidden=tot<=10;
+  $('more').textContent=S.more?'Згорнути таблицю':'Показати всі танки ('+fmt(tot)+')';
+  $('tb').innerHTML=rows.slice(0,lim).map(r=>{
+    const c=r.w!=null?lvt(r.w):'';
     const main=`<tr class="t" tabindex="0" data-id="${r.id}"><td>${esc(r.n)}<small>${esc(TYPES[r.type]||'')}</small></td><td>${ROM[r.tier]||'—'}</td><td>${fmt(r.b)}</td><td style="color:${c}">${r.w!=null?fmt(Math.round(r.w)):'—'}</td><td>${fmt(r.wr,1)}%</td><td>${fmt(Math.round(r.dpg))}</td><td>${fmt(r.fr,2)}</td><td>${fmt(r.sp,2)}</td><td>${fmt(r.sv,0)}%</td><td>${fmt(Math.round(r.xp))}</td><td>${fmt(r.dr,2)}</td></tr>`;
     return main+(S.open===r.id?detail(r):'');
   }).join('');
@@ -559,6 +624,7 @@ function detail(r){
 }
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.per=b.dataset.p;S.open=null;render()});
+$('more').addEventListener('click',()=>{const was=S.more;S.more=!S.more;table();if(was)$('tbl').scrollIntoView({block:'start'})});
 $('th').addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(!t)return;const k=t.dataset.k;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:k==='n'?1:-1};table()});
 $('tb').addEventListener('click',e=>{const t=e.target.closest('tr.t');if(!t)return;const id=+t.dataset.id;S.open=S.open===id?null:id;table()});
 $('tb').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target.closest('tr.t');if(!t)return;const id=+t.dataset.id;S.open=S.open===id?null:id;table()});

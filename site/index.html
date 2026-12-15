@@ -339,6 +339,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   .st code{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--cy)}
   .cred{padding:20px;color:var(--mute);font-size:14px}
   .cred b{color:var(--ink)}
+  .mpl{margin-top:18px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 24px;align-items:center}
+  .mpl h3{font-size:clamp(24px,3vw,32px)}
+  .mpl p{margin:8px 0 0;color:var(--mute)}
+  .mpl-s{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+  .mpl-s a{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 8px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;transition:border-color .2s,background .2s}
+  .mpl-s a:hover{border-color:var(--cy);background:rgba(243,236,226,.06)}
+  .mpl-s i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 11px Inter,sans-serif;font-style:normal;color:#17130f}
+  @media(max-width:700px){.mpl{grid-template-columns:minmax(0,1fr);padding:20px}.mpl-d{justify-self:start}.mpl-s a{flex:1 1 calc(50% - 10px)}}
   </style>
   <div class="wrap">
     <div class="glass mp rv">
@@ -386,6 +394,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
     <div class="glass cred rv">
       <b>Подяка авторам.</b> Моди належать їхнім авторам, у модпаку змінені лише назви файлів: меню налаштувань — Aslain, GUIFlash — GambitER, калькулятор пробиття — pademinune, відмітки — gunmarks.app, PMOD — Poliroid (переклад скіна сесійної статистики доповнено). Джерело файлів — HAB ModPack.
+    </div>
+
+    <div class="glass mpl rv">
+      <div class="mpl-t">
+        <h3>Сподобався модпак?</h3>
+        <p>Заходь на стрім, підписуйся, а якщо хочеш подякувати — донат на Donatello. Можна самому поставити музику.</p>
+      </div>
+      <a class="pill cr mpl-d" href="https://donatello.to/Mr_Antibiotik" target="_blank" rel="noopener">Підтримати на Donatello</a>
+      <div class="mpl-s" id="mpsoc"></div>
     </div>
   </div>
 </section>
@@ -504,6 +521,7 @@ const card=x=>x.cp
   ?`<button class="glass lk rv" type="button" data-cp="${esc(x.cp)}"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">Копіювати</span></button>`
   :`<a class="glass lk rv" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">Відкрити</span></a>`;
 $('plat').innerHTML=PLAT.map(card).join('');
+$('mpsoc').innerHTML=PLAT.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener"><i style="background:${esc(x.c)}">${esc(x.t)}</i>${esc(x.n)}</a>`).join('');
 $('don').innerHTML=DON.map(card).join('');
 $('don').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const g=b.querySelector('.go');try{await navigator.clipboard.writeText(b.dataset.cp);g.textContent='Скопійовано'}catch(err){g.textContent='Скопіюйте вручну'}setTimeout(()=>{g.textContent='Копіювати'},2000)});
 

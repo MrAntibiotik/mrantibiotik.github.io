@@ -313,6 +313,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <style>
   .mp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center;padding:28px;margin-bottom:18px}
   @media(max-width:860px){.mp{grid-template-columns:minmax(0,1fr);padding:20px}}
+  .mp{grid-template-columns:minmax(0,1fr)!important}
+  .mpt{position:relative;padding:34px 30px;min-height:440px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);background:linear-gradient(90deg,#0d0b09 0,#0d0b09 36%,rgba(13,11,9,.75) 46%,rgba(13,11,9,0) 64%),linear-gradient(0deg,rgba(13,11,9,.55) 0,rgba(13,11,9,0) 35%),url(/site/img/mp/hero.webp) right 18% / 64% auto no-repeat #0d0b09}
+  .mpt>*{max-width:520px}
+  @media(max-width:860px){.mpt{min-height:0;padding:66vw 18px 22px;background:linear-gradient(0deg,#0d0b09 0,#0d0b09 calc(100% - 70vw),rgba(13,11,9,0) calc(100% - 42vw)),url(/site/img/mp/hero.webp) 60% 0 / 132% auto no-repeat #0d0b09}}
   .mp h3{font-size:clamp(28px,3.6vw,40px)}
   .mp h3 span{color:var(--cy)}
   .mp p{color:var(--mute);margin:12px 0 18px}
@@ -338,17 +342,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </style>
   <div class="wrap">
     <div class="glass mp rv">
-      <div>
+      <div class="mpt">
         <span class="live"><i></i>VERSION 0.1 · WoT EU</span>
         <h3 style="margin-top:14px">Модпак <span>Mr Antibiotik</span></h3>
         <p>Те, з чим я граю на стрімі: калькулятор пробиття, відмітки наживо й сесійна статистика українською. Інсталятор сам знайде гру й папку версії та збереже резервну копію налаштувань.</p>
         <div class="row">
-          <a class="pill cr" id="dl-exe" href="https://github.com/MrAntibiotik/mrantibiotik.github.io/releases/latest/download/MrAntibiotik_ModPack_Setup.exe">Завантажити інсталятор</a>
-          <a class="pill ol" id="dl-zip" href="https://github.com/MrAntibiotik/mrantibiotik.github.io/releases/latest/download/MrAntibiotik_ModPack.zip">ZIP для ручного встановлення</a>
+          <a class="pill cr" id="dl-exe" href="/site/dl/MrAntibiotik_ModPack_Setup.exe" download>Завантажити інсталятор</a>
+          <a class="pill ol" id="dl-zip" href="/site/dl/MrAntibiotik_ModPack.zip" download>ZIP для ручного встановлення</a>
         </div>
         <small>Інсталятор без цифрового підпису: якщо Windows покаже «Захищено ПК», натисни «Докладніше» → «Виконати все одно».</small>
       </div>
-      <img src="img/mp/installer.webp" width="1100" height="705" alt="Екрани інсталятора модпака: вітання, папка гри, вибір модів, готово" loading="lazy">
+      <img src="/site/img/mp/installer.webp" width="1100" height="705" alt="Екрани інсталятора модпака: вітання, папка гри, вибір модів, готово" loading="lazy">
     </div>
 
     <div class="mcs">
@@ -359,12 +363,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       </div>
       <div class="glass mc rv">
         <div class="hd"><span class="ic">%</span><div><h3>Відмітки на стволі</h3><span class="au">gunmarks.app · Marks of Excellence 1.0.3</span></div></div>
-        <img src="img/mp/marks.webp" width="453" height="255" alt="Панель відміток: відсоток, середня шкода, пороги" loading="lazy">
+        <img src="/site/img/mp/marks.webp" width="453" height="255" alt="Панель відміток: відсоток, середня шкода, пороги" loading="lazy">
         <p>Відсоток відмітки в ангарі й наживо в бою, пороги шкоди, темп і історія. Мова інтерфейсу — з клієнта гри.</p>
       </div>
       <div class="glass mc rv">
         <div class="hd"><span class="ic">S</span><div><h3>Сесійна статистика</h3><span class="au">Poliroid · PMOD 1.81.18, скін Default</span></div></div>
-        <img src="img/mp/session.webp" width="1100" height="250" alt="Три сторінки сесійної статистики: загальна, на танках, окремий танк" loading="lazy">
+        <img src="/site/img/mp/session.webp" width="1100" height="250" alt="Три сторінки сесійної статистики: загальна, на танках, окремий танк" loading="lazy">
         <p>Повністю українською: загальна статистика за сесію, список танків із WN8 і окремий танк.</p>
       </div>
     </div>

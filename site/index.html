@@ -325,7 +325,7 @@ const CFG={
   APP_ID:'4e4175ecdae38d650775029d51b92d54', // application_id з developers.wargaming.net
   API:'https://api.worldoftanks.eu/wot/',
   MY_NICK:'Mr_Antibiotik',
-  EXPECTED:'wn8exp.json',  // таблиця очікуваних значень WN8 поруч із цим файлом
+  EXPECTED:['wn8exp.json','https://static.modxvm.com/wn8-data-exp/json/wg/wn8exp.json'], // таблиця очікуваних значень WN8: спершу локальна копія, потім джерело (оновлюється щодня)
   PACK_URL:''              // посилання на архів модпака. Порожньо — кнопка «скоро».
 };
 const PACK=['Приціл з індикатором пробиття','Сесійна статистика','Розширена міні-мапа','Лічильник засвіту','Таймер перезаряджання'];
@@ -439,7 +439,8 @@ let EXP=null;
 async function loadExp(){
   if(EXP!==null)return EXP;
   let j;
-  try{const r=await fetch(CFG.EXPECTED,{cache:'no-cache'});if(!r.ok)throw 0;j=await r.json()}catch(e){return EXP=false}
+  for(const u of CFG.EXPECTED){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;j=await r.json();if(j&&(j.data||j).length)break;j=null}catch(e){j=null}}
+  if(!j)return EXP=false;
   const m=new Map();
   for(const x of (j.data||j))m.set(+x.IDNum,{dmg:+x.expDamage,spot:+x.expSpot,frag:+x.expFrag,def:+x.expDef,win:+x.expWinRate});
   return EXP=m;

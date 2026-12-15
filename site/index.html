@@ -392,7 +392,7 @@ const TYPES={heavyTank:'ТТ',mediumTank:'СТ',lightTank:'ЛТ','AT-SPG':'ПТ'
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
 const PERIODS=[['session','Сесія'],['d1','24 год'],['d7','7 днів'],['d30','30 днів'],['b1000','1000 боїв'],['all','Весь час']];
 $('scale').innerHTML=LV.map(l=>`<i style="background:${l[1]}" title="${esc(l[2])}"></i>`).join('');
-$('ft').innerHTML+=ROM.slice(1,11).map((r,i)=>`<option value="${i+1}">${r} рівень</option>`).join('');
+$('ft').innerHTML+=ROM.slice(1,12).map((r,i)=>`<option value="${i+1}">${r} рівень</option>`).join('');
 
 function wn8(a,e){
   const rD=a.dmg/e.dmg,rS=a.spot/e.spot,rF=a.frag/e.frag,rDf=a.def/e.def,rW=a.win/e.win;

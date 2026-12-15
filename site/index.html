@@ -77,7 +77,7 @@ a{color:inherit;text-decoration:none}
   <div class="wrap copy">
     <span class="live" id="herolive"><i></i><span>Стріми на Twitch, YouTube і TikTok</span></span>
     <h1>Ігрові стріми українською від бойового медика</h1>
-    <p>World of Tanks, PUBG та Elden Ring. Спокійна атмосфера, чесна гра і підтримка ЗСУ з кожного стріму.</p>
+    <p>World of Tanks, PUBG, Elden Ring, S.T.A.L.K.E.R. та інші. Спокійна атмосфера, чесна гра і підтримка ЗСУ з кожного стріму.</p>
     <div class="row">
       <a class="pill cr" href="#wn8">Моя статистика WN8 <span aria-hidden="true">→</span></a>
       <a class="pill ol" href="#links">Де дивитись</a>
@@ -260,6 +260,12 @@ section{padding:80px 0}
 .nums .glass{padding:22px}
 .nums b{display:block;font:500 clamp(36px,4.6vw,52px)/1 "Cormorant Garamond",Georgia,serif;color:var(--cream)}
 .nums span{color:var(--mute);font-size:14px}
+.nums b small{font-size:.5em;margin-left:2px}
+.nums>:last-child:nth-child(odd){grid-column:1/-1}
+.nums .glass{position:relative;overflow:hidden}
+.nums .glass:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pc)}
+.nums a{color:inherit;text-decoration:none;display:block}
+.nums .sk b{color:transparent;background:rgba(243,236,226,.08);border-radius:8px;width:60%}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
 .pack{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px;margin-bottom:14px}
 @media(max-width:800px){.pack{grid-template-columns:minmax(0,1fr)}}
@@ -309,16 +315,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div class="about">
       <div class="glass rv">
         <p>Служив бойовим медиком у 2022–2023. Зараз стрімлю ігри українською: спілкування, фанові каточки й нормальний чат без токсичності.</p>
-        <p>Основна гра — World of Tanks, також PUBG та Elden Ring. Без російського контенту.</p>
+        <p>Основна гра — World of Tanks, також PUBG, Elden Ring, S.T.A.L.K.E.R. та інші ігри, а незабаром і Metro 2039. Без російського контенту.</p>
         <p>Разом до перемоги: частина донатів іде на підтримку ЗСУ.</p>
-        <div class="tags"><span>World of Tanks</span><span>PUBG</span><span>Elden Ring</span></div>
+        <div class="tags"><span>World of Tanks</span><span>PUBG</span><span>Elden Ring</span><span>S.T.A.L.K.E.R.</span><span>та ін.</span></div>
       </div>
-      <div class="nums">
-        <div class="glass rv"><b data-n="5850">0</b><span>підписників YouTube</span></div>
-        <div class="glass rv"><b data-n="3">0</b><span>платформи одночасно</span></div>
-        <div class="glass rv"><b>2022</b><span>пішов бойовим медиком</span></div>
-        <div class="glass rv"><b>UA</b><span>мова кожного стріму</span></div>
-      </div>
+      <div class="nums" id="nums"></div>
     </div>
   </div>
 </section>
@@ -539,14 +540,23 @@ const plural=(n,f)=>{const a=n%10,b=n%100;return f[(a===1&&b!==11)?0:(a>=2&&a<=4
 const NOUN={tw:['фоловер','фоловери','фоловерів'],dc:['учасник','учасники','учасників']};
 const SUB=['підписник','підписники','підписників'];
 const short=n=>n>=1e6?fmt(n/1e6,n<1e7?1:0)+' млн':n>=1e4?fmt(n/1e3,n<1e5?1:0)+' тис.':fmt(n);
+const NLBL={tw:'Twitch',yt:'YouTube',tt:'TikTok',ig:'Instagram',tg:'Telegram',dc:'Discord'};
+function fillNums(d){
+  const el=$('nums');if(!el)return;
+  const rows=PLAT.filter(x=>d[x.k]&&d[x.k].n);
+  if(!rows.length){el.innerHTML=`<div class="glass" style="--pc:#e9a99a"><b>5 850</b><span>підписників YouTube</span></div>`;return}
+  el.innerHTML=rows.map(x=>{const n=d[x.k].n;return `<a class="glass" href="${esc(x.u)}" target="_blank" rel="noopener" style="--pc:${esc(x.c)}"><b>${short(n).replace(/ (тис\.|млн)$/,'<small> $1</small>')}</b><span>${n>=1e4?(NOUN[x.k]||SUB)[2]:plural(n,NOUN[x.k]||SUB)} ${NLBL[x.k]}</span></a>`}).join('');
+}
+if($('nums'))$('nums').innerHTML=PLAT.slice(0,4).map(x=>`<div class="glass sk" style="--pc:${esc(x.c)}"><b>0 000</b><span>${NLBL[x.k]}</span></div>`).join('');
 fetch('/api/followers').then(r=>r.ok?r.json():null).then(j=>{
+  fillNums((j&&j.d)||{});
   if(!j||!j.d)return;
   for(const [k,v] of Object.entries(j.d)){
     if(!v||!v.n)continue;
     const big=v.n>=1e4,txt=short(v.n)+' '+(big?(NOUN[k]||SUB)[2]:plural(v.n,NOUN[k]||SUB));
     document.querySelectorAll(`[data-fc="${k}"]`).forEach(el=>{el.textContent=el.closest('.mpl-s')?'· '+short(v.n):txt});
   }
-}).catch(()=>{});
+}).catch(()=>fillNums({}));
 const NAME={tw:'Twitch',yt:'YouTube',tt:'TikTok'};
 const URLS={tw:'https://www.twitch.tv/mr_antibiotik',yt:'https://www.youtube.com/@mr_antibiotik/live',tt:'https://www.tiktok.com/@mr_antibiotik_/live'};
 function checkLive(){

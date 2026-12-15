@@ -568,7 +568,7 @@ function render(){
   if(W!=null){$('tw8').textContent=fmt(Math.round(W));$('tw8').style.color=lvt(W);$('tw8l').textContent='WN8 '+p.nick+' · '+lv(W)[2]}
   $('pinfo').textContent=`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}${p.wgr?' · рейтинг WG '+fmt(p.wgr):''}`;
   // вкладки
-  $('tabs').innerHTML=PERIODS.map(([k,n])=>{const d=periodData(k);const b=d?Object.values(d.tanks).reduce((s,x)=>s+x[0],0):null;return `<button type="button" role="tab" data-p="${k}" aria-selected="${k===S.per}">${esc(n)}<small>${b==null?'—':fmt(b)+' б.'}</small></button>`}).join('');
+  $('tabs').innerHTML=PERIODS.map(([k,n])=>{const d=periodData(k);const b=d?Object.values(d.tanks).reduce((s,x)=>s+x[0],0):null;const lab=b==null?'—':(b===0&&d.info&&d.info.partial?'збір':fmt(b)+' б.');return `<button type="button" role="tab" data-p="${k}" aria-selected="${k===S.per}">${esc(n)}<small>${lab}</small></button>`}).join('');
   const d=periodData(S.per);
   if(!d){
     $('base').textContent=p.history?'Для цього періоду ще немає знімка. Історія збирається щодня, перший знімок щойно зроблено.':'Історія періодів працює лише через сервер на Vercel (з базою даних). Зараз показано тільки «Весь час».';
@@ -576,7 +576,8 @@ function render(){
   }
   $('flt').hidden=false;
   const st=S.per==='all'?S.all:agg(d.tanks,p.veh);S.cur=st;
-  $('base').textContent=d.info?`Від знімка ${dt(d.info.t)} до зараз${d.info.partial?' · історія коротша за період, показано все з першого знімка':''}`:`Усі бої акаунта${p.first?' · історія на сайті з '+dt(p.first):''}`;
+  const nb=Object.values(d.tanks).reduce((s,x)=>s+x[0],0);
+  $('base').textContent=d.info?(nb===0&&d.info.partial?`Сайт збирає історію цього гравця з ${dt(d.info.t)}. Після цього боїв ще не було — період заповниться, щойно гравець зіграє (знімки щодня о 05:00 і під час кожного пошуку).`:`Від знімка ${dt(d.info.t)} до зараз${d.info.partial?' · історія коротша за період, показано все з першого знімка':''}`):`Усі бої акаунта${p.first?' · історія на сайті з '+dt(p.first)+', тому короткі періоди заповнюються поступово':''}`;
   const del=(v,a,dig,pct)=>{if(S.per==='all'||v==null||a==null||!st.b)return '';const x=v-a;if(Math.abs(x)<1e-9)return '';return `<i class="${x>0?'up':'dn'}">${x>0?'▲':'▼'} ${fmt(Math.abs(x),dig)}${pct?' п.п.':''}</i>`};
   const wc=st.w!=null&&st.b?lvt(st.w):'';
   const K=[

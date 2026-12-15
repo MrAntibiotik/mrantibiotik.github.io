@@ -322,7 +322,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 {
 /* =================== НАЛАШТУВАННЯ =================== */
 const CFG={
-  APP_ID:'',               // application_id з developers.wargaming.net (тип Browser). Порожньо — показується зразок.
+  APP_ID:'4e4175ecdae38d650775029d51b92d54', // application_id з developers.wargaming.net
   API:'https://api.worldoftanks.eu/wot/',
   MY_NICK:'Mr_Antibiotik',
   EXPECTED:'wn8exp.json',  // таблиця очікуваних значень WN8 поруч із цим файлом
@@ -437,10 +437,10 @@ function wn8(a,e){ // a,e: {dmg,spot,frag,def,win} — середні факти
 
 let EXP=null;
 async function loadExp(){
-  if(EXP)return EXP;
-  const r=await fetch(CFG.EXPECTED,{cache:'no-cache'});
-  if(!r.ok)throw new Error('Не знайдено файл очікуваних значень '+CFG.EXPECTED);
-  const j=await r.json();const m=new Map();
+  if(EXP!==null)return EXP;
+  let j;
+  try{const r=await fetch(CFG.EXPECTED,{cache:'no-cache'});if(!r.ok)throw 0;j=await r.json()}catch(e){return EXP=false}
+  const m=new Map();
   for(const x of (j.data||j))m.set(+x.IDNum,{dmg:+x.expDamage,spot:+x.expSpot,frag:+x.expFrag,def:+x.expDef,win:+x.expWinRate});
   return EXP=m;
 }
@@ -464,6 +464,12 @@ async function compute(id){
   ]);
   const acc=info[id];if(!acc)throw new Error('Профіль прихований або не існує');
   const list=(tanks[id]||[]).filter(t=>t.all.battles>0);
+  const st=acc.statistics.all;
+  if(!exp){
+    let top=list.filter(t=>t.all.battles>=50).sort((x,y)=>y.all.battles-x.all.battles).slice(0,6).map(t=>({id:t.tank_id,b:t.all.battles,wr:t.all.wins/t.all.battles*100,w:null}));
+    if(top.length){const v=await api('encyclopedia/vehicles/',{tank_id:top.map(p=>p.id).join(','),fields:'short_name,tier'});for(const p of top){const x=v[p.id];p.n=x?x.short_name:('#'+p.id);p.tier=x?x.tier:''}}
+    return {nick:acc.nickname,total:null,battles:st.battles,wr:st.battles?st.wins/st.battles*100:0,dmg:st.battles?st.damage_dealt/st.battles:0,frags:st.battles?st.frags/st.battles:0,tanks:top,live:true};
+  }
   let A={dmg:0,spot:0,frag:0,def:0,win:0},E={dmg:0,spot:0,frag:0,def:0,win:0},per=[];
   for(const t of list){
     const e=EXP.get(t.tank_id);if(!e)continue;const b=t.all.battles,s=t.all;
@@ -473,7 +479,6 @@ async function compute(id){
   }
   per.sort((x,y)=>y.w-x.w);per=per.slice(0,6);
   if(per.length){const v=await api('encyclopedia/vehicles/',{tank_id:per.map(p=>p.id).join(','),fields:'short_name,tier'});for(const p of per){const x=v[p.id];p.n=x?x.short_name:('#'+p.id);p.tier=x?x.tier:''}}
-  const st=acc.statistics.all;
   return {nick:acc.nickname,total:wn8(A,E),battles:st.battles,wr:st.battles?st.wins/st.battles*100:0,dmg:st.battles?st.damage_dealt/st.battles:0,frags:st.battles?st.frags/st.battles:0,tanks:per,live:true};
 }
 const SAMPLE={nick:'Mr_Antibiotik',total:1642,battles:18450,wr:52.8,dmg:1734,frags:0.98,live:false,tanks:[
@@ -481,6 +486,16 @@ const SAMPLE={nick:'Mr_Antibiotik',total:1642,battles:18450,wr:52.8,dmg:1734,fra
   {n:'Kpz 07 P(E)',tier:10,b:190,wr:53.1,w:1890},{n:"Rheinmetall Panzerwagen",tier:10,b:240,wr:52.4,w:1720},{n:'Progetto 65',tier:10,b:150,wr:51.7,w:1610}]};
 
 function render(s){
+  if(s.total===null){
+    $('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');
+    $('pn').textContent=s.nick;$('lvl').textContent='WN8 скоро';$('lvl').style.background='#16314a';$('lvl').style.color='#e6f6ff';
+    $('kb').textContent=fmt(s.battles);$('kw').textContent=fmt(s.wr,2)+'%';$('kd').textContent=fmt(Math.round(s.dmg));$('kf').textContent=fmt(s.frags,2);
+    const tb=Math.max(...s.tanks.map(t=>t.b),1);
+    $('tk').innerHTML=s.tanks.length?s.tanks.map(t=>`<div class="r"><span class="n">${esc(t.n)} <span class="t">${t.tier?'· '+esc(t.tier)+' рів.':''}</span></span><span class="t">${fmt(t.wr,1)}%</span><span class="bar"><i style="width:${(t.b/tb*100).toFixed(1)}%;background:#00f0ff"></i></span><span class="v">${fmt(t.b)}</span></div>`).join(''):'<p class="note">Немає танків із 50+ боями.</p>';
+    $('since').textContent='';
+    $('src').textContent='Дані: офіційний API Wargaming (EU). Розрахунок WN8 буде ввімкнено, щойно додамо таблицю очікуваних значень. Зараз топ-танки показано за кількістю боїв.';
+    return;
+  }
   const l=lv(s.total),max=3200;
   $('wnv').textContent=fmt(Math.round(s.total));$('wnv').style.color=l[1];
   $('arc').setAttribute('stroke',l[1]);

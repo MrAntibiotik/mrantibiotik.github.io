@@ -35,12 +35,13 @@ a{color:inherit;text-decoration:none}
 .hero{position:relative;min-height:min(100svh,880px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
 .scene{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 72% 42%,rgba(217,120,95,.16),transparent 70%),radial-gradient(ellipse 80% 60% at 20% 10%,rgba(243,236,226,.06),transparent 70%),#0d0b09}
 .scene svg{position:absolute;right:max(-60px,calc(50% - 640px));top:50%;width:min(620px,56vw);height:auto;transform:translateY(-52%);opacity:.95}
-.scene .sp1{transform-origin:200px 200px;animation:spin 90s linear infinite}
-.scene .sp2{transform-origin:200px 200px;animation:spin 60s linear infinite reverse}
+.scene .sp1{transform-origin:50% 50%;animation:spin 90s linear infinite}
+.scene .sp2{transform-origin:50% 50%;animation:spin 60s linear infinite reverse}
 .scene .fl{animation:fl 6s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fl{50%{transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.scene .sp1,.scene .sp2,.scene .fl{animation:none}}
+.scene g{transform-box:view-box}
+@media(prefers-reduced-motion:reduce){.scene .sp1{animation:spin 180s linear infinite!important}.scene .sp2{animation:spin 120s linear infinite reverse!important}.scene .fl{animation:fl 9s ease-in-out infinite!important}}
 @media(max-width:860px){.scene svg{right:50%;top:8%;width:min(520px,118vw);transform:translateX(50%);opacity:.32}}
 .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,11,9,0) 60%,#0d0b09)}
 .hero>.wrap{width:100%}
@@ -404,7 +405,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         </div>
         <small>Інсталятор без цифрового підпису: якщо Windows покаже «Захищено ПК», натисни «Докладніше» → «Виконати все одно».</small>
       </div>
-      <img src="/site/img/mp/installer.webp" width="1100" height="705" alt="Екрани інсталятора модпака: вітання, папка гри, вибір модів, готово" loading="lazy">
     </div>
 
     <div class="mcs">

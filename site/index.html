@@ -556,10 +556,13 @@ function checkLive(){
     document.querySelectorAll('[data-k]').forEach(el=>el.classList.toggle('is-live',on.includes(el.dataset.k)));
     const w=$('watch'),h=$('herolive');
     if(on.length){
-      const k=on[0];w.classList.add('is-live');w.textContent='● Наживо на '+NAME[k];w.href=(j.d[k].url)||URLS[k];
+      w.classList.add('is-live');
+      if(on.length===1){const k=on[0];w.textContent='● Наживо на '+NAME[k];w.href=(j.d[k].url)||URLS[k];w.target='_blank'}
+      else{w.textContent='● Наживо: '+(on.length===2?on.map(x=>NAME[x]).join(' і '):on.length+' платформи');w.href='#links';w.removeAttribute('target')}
+      const pl=$('plat');on.slice().reverse().forEach(k=>{const c=pl.querySelector(`[data-k="${k}"]`);if(c)pl.prepend(c)});
       h.classList.add('is-live');h.lastElementChild.textContent='Зараз в ефірі: '+on.map(x=>NAME[x]).join(', ');
     }else{
-      w.classList.remove('is-live');w.textContent='Дивитись стрім';w.href=URLS.tw;
+      w.classList.remove('is-live');w.textContent='Дивитись стрім';w.href=URLS.tw;w.target='_blank';
       h.classList.remove('is-live');h.lastElementChild.textContent='Стріми на Twitch, YouTube і TikTok';
     }
   }).catch(()=>{});

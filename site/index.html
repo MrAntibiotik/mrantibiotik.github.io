@@ -72,10 +72,10 @@ a{color:inherit;text-decoration:none}
         <button type="button" id="desk" class="mi"></button>
       </nav>
     </div>
-    <a class="pill ol watch" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">Дивитись стрім</a>
+    <a class="pill ol watch" id="watch" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">Дивитись стрім</a>
   </div>
   <div class="wrap copy">
-    <span class="live"><i></i>Стріми на Twitch, YouTube і TikTok</span>
+    <span class="live" id="herolive"><i></i><span>Стріми на Twitch, YouTube і TikTok</span></span>
     <h1>Ігрові стріми українською від бойового медика</h1>
     <p>World of Tanks, PUBG та Elden Ring. Спокійна атмосфера, чесна гра і підтримка ЗСУ з кожного стріму.</p>
     <div class="row">
@@ -284,6 +284,20 @@ section{padding:80px 0}
 .lk .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:600 14px Inter,system-ui,sans-serif;color:var(--dark)}
 .lk b{display:block;font-size:17px;font-weight:600}
 .lk small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.lk .fc{display:block;margin-top:3px;color:var(--cream);font-size:14px;font-weight:600}
+.lk .fc:empty,.mpl-s .fc:empty{display:none}
+.lvb{display:none;align-items:center;gap:6px;margin-left:8px;padding:2px 8px;border-radius:999px;background:#c8372d;color:#fff;font:700 11px Inter,sans-serif;letter-spacing:.06em;vertical-align:middle}
+.lvb:before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:lvp 1.2s ease-in-out infinite}
+@keyframes lvp{50%{opacity:.25}}
+.is-live .lvb{display:inline-flex}
+#plat{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.lk{position:relative}
+.lk .lvb{position:absolute;top:-9px;left:18px;margin:0}
+.lk.is-live{box-shadow:inset 0 0 0 1px #c8372d}
+.mpl-s a.is-live{border-color:#c8372d}
+.mpl-s .fc{color:var(--mute);font-size:13px;margin-left:-2px}
+#watch.is-live{background:#c8372d;border-color:#c8372d;color:#fff}
+#herolive.is-live i{background:#e2483d}
 .lk .go{margin-left:auto;flex:none;font-size:13px;color:var(--cream);padding:6px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
@@ -456,12 +470,12 @@ const MERCH=[
   {n:'Наліпки',d:'Набір для ноутбука й шолома',s:'sticker'}
 ];
 const PLAT=[
-  {n:'Twitch',s:'mr_antibiotik',u:'https://www.twitch.tv/mr_antibiotik',c:'#c7b2e6',t:'Tw'},
-  {n:'YouTube',s:'@mr_antibiotik',u:'https://www.youtube.com/@mr_antibiotik',c:'#e9a99a',t:'▶'},
-  {n:'TikTok',s:'@mr_antibiotik_',u:'https://www.tiktok.com/@mr_antibiotik_',c:'#e8b4bd',t:'Tt'},
-  {n:'Instagram',s:'@mr_antibiotik_',u:'https://www.instagram.com/mr_antibiotik_/',c:'#e9c09a',t:'Ig'},
-  {n:'Telegram',s:'@Mr_Antibiotik_YouTube',u:'https://t.me/Mr_Antibiotik_YouTube',c:'#a9cfe3',t:'Tg'},
-  {n:'Discord',s:'Спільнота каналу',u:'https://discord.gg/QnDAN5tGGj',c:'#b8bde8',t:'Dc'}
+  {k:'tw',n:'Twitch',s:'mr_antibiotik',u:'https://www.twitch.tv/mr_antibiotik',c:'#c7b2e6',t:'Tw'},
+  {k:'yt',n:'YouTube',s:'@mr_antibiotik',u:'https://www.youtube.com/@mr_antibiotik',c:'#e9a99a',t:'▶'},
+  {k:'tt',n:'TikTok',s:'@mr_antibiotik_',u:'https://www.tiktok.com/@mr_antibiotik_',c:'#e8b4bd',t:'Tt'},
+  {k:'ig',n:'Instagram',s:'@mr_antibiotik_',u:'https://www.instagram.com/mr_antibiotik_/',c:'#e9c09a',t:'Ig'},
+  {k:'tg',n:'Telegram',s:'@Mr_Antibiotik_YouTube',u:'https://t.me/Mr_Antibiotik_YouTube',c:'#a9cfe3',t:'Tg'},
+  {k:'dc',n:'Discord',s:'Спільнота каналу',u:'https://discord.gg/QnDAN5tGGj',c:'#b8bde8',t:'Dc'}
 ];
 const DON=[
   {n:'Donatello',s:'Можна самому поставити музику',u:'https://donatello.to/Mr_Antibiotik',c:'#d8e3a6',t:'D'},
@@ -516,9 +530,41 @@ addEventListener('hashchange',route);
 /* ---------- списки ---------- */
 const card=x=>x.cp
   ?`<button class="glass lk rv" type="button" data-cp="${esc(x.cp)}"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">Копіювати</span></button>`
-  :`<a class="glass lk rv" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><span class="go">Відкрити</span></a>`;
+  :`<a class="glass lk rv"${x.k?` data-k="${x.k}"`:''} href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic" style="background:${esc(x.c)}">${esc(x.t)}</span><span><b>${esc(x.n)}<span class="lvb">НАЖИВО</span></b><small>${esc(x.s)}</small>${x.k?`<span class="fc" data-fc="${x.k}"></span>`:''}</span><span class="go">Відкрити</span></a>`;
 $('plat').innerHTML=PLAT.map(card).join('');
-$('mpsoc').innerHTML=PLAT.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener"><i style="background:${esc(x.c)}">${esc(x.t)}</i>${esc(x.n)}</a>`).join('');
+$('mpsoc').innerHTML=PLAT.map(x=>`<a data-k="${x.k}" href="${esc(x.u)}" target="_blank" rel="noopener"><i style="background:${esc(x.c)}">${esc(x.t)}</i>${esc(x.n)}<span class="fc" data-fc="${x.k}"></span><span class="lvb">НАЖИВО</span></a>`).join('');
+
+/* ---------- підписники та ефір ---------- */
+const plural=(n,f)=>{const a=n%10,b=n%100;return f[(a===1&&b!==11)?0:(a>=2&&a<=4&&(b<12||b>14))?1:2]};
+const NOUN={tw:['фоловер','фоловери','фоловерів'],dc:['учасник','учасники','учасників']};
+const SUB=['підписник','підписники','підписників'];
+const short=n=>n>=1e6?fmt(n/1e6,n<1e7?1:0)+' млн':n>=1e4?fmt(n/1e3,n<1e5?1:0)+' тис.':fmt(n);
+fetch('/api/followers').then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.d)return;
+  for(const [k,v] of Object.entries(j.d)){
+    if(!v||!v.n)continue;
+    const big=v.n>=1e4,txt=short(v.n)+' '+(big?(NOUN[k]||SUB)[2]:plural(v.n,NOUN[k]||SUB));
+    document.querySelectorAll(`[data-fc="${k}"]`).forEach(el=>{el.textContent=el.closest('.mpl-s')?'· '+short(v.n):txt});
+  }
+}).catch(()=>{});
+const NAME={tw:'Twitch',yt:'YouTube',tt:'TikTok'};
+const URLS={tw:'https://www.twitch.tv/mr_antibiotik',yt:'https://www.youtube.com/@mr_antibiotik/live',tt:'https://www.tiktok.com/@mr_antibiotik_/live'};
+function checkLive(){
+  fetch('/api/live').then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.d)return;
+    const on=Object.keys(j.d).filter(k=>j.d[k]&&j.d[k].live);
+    document.querySelectorAll('[data-k]').forEach(el=>el.classList.toggle('is-live',on.includes(el.dataset.k)));
+    const w=$('watch'),h=$('herolive');
+    if(on.length){
+      const k=on[0];w.classList.add('is-live');w.textContent='● Наживо на '+NAME[k];w.href=(j.d[k].url)||URLS[k];
+      h.classList.add('is-live');h.lastElementChild.textContent='Зараз в ефірі: '+on.map(x=>NAME[x]).join(', ');
+    }else{
+      w.classList.remove('is-live');w.textContent='Дивитись стрім';w.href=URLS.tw;
+      h.classList.remove('is-live');h.lastElementChild.textContent='Стріми на Twitch, YouTube і TikTok';
+    }
+  }).catch(()=>{});
+}
+checkLive();setInterval(()=>{if(!document.hidden)checkLive()},120e3);
 $('don').innerHTML=DON.map(card).join('');
 $('don').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const g=b.querySelector('.go');try{await navigator.clipboard.writeText(b.dataset.cp);g.textContent='Скопійовано'}catch(err){g.textContent='Скопіюйте вручну'}setTimeout(()=>{g.textContent='Копіювати'},2000)});
 

@@ -1,0 +1,103 @@
+// Підписники на платформах. Оновлюється раз на добу (cron) або при першому зверненні, якщо дані старші за добу.
+// Ключі (необов'язкові) задаються у Vercel → Settings → Environment Variables:
+//   YT_API_KEY                         — ключ YouTube Data API v3 (точне число підписників)
+//   TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET — застосунок з dev.twitch.tv (фоловери Twitch)
+// Discord, Telegram, TikTok, Instagram читаються з публічних сторінок без ключів (TikTok та Instagram можуть інколи не віддати число).
+const L = require('./_lib');
+
+const ACC = {
+  yt: { id: 'UCwUh-jjOCO8iYfj8lG2Pz-w', handle: 'mr_antibiotik' },
+  tw: 'mr_antibiotik',
+  tt: 'mr_antibiotik_',
+  ig: 'mr_antibiotik_',
+  tg: 'Mr_Antibiotik_YouTube',
+  dc: 'QnDAN5tGGj'
+};
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+const DAY = 24 * 3600e3;
+let mem = null;
+
+async function get(url, opt = {}, ms = 7000) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(url, { ...opt, signal: c.signal, headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9', ...(opt.headers || {}) } });
+    if (!r.ok) throw new Error(url.split('/')[2] + ' ' + r.status);
+    return r;
+  } finally { clearTimeout(t); }
+}
+const num = s => { const n = Number(String(s).replace(/[^\d]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
+
+const SRC = {
+  async yt() {
+    const k = process.env.YT_API_KEY;
+    if (k) {
+      const j = await (await get(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${ACC.yt.id}&key=${k}`)).json();
+      const s = j.items && j.items[0] && j.items[0].statistics;
+      if (s && !s.hiddenSubscriberCount) return num(s.subscriberCount);
+    }
+    const h = await (await get(`https://www.youtube.com/@${ACC.yt.handle}`)).text();
+    const m = h.match(/"subscriberCountText":\{"accessibility":\{"accessibilityData":\{"label":"([\d.,\s]+)\s*(K|M|тис|млн)?/i)
+      || h.match(/"subscriberCountText":\{"simpleText":"([\d.,\s]+)\s*(K|M|тис|млн)?/i);
+    if (!m) return null;
+    let n = Number(m[1].replace(/\s/g, '').replace(',', '.'));
+    if (/^(K|тис)/i.test(m[2] || '')) n *= 1e3; else if (/^(M|млн)/i.test(m[2] || '')) n *= 1e6;
+    return Math.round(n) || null;
+  },
+  async tw() {
+    const id = process.env.TWITCH_CLIENT_ID, sec = process.env.TWITCH_CLIENT_SECRET;
+    if (!id || !sec) return null;
+    const tok = (await (await get(`https://id.twitch.tv/oauth2/token?client_id=${id}&client_secret=${sec}&grant_type=client_credentials`, { method: 'POST' })).json()).access_token;
+    const hd = { 'Client-Id': id, Authorization: 'Bearer ' + tok };
+    const u = (await (await get(`https://api.twitch.tv/helix/users?login=${ACC.tw}`, { headers: hd })).json()).data[0];
+    const f = await (await get(`https://api.twitch.tv/helix/channels/followers?broadcaster_id=${u.id}&first=1`, { headers: hd })).json();
+    return typeof f.total === 'number' ? f.total : null;
+  },
+  async dc() {
+    const j = await (await get(`https://discord.com/api/v10/invites/${ACC.dc}?with_counts=true`)).json();
+    return j.approximate_member_count || null;
+  },
+  async tg() {
+    const h = await (await get(`https://t.me/${ACC.tg}`)).text();
+    const m = h.match(/tgme_page_extra">\s*([\d\s ]+)\s*(subscribers|members|підписник|учасник)/i);
+    return m ? num(m[1]) : null;
+  },
+  async tt() {
+    const h = await (await get(`https://www.tiktok.com/@${ACC.tt}`)).text();
+    const m = h.match(/"followerCount":(\d+)/);
+    return m ? Number(m[1]) : null;
+  },
+  async ig() {
+    const r = await get(`https://www.instagram.com/api/v1/users/web_profile_info/?username=${ACC.ig}`, { headers: { 'x-ig-app-id': '936619743392459' } });
+    const j = await r.json();
+    return j && j.data && j.data.user && j.data.user.edge_followed_by ? j.data.user.edge_followed_by.count : null;
+  }
+};
+
+async function load() {
+  if (!L.hasDB) return mem;
+  try { const [v] = await L.within(3000, L.redis([['GET', 'fol']])); return v ? JSON.parse(v) : null; } catch (e) { return mem; }
+}
+
+async function refresh(prev) {
+  const old = (prev && prev.d) || {};
+  const keys = Object.keys(SRC);
+  const res = await Promise.allSettled(keys.map(k => SRC[k]()));
+  const d = {}, err = {};
+  keys.forEach((k, i) => {
+    const r = res[i];
+    if (r.status === 'fulfilled' && r.value) d[k] = { n: r.value, t: Date.now() };
+    else { if (old[k]) d[k] = old[k]; err[k] = r.status === 'rejected' ? String(r.reason && r.reason.message || r.reason).slice(0, 120) : 'немає даних'; }
+  });
+  const out = { t: Date.now(), d, err };
+  mem = out;
+  if (L.hasDB) { try { await L.within(3000, L.redis([['SET', 'fol', JSON.stringify(out)]])); } catch (e) {} }
+  return out;
+}
+
+async function current(force) {
+  const prev = await load();
+  if (!force && prev && Date.now() - prev.t < DAY) return prev;
+  try { return await L.within(9000, refresh(prev)); } catch (e) { return prev || { t: 0, d: {} }; }
+}
+
+module.exports = { current, refresh, load };

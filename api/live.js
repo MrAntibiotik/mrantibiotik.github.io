@@ -1,0 +1,47 @@
+// Чи йде зараз стрім. Перевіряється не частіше разу на хвилину (кеш Vercel).
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+async function page(url, ms = 6000) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9' } }); return r.ok ? await r.text() : ''; }
+  finally { clearTimeout(t); }
+}
+let tok = null;
+async function twitchApi() {
+  const id = process.env.TWITCH_CLIENT_ID, sec = process.env.TWITCH_CLIENT_SECRET;
+  if (!id || !sec) return null;
+  if (!tok || tok.exp < Date.now()) {
+    const j = await (await fetch(`https://id.twitch.tv/oauth2/token?client_id=${id}&client_secret=${sec}&grant_type=client_credentials`, { method: 'POST' })).json();
+    tok = { v: j.access_token, exp: Date.now() + (j.expires_in - 600) * 1000 };
+  }
+  const j = await (await fetch('https://api.twitch.tv/helix/streams?user_login=mr_antibiotik', { headers: { 'Client-Id': id, Authorization: 'Bearer ' + tok.v } })).json();
+  const s = j.data && j.data[0];
+  return s ? { live: true, title: s.title, game: s.game_name, viewers: s.viewer_count } : { live: false };
+}
+const CHECK = {
+  async tw() {
+    const a = await twitchApi().catch(() => null);
+    if (a) return a;
+    const h = await page('https://www.twitch.tv/mr_antibiotik');
+    return { live: /"isLiveBroadcast":true/.test(h) };
+  },
+  async yt() {
+    const h = await page('https://www.youtube.com/@mr_antibiotik/live');
+    const live = /"isLiveNow":true/.test(h) || (/"isLive":true/.test(h) && /"style":"LIVE"/.test(h));
+    const id = live && (h.match(/"videoId":"([\w-]{11})"/) || [])[1];
+    return { live, url: id ? 'https://www.youtube.com/watch?v=' + id : undefined };
+  },
+  async tt() {
+    const h = await page('https://www.tiktok.com/@mr_antibiotik_/live');
+    return { live: /"status":2[,}]/.test(h) && /"liveRoom"|"roomId":"\d+/.test(h) };
+  }
+};
+module.exports = async (req, res) => {
+  const keys = Object.keys(CHECK);
+  const r = await Promise.allSettled(keys.map(k => CHECK[k]()));
+  const d = {};
+  keys.forEach((k, i) => { d[k] = r[i].status === 'fulfilled' ? r[i].value : { live: false, error: true }; });
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+  res.end(JSON.stringify({ t: Date.now(), d, any: keys.some(k => d[k].live) }));
+};

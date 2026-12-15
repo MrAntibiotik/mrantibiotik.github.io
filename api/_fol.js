@@ -2,6 +2,7 @@
 // Ключі (необов'язкові) задаються у Vercel → Settings → Environment Variables:
 //   YT_API_KEY                         — ключ YouTube Data API v3 (точне число підписників)
 //   TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET — застосунок з dev.twitch.tv (фоловери Twitch)
+// Ручне число для будь-якої платформи: SUBS_YT, SUBS_TW, SUBS_TT, SUBS_IG, SUBS_TG, SUBS_DC (має пріоритет).
 // Discord, Telegram, TikTok, Instagram читаються з публічних сторінок без ключів (TikTok та Instagram можуть інколи не віддати число).
 const L = require('./_lib');
 
@@ -35,12 +36,12 @@ const SRC = {
       const s = j.items && j.items[0] && j.items[0].statistics;
       if (s && !s.hiddenSubscriberCount) return num(s.subscriberCount);
     }
-    const h = await (await get(`https://www.youtube.com/@${ACC.yt.handle}`)).text();
-    const m = h.match(/"subscriberCountText":\{"accessibility":\{"accessibilityData":\{"label":"([\d.,\s]+)\s*(K|M|тис|млн)?/i)
-      || h.match(/"subscriberCountText":\{"simpleText":"([\d.,\s]+)\s*(K|M|тис|млн)?/i);
+    const h = await (await get(`https://www.youtube.com/@${ACC.yt.handle}?hl=en&gl=US`, { headers: { Cookie: 'SOCS=CAI; CONSENT=YES+cb' } })).text();
+    // беремо лише рядок шапки каналу «N subscribers»; не subscriberCountText (він буває від інших каналів на сторінці)
+    const m = h.match(/"content":"([\d.,]+)\s*([KMB])?\s+subscribers?"/) || h.match(/"metadataParts":\[[^\]]*?"content":"([\d.,]+)\s*([KMB])?\s+subscribers?"/);
     if (!m) return null;
-    let n = Number(m[1].replace(/\s/g, '').replace(',', '.'));
-    if (/^(K|тис)/i.test(m[2] || '')) n *= 1e3; else if (/^(M|млн)/i.test(m[2] || '')) n *= 1e6;
+    let n = Number(m[1].replace(/,/g, ''));
+    if (m[2] === 'K') n *= 1e3; else if (m[2] === 'M') n *= 1e6; else if (m[2] === 'B') n *= 1e9;
     return Math.round(n) || null;
   },
   async tw() {
@@ -84,6 +85,8 @@ async function refresh(prev) {
   const res = await Promise.allSettled(keys.map(k => SRC[k]()));
   const d = {}, err = {};
   keys.forEach((k, i) => {
+    const man = num(process.env['SUBS_' + k.toUpperCase()] || '');
+    if (man) { d[k] = { n: man, t: Date.now(), manual: true }; return; }
     const r = res[i];
     if (r.status === 'fulfilled' && r.value) d[k] = { n: r.value, t: Date.now() };
     else { if (old[k]) d[k] = old[k]; err[k] = r.status === 'rejected' ? String(r.reason && r.reason.message || r.reason).slice(0, 120) : 'немає даних'; }
@@ -96,6 +99,7 @@ async function refresh(prev) {
 
 async function current(force) {
   const prev = await load();
+  if (force === 'soft') force = !prev || Date.now() - prev.t > 10 * 60e3;
   if (!force && prev && Date.now() - prev.t < DAY) return prev;
   try { return await L.within(9000, refresh(prev)); } catch (e) { return prev || { t: 0, d: {} }; }
 }

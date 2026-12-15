@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
-<script>try{if(localStorage.getItem('desk')==='1')document.getElementById('vp').setAttribute('content','width=1280')}catch(e){}</script>
 <title>Mr Antibiotik — канал</title>
 <meta name="description" content="Сайт каналу Mr Antibiotik: ігрові стріми українською, статистика WN8 World of Tanks за сесію, 24 години, 7 і 30 днів, 1000 боїв, моди, мерч і донати.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +31,7 @@ a{color:inherit;text-decoration:none}
 <body>
 <div id="jserr" hidden style="position:sticky;top:0;z-index:99;background:#5a2a22;color:#f3ece2;padding:10px 16px;font:14px Inter,system-ui,sans-serif"></div>
 <style>
-.hero{position:relative;min-height:min(100svh,880px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:min(100svh,880px);display:flex;flex-direction:column;isolation:isolate;z-index:5}
 .scene{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 72% 42%,rgba(217,120,95,.16),transparent 70%),radial-gradient(ellipse 80% 60% at 20% 10%,rgba(243,236,226,.06),transparent 70%),#0d0b09}
 .scene svg{position:absolute;right:max(-60px,calc(50% - 640px));top:50%;width:min(620px,56vw);height:auto;transform:translateY(-52%);opacity:.95}
 .scene .sp1{transform-origin:50% 50%;animation:spin 90s linear infinite}
@@ -54,8 +53,7 @@ a{color:inherit;text-decoration:none}
 .menu{position:absolute;top:calc(100% + 8px);left:0;min-width:220px;padding:8px;border-radius:16px;background:rgba(30,25,20,.97);border:1px solid var(--line);display:grid;z-index:30}
 .menu[hidden]{display:none}
 .menu a{padding:11px 14px;border-radius:10px;font-size:15px}
-.menu a:hover,.menu .mi:hover{background:rgba(243,236,226,.08)}
-.menu .mi{text-align:left;background:none;border:0;border-top:1px solid var(--line);margin-top:4px;padding:12px 14px;border-radius:10px;color:var(--cream);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+.menu a:hover{background:rgba(243,236,226,.08)}
 .watch{margin-left:0}
 @media(max-width:700px){.watch{display:none}.mid{margin-right:0}}
 .copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 0 120px}
@@ -98,7 +96,6 @@ a{color:inherit;text-decoration:none}
       <a class="pill cr" href="#donate">Підтримати</a>
       <nav class="menu" id="menu" hidden>
         <a href="#home">Головна</a><a href="#wn8">Статистика WN8</a><a href="#about">Про мене</a><a href="#mods">Модпак</a><a href="#merch">Мерч</a><a href="#links">Де дивитись</a><a href="#donate">Донати</a>
-        <button type="button" id="desk" class="mi"></button>
       </nav>
     </div>
     <a class="pill ol watch" id="watch" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">Дивитись стрім</a>
@@ -137,7 +134,7 @@ a{color:inherit;text-decoration:none}
 .hero.mini .ptitle{display:block;padding:26px 18px 46px;max-width:1180px;margin:0 auto;width:100%}
 .ptitle a{display:inline-flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;padding:6px 14px;border-radius:999px;background:rgba(23,19,15,.5);border:1px solid var(--line);margin-bottom:16px}
 .ptitle h1{font-size:clamp(42px,7vw,72px);color:var(--cream);text-shadow:0 2px 24px rgba(20,14,8,.4)}
-.hero.mini .scene svg{width:min(300px,40vw);right:max(0px,calc(50% - 600px));opacity:.85}
+.hero.mini .scene svg{width:min(260px,30vw);right:max(0px,calc(50% - 600px));top:62%;transform:translateY(-50%);opacity:.85}
 @media(max-width:860px){.hero.mini .scene svg{width:220px;right:-50px;left:auto;top:50%;transform:translateY(-50%);opacity:.35}}
 [data-view][hidden]{display:none!important}
 [data-view]:not(#home){padding-top:34px}
@@ -169,6 +166,7 @@ a{color:inherit;text-decoration:none}
 .find form{display:flex;gap:8px;flex:1 1 300px}
 .find input{flex:1;min-height:44px;padding:0 16px;border-radius:999px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:rgba(243,236,226,.07);border:1px solid var(--line)}
 .find input::placeholder{color:var(--mute)}
+[hidden]{display:none!important}
 .me{display:flex;align-items:center;gap:10px;font-weight:500}
 .me button{background:none;border:1px solid var(--line);color:var(--mute);font:500 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
 .hint{flex-basis:100%;margin:0;color:var(--mute);font-size:13px}
@@ -531,12 +529,6 @@ mn.addEventListener('click',()=>{mn.hidden=true;mb.setAttribute('aria-expanded',
 document.addEventListener('click',e=>{if(!mn.hidden&&!mn.contains(e.target)){mn.hidden=true;mb.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden){mn.hidden=true;mb.setAttribute('aria-expanded','false');mb.focus()}});
 
-/* ---------- версія для комп'ютера ---------- */
-const dk=$('desk');
-const isDesk=()=>{try{return localStorage.getItem('desk')==='1'}catch(e){return false}};
-dk.textContent=isDesk()?'Мобільна версія':'Версія для комп\u2019ютера';
-dk.addEventListener('click',()=>{const on=!isDesk();try{localStorage.setItem('desk',on?'1':'0')}catch(e){}$('vp').setAttribute('content',on?'width=1280':'width=device-width,initial-scale=1');location.reload()});
-
 /* ---------- поява блоків + лічильники ---------- */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);const b=e.target.querySelector('[data-n]');if(b)count(b)}},{threshold:0,rootMargin:'0px 0px -8% 0px'}):{observe(el){el.classList.add('on');const b=el.querySelector('[data-n]');if(b)count(b)},unobserve(){}};
 function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
@@ -841,8 +833,9 @@ if(qs.get('status')==='ok'&&qs.get('account_id')){
 }else if(qs.get('status')==='error'){history.replaceState(null,'',here+'#wn8');msg('Вхід скасовано або не вдався.')}
 function meUI(){
   const u=sess.get('wg'),me=$('me'),lb=$('login');
-  if(u){me.hidden=false;lb.hidden=true;me.innerHTML=`<span>● ${esc(u.nick)}</span><button type="button" id="out">Вийти</button>`;$('out').addEventListener('click',()=>{sess.del('wg');meUI();show({nick:CFG.MY_NICK})})}
-  else{me.hidden=true;lb.hidden=false}
+  const mine=$('mine');
+  if(u){me.hidden=false;lb.hidden=true;mine.hidden=u.nick.toLowerCase()===CFG.MY_NICK.toLowerCase();me.innerHTML=`<button type="button" class="pill cr" id="myst">● ${esc(u.nick)}</button><button type="button" id="out">Вийти</button>`;$('myst').addEventListener('click',()=>show({id:u.id,nick:u.nick}));$('out').addEventListener('click',()=>{sess.del('wg');meUI();show({nick:CFG.MY_NICK})})}
+  else{me.hidden=true;lb.hidden=false;mine.hidden=false}
 }
 $('login').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:here})});
 $('sf').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(/^[A-Za-z0-9_]{3,24}$/.test(v))show({nick:v});else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});

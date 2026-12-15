@@ -366,7 +366,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   .mp .row{display:flex;flex-wrap:wrap;gap:10px}
   .mp small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
   .mp img,.mc img{width:100%;height:auto;display:block;border:1px solid var(--line)}
-  .mcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-bottom:18px}
+  .mcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;margin-bottom:18px}
   .mc{padding:20px;display:flex;flex-direction:column;gap:12px}
   .mc .hd{display:flex;align-items:center;gap:12px}
   .mc .ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--cy);color:var(--cy);font:700 14px "JetBrains Mono",monospace}
@@ -394,9 +394,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap">
     <div class="glass mp rv">
       <div class="mpt">
-        <span class="live"><i></i>VERSION 0.1 · WoT EU</span>
+        <span class="live"><i></i>VERSION 0.2 · WoT EU</span>
         <h3 style="margin-top:14px">Модпак <span>Mr Antibiotik</span></h3>
-        <p>Те, з чим я граю на стрімі: калькулятор пробиття, відмітки наживо й сесійна статистика українською. Інсталятор сам знайде гру й папку версії та збереже резервну копію налаштувань.</p>
+        <p>Те, з чим я граю на стрімі: калькулятор броні, відмітки в бою, сесійна статистика і серверний приціл. Інсталятор сам знайде гру й папку версії та збереже резервну копію налаштувань.</p>
         <div class="row">
           <a class="pill cr" id="dl-exe" href="/site/dl/MrAntibiotik_ModPack_Setup.exe" download>Завантажити інсталятор</a>
           <a class="pill ol" id="dl-zip" href="/site/dl/MrAntibiotik_ModPack.zip" download>ZIP для ручного встановлення</a>
@@ -407,19 +407,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
     <div class="mcs">
       <div class="glass mc rv">
-        <div class="hd"><span class="ic">AP</span><div><h3>Калькулятор пробиття</h3><span class="au">у прицілі</span></div></div>
-        <p>Прямо в прицілі показує, чи проб'єш броню в точці, куди цілишся.</p>
-        <ul><li>зелена або помаранчева позначка пробиття</li><li>приведена броня, кут, імовірність, шанс знищити</li><li>налаштування в меню модів (англійською)</li></ul>
+        <div class="hd"><span class="ic">AP</span><div><h3>Калькулятор броні</h3><span class="au">у прицілі</span></div></div>
+        <img src="/site/img/mp/armor.webp" width="452" height="300" alt="Приведена броня і пробиття під прицілом" loading="lazy">
+        <p>Під прицілом показує пробиття твого снаряда і приведену броню в точці, куди цілишся.</p>
       </div>
       <div class="glass mc rv">
-        <div class="hd"><span class="ic">%</span><div><h3>Відмітки на стволі</h3><span class="au">в ангарі й у бою</span></div></div>
-        <img src="/site/img/mp/marks.webp" width="452" height="255" alt="Панель відміток: відсоток, середня шкода, пороги" loading="lazy">
-        <p>Відсоток відмітки в ангарі й наживо в бою, пороги шкоди, темп і історія. Мова інтерфейсу — з клієнта гри.</p>
+        <div class="hd"><span class="ic">%</span><div><h3>Відмітки в бою</h3><span class="au">українською</span></div></div>
+        <img src="/site/img/mp/marks.webp" width="452" height="255" alt="Панель відміток у бою: відсоток і сумарна шкода" loading="lazy">
+        <p>Відсоток відмітки наживо в бою: скільки шкоди ще треба, щоб піднятися, і як змінюється відсоток.</p>
       </div>
       <div class="glass mc rv">
         <div class="hd"><span class="ic">S</span><div><h3>Сесійна статистика</h3><span class="au">українською</span></div></div>
         <img src="/site/img/mp/session.webp" width="1100" height="250" alt="Три сторінки сесійної статистики: загальна, на танках, окремий танк" loading="lazy">
-        <p>Повністю українською: загальна статистика за сесію, список танків із WN8 і окремий танк.</p>
+        <p>Загальна статистика за сесію, список танків із WN8 і окремий танк.</p>
+      </div>
+      <div class="glass mc rv">
+        <div class="hd"><span class="ic">◎</span><div><h3>Серверний приціл</h3><span class="au">за бажанням</span></div></div>
+        <img src="/site/img/mp/server.webp" width="452" height="300" alt="Коло розкиду сервера поверх звичайного прицілу" loading="lazy">
+        <p>Друге коло розкиду — те, що бачить сервер. Показує, куди насправді полетить снаряд. Вмикається в інсталяторі.</p>
       </div>
     </div>
 

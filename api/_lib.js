@@ -9,7 +9,7 @@ let client = null;
 function tcp() {
   if (!client) {
     const Redis = require('ioredis');
-    client = new Redis(TCP, { maxRetriesPerRequest: 2, connectTimeout: 8000 });
+    client = new Redis(TCP, { maxRetriesPerRequest: 1, connectTimeout: 3000, enableAutoPipelining: true, retryStrategy: n => (n > 2 ? null : 200) });
     client.on('error', () => {});
   }
   return client;
@@ -111,9 +111,10 @@ async function baselines(id, prev, cur) {
 }
 
 // Назви, рівні, типи, нації танків (кеш у базі)
-async function vehicles(ids) {
+async function vehicles(ids, noDB) {
   const out = {}; let miss = ids.slice();
-  if (hasDB && ids.length) {
+  const useDB = hasDB && !noDB;
+  if (useDB && ids.length) {
     const [vals] = await redis([['HMGET', 'veh', ...ids]]);
     miss = [];
     ids.forEach((id, i) => { if (vals[i]) out[id] = JSON.parse(vals[i]); else miss.push(id); });
@@ -128,9 +129,14 @@ async function vehicles(ids) {
       out[id] = a;
       if (v) set.push(id, JSON.stringify(a));
     }
-    if (hasDB && set.length) await redis([['HSET', 'veh', ...set]]);
+    if (useDB && set.length) await redis([['HSET', 'veh', ...set]]);
   }
   return out;
 }
 
-module.exports = { WG_ID, hasDB, H, send, wg, redis, fetchTanks, getIndex, saveSnap, maybeSnap, baselines, vehicles };
+function within(ms, pr) {
+  let t;
+  return Promise.race([pr, new Promise((_, rej) => { t = setTimeout(() => rej(new Error('База відповідає надто довго')), ms); })]).finally(() => clearTimeout(t));
+}
+
+module.exports = { within, WG_ID, hasDB, H, send, wg, redis, fetchTanks, getIndex, saveSnap, maybeSnap, baselines, vehicles };

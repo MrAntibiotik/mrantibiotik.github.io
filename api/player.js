@@ -26,12 +26,15 @@ module.exports = async (req, res) => {
     let prev = [], b = { base: {}, snaps: {} }, dbError = null;
     if (L.hasDB) {
       try {
-        prev = await L.getIndex(id);
-        b = await L.baselines(id, prev.slice(), cur);
-        await L.maybeSnap(id, cur, prev);
-      } catch (e) { dbError = e.message; }
+        await L.within(4000, (async () => {
+          prev = await L.getIndex(id);
+          b = await L.baselines(id, prev.slice(), cur);
+          await L.maybeSnap(id, cur, prev);
+        })());
+      } catch (e) { dbError = e.message; prev = []; b = { base: {}, snaps: {} }; }
     }
-    const veh = await L.vehicles(Object.keys(cur.tanks));
+    let veh;
+    try { veh = await L.within(4000, L.vehicles(Object.keys(cur.tanks))); } catch (e) { veh = await L.vehicles(Object.keys(cur.tanks), true); }
 
     L.send(res, 200, {
       id, nick: info.nickname, created: info.created_at, lastBattle: info.last_battle_time, wgr: info.global_rating,

@@ -427,7 +427,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <select id="tt" aria-label="Рівень"><option value="">Усі рівні</option></select>
       <select id="tn" aria-label="Нація"><option value="">Усі нації</option></select>
       <select id="ty" aria-label="Тип"><option value="">Усі типи</option><option value="HT">Важкі (ТТ)</option><option value="MT">Середні (СТ)</option><option value="LT">Легкі (ЛТ)</option><option value="TD">ПТ-САУ</option><option value="SPG">САУ</option></select>
-      <select id="ts" aria-label="Сортування"><option value="tier">Спершу вищі рівні</option><option value="ace">Найскладніші на Майстра</option><option value="moe">Найскладніші на 3 позначки</option><option value="name">За назвою</option></select>
+      <select id="ts" aria-label="Сортування"><option value="tier">Спершу вищі рівні</option><option value="ace">Найскладніші на Майстра</option><option value="aceE">Найлегші на Майстра</option><option value="moe">Найскладніші на 3 позначки</option><option value="moeE">Найлегші на 3 позначки</option><option value="name">За назвою</option></select>
       <label class="tkp"><input type="checkbox" id="tp"> лише преміум</label>
     </div>
     <p class="note tkc" id="tcount">Завантажую список танків…</p>
@@ -972,7 +972,8 @@ function tkFilter(){
   const q=$('tq').value.trim().toLowerCase(),t=+$('tt').value||0,n=$('tn').value,y=$('ty').value,pr=$('tp').checked,so=$('ts').value;
   let v=TK.rows.filter(r=>(!q||(r[1]+' '+r[2]).toLowerCase().includes(q))&&(!t||r[3]===t)&&(!n||r[5]===n)&&(!y||r[4]===y)&&(!pr||r[6]));
   const ace=r=>r[8]?r[8][3]:-1,moe=r=>r[9]?r[9][2]:-1;
-  v.sort(so==='ace'?(a,b)=>ace(b)-ace(a):so==='moe'?(a,b)=>moe(b)-moe(a):so==='name'?(a,b)=>String(a[1]).localeCompare(String(b[1]),'uk'):(a,b)=>b[3]-a[3]||moe(b)-moe(a));
+  if(so==='aceE')v=v.filter(r=>r[8]);if(so==='moeE')v=v.filter(r=>r[9]);
+  v.sort(so==='aceE'?(a,b)=>ace(a)-ace(b):so==='moeE'?(a,b)=>moe(a)-moe(b):so==='ace'?(a,b)=>ace(b)-ace(a):so==='moe'?(a,b)=>moe(b)-moe(a):so==='name'?(a,b)=>String(a[1]).localeCompare(String(b[1]),'uk'):(a,b)=>b[3]-a[3]||moe(b)-moe(a));
   TK.view=v;TK.shown=0;$('tkl').innerHTML='';tkMore();
   $('tcount').textContent=v.length?`Знайдено танків: ${fmt(v.length)}`:'Нічого не знайдено — зміни фільтри.';
 }

@@ -225,10 +225,11 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .tkp{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;white-space:nowrap}
 .tkc{margin:14px 2px}
 .tkl{display:grid;gap:8px}
-.tkr{display:grid;grid-template-columns:84px minmax(0,1fr) 110px 110px 28px;-webkit-tap-highlight-color:transparent;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(28,23,19,.7);color:inherit;text-decoration:none;transition:border-color .15s,background .15s,transform .12s ease}
+.tkr{display:grid;grid-template-columns:84px minmax(0,1fr) 110px 110px 34px;-webkit-tap-highlight-color:transparent;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(28,23,19,.7);color:inherit;text-decoration:none;transition:border-color .15s,background .15s,transform .12s ease}
 .tkr:active{transform:scale(.98);background:rgba(58,48,40,.9);border-color:var(--cy)}
-.tkr .ch{justify-self:end;color:rgba(243,236,226,.55);font-size:30px;line-height:1;transition:transform .15s,color .15s}
-.tkr:hover .ch{color:var(--cream);transform:translateX(3px)}
+.tkr .ch{justify-self:end;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(243,236,226,.12);border:1px solid rgba(243,236,226,.28);color:var(--cream);transition:transform .15s,background .15s,color .15s}
+.tkr .ch svg{width:16px;height:16px}
+.tkr:hover .ch,.tkr:active .ch{background:var(--cream);color:#17130f;transform:translateX(2px)}
 .tkr:hover{border-color:var(--cy);background:rgba(43,36,30,.85)}
 .tkr img{width:84px;height:52px;object-fit:contain}
 .tkr b{display:block;color:var(--cream);font-size:16px;font-weight:600}
@@ -236,7 +237,7 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .tkr .v{text-align:right;font-variant-numeric:tabular-nums}
 .tkr .v b{font-size:16px}.tkr .v small{display:block;font-size:11px}
 .tkr .pr{color:#e9c46a;margin-left:6px;font-size:12px}
-@media(max-width:620px){.tkr{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) 18px;grid-template-areas:'img info info ch' 'img m1 m2 ch';row-gap:6px;column-gap:10px}.tkr img{grid-area:img;width:64px;height:40px}.tkr>span:nth-of-type(1){grid-area:info}.tkr .v.m1{grid-area:m1}.tkr .v.m2{grid-area:m2}.tkr .ch{grid-area:ch;font-size:30px}.tkr .v{text-align:left;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}.tkr .v small{display:inline}.tkr b{font-size:15px}}
+@media(max-width:620px){.tkr{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) 30px;grid-template-areas:'img info info ch' 'img m1 m2 ch';row-gap:6px;column-gap:10px}.tkr img{grid-area:img;width:64px;height:40px}.tkr>span:nth-of-type(1){grid-area:info}.tkr .v.m1{grid-area:m1}.tkr .v.m2{grid-area:m2}.tkr .ch{grid-area:ch;width:30px;height:30px}.tkr .v{text-align:left;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}.tkr .v small{display:inline}.tkr b{font-size:15px}}
 .tkm{position:fixed;inset:0;z-index:60;background:rgba(8,6,5,.72);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
 .tkm-in{width:min(860px,100%);padding:24px 26px;position:relative;background:#1c1713!important}
 .tkm .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
@@ -975,7 +976,7 @@ function tkFilter(){
 }
 function tkMore(){
   const part=TK.view.slice(TK.shown,TK.shown+60);TK.shown+=part.length;
-  $('tkl').insertAdjacentHTML('beforeend',part.map(r=>`<a class="tkr" role="listitem" href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${esc(NAT[r[5]]||r[5])}</small></span><span class="v m1"><b>${r[8]?fmt(r[8][3]):'—'}</b><small>досв. на Майстра</small></span><span class="v m2"><b>${r[9]?fmt(r[9][2]):'—'}</b><small>на 3 позначки</small></span><span class="ch" aria-hidden="true">›</span></a>`).join(''));
+  $('tkl').insertAdjacentHTML('beforeend',part.map(r=>`<a class="tkr" role="listitem" href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${esc(NAT[r[5]]||r[5])}</small></span><span class="v m1"><b>${r[8]?fmt(r[8][3]):'—'}</b><small>досв. на Майстра</small></span><span class="v m2"><b>${r[9]?fmt(r[9][2]):'—'}</b><small>на 3 позначки</small></span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`).join(''));
   $('tmore').hidden=TK.shown>=TK.view.length;
 }
 ['tq','tt','tn','ty','ts','tp'].forEach(i=>$(i).addEventListener(i==='tq'?'input':'change',tkFilter));

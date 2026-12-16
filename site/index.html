@@ -473,7 +473,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
     <div class="glass cab" id="memoe" hidden>
       <h4 class="meh">Граєш на 3 відмітки</h4>
-      <p class="note" id="memoen">Танки з 1 або 2 відмітками, де до наступної відмітки бракує не більше 15%. Сумарка — твоя середня шкода + допомога на танку. Відсоток відмітки приблизний: Wargaming не віддає ігровий відсоток, тому сайт рахує його за порогами 65/85/95/100% і твоєю сумаркою за весь час.</p>
+      <p class="note" id="memoen">Танки з 1 або 2 відмітками, де до наступної відмітки бракує не більше 15%. Сумарка — твоя середня шкода + допомога на танку за весь час. Поріг на 3 відмітки — дані Tomato.gg для сервера EU.</p>
       <div class="tkl" id="mem"></div>
     </div>
     <div class="glass cab" id="megar" hidden>
@@ -1191,8 +1191,7 @@ function meTops(){
       if(pct>=.85)near.push({t,m,need,cb:x.cb,pct});
     }
     near.sort((a,b)=>b.pct-a.pct);
-    const moePct=(cb,e)=>{if(cb<e[0])return null;const P=[65,85,95,100];for(let i=1;i<4;i++)if(cb<e[i])return P[i-1]+(P[i]-P[i-1])*(cb-e[i-1])/(e[i]-e[i-1]);return 100};
-    $('mem').innerHTML=near.slice(0,5).map(o=>{const mp=moePct(o.cb,o.t[9]);return tkRow(o.t,`<b>${fmt(Math.round(o.cb))}</b><small>сумарка · ${'★'.repeat(o.m)}${'☆'.repeat(3-o.m)}</small>`,`<b class="${o.pct>=1?'nb':''}">${mp==null?'&lt;65%':'≈ '+fmt(mp,1)+'%'}</b><small>${o.pct>=1?'на '+(o.m+1)+' відмітки вистачає':'до '+(o.m+1)+' відміток бракує '+fmt(Math.round(o.need-o.cb))}</small>`,`${ROM[o.t[3]]} · ${esc(TYN[o.t[4]]||'')}`)}).join('')||'<p class="note">Зараз немає танків, де до наступної відмітки бракує менше 15%.</p>';
+    $('mem').innerHTML=near.slice(0,5).map(o=>{const t3=o.t[9][2],d=Math.round(t3-o.cb);return tkRow(o.t,`<b>${fmt(Math.round(o.cb))}</b><small>твоя сумарка · ${'★'.repeat(o.m)}${'☆'.repeat(3-o.m)}</small>`,`<b class="${d<=0?'nb':''}">${fmt(t3)}</b><small>треба на 3 відмітки${d>0?' · бракує '+fmt(d):' · вже вистачає'}</small>`,`${ROM[o.t[3]]} · ${esc(TYN[o.t[4]]||'')}`)}).join('')||'<p class="note">Зараз немає танків, де до наступної відмітки бракує менше 15%.</p>';
     $('memoe').hidden=!S.ext;
   });
 }

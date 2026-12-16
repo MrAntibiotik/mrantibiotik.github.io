@@ -138,13 +138,13 @@ a{color:inherit;text-decoration:none}
 .ptitle a{display:inline-flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;padding:6px 14px;border-radius:999px;background:rgba(23,19,15,.5);border:1px solid var(--line);margin-bottom:16px}
 .ptitle h1{font-size:clamp(42px,7vw,72px);color:var(--cream);text-shadow:0 2px 24px rgba(20,14,8,.4)}
 .hero.mini .scene svg{width:min(260px,30vw);right:max(0px,calc(50% - 600px));top:62%;transform:translateY(-50%);opacity:.85}
-@media(max-width:860px){.hero.mini .scene svg{width:220px;right:-50px;left:auto;top:50%;transform:translateY(-50%);opacity:.35}}
+@media(max-width:860px){.hero.mini .scene svg{width:150px;right:10px;left:auto;top:auto;bottom:14px;transform:none;opacity:.55}.hero.mini .ptitle{padding-bottom:30px}section[data-view]:not([data-view="home"]){padding-top:28px}}
 [data-view][hidden]{display:none!important}
 [data-view]:not(#home){padding-top:34px}
 [data-view] .sh .ey,[data-view] .sh h2{display:none}
 .menu a[aria-current=page]{background:rgba(243,236,226,.12)}
 </style>
-<section id="home" data-view="home" class="tiles-wrap">
+<section id="v-home" data-view="home" class="tiles-wrap">
   <div class="wrap tiles">
     <a class="glass tile big" href="#wn8"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Статистика WN8</span><span class="ts">Сесія, 24 год, 7 і 30 днів, 1000 боїв, кожен танк</span><span class="tv"><b id="tw8">—</b><small id="tw8l">WN8 Mr_Antibiotik</small></span><span class="ta">Відкрити →</span></a>
     <a class="glass tile" href="#tanks"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2 4H5z M6 15v-3h9l2-3h2 M14 9h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tt">Танки</span><span class="ts">Майстер, 3 позначки, характеристики</span></a>
@@ -157,7 +157,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <style>
-#wn8{position:relative;z-index:2;padding-bottom:60px}
+#v-wn8{position:relative;z-index:2;padding-bottom:60px}
 .win{overflow:hidden}
 .tb{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(23,19,15,.35)}
 .dots{display:flex;gap:7px;flex:none}.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
@@ -293,7 +293,7 @@ td small.th{display:block;color:var(--mute);font-size:11px}
 .kp .sk span{display:block;height:10px;width:50%;margin-top:8px;border-radius:6px;background:rgba(243,236,226,.06)}
 @keyframes sh{to{background-position:-200% 0}}
 </style>
-<section id="wn8" data-view="wn8" hidden>
+<section id="v-wn8" data-view="wn8" hidden>
   <div class="wrap">
     <div class="glass win rv">
       <div class="wbody">
@@ -404,7 +404,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </style>
 <main>
-<section id="about" data-view="about" hidden>
+<section id="v-about" data-view="about" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Про мене</span><h2>Руслан, ветеран і бойовий медик</h2></div>
     <div class="about">
@@ -419,7 +419,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section id="tanks" data-view="tanks" hidden>
+<section id="v-tanks" data-view="tanks" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Довідник</span><h2>Танки гри</h2><p>Знайди танк і подивись, скільки треба на Майстра й на 3 позначки, характеристики та типове обладнання.</p></div>
     <div class="glass tkf rv">
@@ -437,7 +437,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 <div class="tkm" id="tkm" hidden role="dialog" aria-modal="true" aria-labelledby="tkmh"><div class="tkm-in glass" id="tkmb"></div></div>
-<section id="mods" data-view="mods" hidden>
+<section id="v-mods" data-view="mods" hidden>
   <style>
   .mp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center;padding:28px;margin-bottom:18px}
   @media(max-width:860px){.mp{grid-template-columns:minmax(0,1fr);padding:20px}}
@@ -536,7 +536,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section id="merch" data-view="merch" hidden>
+<section id="v-merch" data-view="merch" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Мерч</span><h2>Перша лінійка<span class="soon">Скоро</span></h2><p>Макети. Коли запустимо продаж, першими дізнаються в Telegram.</p></div>
     <div class="grid" id="merchgrid"></div>
@@ -547,14 +547,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section id="links" data-view="links" hidden>
+<section id="v-links" data-view="links" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Платформи</span><h2>Де дивитись</h2></div>
     <div class="grid" id="plat"></div>
   </div>
 </section>
 
-<section id="donate" data-view="donate" hidden>
+<section id="v-donate" data-view="donate" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Донати</span><h2>Підтримати канал</h2><p>Кожен донат — це паливо для стрімів і допомога моїй бригаді. Дякую кожному.</p></div>
     <div class="grid" id="don"></div>

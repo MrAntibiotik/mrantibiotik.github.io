@@ -279,7 +279,7 @@ td small.th{display:block;color:var(--mute);font-size:11px}
 .req b{color:var(--cream)}.req .ok{color:#7fd08a}
 .hard{margin-top:18px;padding:26px 28px}
 .cab{margin-top:18px;padding:26px 28px}
-@media(max-width:620px){.cab{padding:20px 16px}.cres b{font-size:17px}.cres>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:620px){.cab{padding:20px 16px}.cres b{font-size:16px;gap:5px}.cres b svg{width:18px;height:18px}.cres div{padding:12px 12px}.cres>:last-child:nth-child(odd){grid-column:1/-1}}
 .cab h3{font-size:clamp(26px,3.2vw,34px)}
 #v-me .cab+.cab{margin-top:14px}
 .mehd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
@@ -291,8 +291,8 @@ td small.th{display:block;color:var(--mute);font-size:11px}
 .tkr .nb{color:#7fd08a}
 .cres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px;margin:14px 0 6px}
 .cres div{padding:12px 14px;border:1px solid var(--line);border-radius:14px}
-.cres b{display:block;font-size:20px;color:var(--cream);font-variant-numeric:tabular-nums}
-.cres span{font-size:13px;color:var(--mute)}
+.cres b{display:flex;align-items:center;gap:7px;font-size:20px;color:var(--cream);font-variant-numeric:tabular-nums}.cres b svg{width:22px;height:22px;flex:none}
+.cres span{font-size:13px;color:var(--mute)}@media(max-width:620px){.cres b{font-size:16px;gap:5px}.cres b svg{width:17px;height:17px}.cres div{padding:12px}}
 .cgh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
 .cgh h4{font:600 16px Inter,sans-serif;color:var(--cream);margin:0}.cgh small{color:var(--mute);font-weight:500}
 .cgf{display:flex;gap:8px;min-width:0}.cgf select{min-width:0}#cgt{flex:none;width:126px}@media(max-width:620px){.cgf{width:100%}#cgs{flex:1}}.cgh select{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.6);color:var(--ink);font:inherit;font-size:14px}
@@ -1160,8 +1160,14 @@ async function cabinet(p){
       tkInit()
     ]);
     const pr=(inf[u.id]||{}).private||{};
-    const res=[['Кредити',pr.credits],['Золото',pr.gold],['Вільний досвід',pr.free_xp],['Бони',pr.bonds]].filter(x=>x[1]!=null);
-    $('cres').innerHTML=res.map(([n,v])=>`<div><b>${fmt(v)}</b><span>${n}</span></div>`).join('');
+    const coin=(a,b,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="8" ry="3.2" fill="${c}"/><rect x="4" y="9" width="16" height="7" fill="${b}"/><ellipse cx="12" cy="9" rx="8" ry="3.2" fill="${a}"/><ellipse cx="12" cy="9" rx="5" ry="1.7" fill="none" stroke="${c}" stroke-width=".9" opacity=".6"/></svg>`;
+    const IC={
+      bonds:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="9" rx="1.6" fill="#a89d86"/><rect x="3" y="6.5" width="18" height="9" rx="1.6" fill="#ece3cf"/><rect x="10" y="6.5" width="4" height="9" fill="#c9bb98"/><circle cx="12" cy="11" r="1.6" fill="#8d7f62"/></svg>`,
+      gold:coin('#ffd768','#e8a81f','#a8700e'),
+      credits:coin('#f1f3f5','#c3c9cf','#7f878f'),
+      xp:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.8 6.35.8-4.65 4.4 1.2 6.3L12 17l-5.65 3.1 1.2-6.3L2.9 9.4l6.35-.8z" fill="#f4c64e" stroke="#c18d1c" stroke-width=".8" stroke-linejoin="round"/></svg>`};
+    const res=[['Бони',pr.bonds,'bonds','#ece3cf'],['Золото',pr.gold,'gold','#f4c64e'],['Кредити',pr.credits,'credits','#dfe3e7'],['Вільний досвід',pr.free_xp,'xp','#e9d29a']].filter(x=>x[1]!=null);
+    $('cres').innerHTML=res.map(([n,v,k,c])=>`<div><b style="color:${c}">${fmt(v)}${IC[k]}</b><span>${n}</span></div>`).join('');
     const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
     const allG=(st[u.id]||[]).filter(t=>t.in_garage!==false);CB.miss=allG.filter(t=>!byId[t.tank_id]).length;
     CB.rows=allG.filter(t=>byId[t.tank_id]).map(t=>({r:byId[t.tank_id],mm:t.mark_of_mastery,mx:t.max_xp,b:t.all?t.all.battles:0,dd:t.all&&t.all.battles&&t.all.damage_dealt!=null?t.all.damage_dealt/t.all.battles:null}));

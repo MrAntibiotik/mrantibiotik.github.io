@@ -9,7 +9,7 @@ const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 module.exports = async (req, res) => {
   const slug = String((req.query && req.query.s) || '').slice(0, 120);
   const id = parseInt(slug, 10);
-  const host = 'https://' + (req.headers['x-forwarded-host'] || req.headers.host || 'mrantibiotik.vercel.app');
+  const host = 'https://' + (req.headers['x-forwarded-host'] || req.headers.host || 'www.mrantibiotik.com');
   const target = '/#tanks/' + encodeURIComponent(slug).replace(/%2D/gi, '-');
   let title = 'Танки World of Tanks — Mr Antibiotik', desc = 'Досвід на Майстра, сумарка на 3 відмітки й характеристики танків.', img = '';
   try {

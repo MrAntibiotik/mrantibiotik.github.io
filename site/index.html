@@ -1044,8 +1044,10 @@ $('tmore').addEventListener('click',tkMore);
 
 const AMMO={ARMOR_PIERCING:'ББ',ARMOR_PIERCING_CR:'БП',HOLLOW_CHARGE:'КС',HIGH_EXPLOSIVE:'ОФ',ARMOR_PIERCING_HE:'ББ-ОФ'};
 function tkClose(){$('tkm').hidden=true;document.body.style.overflow='';TK.open=null}
-$('tkm').addEventListener('click',e=>{if(e.target.id==='tkm'||e.target.closest('.x'))history.replaceState(null,'','#tanks'),tkClose()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tkm').hidden){history.replaceState(null,'','#tanks');tkClose()}});
+const tkBackTo=()=>{history.replaceState(null,'',TK.back||'#tanks');TK.back=null};
+$('tkm').addEventListener('click',e=>{if(e.target.id==='tkm'||e.target.closest('.x')){tkBackTo();tkClose()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a.tkr[data-inplace]');if(!a)return;e.preventDefault();const id=parseInt(a.getAttribute('href').split('/')[1],10);TK.back=location.hash||'#';history.replaceState(null,'',a.getAttribute('href'));tkInit().then(()=>tkOpen(id))});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tkm').hidden){tkBackTo();tkClose()}});
 async function tkOpen(id){
   const r=TK.rows&&TK.rows.find(x=>x[0]===id);
   if(!r){tkClose();return}
@@ -1058,7 +1060,7 @@ async function tkOpen(id){
     <h4>Характеристики (топова комплектація)</h4><div class="spec" id="tspec"><div><span>Завантажую…</span></div></div>
     <div class="lnk"><button class="pill ol" type="button" id="tcopy">Скопіювати посилання</button></div>`;
   $('tkmb').innerHTML=head()+rest;
-  $('tcopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{$('tcopy').textContent='Скопійовано ✓'})});
+  $('tcopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'#tanks/'+slug(r)).then(()=>{$('tcopy').textContent='Скопійовано ✓'})});
   try{
     const v=(await api('encyclopedia/vehicles/',{tank_id:id,fields:'images.big_icon,modules_tree,default_profile'}))[id];
     if(TK.open!==id)return;
@@ -1133,7 +1135,7 @@ async function show(q){
 // ---------- мій кабінет (лише для свого акаунта після входу) ----------
 const CB={id:null,rows:[],shown:0};
 function cabUser(){const u=sess.get('wg');return u&&u.tok&&(!u.exp||u.exp*1000>Date.now())?u:null}
-const tkRow=(r,a,b2,sub)=>`<a class="tkr" href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${sub}</small></span><span class="v m1">${a}</span><span class="v m2">${b2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
+const tkRow=(r,a,b2,sub)=>`<a class="tkr" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${sub}</small></span><span class="v m1">${a}</span><span class="v m2">${b2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
 function meView(){
   const u=sess.get('wg');
   $('melog').hidden=!!cabUser();
@@ -1211,7 +1213,7 @@ function cabMore(){
   $('cgl').insertAdjacentHTML('beforeend',part.map(x=>{const r=x.r,mog=(EXm[r[0]]||{}).mog;
     const m1=x.mm===4?'<b class="ok">✓ Майстер</b><small>вже є</small>':r[8]?`<b>${fmt(r[8][3])}</b><small>${x.mx?'найкр. '+fmt(x.mx)+(x.mx<r[8][3]?' · бракує '+fmt(r[8][3]-x.mx):''):'досв. на Майстра'}</small>`:'<b>—</b><small>Майстер</small>';
     const m2=mog===3?'<b class="ok">★★★</b><small>3 відмітки є</small>':r[9]?`<b>${fmt(r[9][2])}</b><small>${mog!=null?'зараз '+'★'.repeat(mog)+'☆'.repeat(3-mog)+' · ':''}на 3 відмітки</small>`:'<b>—</b><small>відмітки</small>';
-    return `<a class="tkr" href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${fmt(x.b)} боїв</small></span><span class="v m1">${m1}</span><span class="v m2">${m2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`}).join(''));
+    return `<a class="tkr" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${fmt(x.b)} боїв</small></span><span class="v m1">${m1}</span><span class="v m2">${m2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`}).join(''));
   $('cgm').hidden=CB.shown>=CB.view.length;
 }
 $('cgs').addEventListener('change',cabList);

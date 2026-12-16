@@ -97,7 +97,7 @@ a{color:inherit;text-decoration:none}
       <button class="pill mn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Меню</button>
       <a class="pill cr" href="#donate">Підтримати</a>
       <nav class="menu" id="menu" hidden>
-        <a href="#home">Головна</a><a href="#wn8">Статистика WN8</a><a href="#about">Про мене</a><a href="#mods">Модпак</a><a href="#merch">Мерч</a><a href="#links">Де дивитись</a><a href="#donate">Донати</a>
+        <a href="#home">Головна</a><a href="#wn8">Статистика WN8</a><a href="#tanks">Танки</a><a href="#about">Про мене</a><a href="#mods">Модпак</a><a href="#merch">Мерч</a><a href="#links">Де дивитись</a><a href="#donate">Донати</a>
       </nav>
     </div>
     <a class="pill ol watch" id="watch" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">Дивитись стрім</a>
@@ -217,6 +217,44 @@ tr.det td{white-space:normal;text-align:left;background:rgba(243,236,226,.03)}
 tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;padding:6px 0}
 .dg div{font-size:14px}
+.tkf{display:flex;flex-wrap:wrap;gap:10px;padding:16px;align-items:center}
+.tkf input[type=search],.tkf select{flex:1 1 160px;min-width:0;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.6);color:var(--ink);font:inherit;font-size:15px}
+.tkf input[type=search]{flex:2 1 240px}
+.tkp{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;white-space:nowrap}
+.tkc{margin:14px 2px}
+.tkl{display:grid;gap:8px}
+.tkr{display:grid;grid-template-columns:84px minmax(0,1fr) 110px 110px;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(28,23,19,.7);color:inherit;text-decoration:none;transition:border-color .15s,background .15s}
+.tkr:hover{border-color:var(--cy);background:rgba(43,36,30,.85)}
+.tkr img{width:84px;height:52px;object-fit:contain}
+.tkr b{display:block;color:var(--cream);font-size:16px;font-weight:600}
+.tkr small{color:var(--mute);font-size:13px}
+.tkr .v{text-align:right;font-variant-numeric:tabular-nums}
+.tkr .v b{font-size:16px}.tkr .v small{display:block;font-size:11px}
+.tkr .pr{color:#e9c46a;margin-left:6px;font-size:12px}
+@media(max-width:620px){.tkr{grid-template-columns:64px minmax(0,1fr) 78px;row-gap:2px}.tkr img{width:64px;height:40px}.tkr .v.m2{grid-column:3;}.tkr .v.m1{grid-column:3}.tkr b{font-size:15px}}
+.tkm{position:fixed;inset:0;z-index:60;background:rgba(8,6,5,.72);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
+.tkm-in{width:min(860px,100%);padding:24px 26px;position:relative;background:#1c1713!important}
+.tkm .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.tkm .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
+@media(max-width:700px){.tkm .hd{grid-template-columns:minmax(0,1fr)}}
+.tkm .hd img{width:100%;max-height:240px;object-fit:contain}
+.tkm h3{font-size:clamp(28px,4vw,40px);padding-right:40px}
+.tkm .tags{margin-top:10px}
+.tkm h4{font:600 15px Inter,sans-serif;color:var(--cream);margin:22px 0 10px}
+.tkm .thr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tkm .thr div{padding:10px;border:1px solid var(--line);border-radius:12px;text-align:center}
+.tkm .thr b{display:block;font-size:18px;color:var(--cream);font-variant-numeric:tabular-nums}
+.tkm .thr span{font-size:12px;color:var(--mute)}
+.tkm .thr .hi{border-color:#e9c46a}
+.tkm .spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:8px}
+.tkm .spec div{padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.tkm .spec b{display:block;color:var(--cream);font-variant-numeric:tabular-nums}
+.tkm .spec span{font-size:12px;color:var(--mute)}
+.tkm .eq{display:grid;gap:8px}
+.tkm .eq div{padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.tkm .eq b{color:var(--cream)}
+.tkm .eq small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.tkm .lnk{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .mb{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 6px;margin-right:6px;border-radius:6px;font:700 11px Inter,sans-serif;background:rgba(243,236,226,.08);color:var(--mute);vertical-align:middle}
 .mb4{background:#e9c46a;color:#17130f}.mb3{background:#c9a26a;color:#17130f}.mb2{background:#a08a6e;color:#17130f}.mb1{background:#7a6a58;color:#f3ece2}
 .mog{color:#e9c46a;letter-spacing:1px;margin-right:6px;font-size:12px}.mog s{color:rgba(243,236,226,.2);text-decoration:none}
@@ -379,6 +417,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
+<section id="tanks" data-view="tanks" hidden>
+  <div class="wrap">
+    <div class="sh rv"><span class="ey">Довідник</span><h2>Танки гри</h2><p>Знайди танк і подивись, скільки треба на Майстра й на 3 позначки, характеристики та типове обладнання.</p></div>
+    <div class="glass tkf rv">
+      <input type="search" id="tq" placeholder="Пошук танка за назвою" aria-label="Пошук танка">
+      <select id="tt" aria-label="Рівень"><option value="">Усі рівні</option></select>
+      <select id="tn" aria-label="Нація"><option value="">Усі нації</option></select>
+      <select id="ty" aria-label="Тип"><option value="">Усі типи</option><option value="HT">Важкі (ТТ)</option><option value="MT">Середні (СТ)</option><option value="LT">Легкі (ЛТ)</option><option value="TD">ПТ-САУ</option><option value="SPG">САУ</option></select>
+      <select id="ts" aria-label="Сортування"><option value="tier">Спершу вищі рівні</option><option value="ace">Найскладніші на Майстра</option><option value="moe">Найскладніші на 3 позначки</option><option value="name">За назвою</option></select>
+      <label class="tkp"><input type="checkbox" id="tp"> лише преміум</label>
+    </div>
+    <p class="note tkc" id="tcount">Завантажую список танків…</p>
+    <div class="tkl" id="tkl" role="list"></div>
+    <button class="pill ol morebtn" id="tmore" type="button" hidden>Показати ще</button>
+    <p class="note">Пороги Майстра й позначок: Tomato.gg (сервер EU), оновлюються щодня. Характеристики й зображення: офіційний API Wargaming.</p>
+  </div>
+</section>
+<div class="tkm" id="tkm" hidden role="dialog" aria-modal="true" aria-labelledby="tkmh"><div class="tkm-in glass" id="tkmb"></div></div>
 <section id="mods" data-view="mods" hidden>
   <style>
   .mp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center;padding:28px;margin-bottom:18px}
@@ -566,11 +622,15 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(cons
 function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 /* ---------- сторінки ---------- */
-const VIEWS={home:'',wn8:'Статистика WN8',about:'Про мене',mods:'Модпак',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
+const VIEWS={home:'',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
 const hero=$('top');
+let lastV='';
 function route(){
-  const h=location.hash.slice(1);
+  const full=location.hash.slice(1),h=full.split('/')[0],sub=full.split('/')[1]||'';
   const v=Object.prototype.hasOwnProperty.call(VIEWS,h)&&h?h:'home';
+  if(v==='tanks'&&window.tanksRoute)tanksRoute(sub);
+  if(v===lastV&&v==='tanks')return;
+  lastV=v;
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   hero.classList.toggle('mini',v!=='home');
   $('ptl').textContent=VIEWS[v]||'';
@@ -883,6 +943,111 @@ async function extras(id){
     if(S.p&&String(S.p.id)===String(id)){S.ext=x;table()}
   }catch(e){}
 }
+/* ---------- довідник танків ---------- */
+const NAT={ussr:'СРСР',germany:'Німеччина',usa:'США',france:'Франція',uk:'Велика Британія',china:'Китай',japan:'Японія',czech:'Чехословаччина',sweden:'Швеція',poland:'Польща',italy:'Італія',intunion:'Міжнародний союз'};
+const TYN={HT:'ТТ',MT:'СТ',LT:'ЛТ',TD:'ПТ-САУ',SPG:'САУ'};
+const EQ={
+  HT:[['Досилач','швидша перезарядка (якщо доступний для гармати)'],['Стабілізатор вертикальної наводки','менший розкид під час руху й повороту'],['Покращене загартування','більше міцності, щоб довше розмінюватися шкодою']],
+  MT:[['Досилач','швидша перезарядка (якщо доступний для гармати)'],['Стабілізатор вертикальної наводки','точніша стрільба в русі'],['Покращена вентиляція','невеликий бонус до всіх характеристик']],
+  LT:[['Просвітлена оптика','більший огляд для засвіту'],['Стабілізатор вертикальної наводки','стрільба з ходу'],['Малошумна вихлопна система','краща маскування в русі']],
+  TD:[['Досилач','швидша перезарядка (якщо доступний для гармати)'],['Покращений привід наводки','швидше зведення'],['Маскувальна сітка','краща маскування на місці']],
+  SPG:[['Досилач','швидша перезарядка (якщо доступний для гармати)'],['Покращений привід наводки','швидше зведення'],['Покращена вентиляція','невеликий бонус до всіх характеристик']]
+};
+const TK={rows:null,view:[],shown:0,open:null};
+const slug=r=>r[0]+'-'+String(r[1]).replace(/[^0-9A-Za-zА-Яа-яЇїІіЄєҐґ]+/g,'-').replace(/^-|-$/g,'');
+function tkInit(){
+  if(TK.rows)return Promise.resolve();
+  return fetch('/api/tanks').then(r=>r.json()).then(j=>{
+    TK.rows=(j.rows||[]).filter(r=>r[3]>0);
+    const nats=[...new Set(TK.rows.map(r=>r[5]))].sort((a,b)=>(NAT[a]||a).localeCompare(NAT[b]||b,'uk'));
+    $('tn').innerHTML='<option value="">Усі нації</option>'+nats.map(n=>`<option value="${esc(n)}">${esc(NAT[n]||n)}</option>`).join('');
+    $('tt').innerHTML='<option value="">Усі рівні</option>'+ROM.slice(1,12).map((r,i)=>`<option value="${i+1}">${r} рівень</option>`).join('');
+    tkFilter();
+  }).catch(()=>{$('tcount').textContent='Не вдалося завантажити список танків. Онови сторінку трохи згодом.'});
+}
+function tkFilter(){
+  if(!TK.rows)return;
+  const q=$('tq').value.trim().toLowerCase(),t=+$('tt').value||0,n=$('tn').value,y=$('ty').value,pr=$('tp').checked,so=$('ts').value;
+  let v=TK.rows.filter(r=>(!q||(r[1]+' '+r[2]).toLowerCase().includes(q))&&(!t||r[3]===t)&&(!n||r[5]===n)&&(!y||r[4]===y)&&(!pr||r[6]));
+  const ace=r=>r[8]?r[8][3]:-1,moe=r=>r[9]?r[9][2]:-1;
+  v.sort(so==='ace'?(a,b)=>ace(b)-ace(a):so==='moe'?(a,b)=>moe(b)-moe(a):so==='name'?(a,b)=>String(a[1]).localeCompare(String(b[1]),'uk'):(a,b)=>b[3]-a[3]||moe(b)-moe(a));
+  TK.view=v;TK.shown=0;$('tkl').innerHTML='';tkMore();
+  $('tcount').textContent=v.length?`Знайдено танків: ${fmt(v.length)}`:'Нічого не знайдено — зміни фільтри.';
+}
+function tkMore(){
+  const part=TK.view.slice(TK.shown,TK.shown+60);TK.shown+=part.length;
+  $('tkl').insertAdjacentHTML('beforeend',part.map(r=>`<a class="tkr" role="listitem" href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${esc(NAT[r[5]]||r[5])}</small></span><span class="v m1"><b>${r[8]?fmt(r[8][3]):'—'}</b><small>досв. на Майстра</small></span><span class="v m2"><b>${r[9]?fmt(r[9][2]):'—'}</b><small>на 3 позначки</small></span></a>`).join(''));
+  $('tmore').hidden=TK.shown>=TK.view.length;
+}
+['tq','tt','tn','ty','ts','tp'].forEach(i=>$(i).addEventListener(i==='tq'?'input':'change',tkFilter));
+$('tmore').addEventListener('click',tkMore);
+
+const AMMO={ARMOR_PIERCING:'ББ',ARMOR_PIERCING_CR:'БП',HOLLOW_CHARGE:'КС',HIGH_EXPLOSIVE:'ОФ',ARMOR_PIERCING_HE:'ББ-ОФ'};
+function tkClose(){$('tkm').hidden=true;document.body.style.overflow='';TK.open=null}
+$('tkm').addEventListener('click',e=>{if(e.target.id==='tkm'||e.target.closest('.x'))history.replaceState(null,'','#tanks'),tkClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tkm').hidden){history.replaceState(null,'','#tanks');tkClose()}});
+async function tkOpen(id){
+  const r=TK.rows&&TK.rows.find(x=>x[0]===id);
+  if(!r){tkClose();return}
+  TK.open=id;$('tkm').hidden=false;document.body.style.overflow='hidden';
+  const thr=(a,lab,hi)=>a?`<div class="thr">${a.map((v,i)=>`<div class="${i===hi?'hi':''}"><b>${fmt(v)}</b><span>${lab[i]}</span></div>`).join('')}</div>`:'<p class="note">Немає даних для цього танка.</p>';
+  const eq=EQ[r[4]]||[];
+  const head=(img)=>`<button class="x" type="button" aria-label="Закрити">×</button>
+    <div class="hd"><div><h3 id="tkmh">${esc(r[2]||r[1])}</h3><div class="tags"><span>${ROM[r[3]]} рівень</span><span>${esc(TYN[r[4]]||r[4])}</span><span>${esc(NAT[r[5]]||r[5])}</span>${r[6]?'<span>преміум</span>':''}</div></div><img src="${esc(img||r[7])}" alt="${esc(r[1])}"></div>`;
+  const rest=`<h4>Майстер — базовий досвід за бій</h4>${thr(r[8],['3-й ступінь','2-й ступінь','1-й ступінь','Майстер'],3)}
+    <h4>Позначки на стволі — шкода + допомога в середньому</h4>${thr(r[9],['1 позначка','2 позначки','3 позначки','100%'],2)}
+    <h4>Характеристики (топова комплектація)</h4><div class="spec" id="tspec"><div><span>Завантажую…</span></div></div>
+    <h4>Типове обладнання для класу</h4><div class="eq">${eq.map(([n,d])=>`<div><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join('')}</div>
+    <p class="note">Це типовий набір для ${esc(TYN[r[4]]||'класу')}, а не збірка саме цього танка. На деяких танках краще інше обладнання.</p>
+    <div class="lnk"><button class="pill ol" type="button" id="tcopy">Скопіювати посилання</button></div>`;
+  $('tkmb').innerHTML=head()+rest;
+  $('tcopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{$('tcopy').textContent='Скопійовано ✓'})});
+  try{
+    const v=(await api('encyclopedia/vehicles/',{tank_id:id,fields:'images.big_icon,modules_tree,default_profile'}))[id];
+    if(TK.open!==id)return;
+    if(v&&v.images&&v.images.big_icon){const im=$('tkmb').querySelector('.hd img');im.src=v.images.big_icon.replace(/^http:/,'https:')}
+    let prof=v&&v.default_profile;
+    try{
+      const top={};
+      for(const m of Object.values((v&&v.modules_tree)||{})){const k=m.type;if(!top[k]||(m.price_xp||0)>(top[k].price_xp||0))top[k]=m}
+      const q={tank_id:id};const map={vehicleGun:'gun_id',vehicleTurret:'turret_id',vehicleEngine:'engine_id',vehicleChassis:'suspension_id',vehicleRadio:'radio_id'};
+      for(const k in map)if(top[k])q[map[k]]=top[k].module_id;
+      const p2=(await api('encyclopedia/vehicleprofile/',q))[id];if(p2)prof=p2;
+    }catch(e){}
+    if(TK.open!==id)return;
+    $('tspec').innerHTML=specHTML(prof);
+  }catch(e){$('tspec').innerHTML='<div><span>Характеристики зараз недоступні.</span></div>'}
+}
+function specHTML(p){
+  if(!p)return '<div><span>Немає даних.</span></div>';
+  const out=[],add=(n,v)=>{if(v!=null&&v!==''&&v!=='—')out.push(`<div><b>${v}</b><span>${n}</span></div>`)};
+  const g=p.gun||{},a=p.armor||{},am=p.ammo||[],e=p.engine||{},t=p.turret||{},su=p.suspension||{};
+  const d=am[0]&&am[0].damage?am[0].damage[1]:null;
+  add('Міцність',p.hp?fmt(p.hp):null);
+  if(d)add('Разова шкода',fmt(d));
+  am.forEach(x=>{if(x.penetration)add('Пробиття '+(AMMO[x.type]||x.type),fmt(x.penetration[1])+' мм')});
+  if(g.reload_time)add('Перезаряджання',fmt(g.reload_time,2)+' с');
+  if(g.fire_rate)add('Скорострільність',fmt(g.fire_rate,2)+' постр./хв');
+  if(g.fire_rate&&d)add('Шкода за хвилину',fmt(Math.round(g.fire_rate*d)));
+  if(g.aim_time)add('Зведення',fmt(g.aim_time,2)+' с');
+  if(g.dispersion)add('Розкид на 100 м',fmt(g.dispersion,2)+' м');
+  if(g.caliber)add('Калібр',fmt(g.caliber)+' мм');
+  if(g.move_down_arc!=null)add('Кути ВН',`−${fmt(g.move_down_arc)}° / +${fmt(g.move_up_arc)}°`);
+  if(a.hull)add('Броня корпусу',`${fmt(a.hull.front)} / ${fmt(a.hull.sides)} / ${fmt(a.hull.rear)} мм`);
+  if(a.turret&&a.turret.front)add('Броня башти',`${fmt(a.turret.front)} / ${fmt(a.turret.sides)} / ${fmt(a.turret.rear)} мм`);
+  if(p.speed_forward)add('Макс. швидкість',`${fmt(p.speed_forward)} / ${fmt(p.speed_backward)} км/год`);
+  if(e.power&&p.weight)add('Питома потужність',fmt(e.power/(p.weight/1000),1)+' к.с./т');
+  if(e.power)add('Двигун',fmt(e.power)+' к.с.');
+  if(su.traverse_speed)add('Поворот корпусу',fmt(su.traverse_speed)+' °/с');
+  if(t.view_range)add('Огляд',fmt(t.view_range)+' м');
+  if(p.max_ammo)add('Боєкомплект',fmt(p.max_ammo));
+  if(p.weight)add('Маса',fmt(p.weight/1000,1)+' т');
+  return out.join('')||'<div><span>Немає даних.</span></div>';
+}
+window.tanksRoute=function(sub){
+  tkInit().then(()=>{const id=parseInt(sub,10);if(id)tkOpen(id);else if(TK.open)tkClose()});
+};
+if(location.hash.slice(1).split('/')[0]==='tanks')tanksRoute(location.hash.slice(1).split('/')[1]||'');
 let req=0;
 function apply(p){
   if(S.extId!==String(p.id)){S.extId=String(p.id);S.ext=null;extras(p.id)}

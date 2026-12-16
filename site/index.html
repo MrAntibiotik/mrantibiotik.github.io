@@ -1157,7 +1157,7 @@ async function cabinet(p){
       tkInit()
     ]);
     const pr=(inf[u.id]||{}).private||{};
-    const res=[['Кредити',pr.credits],['Золото',pr.gold],['Вільний досвід',pr.free_xp],['Облігації',pr.bonds]].filter(x=>x[1]!=null);
+    const res=[['Кредити',pr.credits],['Золото',pr.gold],['Вільний досвід',pr.free_xp],['Бони',pr.bonds]].filter(x=>x[1]!=null);
     $('cres').innerHTML=res.map(([n,v])=>`<div><b>${fmt(v)}</b><span>${n}</span></div>`).join('');
     const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
     CB.rows=(st[u.id]||[]).filter(t=>t.in_garage!==false&&byId[t.tank_id]).map(t=>({r:byId[t.tank_id],mm:t.mark_of_mastery,mx:t.max_xp,b:t.all?t.all.battles:0}));

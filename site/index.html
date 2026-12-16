@@ -300,7 +300,7 @@ td small.th{display:block;color:var(--mute);font-size:11px}
 .cres span{font-size:13px;color:var(--mute)}@media(max-width:620px){.cres b{font-size:16px;gap:5px}.cres b svg{width:17px;height:17px}.cres div{padding:12px}}
 .cgh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
 .cgh h4{font:600 16px Inter,sans-serif;color:var(--cream);margin:0}.cgh small{color:var(--mute);font-weight:500}
-.cty{display:flex;gap:6px;flex-wrap:wrap;width:100%}.cty button{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}.cty button[aria-pressed=true]{background:rgba(243,236,226,.12);border-color:rgba(243,236,226,.35);color:var(--cream)}.cty button[aria-pressed=true]::before{content:'✓ ';opacity:.8}@media(max-width:620px){.cty{flex-wrap:nowrap}.cty button{flex:1 1 auto;padding:0 6px;white-space:nowrap}.cty button[aria-pressed=true]::before{content:none}.cty button[aria-pressed=false]{text-decoration:line-through;opacity:.7}}.cgf{display:flex;gap:8px;min-width:0}.cgf select{min-width:0}#cgt{flex:none;width:126px}@media(max-width:620px){.cgf{width:100%}#cgs{flex:1}}.cgh select{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.6);color:var(--ink);font:inherit;font-size:14px}
+.cty{display:flex;gap:6px;flex-wrap:wrap;width:100%}.cty button{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}.cty button[aria-pressed=true]{background:rgba(243,236,226,.12);border-color:rgba(243,236,226,.35);color:var(--cream)}.cty button[aria-pressed=true]::before{content:'✓ ';opacity:.8}@media(max-width:620px){.cty{flex-wrap:nowrap}.cty button{flex:1 1 auto;padding:0 6px;white-space:nowrap}.cty button[aria-pressed=true]::before{content:none}.cty button[aria-pressed=false]{text-decoration:line-through;opacity:.7}}.wtf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}.wtf select{min-width:0;width:100%}@media(max-width:620px){.wtf{grid-template-columns:1fr 1fr}.wtf #wtn{grid-column:1/-1}}.cgf{display:flex;gap:8px;min-width:0}.cgf select{min-width:0}#cgt{flex:none;width:126px}@media(max-width:620px){.cgf{width:100%}#cgs{flex:1}}.cgh select,.wtf select{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.6);color:var(--ink);font:inherit;font-size:14px}
 .tkr .ok{color:#7fd08a}
 .hard h3{font-size:clamp(24px,3vw,32px)}
 .hcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:14px}
@@ -472,8 +472,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p class="note">Видно лише тобі в цьому браузері. Дані йдуть напряму з Wargaming і на сервер сайту не передаються.</p>
     </div>
     <div class="glass cab" id="metop" hidden>
-      <h4 class="meh">Топ-5 танків за WN8 · VIII–X рівні</h4>
+      <h4 class="meh">Топ-5 танків за WN8</h4>
       <p class="note">Танки, на яких зіграно щонайменше 20 боїв, за весь час.</p>
+      <div class="wtf"><select id="wtt" aria-label="Рівень"><option value="8-10">VIII–X рівні</option><option value="">Усі рівні</option><option value="11">XI рівень</option><option value="10">X рівень</option><option value="9">IX рівень</option><option value="8">VIII рівень</option><option value="7">VII рівень</option><option value="6">VI рівень</option><option value="5">V рівень</option><option value="4">IV рівень</option><option value="3">III рівень</option><option value="2">II рівень</option><option value="1">I рівень</option></select><select id="wty" aria-label="Клас техніки"><option value="">Усі класи</option><option value="LT">ЛТ</option><option value="MT">СТ</option><option value="HT">ТТ</option><option value="TD">ПТ-САУ</option><option value="SPG">САУ</option></select><select id="wtn" aria-label="Нація"><option value="">Усі нації</option></select></div>
       <div class="tkl" id="mew"></div>
     </div>
     <div class="glass cab" id="memoe" hidden>
@@ -1145,6 +1146,15 @@ async function show(q){
 // ---------- мій кабінет (лише для свого акаунта після входу) ----------
 const CB={id:null,rows:[],shown:0};
 function cabUser(){const u=sess.get('wg');return u&&u.tok&&(!u.exp||u.exp*1000>Date.now())?u:null}
+const WT={};
+function wtRender(){const A=WT.A,byId=WT.byId;if(!A)return;
+  const tv=$('wtt').value,ty=$('wty').value,na=$('wtn').value;
+  const best=A.rows.filter(r=>{const t=byId[r.id];if(!t||r.b<20||r.w==null)return false;
+    if(tv==='8-10'){if(r.tier<8||r.tier>10)return false}else if(tv&&r.tier!==+tv)return false;
+    if(ty&&t[4]!==ty)return false;if(na&&t[5]!==na)return false;return true}).sort((a,b)=>b.w-a.w).slice(0,5);
+  $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b${cs(dmc(r.id,r.dpg))}>${fmt(Math.round(r.dpg))}</b><small>сер. шкода</small>`,`<b>${fmt(r.b)} боїв</b><small style="white-space:nowrap"><span${cs(wrc(r.wr))}>${fmt(r.wr,1)}%</span> перемог</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')} · <span style="display:inline;white-space:nowrap"><span style="display:inline;font-weight:700;color:${lvt(r.w)}">${fmt(Math.round(r.w))}</span> WN8</span>`,1)).join('')||'<p class="note">Немає танків з 20+ боями за цими фільтрами.</p>';
+}
+['wtt','wty','wtn'].forEach(id=>$(id).addEventListener('change',wtRender));
 const tkRow=(r,a,b2,sub,inl=1)=>`<a class="tkr${inl?' inl':''}" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b><span class="nm">${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</span>${inl?`<span class="tki">${sub}</span>`:''}</b>${inl?'':`<small>${sub}</small>`}</span><span class="v m1">${a}</span><span class="v m2">${b2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
 function meView(){
   const u=sess.get('wg');
@@ -1195,8 +1205,10 @@ function meTops(){
   const A=S.all;if(!A||!A.rows)return;meKpi();
   tkInit().then(()=>{
     const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
-    const best=A.rows.filter(r=>r.tier>=8&&r.tier<=10&&r.b>=20&&r.w!=null&&byId[r.id]).sort((a,b)=>b.w-a.w).slice(0,5);
-    $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b${cs(dmc(r.id,r.dpg))}>${fmt(Math.round(r.dpg))}</b><small>сер. шкода</small>`,`<b>${fmt(r.b)} боїв</b><small style="white-space:nowrap"><span${cs(wrc(r.wr))}>${fmt(r.wr,1)}%</span> перемог</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')} · <span style="display:inline;white-space:nowrap"><span style="display:inline;font-weight:700;color:${lvt(r.w)}">${fmt(Math.round(r.w))}</span> WN8</span>`,1)).join('')||'<p class="note">Поки немає танків VIII–X рівня з 20+ боями.</p>';
+    WT.A=A;WT.byId=byId;
+    const ns=[...new Set(A.rows.filter(r=>byId[r.id]).map(r=>byId[r.id][5]))].sort((a,b)=>(NAT[a]||a).localeCompare(NAT[b]||b,'uk'));
+    $('wtn').innerHTML='<option value="">Усі нації</option>'+ns.map(n=>`<option value="${esc(n)}">${esc(NAT[n]||n)}</option>`).join('');
+    wtRender();
     $('metop').hidden=false;
     const EX=S.ext||{};
     const near=[];

@@ -242,7 +242,7 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .tkr:hover{border-color:var(--cy);background:rgba(43,36,30,.85)}
 .tkr img{width:84px;height:52px;object-fit:contain}
 .tkr b{display:block;color:var(--cream);font-size:16px;font-weight:600}
-.tkr small{color:var(--mute);font-size:13px}.tki{color:var(--mute);font-size:13px;font-weight:400;margin-left:8px;white-space:nowrap;display:inline-block}
+.tkr small{color:var(--mute);font-size:13px}.tkr.inl>span:nth-of-type(1)>b{display:flex;align-items:baseline;gap:8px;white-space:nowrap;min-width:0}.tki{color:var(--mute);font-size:13px;font-weight:400;white-space:nowrap;flex:none}@media(max-width:620px){.tkr.inl{grid-template-areas:'img info info info' 'img m1 m2 ch'}.tki{font-size:12px}.tkr.inl>span:nth-of-type(1)>b{gap:6px}}
 .tkr .v{text-align:right;font-variant-numeric:tabular-nums}
 .tkr .v b{font-size:16px}.tkr .v small{display:block;font-size:11px}
 .tkr .pr{color:#e9c46a;margin-left:6px;font-size:12px}
@@ -1135,7 +1135,7 @@ async function show(q){
 // ---------- мій кабінет (лише для свого акаунта після входу) ----------
 const CB={id:null,rows:[],shown:0};
 function cabUser(){const u=sess.get('wg');return u&&u.tok&&(!u.exp||u.exp*1000>Date.now())?u:null}
-const tkRow=(r,a,b2,sub,inl)=>`<a class="tkr" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}${inl?`<span class="tki">${sub}</span>`:''}</b>${inl?'':`<small>${sub}</small>`}</span><span class="v m1">${a}</span><span class="v m2">${b2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
+const tkRow=(r,a,b2,sub,inl)=>`<a class="tkr${inl?' inl':''}" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}${inl?`<span class="tki">${sub}</span>`:''}</b>${inl?'':`<small>${sub}</small>`}</span><span class="v m1">${a}</span><span class="v m2">${b2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
 function meView(){
   const u=sess.get('wg');
   $('melog').hidden=!!cabUser();

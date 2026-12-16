@@ -346,7 +346,7 @@ td small.th{display:block;color:var(--mute);font-size:11px}
           </form>
           <button class="pill ol" id="login" type="button">Увійти через Wargaming</button>
           <span class="me" id="me" hidden></span>
-          <button class="pill ol" id="mine" type="button">Mr_Antibiotik</button>
+          <button class="pill ol" id="mine" type="button">Mr_Antibiotik_YouTube_UA</button>
           <p class="hint">Вхід на офіційному сайті Wargaming: пароль бачить лише WG, сюди приходять тільки нікнейм та ID.</p>
         </div>
         <div class="msg" id="msg"></div>
@@ -659,7 +659,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 const CFG={
   APP_ID:'4e4175ecdae38d650775029d51b92d54', // application_id з developers.wargaming.net
   API:'https://api.worldoftanks.eu/wot/',
-  MY_NICK:'Mr_Antibiotik',
+  MY_ID:594803760,            // акаунт за ID — не ламається, якщо змінюється нікнейм
+  MY_NICK:'Mr_Antibiotik_YouTube_UA',
   EXPECTED:['/api/exp','https://static.modxvm.com/wn8-data-exp/json/wg/wn8exp.json'], // таблиця очікуваних значень WN8 (XVM, оновлюється щодня)
   PACK_URL:''              // посилання на архів модпака. Порожньо — кнопка «скоро».
 };
@@ -917,7 +918,7 @@ function render(){
   if(W!=null){const l=lv(W);$('wnv').textContent=fmt(Math.round(W));$('wnv').style.color=lvt(W);$('arc').setAttribute('stroke',l[1]);requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,W/3200)*327).toFixed(1)+' 327'));$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=onLv(W)}
   else{$('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');$('lvl').textContent='WN8 недоступний';$('lvl').style.background='rgba(243,236,226,.12)';$('lvl').style.color='#f3ece2'}
   $('pn').textContent=p.nick;
-  if(W!=null){$('tw8').textContent=fmt(Math.round(W));$('tw8').parentNode.style.color=lvt(W);$('tw8l').textContent=lv(W)[2]}
+  if(W!=null&&+p.id===CFG.MY_ID){$('tw8').textContent=fmt(Math.round(W));$('tw8').parentNode.style.color=lvt(W);$('tw8l').textContent=lv(W)[2]}
   $('pinfo').textContent=`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}`;
   // вкладки
   $('tabs').innerHTML=PERIODS.map(([k,n])=>{const d=periodData(k);const b=d?Object.values(d.tanks).reduce((s,x)=>s+x[0],0):null;const lab=b==null?'—':(b===0&&d.info&&d.info.partial?'збір':fmt(b)+' б.');return `<button type="button" role="tab" data-p="${k}" aria-selected="${k===S.per}">${esc(n)}<small>${lab}</small></button>`}).join('');
@@ -1297,15 +1298,15 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 function meUI(){
   const u=sess.get('wg'),me=$('me'),lb=$('login');
   const mine=$('mine');
-  if(u){me.hidden=false;lb.hidden=true;mine.hidden=u.nick.toLowerCase()===CFG.MY_NICK.toLowerCase();me.innerHTML=`<button type="button" class="pill cr" id="myst">● ${esc(u.nick)}</button><button type="button" id="out">Вийти</button>`;$('myst').addEventListener('click',()=>{location.hash='#me'});$('out').addEventListener('click',()=>{sess.del('wg');CB.id=null;CB.rows=[];meView();meUI();show({nick:CFG.MY_NICK})})}
+  if(u){me.hidden=false;lb.hidden=true;mine.hidden=+u.id===CFG.MY_ID;me.innerHTML=`<button type="button" class="pill cr" id="myst">● ${esc(u.nick)}</button><button type="button" id="out">Вийти</button>`;$('myst').addEventListener('click',()=>{location.hash='#me'});$('out').addEventListener('click',()=>{sess.del('wg');CB.id=null;CB.rows=[];meView();meUI();show({nick:CFG.MY_NICK})})}
   else{me.hidden=true;lb.hidden=false;mine.hidden=false}
 }
 $('login').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:here})});
 $('sf').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(/^[A-Za-z0-9_]{3,24}$/.test(v))show({nick:v});else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});
-$('mine').addEventListener('click',()=>show({nick:CFG.MY_NICK}));
+$('mine').addEventListener('click',()=>show({id:CFG.MY_ID}));
 meUI();
 const u0=sess.get('wg');
-if(u0)show({id:u0.id});else show({nick:CFG.MY_NICK});
+if(u0)show({id:u0.id});else show({id:CFG.MY_ID});
 if(location.hash.slice(1).split('/')[0]==='me')meView();
 }
 

@@ -97,7 +97,7 @@ a{color:inherit;text-decoration:none}
       <button class="pill mn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Меню</button>
       <a class="pill cr" href="#donate">Підтримати</a>
       <nav class="menu" id="menu" hidden>
-        <a href="#home">Головна</a><a href="#wn8">Статистика WN8</a><a href="#tanks">Танки</a><a href="#about">Про мене</a><a href="#mods">Модпак</a><a href="#merch">Мерч</a><a href="#links">Де дивитись</a><a href="#donate">Донати</a>
+        <a href="#home">Головна</a><a href="#me">Мій кабінет</a><a href="#wn8">Статистика WN8</a><a href="#tanks">Танки</a><a href="#about">Про мене</a><a href="#mods">Модпак</a><a href="#merch">Мерч</a><a href="#links">Де дивитись</a><a href="#donate">Донати</a>
       </nav>
     </div>
     <a class="pill ol watch" id="watch" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">Дивитись стрім</a>
@@ -281,6 +281,13 @@ td small.th{display:block;color:var(--mute);font-size:11px}
 .cab{margin-top:18px;padding:26px 28px}
 @media(max-width:620px){.cab{padding:20px 16px}.cres b{font-size:17px}.cres>:last-child:nth-child(odd){grid-column:1/-1}}
 .cab h3{font-size:clamp(26px,3.2vw,34px)}
+#v-me .cab+.cab{margin-top:14px}
+.mehd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.meh{font:600 16px Inter,sans-serif;color:var(--cream);margin:18px 0 8px}
+.cab>.meh:first-child{margin-top:0}
+.mek{margin-top:14px}
+#megar .cgh{margin-top:0}
+.tkr .nb{color:#7fd08a}
 .cres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px;margin:14px 0 6px}
 .cres div{padding:12px 14px;border:1px solid var(--line);border-radius:14px}
 .cres b{display:block;font-size:20px;color:var(--cream);font-variant-numeric:tabular-nums}
@@ -351,15 +358,6 @@ td small.th{display:block;color:var(--mute);font-size:11px}
           <button class="pill ol morebtn" id="more" type="button" hidden></button>
           <div class="scale" id="scale"></div>
           <p class="note" id="src"></p>
-        </div>
-        <div class="glass cab" id="cab" hidden>
-          <h3>Мій кабінет</h3>
-          <p class="note">Видно лише тобі в цьому браузері. Дані йдуть напряму з Wargaming і на сервер сайту не передаються.</p>
-          <div class="cres" id="cres"></div>
-          <div class="cgh"><h4>Мої танки в ангарі <small id="cgn"></small></h4>
-            <select id="cgs" aria-label="Сортування танків в ангарі"><option value="ace">Найближче до Майстра</option><option value="moe">Найлегші на 3 відмітки</option><option value="tier">Спершу вищі рівні</option></select></div>
-          <div class="tkl" id="cgl"></div>
-          <button class="pill ol morebtn" id="cgm" type="button" hidden>Показати ще</button>
         </div>
         <div class="glass hard rv" id="hard" hidden>
           <h3>Найскладніші танки на сервері EU</h3>
@@ -453,6 +451,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
+<section id="v-me" data-view="me" hidden>
+  <div class="wrap">
+    <div class="glass cab" id="melog" hidden>
+      <h3>Увійди через Wargaming</h3>
+      <p class="note">Після входу тут з'являться твої ресурси, найкращі танки, танки, де ти близько до відміток, і весь ангар із порогами Майстра. Пароль бачить лише Wargaming.</p>
+      <button class="pill cr" type="button" id="melogin">Увійти через Wargaming</button>
+    </div>
+    <div class="glass cab" id="cab" hidden>
+      <div class="mehd"><div><h3 id="menick">Мій кабінет</h3><p class="note" id="meinfo"></p></div><a class="pill ol" href="#wn8">Повна статистика WN8 →</a></div>
+      <div class="kp mek" id="mekp"></div>
+      <h4 class="meh">Ресурси акаунта</h4>
+      <div class="cres" id="cres"></div>
+      <p class="note">Видно лише тобі в цьому браузері. Дані йдуть напряму з Wargaming і на сервер сайту не передаються.</p>
+    </div>
+    <div class="glass cab" id="metop" hidden>
+      <h4 class="meh">Топ-5 танків за WN8 · VIII–X рівні</h4>
+      <p class="note">Танки, на яких зіграно щонайменше 20 боїв, за весь час.</p>
+      <div class="tkl" id="mew"></div>
+    </div>
+    <div class="glass cab" id="memoe" hidden>
+      <h4 class="meh">Близько до наступної відмітки</h4>
+      <p class="note" id="memoen">Танки з 1 або 2 відмітками, де твоя середня шкода + допомога відстає від порога наступної відмітки не більше ніж на 15%.</p>
+      <div class="tkl" id="mem"></div>
+    </div>
+    <div class="glass cab" id="megar" hidden>
+      <div class="cgh"><h4>Мої танки в ангарі <small id="cgn"></small></h4>
+        <select id="cgs" aria-label="Сортування танків в ангарі"><option value="ace">Найближче до Майстра</option><option value="moe">Найлегші на 3 відмітки</option><option value="tier">Спершу вищі рівні</option></select></div>
+      <div class="tkl" id="cgl"></div>
+      <button class="pill ol morebtn" id="cgm" type="button" hidden>Показати ще</button>
+    </div>
+  </div>
+</section>
 <section id="v-tanks" data-view="tanks" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Довідник</span><h2>Танки гри</h2><p>Знайди танк і подивись, скільки треба на Майстра й на 3 позначки, і характеристики.</p></div>
@@ -658,7 +688,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(cons
 function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 /* ---------- сторінки ---------- */
-const VIEWS={home:'',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
+const VIEWS={home:'',me:'Мій кабінет',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
 const hero=$('top');
 let lastV='';
 function route(){
@@ -972,13 +1002,13 @@ fetch('/api/req').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.d&&Object.keys(j.
 async function extras(id){
   try{
     const [st,ac]=await Promise.all([
-      api('tanks/stats/',{account_id:id,fields:'tank_id,mark_of_mastery,max_xp'}),
+      api('tanks/stats/',{account_id:id,fields:'tank_id,mark_of_mastery,max_xp,all.battles,all.damage_dealt,all.avg_damage_assisted'}),
       api('tanks/achievements/',{account_id:id,fields:'tank_id,achievements'}).catch(()=>null)
     ]);
     const x={};
-    for(const t of (st[id]||[]))x[t.tank_id]={mm:t.mark_of_mastery,mx:t.max_xp};
+    for(const t of (st[id]||[])){const a=t.all||{};x[t.tank_id]={mm:t.mark_of_mastery,mx:t.max_xp,cb:a.battles?a.damage_dealt/a.battles+(a.avg_damage_assisted||0):0}}
     if(ac)for(const t of (ac[id]||[])){const a=t.achievements||{};(x[t.tank_id]=x[t.tank_id]||{}).mog=a.marksOnGun||0}
-    if(S.p&&String(S.p.id)===String(id)){S.ext=x;table();if(CB.rows.length&&!$('cab').hidden)cabList()}
+    if(S.p&&String(S.p.id)===String(id)){S.ext=x;table();if(CB.rows.length&&!$('megar').hidden)cabList();if(!$('cab').hidden)meTops()}
   }catch(e){}
 }
 /* ---------- довідник танків ---------- */
@@ -1105,10 +1135,23 @@ async function show(q){
 // ---------- мій кабінет (лише для свого акаунта після входу) ----------
 const CB={id:null,rows:[],shown:0};
 function cabUser(){const u=sess.get('wg');return u&&u.tok&&(!u.exp||u.exp*1000>Date.now())?u:null}
+const tkRow=(r,a,b2,sub)=>`<a class="tkr" href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${sub}</small></span><span class="v m1">${a}</span><span class="v m2">${b2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
+function meView(){
+  const u=sess.get('wg');
+  $('melog').hidden=!!cabUser();
+  if(!cabUser()){['cab','metop','memoe','megar'].forEach(i=>$(i).hidden=true);return}
+  if(!S.p||String(S.p.id)!==String(u.id)){show({id:u.id});return}
+  cabinet(S.p);
+}
 async function cabinet(p){
-  const u=cabUser(),box=$('cab');
-  if(!u||!p||String(p.id)!==String(u.id)){box.hidden=true;return}
-  if(CB.id===u.id&&CB.rows.length){box.hidden=false;return}
+  const u=cabUser();
+  if(!u||!p||String(p.id)!==String(u.id))return;
+  $('menick').textContent=p.nick||u.nick||'Мій кабінет';
+  $('meinfo').textContent=p.created?`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}`:'';
+  meKpi();
+  $('cab').hidden=false;
+  meTops();
+  if(CB.id===u.id&&CB.rows.length){$('megar').hidden=false;return}
   CB.id=u.id;
   try{
     const [inf,st]=await Promise.all([
@@ -1122,11 +1165,35 @@ async function cabinet(p){
     $('cres').innerHTML=res.map(([n,v])=>`<div><b>${fmt(v)}</b><span>${n}</span></div>`).join('')+`<div><b>${prem}</b><span>Преміум-акаунт</span></div>`;
     const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
     CB.rows=(st[u.id]||[]).filter(t=>t.in_garage!==false&&byId[t.tank_id]).map(t=>({r:byId[t.tank_id],mm:t.mark_of_mastery,mx:t.max_xp,b:t.all?t.all.battles:0}));
-    box.hidden=false;cabList();
+    $('megar').hidden=false;cabList();meTops();
   }catch(e){
-    if(/ACCESS_TOKEN/i.test(String(e.message))){const v=sess.get('wg');if(v){delete v.tok;sess.set('wg',v)}}
-    box.hidden=true;
+    if(/ACCESS_TOKEN/i.test(String(e.message))){const v=sess.get('wg');if(v){delete v.tok;sess.set('wg',v)}meView()}
   }
+}
+function meKpi(){
+  const A=S.all;if(!A)return;
+  const k=[[A.w!=null?fmt(Math.round(A.w)):'—','WN8',A.w!=null?lv(A.w)[1]:''],[fmt(A.b||0),'Бої'],[fmt(A.wr,2)+'%','Перемоги'],[fmt(Math.round(A.dpg)),'Шкода за бій']];
+  $('mekp').innerHTML=k.map(([v,n,c])=>`<div><b${c?` style="color:${c}"`:''}>${v}</b><span>${n}</span></div>`).join('');
+}
+function meTops(){
+  const A=S.all;if(!A||!A.rows)return;meKpi();
+  tkInit().then(()=>{
+    const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
+    const best=A.rows.filter(r=>r.tier>=8&&r.tier<=10&&r.b>=20&&r.w!=null&&byId[r.id]).sort((a,b)=>b.w-a.w).slice(0,5);
+    $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b style="color:${lv(r.w)[1]}">${fmt(Math.round(r.w))}</b><small>WN8</small>`,`<b>${fmt(Math.round(r.dpg))}</b><small>${fmt(r.b)} боїв · ${fmt(r.wr,1)}%</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')}`)).join('')||'<p class="note">Поки немає танків VIII–X рівня з 20+ боями.</p>';
+    $('metop').hidden=false;
+    const EX=S.ext||{};
+    const near=[];
+    for(const r of A.rows){
+      const x=EX[r.id],t=byId[r.id];if(!x||!t||!t[9]||!x.cb)continue;
+      const m=x.mog||0;if(m<1||m>2)continue;
+      const need=t[9][m],pct=x.cb/need;
+      if(pct>=.85)near.push({t,m,need,cb:x.cb,pct});
+    }
+    near.sort((a,b)=>b.pct-a.pct);
+    $('mem').innerHTML=near.slice(0,5).map(o=>tkRow(o.t,`<b>${'★'.repeat(o.m)}${'☆'.repeat(3-o.m)}</b><small>до ${o.m+1} відміток</small>`,`<b class="${o.pct>=1?'nb':''}">${fmt(Math.round(o.cb))} / ${fmt(o.need)}</b><small>${o.pct>=1?'вже вистачає':'бракує '+fmt(Math.round(o.need-o.cb))+' ('+fmt((1-o.pct)*100,1)+'%)'}</small>`,`${ROM[o.t[3]]} · ${esc(TYN[o.t[4]]||'')}`)).join('')||'<p class="note">Зараз немає танків, де до наступної відмітки бракує менше 15%.</p>';
+    $('memoe').hidden=!S.ext;
+  });
 }
 function cabList(){
   const so=$('cgs').value,EXm=S.ext||{};
@@ -1147,6 +1214,8 @@ function cabMore(){
   $('cgm').hidden=CB.shown>=CB.view.length;
 }
 $('cgs').addEventListener('change',cabList);
+$('melogin').addEventListener('click',()=>$('login').click());
+addEventListener('hashchange',()=>{if(location.hash.slice(1).split('/')[0]==='me')meView()});
 $('cgm').addEventListener('click',cabMore);
 
 // вхід через Wargaming (OpenID)
@@ -1154,12 +1223,12 @@ const here=location.origin+location.pathname;
 const qs=new URLSearchParams(location.search);
 if(qs.get('status')==='ok'&&qs.get('account_id')){
   sess.set('wg',{id:+qs.get('account_id'),nick:qs.get('nickname')||'',tok:qs.get('access_token')||'',exp:+(qs.get('expires_at')||0)});
-  history.replaceState(null,'',here+'#wn8');dispatchEvent(new HashChangeEvent('hashchange'));
+  history.replaceState(null,'',here+'#me');dispatchEvent(new HashChangeEvent('hashchange'));
 }else if(qs.get('status')==='error'){history.replaceState(null,'',here+'#wn8');msg('Вхід скасовано або не вдався.')}
 function meUI(){
   const u=sess.get('wg'),me=$('me'),lb=$('login');
   const mine=$('mine');
-  if(u){me.hidden=false;lb.hidden=true;mine.hidden=u.nick.toLowerCase()===CFG.MY_NICK.toLowerCase();me.innerHTML=`<button type="button" class="pill cr" id="myst">● ${esc(u.nick)}</button><button type="button" id="out">Вийти</button>`;$('myst').addEventListener('click',()=>show({id:u.id,nick:u.nick}));$('out').addEventListener('click',()=>{sess.del('wg');CB.id=null;CB.rows=[];$('cab').hidden=true;meUI();show({nick:CFG.MY_NICK})})}
+  if(u){me.hidden=false;lb.hidden=true;mine.hidden=u.nick.toLowerCase()===CFG.MY_NICK.toLowerCase();me.innerHTML=`<button type="button" class="pill cr" id="myst">● ${esc(u.nick)}</button><button type="button" id="out">Вийти</button>`;$('myst').addEventListener('click',()=>{location.hash='#me'});$('out').addEventListener('click',()=>{sess.del('wg');CB.id=null;CB.rows=[];meView();meUI();show({nick:CFG.MY_NICK})})}
   else{me.hidden=true;lb.hidden=false;mine.hidden=false}
 }
 $('login').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:here})});
@@ -1168,6 +1237,7 @@ $('mine').addEventListener('click',()=>show({nick:CFG.MY_NICK}));
 meUI();
 const u0=sess.get('wg');
 if(u0)show({id:u0.id});else show({nick:CFG.MY_NICK});
+if(location.hash.slice(1).split('/')[0]==='me')meView();
 }
 </script>
 </body>

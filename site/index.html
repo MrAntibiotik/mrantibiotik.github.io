@@ -1180,7 +1180,7 @@ function meTops(){
   tkInit().then(()=>{
     const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
     const best=A.rows.filter(r=>r.tier>=8&&r.tier<=10&&r.b>=20&&r.w!=null&&byId[r.id]).sort((a,b)=>b.w-a.w).slice(0,5);
-    $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b style="color:${lvt(r.w)}">${fmt(Math.round(r.w))}</b><small>WN8</small>`,`<b>${fmt(Math.round(r.dpg))}</b><small>сер. шкода · ${fmt(r.b)} боїв · ${fmt(r.wr,1)}% перемог</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')}`)).join('')||'<p class="note">Поки немає танків VIII–X рівня з 20+ боями.</p>';
+    $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b>${fmt(Math.round(r.dpg))}</b><small>сер. шкода</small>`,`<b>${fmt(r.b)} боїв</b><small style="white-space:nowrap">${fmt(r.wr,1)}% перемог</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')} · <span style="display:inline;white-space:nowrap"><span style="display:inline;font-weight:700;color:${lvt(r.w)}">${fmt(Math.round(r.w))}</span> WN8</span>`)).join('')||'<p class="note">Поки немає танків VIII–X рівня з 20+ боями.</p>';
     $('metop').hidden=false;
     const EX=S.ext||{};
     const near=[];

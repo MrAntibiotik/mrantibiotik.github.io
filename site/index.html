@@ -1234,7 +1234,7 @@ function cabMore(){
   const EXm=S.ext||{};
   const part=CB.view.slice(CB.shown,CB.shown+100);CB.shown+=part.length;
   $('cgl').insertAdjacentHTML('beforeend',part.map(x=>{const r=x.r,mog=(EXm[r[0]]||{}).mog;
-    const m1=x.mm===4?'<b class="ok">✓ Майстер</b><small>вже є</small>':r[8]?`<b>${fmt(r[8][3])}</b><small>${x.mx?'<span class="ln">найкр. '+fmt(x.mx)+'</span>'+(x.mx<r[8][3]?'<span class="ln">бракує '+fmt(r[8][3]-x.mx)+'</span>':''):'досв. на Майстра'}</small>`:'<b>—</b><small>Майстер</small>';
+    const m1=x.mm===4?'<b class="ok">✓ Майстер</b>':r[8]?`<b>${fmt(r[8][3])}</b><small>${x.mx?'<span class="ln">найкр. '+fmt(x.mx)+'</span>'+(x.mx<r[8][3]?'<span class="ln">бракує '+fmt(r[8][3]-x.mx)+'</span>':''):'досв. на Майстра'}</small>`:'<b>—</b><small>Майстер</small>';
     const st=mog!=null?'★'.repeat(mog)+'☆'.repeat(3-mog)+' · ':'',dd=x.dd!=null?fmt(Math.round(x.dd)):'—';
     const dl=`<b class="bw"${cs(x.dd!=null?dmc(r[0],x.dd):'')}>${dd}<span class="tku">сер. шкода</span></b>`;
     const m2=mog===3?`${dl}<small><span class="ln ok">★★★</span><span class="ln">3 відмітки є</span></small>`:`${dl}<small>${r[9]?'<span class="ln">'+st+'сумарка</span><span class="ln">на 3 відм. '+fmt(r[9][2])+'</span>':st.replace(/ · $/,'')}</small>`;

@@ -1308,8 +1308,6 @@ meUI();
 const u0=sess.get('wg');
 if(u0)show({id:u0.id});else show({id:CFG.MY_ID});
 if(location.hash.slice(1).split('/')[0]==='me')meView();
-}
-
 /* ---------- відвідування й завантаження ---------- */
 (()=>{let hit='';try{if(!sessionStorage.getItem('hit')){hit='?hit=1';sessionStorage.setItem('hit','1')}}catch(e){}
   fetch('/api/stats'+hit).then(r=>r.json()).then(d=>{
@@ -1318,6 +1316,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
   }).catch(()=>{});
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#dl-exe,#dl-zip');if(a){const n=$('dln');if(n&&/\d/.test(n.textContent)){n.textContent=fmt(+n.textContent.replace(/\D/g,'')+1)}else{n.textContent='1';$('dlc').hidden=false}}});
 })();
+}
 </script>
 </body>
 </html>

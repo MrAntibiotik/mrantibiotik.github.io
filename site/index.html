@@ -300,7 +300,7 @@ td small.th{display:block;color:var(--mute);font-size:11px}
 .cres span{font-size:13px;color:var(--mute)}@media(max-width:620px){.cres b{font-size:16px;gap:5px}.cres b svg{width:17px;height:17px}.cres div{padding:12px}}
 .cgh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
 .cgh h4{font:600 16px Inter,sans-serif;color:var(--cream);margin:0}.cgh small{color:var(--mute);font-weight:500}
-.cty{display:flex;gap:6px;flex-wrap:wrap;width:100%}.cty button{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}.cty button[aria-pressed=true]{background:rgba(243,236,226,.12);border-color:rgba(243,236,226,.35);color:var(--cream)}.cty button[aria-pressed=true]::before{content:'✓ ';opacity:.8}@media(max-width:620px){.cty{flex-wrap:nowrap}.cty button{flex:1 1 auto;padding:0 6px;white-space:nowrap}.cty button[aria-pressed=true]::before{content:none}.cty button[aria-pressed=false]{text-decoration:line-through;opacity:.7}}.wtf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}.wtf select{min-width:0;width:100%}@media(max-width:620px){.wtf{grid-template-columns:1fr 1fr}.wtf #wtn{grid-column:1/-1}}.cgf{display:flex;gap:8px;min-width:0}.cgf select{min-width:0}#cgt{flex:none;width:126px}@media(max-width:620px){.cgf{width:100%}#cgs{flex:1}}.cgh select,.wtf select{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.6);color:var(--ink);font:inherit;font-size:14px}
+.cty{display:flex;gap:6px;flex-wrap:wrap;width:100%}.cty button{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}.cty button[aria-pressed=true]{background:rgba(243,236,226,.12);border-color:rgba(243,236,226,.35);color:var(--cream)}.cty button[aria-pressed=true]::before{content:'✓ ';opacity:.8}@media(max-width:620px){.cty{flex-wrap:nowrap}.cty button{flex:1 1 auto;padding:0 6px;white-space:nowrap}.cty button[aria-pressed=true]::before{content:none}.cty button[aria-pressed=false]{text-decoration:line-through;opacity:.7}}.wtf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}.wtf select{min-width:0;width:100%}@media(max-width:620px){.wtf{grid-template-columns:1fr 1fr}.wtf select:nth-child(3){grid-column:1/-1}}.cgf{display:flex;gap:8px;min-width:0}.cgf select{min-width:0}#cgt{flex:none;width:126px}@media(max-width:620px){.cgf{width:100%}#cgs{flex:1}}.cgh select,.wtf select{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.6);color:var(--ink);font:inherit;font-size:14px}
 .tkr .ok{color:#7fd08a}
 .hard h3{font-size:clamp(24px,3vw,32px)}
 .hcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:14px}
@@ -479,7 +479,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
     <div class="glass cab" id="memoe" hidden>
       <h4 class="meh">Граєш на 3 відмітки</h4>
-      <p class="note" id="memoen">Танки X–XI рівня з 1 або 2 відмітками, де до наступної відмітки бракує не більше 15%. Сумарка — твоя середня шкода + допомога на танку за весь час.</p>
+      <p class="note" id="memoen">Танки з 1 або 2 відмітками, де до наступної відмітки бракує не більше 15%. Сумарка — твоя середня шкода + допомога на танку за весь час.</p>
+      <div class="wtf"><select id="mot" aria-label="Рівень"><option value="10-11">X–XI рівні</option><option value="">Усі рівні</option><option value="11">XI рівень</option><option value="10">X рівень</option><option value="9">IX рівень</option><option value="8">VIII рівень</option><option value="7">VII рівень</option><option value="6">VI рівень</option><option value="5">V рівень</option><option value="4">IV рівень</option><option value="3">III рівень</option><option value="2">II рівень</option><option value="1">I рівень</option></select><select id="moy" aria-label="Клас техніки"><option value="">Усі класи</option><option value="LT">ЛТ</option><option value="MT">СТ</option><option value="HT">ТТ</option><option value="TD">ПТ-САУ</option><option value="SPG">САУ</option></select><select id="mon" aria-label="Нація"><option value="">Усі нації</option></select></div>
       <div class="tkl" id="mem"></div>
     </div>
     <div class="glass cab" id="megar" hidden>
@@ -1155,6 +1156,23 @@ function wtRender(){const A=WT.A,byId=WT.byId;if(!A)return;
   $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b${cs(dmc(r.id,r.dpg))}>${fmt(Math.round(r.dpg))}</b><small>сер. шкода</small>`,`<b>${fmt(r.b)} боїв</b><small style="white-space:nowrap"><span${cs(wrc(r.wr))}>${fmt(r.wr,1)}%</span> перемог</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')} · <span style="display:inline;white-space:nowrap"><span style="display:inline;font-weight:700;color:${lvt(r.w)}">${fmt(Math.round(r.w))}</span> WN8</span>`,1)).join('')||'<p class="note">Немає танків з 20+ боями за цими фільтрами.</p>';
 }
 ['wtt','wty','wtn'].forEach(id=>$(id).addEventListener('change',wtRender));
+const MO={};
+function moRender(){const A=MO.A,byId=MO.byId;if(!A)return;
+  const tv=$('mot').value,ty=$('moy').value,na=$('mon').value;
+  const EX=S.ext||{};
+  const near=[];
+  for(const r of A.rows){
+    const x=EX[r.id],t=byId[r.id];if(!x||!t||!t[9]||!x.cb)continue;
+    if(tv==='10-11'){if(t[3]<10)continue}else if(tv&&t[3]!==+tv)continue;
+    if(ty&&t[4]!==ty)continue;if(na&&t[5]!==na)continue;
+    const m=x.mog||0;if(m<1||m>2)continue;
+    const need=t[9][m],pct=x.cb/need;
+    if(pct>=.85)near.push({t,m,need,cb:x.cb,pct});
+  }
+  near.sort((a,b)=>b.pct-a.pct);
+  $('mem').innerHTML=near.slice(0,5).map(o=>{const t3=o.t[9][2],d=Math.round(t3-o.cb);return tkRow(o.t,`<b>${fmt(Math.round(o.cb))}</b><small><span class="ln">твоя сумарка</span><span class="ln">${'★'.repeat(o.m)}${'☆'.repeat(3-o.m)}</span></small>`,`<b class="${d<=0?'nb':''}">${fmt(t3)}</b><small><span class="ln">треба на 3 відм.</span><span class="ln">${d>0?'бракує '+fmt(d):'вже вистачає'}</span></small>`,`${ROM[o.t[3]]} · ${esc(TYN[o.t[4]]||'')}`)}).join('')||'<p class="note">Немає танків за цими фільтрами, де до наступної відмітки бракує менше 15%.</p>';
+}
+['mot','moy','mon'].forEach(id=>$(id).addEventListener('change',moRender));
 const tkRow=(r,a,b2,sub,inl=1)=>`<a class="tkr${inl?' inl':''}" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b><span class="nm">${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</span>${inl?`<span class="tki">${sub}</span>`:''}</b>${inl?'':`<small>${sub}</small>`}</span><span class="v m1">${a}</span><span class="v m2">${b2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
 function meView(){
   const u=sess.get('wg');
@@ -1210,16 +1228,9 @@ function meTops(){
     $('wtn').innerHTML='<option value="">Усі нації</option>'+ns.map(n=>`<option value="${esc(n)}">${esc(NAT[n]||n)}</option>`).join('');
     wtRender();
     $('metop').hidden=false;
-    const EX=S.ext||{};
-    const near=[];
-    for(const r of A.rows){
-      const x=EX[r.id],t=byId[r.id];if(!x||!t||!t[9]||!x.cb||t[3]<10)continue;
-      const m=x.mog||0;if(m<1||m>2)continue;
-      const need=t[9][m],pct=x.cb/need;
-      if(pct>=.85)near.push({t,m,need,cb:x.cb,pct});
-    }
-    near.sort((a,b)=>b.pct-a.pct);
-    $('mem').innerHTML=near.slice(0,5).map(o=>{const t3=o.t[9][2],d=Math.round(t3-o.cb);return tkRow(o.t,`<b>${fmt(Math.round(o.cb))}</b><small><span class="ln">твоя сумарка</span><span class="ln">${'★'.repeat(o.m)}${'☆'.repeat(3-o.m)}</span></small>`,`<b class="${d<=0?'nb':''}">${fmt(t3)}</b><small><span class="ln">треба на 3 відм.</span><span class="ln">${d>0?'бракує '+fmt(d):'вже вистачає'}</span></small>`,`${ROM[o.t[3]]} · ${esc(TYN[o.t[4]]||'')}`)}).join('')||'<p class="note">Зараз немає танків X–XI рівня, де до наступної відмітки бракує менше 15%.</p>';
+    MO.A=A;MO.byId=byId;
+    $('mon').innerHTML=$('wtn').innerHTML;
+    moRender();
     $('memoe').hidden=!S.ext;
   });
 }

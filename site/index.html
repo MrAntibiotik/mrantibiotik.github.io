@@ -217,6 +217,23 @@ tr.det td{white-space:normal;text-align:left;background:rgba(243,236,226,.03)}
 tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;padding:6px 0}
 .dg div{font-size:14px}
+.mb{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 6px;margin-right:6px;border-radius:6px;font:700 11px Inter,sans-serif;background:rgba(243,236,226,.08);color:var(--mute);vertical-align:middle}
+.mb4{background:#e9c46a;color:#17130f}.mb3{background:#c9a26a;color:#17130f}.mb2{background:#a08a6e;color:#17130f}.mb1{background:#7a6a58;color:#f3ece2}
+.mog{color:#e9c46a;letter-spacing:1px;margin-right:6px;font-size:12px}.mog s{color:rgba(243,236,226,.2);text-decoration:none}
+td small.th{display:block;color:var(--mute);font-size:11px}
+.req{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.req>div{padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.req b{color:var(--cream)}.req .ok{color:#7fd08a}
+.hard{margin-top:18px;padding:26px 28px}
+.hard h3{font-size:clamp(24px,3vw,32px)}
+.hcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:14px}
+.hcols h4{font:600 14px Inter,sans-serif;color:var(--mute);margin:0 0 10px}
+.hcols ol{margin:0;padding:0;list-style:none;counter-reset:h}
+.hcols li{counter-increment:h;display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hcols li:before{content:counter(h);width:22px;color:var(--mute);font-size:12px}
+.hcols li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hcols li small{color:var(--mute);margin-left:6px}
+.hcols li b{color:var(--cream);font-variant-numeric:tabular-nums}
 .dg .bar{height:6px;border-radius:3px;background:rgba(243,236,226,.08);margin-top:8px;position:relative}
 .dg .bar i{position:absolute;inset:0 auto 0 0;border-radius:3px}
 .dg .bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--cream);left:50%}
@@ -269,6 +286,14 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
           <button class="pill ol morebtn" id="more" type="button" hidden></button>
           <div class="scale" id="scale"></div>
           <p class="note" id="src"></p>
+        </div>
+        <div class="glass hard rv" id="hard" hidden>
+          <h3>Найскладніші танки на сервері EU</h3>
+          <p class="note">Пороги рахує Tomato.gg за боями гравців за останні дні, оновлюються щодня. Wargaming рахує свій поріг за 7 днів, тож у грі він може відрізнятися на кілька відсотків.</p>
+          <div class="hcols">
+            <div><h4>Майстер: базовий досвід за бій</h4><ol id="hAce"></ol></div>
+            <div><h4>3 позначки: шкода + допомога в середньому</h4><ol id="hMoe"></ol></div>
+          </div>
         </div>
       </div>
     </div>
@@ -767,10 +792,12 @@ function render(){
   $('src').textContent=(EXP?'WN8 рахується за таблицею очікуваних значень XVM (оновлюється щодня). ':'Таблиця очікуваних значень недоступна — WN8 не рахується. ')+'Дані: офіційний API Wargaming (EU), усі режими боїв. Знімки статистики сайт робить щодня.';
 }
 
-const COLS=[['n','Танк'],['tier','Рів.'],['b','Бої'],['w','WN8'],['wr','Перемоги'],['dpg','Шкода'],['fr','Фраги'],['sp','Засвіт'],['sv','Вижив.'],['xp','Досвід'],['dr','Шк./отр.']];
+const COLS=[['n','Танк'],['tier','Рів.'],['b','Бої'],['w','WN8'],['wr','Перемоги'],['dpg','Шкода'],['fr','Фраги'],['sp','Засвіт'],['sv','Вижив.'],['xp','Досвід'],['dr','Шк./отр.'],['ms','Майстер'],['moe','Позначки']];
 function table(){
   const st=S.cur;if(!st)return;
   const q=$('fq').value.trim().toLowerCase(),ft=+$('ft').value||0,fy=$('fy').value,fb=Math.max(0,+$('fb').value||0);
+  const RQ=REQ&&REQ.d,EX=S.ext||{};
+  for(const r of st.rows){const q=RQ&&RQ[r.id],x=EX[r.id]||{};r.req=q||null;r.mm=x.mm;r.mx=x.mx;r.mog=x.mog;r.ms=q&&q.m?q.m[3]:null;r.moe=q&&q.e?q.e[2]:null}
   let rows=st.rows.filter(r=>(!q||String(r.n).toLowerCase().includes(q))&&(!ft||r.tier===ft)&&(!fy||r.type===fy)&&r.b>=fb);
   const {k,d}=S.sort;
   rows.sort((a,b)=>{const x=a[k],y=b[k];if(k==='n')return d*String(x).localeCompare(String(y));return d*((x==null?-1:x)-(y==null?-1:y))});
@@ -781,17 +808,42 @@ function table(){
   $('more').textContent=S.more?'Згорнути таблицю':'Показати всі танки ('+fmt(tot)+')';
   $('tb').innerHTML=rows.slice(0,lim).map(r=>{
     const c=r.w!=null?lvt(r.w):'';
-    const main=`<tr class="t" tabindex="0" data-id="${r.id}"><td>${esc(r.n)}<small>${esc(TYPES[r.type]||'')}</small></td><td>${ROM[r.tier]||'—'}</td><td>${fmt(r.b)}</td><td>${r.w!=null?`<span class="wp" style="background:${lv(r.w)[1]};color:${onLv(r.w)}">${fmt(Math.round(r.w))}</span>`:'—'}</td><td>${fmt(r.wr,1)}%</td><td>${fmt(Math.round(r.dpg))}</td><td>${fmt(r.fr,2)}</td><td>${fmt(r.sp,2)}</td><td>${fmt(r.sv,0)}%</td><td>${fmt(Math.round(r.xp))}</td><td>${fmt(r.dr,2)}</td></tr>`;
+    const main=`<tr class="t" tabindex="0" data-id="${r.id}"><td>${esc(r.n)}<small>${esc(TYPES[r.type]||'')}</small></td><td>${ROM[r.tier]||'—'}</td><td>${fmt(r.b)}</td><td>${r.w!=null?`<span class="wp" style="background:${lv(r.w)[1]};color:${onLv(r.w)}">${fmt(Math.round(r.w))}</span>`:'—'}</td><td>${fmt(r.wr,1)}%</td><td>${fmt(Math.round(r.dpg))}</td><td>${fmt(r.fr,2)}</td><td>${fmt(r.sp,2)}</td><td>${fmt(r.sv,0)}%</td><td>${fmt(Math.round(r.xp))}</td><td>${fmt(r.dr,2)}</td><td>${msCell(r)}</td><td>${moeCell(r)}</td></tr>`;
     return main+(S.open===r.id?detail(r):'');
   }).join('');
 }
+const MBL=['—','III','II','I','М'],MBN=['немає','3-й ступінь','2-й ступінь','1-й ступінь','Майстер'];
+function msCell(r){
+  const b=r.mm!=null?`<span class="mb mb${r.mm}" title="Знак класності: ${MBN[r.mm]||'немає'}">${MBL[r.mm]||'—'}</span>`:'';
+  if(!r.req||!r.req.m)return b||'—';
+  return b+fmt(r.req.m[3])+'<small class="th">досв. на Майстра</small>';
+}
+function moeCell(r){
+  const g=r.mog!=null?`<span class="mog" title="Позначки на стволі: ${r.mog}">${'★'.repeat(r.mog)}<s>${'★'.repeat(3-Math.min(3,r.mog))}</s></span>`:'';
+  if(!r.req||!r.req.e)return g||'—';
+  return g+fmt(r.req.e[2])+'<small class="th">сер. на 3 позн.</small>';
+}
+function reqBox(r){
+  if(!r.req)return '';
+  let h='<div class="req">';
+  if(r.req.m){
+    const m=r.req.m,nx=r.mm!=null&&r.mm<4?m[Math.max(0,r.mm)]:null;
+    h+=`<div><b>Знак класності</b> · зараз: ${esc(MBN[r.mm]||'немає')}<br>Базовий досвід за бій: 3-й — ${fmt(m[0])} · 2-й — ${fmt(m[1])} · 1-й — ${fmt(m[2])} · <b>Майстер — ${fmt(m[3])}</b>`+
+      (r.mx?`<br>Найкращий бій на танку: ${fmt(r.mx)} досвіду${r.mm===4?' <span class="ok">✓ Майстер уже є</span>':r.mx>=m[3]?' <span class="ok">— цього вистачило б на Майстра</span>':' — до Майстра бракує '+fmt(m[3]-r.mx)}`:'')+`</div>`;
+  }
+  if(r.req.e){
+    const e=r.req.e;
+    h+=`<div><b>Позначки на стволі</b>${r.mog!=null?' · зараз: '+r.mog:''}<br>Шкода + допомога в середньому: 1 — ${fmt(e[0])} · 2 — ${fmt(e[1])} · <b>3 — ${fmt(e[2])}</b> · 100% — ${fmt(e[3])}<br>Твоя середня шкода на танку: ${fmt(Math.round(r.dpg))} (без допомоги)</div>`;
+  }
+  return h+'</div>';
+}
 function detail(r){
-  if(!r.e)return `<tr class="det"><td colspan="${COLS.length}"><div class="in">Для цього танка немає очікуваних значень WN8.</div></td></tr>`;
+  if(!r.e)return `<tr class="det"><td colspan="${COLS.length}"><div class="in">Для цього танка немає очікуваних значень WN8.${reqBox(r)}</div></td></tr>`;
   const m=[['Шкода',r.avg.dmg,r.e.dmg,0],['Фраги',r.avg.frag,r.e.frag,2],['Засвіт',r.avg.spot,r.e.spot,2],['Захист бази',r.avg.def,r.e.def,2],['Перемоги, %',r.avg.win,r.e.win,1]];
   const box=m.map(([n,a,e,dg])=>{const q=e?a/e:0;const w=Math.min(100,q*50);return `<div>${esc(n)}: <b>${fmt(a,dg)}</b> / очік. ${fmt(e,dg)}<div class="bar"><i style="width:${w}%;background:${q>=1?'#4be37a':'#ff5a6a'}"></i><s></s></div></div>`}).join('');
   const nxt=LV.find(l=>r.w<l[0]);let need='';
   if(nxt&&nxt[0]<1e9){const x=needDmg(r.avg,r.e,nxt[0]);if(x)need=`<p class="need">Щоб вийти на ${fmt(nxt[0])} WN8 («${esc(LV[LV.indexOf(nxt)+1]?LV[LV.indexOf(nxt)+1][2]:nxt[2])}»), за інших рівних треба в середньому <b>${fmt(Math.round(x))}</b> шкоди за бій.</p>`}
-  return `<tr class="det"><td colspan="${COLS.length}"><div class="in"><div class="dg">${box}</div>${need}</div></td></tr>`;
+  return `<tr class="det"><td colspan="${COLS.length}"><div class="in"><div class="dg">${box}</div>${need}${reqBox(r)}</div></td></tr>`;
 }
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.per=b.dataset.p;S.open=null;render()});
@@ -808,8 +860,32 @@ function skeleton(){
   $('th').innerHTML=COLS.map(([c,n])=>`<th>${esc(n)}</th>`).join('');
   $('tb').innerHTML=Array(5).fill(`<tr><td colspan="${COLS.length}"><span class="skl"></span></td></tr>`).join('');
 }
+/* ---------- пороги Майстра і позначок (Tomato.gg) + знаки й позначки гравця ---------- */
+let REQ=null;
+const TCL={HT:'ТТ',MT:'СТ',LT:'ЛТ',TD:'ПТ',SPG:'САУ'};
+function hardLists(){
+  if(!REQ||!REQ.topAce||!REQ.topAce.length)return;
+  const li=([id,v])=>{const m=REQ.meta[id]||['#'+id,0,'',''];return `<li><span>${esc(m[0])}<small>${ROM[m[1]]||''} ${TCL[m[2]]||''}</small></span><b>${fmt(v)}</b></li>`};
+  $('hAce').innerHTML=REQ.topAce.map(li).join('');
+  $('hMoe').innerHTML=REQ.topMoe.map(li).join('');
+  $('hard').hidden=false;
+}
+fetch('/api/req').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.d&&Object.keys(j.d).length){REQ=j;hardLists();if(S.cur)table()}}).catch(()=>{});
+async function extras(id){
+  try{
+    const [st,ac]=await Promise.all([
+      api('tanks/stats/',{account_id:id,fields:'tank_id,mark_of_mastery,max_xp'}),
+      api('tanks/achievements/',{account_id:id,fields:'tank_id,achievements'}).catch(()=>null)
+    ]);
+    const x={};
+    for(const t of (st[id]||[]))x[t.tank_id]={mm:t.mark_of_mastery,mx:t.max_xp};
+    if(ac)for(const t of (ac[id]||[])){const a=t.achievements||{};(x[t.tank_id]=x[t.tank_id]||{}).mog=a.marksOnGun||0}
+    if(S.p&&String(S.p.id)===String(id)){S.ext=x;table()}
+  }catch(e){}
+}
 let req=0;
 function apply(p){
+  if(S.extId!==String(p.id)){S.extId=String(p.id);S.ext=null;extras(p.id)}
   S.p=p;
   if(S.per!=='all'&&!periodData(S.per))S.per='all';
   render();

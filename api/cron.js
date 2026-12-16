@@ -6,6 +6,7 @@ module.exports = async (req, res) => {
     return L.send(res, 401, { error: 'unauthorized' });
   }
   try { await require('./_fol').current(true); } catch (e) {}
+  try { await require('./_req').current(true); } catch (e) {}
   if (!L.hasDB) return L.send(res, 200, { skipped: 'База даних не підключена' });
   const t0 = Date.now();
   const [ids] = await L.redis([['SMEMBERS', 'tracked']]);

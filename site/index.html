@@ -200,7 +200,7 @@ a{color:inherit;text-decoration:none}
 .tabs button[aria-selected=true] small{color:#5a4f44}
 .tabs button:hover:not([aria-selected=true]){background:rgba(243,236,226,.1)}
 .base{color:var(--mute);font-size:13px;margin:0 0 16px}
-.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:22px}
 @media(max-width:900px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kp div{background:rgba(23,19,15,.45);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -286,6 +286,7 @@ td small.th{display:block;color:var(--mute);font-size:11px}
 .meh{font:600 16px Inter,sans-serif;color:var(--cream);margin:18px 0 8px}
 .cab>.meh:first-child{margin-top:0}
 .mek{margin-top:14px}
+@media(min-width:521px){.kp.mek{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #megar .cgh{margin-top:0}
 .tkr .nb{color:#7fd08a}
 .cres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px;margin:14px 0 6px}
@@ -908,11 +909,7 @@ function render(){
     ['Бої',fmt(st.b),''],
     ['Перемоги',st.b?fmt(st.wr,2)+'%':'—',del(st.wr,S.all.wr,2,1)],
     ['Шкода за бій',st.b?fmt(Math.round(st.dpg)):'—',del(st.dpg,S.all.dpg,0)],
-    ['Фраги за бій',st.b?fmt(st.fr,2):'—',del(st.fr,S.all.fr,2)],
-    ['Засвіт за бій',st.b?fmt(st.sp,2):'—',del(st.sp,S.all.sp,2)],
     ['Виживання',st.b?fmt(st.sv,1)+'%':'—',del(st.sv,S.all.sv,1,1)],
-    ['Досвід за бій',st.b?fmt(Math.round(st.xp)):'—',del(st.xp,S.all.xp,0)],
-    ['Шкода / отримана',st.b?fmt(st.dr,2):'—',del(st.dr,S.all.dr,2)],
     ['Середній рівень',st.b?fmt(st.tier,2):'—',del(st.tier,S.all.tier,2)]
   ];
   $('kp').innerHTML=K.map(k=>`<div><b${k[3]?` style="color:${k[3]}"`:''}>${k[1]}</b><span>${esc(k[0])}</span>${k[2]}</div>`).join('');
@@ -983,7 +980,7 @@ $('tb').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.targe
 
 function skeleton(){
   if(S.p)return;
-  $('kp').innerHTML=Array(10).fill('<div class="sk"><b>&nbsp;</b><span>&nbsp;</span></div>').join('');
+  $('kp').innerHTML=Array(6).fill('<div class="sk"><b>&nbsp;</b><span>&nbsp;</span></div>').join('');
   $('tabs').innerHTML=PERIODS.map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===S.per}" disabled>${esc(n)}</button>`).join('');
   $('th').innerHTML=COLS.map(([c,n])=>`<th>${esc(n)}</th>`).join('');
   $('tb').innerHTML=Array(5).fill(`<tr><td colspan="${COLS.length}"><span class="skl"></span></td></tr>`).join('');

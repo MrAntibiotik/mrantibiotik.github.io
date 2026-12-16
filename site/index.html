@@ -1152,14 +1152,13 @@ async function cabinet(p){
   CB.id=u.id;
   try{
     const [inf,st]=await Promise.all([
-      api('account/info/',{account_id:u.id,access_token:u.tok,fields:'private.credits,private.gold,private.free_xp,private.bonds,private.is_premium,private.premium_expires_at'}),
+      api('account/info/',{account_id:u.id,access_token:u.tok,fields:'private.credits,private.gold,private.free_xp,private.bonds'}),
       api('tanks/stats/',{account_id:u.id,access_token:u.tok,in_garage:'1',fields:'tank_id,in_garage,mark_of_mastery,max_xp,all.battles'}),
       tkInit()
     ]);
     const pr=(inf[u.id]||{}).private||{};
     const res=[['Кредити',pr.credits],['Золото',pr.gold],['Вільний досвід',pr.free_xp],['Облігації',pr.bonds]].filter(x=>x[1]!=null);
-    const prem=pr.is_premium&&pr.premium_expires_at?'до '+dd(pr.premium_expires_at):'немає';
-    $('cres').innerHTML=res.map(([n,v])=>`<div><b>${fmt(v)}</b><span>${n}</span></div>`).join('')+`<div><b>${prem}</b><span>Преміум-акаунт</span></div>`;
+    $('cres').innerHTML=res.map(([n,v])=>`<div><b>${fmt(v)}</b><span>${n}</span></div>`).join('');
     const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
     CB.rows=(st[u.id]||[]).filter(t=>t.in_garage!==false&&byId[t.tank_id]).map(t=>({r:byId[t.tank_id],mm:t.mark_of_mastery,mx:t.max_xp,b:t.all?t.all.battles:0}));
     $('megar').hidden=false;cabList();meTops();

@@ -247,7 +247,7 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .tkr:hover{border-color:var(--cy);background:rgba(43,36,30,.85)}
 .tkr img{width:84px;height:52px;object-fit:contain}
 .tkr b{display:block;color:var(--cream);font-size:16px;font-weight:600}
-.tkr small{color:var(--mute);font-size:13px}.tkr.inl>span:nth-of-type(1)>b{display:flex;align-items:baseline;gap:8px;white-space:nowrap;min-width:0}.tku{color:var(--mute);font-size:11px;font-weight:400;margin-left:5px;white-space:nowrap;display:inline-block}.tkr .v b{max-width:100%;min-width:0}.tki{color:var(--mute);font-size:13px;font-weight:400;white-space:nowrap;flex:none}@media(max-width:620px){.tkr.inl{grid-template-areas:'img info info info' 'img m1 m2 ch'}.tki{font-size:12px}.tkr.inl>span:nth-of-type(1)>b{gap:6px}}
+.tkr small{color:var(--mute);font-size:13px}.tkr.inl>span:nth-of-type(1)>b{display:flex;align-items:baseline;gap:8px;white-space:nowrap;min-width:0}.tkr small .ln{display:block;white-space:nowrap}.tku{color:var(--mute);font-size:11px;font-weight:400;margin-left:5px;white-space:nowrap;display:inline-block}.tkr .v b{max-width:100%;min-width:0}.tki{color:var(--mute);font-size:13px;font-weight:400;white-space:nowrap;flex:none}@media(max-width:620px){.tkr.inl{grid-template-areas:'img info info info' 'img m1 m2 ch'}.tki{font-size:12px}.tkr.inl>span:nth-of-type(1)>b{gap:6px}}
 .tkr .v{text-align:right;font-variant-numeric:tabular-nums}
 .tkr .v b{font-size:16px}.tkr .v small{display:block;font-size:11px}
 .tkr .pr{color:#e9c46a;margin-left:6px;font-size:12px}
@@ -1208,7 +1208,7 @@ function meTops(){
       if(pct>=.85)near.push({t,m,need,cb:x.cb,pct});
     }
     near.sort((a,b)=>b.pct-a.pct);
-    $('mem').innerHTML=near.slice(0,5).map(o=>{const t3=o.t[9][2],d=Math.round(t3-o.cb);return tkRow(o.t,`<b>${fmt(Math.round(o.cb))}</b><small>твоя сумарка · ${'★'.repeat(o.m)}${'☆'.repeat(3-o.m)}</small>`,`<b class="${d<=0?'nb':''}">${fmt(t3)}</b><small>треба на 3 відмітки${d>0?' · бракує '+fmt(d):' · вже вистачає'}</small>`,`${ROM[o.t[3]]} · ${esc(TYN[o.t[4]]||'')}`)}).join('')||'<p class="note">Зараз немає танків X–XI рівня, де до наступної відмітки бракує менше 15%.</p>';
+    $('mem').innerHTML=near.slice(0,5).map(o=>{const t3=o.t[9][2],d=Math.round(t3-o.cb);return tkRow(o.t,`<b>${fmt(Math.round(o.cb))}</b><small><span class="ln">твоя сумарка</span><span class="ln">${'★'.repeat(o.m)}${'☆'.repeat(3-o.m)}</span></small>`,`<b class="${d<=0?'nb':''}">${fmt(t3)}</b><small><span class="ln">треба на 3 відм.</span><span class="ln">${d>0?'бракує '+fmt(d):'вже вистачає'}</span></small>`,`${ROM[o.t[3]]} · ${esc(TYN[o.t[4]]||'')}`)}).join('')||'<p class="note">Зараз немає танків X–XI рівня, де до наступної відмітки бракує менше 15%.</p>';
     $('memoe').hidden=!S.ext;
   });
 }

@@ -107,7 +107,7 @@ a{color:inherit;text-decoration:none}
     <h1>Ігрові стріми українською від бойового медика</h1>
     <p>World of Tanks, PUBG, Elden Ring, S.T.A.L.K.E.R. та інші. Спокійна атмосфера, чесна гра і підтримка ЗСУ.</p>
     <div class="row">
-      <a class="pill cr" href="#wn8">Моя статистика WN8 <span aria-hidden="true">→</span></a>
+      <a class="pill cr" href="#wn8" data-cab>Моя статистика WN8 <span aria-hidden="true">→</span></a>
       <a class="pill ol" href="#links">Де дивитись</a>
     </div>
   </div>
@@ -150,7 +150,7 @@ a{color:inherit;text-decoration:none}
 </style>
 <section id="v-home" data-view="home" class="tiles-wrap">
   <div class="wrap tiles">
-    <a class="glass tile big" href="#wn8"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Статистика WN8 по&nbsp;акаунту</span><span class="tv"><b id="tw8">—</b><small id="tw8l">WN8 Mr_Antibiotik</small></span><span class="ta">Відкрити →</span></a>
+    <a class="glass tile big" href="#wn8" data-cab><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Статистика WN8 по&nbsp;акаунту</span><span class="tv"><b id="tw8">—</b><small id="tw8l">WN8 Mr_Antibiotik</small></span><span class="ta">Відкрити →</span></a>
     <a class="glass tile" href="#tanks"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="14" width="17" height="5.5" rx="2.75" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="16.75" r="1" fill="currentColor"/><circle cx="11" cy="16.75" r="1" fill="currentColor"/><circle cx="16" cy="16.75" r="1" fill="currentColor"/><path d="M5 14l1.5-3h9l1.5 3M9 11V8.5h5.5L16 11M14.5 9.5H22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tt">Танки</span><span class="ts tkl3"><span>Досвід на майстра</span><span>Сумарка на 3 відмітки</span><span>Характеристики танків</span></span><span class="ta tka">Відкрити →</span></a>
     <a class="glass tile" href="#links"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 2-5 2z" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Де дивитись</span><span class="ts">Twitch, YouTube, TikTok, Telegram, Discord</span></a>
     <a class="glass tile" href="#donate"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="tt">Підтримати</span><span class="ts">Donatello, Donatik, Monobank, PayPal</span></a>
@@ -1233,6 +1233,7 @@ if(qs.get('status')==='ok'&&qs.get('account_id')){
   sess.set('wg',{id:+qs.get('account_id'),nick:qs.get('nickname')||'',tok:qs.get('access_token')||'',exp:+(qs.get('expires_at')||0)});
   history.replaceState(null,'',here+'#me');dispatchEvent(new HashChangeEvent('hashchange'));
 }else if(qs.get('status')==='error'){history.replaceState(null,'',here+'#wn8');msg('Вхід скасовано або не вдався.')}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-cab]');if(!a)return;let u=null;try{u=sess.get('wg')}catch(_){}if(u&&u.id){e.preventDefault();location.hash='#me'}});
 function meUI(){
   const u=sess.get('wg'),me=$('me'),lb=$('login');
   const mine=$('mine');

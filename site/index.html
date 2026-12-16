@@ -838,7 +838,7 @@ function render(){
   else{$('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');$('lvl').textContent='WN8 недоступний';$('lvl').style.background='rgba(243,236,226,.12)';$('lvl').style.color='#f3ece2'}
   $('pn').textContent=p.nick;
   if(W!=null){$('tw8').textContent=fmt(Math.round(W));$('tw8').style.color=lvt(W);$('tw8l').textContent='WN8 '+p.nick+' · '+lv(W)[2]}
-  $('pinfo').textContent=`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}${p.wgr?' · рейтинг WG '+fmt(p.wgr):''}`;
+  $('pinfo').textContent=`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}`;
   // вкладки
   $('tabs').innerHTML=PERIODS.map(([k,n])=>{const d=periodData(k);const b=d?Object.values(d.tanks).reduce((s,x)=>s+x[0],0):null;const lab=b==null?'—':(b===0&&d.info&&d.info.partial?'збір':fmt(b)+' б.');return `<button type="button" role="tab" data-p="${k}" aria-selected="${k===S.per}">${esc(n)}<small>${lab}</small></button>`}).join('');
   {const t=$('tabs'),sel=t.querySelector('[aria-selected=true]');if(sel)t.scrollLeft=Math.max(0,sel.offsetLeft-t.clientWidth/2+sel.offsetWidth/2)}

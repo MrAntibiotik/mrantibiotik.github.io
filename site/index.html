@@ -1156,7 +1156,7 @@ async function cabinet(p){
   try{
     const [inf,st]=await Promise.all([
       api('account/info/',{account_id:u.id,access_token:u.tok,fields:'private.credits,private.gold,private.free_xp,private.bonds'}),
-      api('tanks/stats/',{account_id:u.id,access_token:u.tok,in_garage:'1',fields:'tank_id,in_garage,mark_of_mastery,max_xp,all.battles'}),
+      api('tanks/stats/',{account_id:u.id,access_token:u.tok,in_garage:'1',fields:'tank_id,in_garage,mark_of_mastery,max_xp,all.battles,all.damage_dealt'}),
       tkInit()
     ]);
     const pr=(inf[u.id]||{}).private||{};
@@ -1164,7 +1164,7 @@ async function cabinet(p){
     $('cres').innerHTML=res.map(([n,v])=>`<div><b>${fmt(v)}</b><span>${n}</span></div>`).join('');
     const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
     const allG=(st[u.id]||[]).filter(t=>t.in_garage!==false);CB.miss=allG.filter(t=>!byId[t.tank_id]).length;
-    CB.rows=allG.filter(t=>byId[t.tank_id]).map(t=>({r:byId[t.tank_id],mm:t.mark_of_mastery,mx:t.max_xp,b:t.all?t.all.battles:0}));
+    CB.rows=allG.filter(t=>byId[t.tank_id]).map(t=>({r:byId[t.tank_id],mm:t.mark_of_mastery,mx:t.max_xp,b:t.all?t.all.battles:0,dd:t.all&&t.all.battles&&t.all.damage_dealt!=null?t.all.damage_dealt/t.all.battles:null}));
     $('megar').hidden=false;cabList();meTops();
   }catch(e){
     if(/ACCESS_TOKEN/i.test(String(e.message))){const v=sess.get('wg');if(v){delete v.tok;sess.set('wg',v)}meView()}
@@ -1212,7 +1212,8 @@ function cabMore(){
   const part=CB.view.slice(CB.shown,CB.shown+100);CB.shown+=part.length;
   $('cgl').insertAdjacentHTML('beforeend',part.map(x=>{const r=x.r,mog=(EXm[r[0]]||{}).mog;
     const m1=x.mm===4?'<b class="ok">✓ Майстер</b><small>вже є</small>':r[8]?`<b>${fmt(r[8][3])}</b><small>${x.mx?'найкр. '+fmt(x.mx)+(x.mx<r[8][3]?' · бракує '+fmt(r[8][3]-x.mx):''):'досв. на Майстра'}</small>`:'<b>—</b><small>Майстер</small>';
-    const m2=mog===3?'<b class="ok">★★★</b><small>3 відмітки є</small>':r[9]?`<b>${fmt(r[9][2])}</b><small>${mog!=null?'зараз '+'★'.repeat(mog)+'☆'.repeat(3-mog)+' · ':''}на 3 відмітки</small>`:'<b>—</b><small>відмітки</small>';
+    const st=mog!=null?'★'.repeat(mog)+'☆'.repeat(3-mog)+' · ':'',dd=x.dd!=null?fmt(Math.round(x.dd)):'—';
+    const m2=mog===3?`<b>${dd}</b><small><span class="ok">★★★</span> · 3 відмітки є</small>`:`<b>${dd}</b><small>${st}${r[9]?'на 3 відм. треба '+fmt(r[9][2]):'сер. шкода'}</small>`;
     return `<a class="tkr" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${fmt(x.b)} боїв</small></span><span class="v m1">${m1}</span><span class="v m2">${m2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`}).join(''));
   $('cgm').hidden=CB.shown>=CB.view.length;
 }

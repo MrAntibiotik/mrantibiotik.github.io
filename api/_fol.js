@@ -12,7 +12,7 @@ const ACC = {
   tt: 'mr_antibiotik_',
   ig: 'mr_antibiotik_',
   tg: 'Mr_Antibiotik_YouTube',
-  dc: 'QnDAN5tGGj'
+  dc: 'KZfZZMRqXY'
 };
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const DAY = 24 * 3600e3;

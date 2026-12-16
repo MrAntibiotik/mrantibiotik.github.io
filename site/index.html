@@ -26,6 +26,7 @@ a{color:inherit;text-decoration:none}
 .js .win.rv{transform:none}.js .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 .dlc{display:block;margin:10px 0 4px;color:var(--ink)}.dlc b{color:var(--cream)}
+.hstat{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:#efe5d6}.hstat span{padding:5px 12px;border-radius:999px;background:rgba(23,19,15,.45);border:1px solid var(--line)}.hstat b{color:var(--cream)}@media(max-width:860px){.hstat{justify-content:center}}
 </style>
 <script>document.documentElement.classList.add('js');window.__rvT=setTimeout(function(){document.documentElement.classList.remove('js')},4000);window.onerror=function(m,u,l){var e=document.getElementById('jserr');if(e){e.hidden=false;e.textContent='Помилка скрипта: '+m+' (рядок '+l+')'}};</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -115,6 +116,7 @@ a{color:inherit;text-decoration:none}
       <a class="pill cr" href="#wn8" data-cab>Моя статистика WN8 <span aria-hidden="true">→</span></a>
       <a class="pill ol" href="#links">Де дивитись</a>
     </div>
+    <div class="hstat" id="hstat" hidden><span>👁 <b id="hv">—</b> відвідувань</span><span>⬇ <b id="hd">—</b> завантажень модпака</span></div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span></span></div>
   <div class="ptitle"><a href="#">← Головна</a><h1 id="ptl"></h1></div>
@@ -651,7 +653,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </section>
 </main>
 <footer>
-  <div class="wrap"><span>© Mr Antibiotik · Слава Україні!</span><span>Статистика: офіційний API Wargaming</span><span id="vis" hidden>👁 Відвідувань: <b id="visn">—</b> · сьогодні <b id="vist">—</b></span></div>
+  <div class="wrap"><span>© Mr Antibiotik · Слава Україні!</span><span>Статистика: офіційний API Wargaming</span></div>
 </footer>
 <script>
 {
@@ -1311,7 +1313,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
 /* ---------- відвідування й завантаження ---------- */
 (()=>{let hit='';try{if(!sessionStorage.getItem('hit')){hit='?hit=1';sessionStorage.setItem('hit','1')}}catch(e){}
   fetch('/api/stats'+hit).then(r=>r.json()).then(d=>{
-    if(d.visits){$('visn').textContent=fmt(d.visits);$('vist').textContent=fmt(d.today);$('vis').hidden=false}
+    if(d.visits||d.dl){$('hv').textContent=fmt(d.visits);$('hd').textContent=fmt(d.dl);$('hstat').hidden=false}
     if(d.dl){$('dln').textContent=fmt(d.dl);$('dlc').hidden=false}
   }).catch(()=>{});
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#dl-exe,#dl-zip');if(a){const n=$('dln');if(n&&/\d/.test(n.textContent)){n.textContent=fmt(+n.textContent.replace(/\D/g,'')+1)}else{n.textContent='1';$('dlc').hidden=false}}});

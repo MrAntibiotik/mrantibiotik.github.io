@@ -278,6 +278,17 @@ td small.th{display:block;color:var(--mute);font-size:11px}
 .req>div{padding:12px 14px;border:1px solid var(--line);border-radius:12px}
 .req b{color:var(--cream)}.req .ok{color:#7fd08a}
 .hard{margin-top:18px;padding:26px 28px}
+.cab{margin-top:18px;padding:26px 28px}
+@media(max-width:620px){.cab{padding:20px 16px}.cres b{font-size:17px}.cres>:last-child:nth-child(odd){grid-column:1/-1}}
+.cab h3{font-size:clamp(26px,3.2vw,34px)}
+.cres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px;margin:14px 0 6px}
+.cres div{padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.cres b{display:block;font-size:20px;color:var(--cream);font-variant-numeric:tabular-nums}
+.cres span{font-size:13px;color:var(--mute)}
+.cgh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
+.cgh h4{font:600 16px Inter,sans-serif;color:var(--cream);margin:0}.cgh small{color:var(--mute);font-weight:500}
+.cgh select{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.6);color:var(--ink);font:inherit;font-size:14px}
+.tkr .ok{color:#7fd08a}
 .hard h3{font-size:clamp(24px,3vw,32px)}
 .hcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:14px}
 .hcols h4{font:600 14px Inter,sans-serif;color:var(--mute);margin:0 0 10px}
@@ -340,6 +351,15 @@ td small.th{display:block;color:var(--mute);font-size:11px}
           <button class="pill ol morebtn" id="more" type="button" hidden></button>
           <div class="scale" id="scale"></div>
           <p class="note" id="src"></p>
+        </div>
+        <div class="glass cab" id="cab" hidden>
+          <h3>Мій кабінет</h3>
+          <p class="note">Видно лише тобі в цьому браузері. Дані йдуть напряму з Wargaming і на сервер сайту не передаються.</p>
+          <div class="cres" id="cres"></div>
+          <div class="cgh"><h4>Мої танки в ангарі <small id="cgn"></small></h4>
+            <select id="cgs" aria-label="Сортування танків в ангарі"><option value="ace">Найближче до Майстра</option><option value="moe">Найлегші на 3 відмітки</option><option value="tier">Спершу вищі рівні</option></select></div>
+          <div class="tkl" id="cgl"></div>
+          <button class="pill ol morebtn" id="cgm" type="button" hidden>Показати ще</button>
         </div>
         <div class="glass hard rv" id="hard" hidden>
           <h3>Найскладніші танки на сервері EU</h3>
@@ -958,7 +978,7 @@ async function extras(id){
     const x={};
     for(const t of (st[id]||[]))x[t.tank_id]={mm:t.mark_of_mastery,mx:t.max_xp};
     if(ac)for(const t of (ac[id]||[])){const a=t.achievements||{};(x[t.tank_id]=x[t.tank_id]||{}).mog=a.marksOnGun||0}
-    if(S.p&&String(S.p.id)===String(id)){S.ext=x;table()}
+    if(S.p&&String(S.p.id)===String(id)){S.ext=x;table();if(CB.rows.length&&!$('cab').hidden)cabList()}
   }catch(e){}
 }
 /* ---------- довідник танків ---------- */
@@ -1060,6 +1080,7 @@ if(location.hash.slice(1).split('/')[0]==='tanks')tanksRoute(location.hash.slice
 let req=0;
 function apply(p){
   if(S.extId!==String(p.id)){S.extId=String(p.id);S.ext=null;extras(p.id)}
+  try{cabinet(p)}catch(e){}
   S.p=p;
   if(S.per!=='all'&&!periodData(S.per))S.per='all';
   render();
@@ -1081,17 +1102,64 @@ async function show(q){
   else msg('Історія періодів зараз недоступна, показано статистику за весь час.'+(h&&h.dbError?' ('+h.dbError+')':''));
 }
 
+// ---------- мій кабінет (лише для свого акаунта після входу) ----------
+const CB={id:null,rows:[],shown:0};
+function cabUser(){const u=sess.get('wg');return u&&u.tok&&(!u.exp||u.exp*1000>Date.now())?u:null}
+async function cabinet(p){
+  const u=cabUser(),box=$('cab');
+  if(!u||!p||String(p.id)!==String(u.id)){box.hidden=true;return}
+  if(CB.id===u.id&&CB.rows.length){box.hidden=false;return}
+  CB.id=u.id;
+  try{
+    const [inf,st]=await Promise.all([
+      api('account/info/',{account_id:u.id,access_token:u.tok,fields:'private.credits,private.gold,private.free_xp,private.bonds,private.is_premium,private.premium_expires_at'}),
+      api('tanks/stats/',{account_id:u.id,access_token:u.tok,in_garage:'1',fields:'tank_id,in_garage,mark_of_mastery,max_xp,all.battles'}),
+      tkInit()
+    ]);
+    const pr=(inf[u.id]||{}).private||{};
+    const res=[['Кредити',pr.credits],['Золото',pr.gold],['Вільний досвід',pr.free_xp],['Облігації',pr.bonds]].filter(x=>x[1]!=null);
+    const prem=pr.is_premium&&pr.premium_expires_at?'до '+dd(pr.premium_expires_at):'немає';
+    $('cres').innerHTML=res.map(([n,v])=>`<div><b>${fmt(v)}</b><span>${n}</span></div>`).join('')+`<div><b>${prem}</b><span>Преміум-акаунт</span></div>`;
+    const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
+    CB.rows=(st[u.id]||[]).filter(t=>t.in_garage!==false&&byId[t.tank_id]).map(t=>({r:byId[t.tank_id],mm:t.mark_of_mastery,mx:t.max_xp,b:t.all?t.all.battles:0}));
+    box.hidden=false;cabList();
+  }catch(e){
+    if(/ACCESS_TOKEN/i.test(String(e.message))){const v=sess.get('wg');if(v){delete v.tok;sess.set('wg',v)}}
+    box.hidden=true;
+  }
+}
+function cabList(){
+  const so=$('cgs').value,EXm=S.ext||{};
+  const ace=x=>x.r[8]?x.r[8][3]:Infinity,moe=x=>x.r[9]?x.r[9][2]:Infinity;
+  let v=CB.rows.slice();
+  if(so==='ace')v=v.filter(x=>x.mm!==4&&x.r[8]).sort((a,b)=>(ace(a)-(a.mx||0))-(ace(b)-(b.mx||0)));
+  else if(so==='moe')v=v.filter(x=>((EXm[x.r[0]]||{}).mog||0)<3&&x.r[9]).sort((a,b)=>moe(a)-moe(b));
+  else v.sort((a,b)=>b.r[3]-a.r[3]);
+  CB.view=v;CB.shown=0;$('cgl').innerHTML='';$('cgn').textContent='· '+fmt(CB.rows.length);cabMore();
+}
+function cabMore(){
+  const EXm=S.ext||{};
+  const part=CB.view.slice(CB.shown,CB.shown+30);CB.shown+=part.length;
+  $('cgl').insertAdjacentHTML('beforeend',part.map(x=>{const r=x.r,mog=(EXm[r[0]]||{}).mog;
+    const m1=x.mm===4?'<b class="ok">✓ Майстер</b><small>вже є</small>':r[8]?`<b>${fmt(r[8][3])}</b><small>${x.mx?'найкр. '+fmt(x.mx)+(x.mx<r[8][3]?' · бракує '+fmt(r[8][3]-x.mx):''):'досв. на Майстра'}</small>`:'<b>—</b><small>Майстер</small>';
+    const m2=mog===3?'<b class="ok">★★★</b><small>3 відмітки є</small>':r[9]?`<b>${fmt(r[9][2])}</b><small>${mog!=null?'зараз '+'★'.repeat(mog)+'☆'.repeat(3-mog)+' · ':''}на 3 відмітки</small>`:'<b>—</b><small>відмітки</small>';
+    return `<a class="tkr" href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${fmt(x.b)} боїв</small></span><span class="v m1">${m1}</span><span class="v m2">${m2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`}).join(''));
+  $('cgm').hidden=CB.shown>=CB.view.length;
+}
+$('cgs').addEventListener('change',cabList);
+$('cgm').addEventListener('click',cabMore);
+
 // вхід через Wargaming (OpenID)
 const here=location.origin+location.pathname;
 const qs=new URLSearchParams(location.search);
 if(qs.get('status')==='ok'&&qs.get('account_id')){
-  sess.set('wg',{id:+qs.get('account_id'),nick:qs.get('nickname')||''});
-  history.replaceState(null,'',here+'#wn8');
+  sess.set('wg',{id:+qs.get('account_id'),nick:qs.get('nickname')||'',tok:qs.get('access_token')||'',exp:+(qs.get('expires_at')||0)});
+  history.replaceState(null,'',here+'#wn8');dispatchEvent(new HashChangeEvent('hashchange'));
 }else if(qs.get('status')==='error'){history.replaceState(null,'',here+'#wn8');msg('Вхід скасовано або не вдався.')}
 function meUI(){
   const u=sess.get('wg'),me=$('me'),lb=$('login');
   const mine=$('mine');
-  if(u){me.hidden=false;lb.hidden=true;mine.hidden=u.nick.toLowerCase()===CFG.MY_NICK.toLowerCase();me.innerHTML=`<button type="button" class="pill cr" id="myst">● ${esc(u.nick)}</button><button type="button" id="out">Вийти</button>`;$('myst').addEventListener('click',()=>show({id:u.id,nick:u.nick}));$('out').addEventListener('click',()=>{sess.del('wg');meUI();show({nick:CFG.MY_NICK})})}
+  if(u){me.hidden=false;lb.hidden=true;mine.hidden=u.nick.toLowerCase()===CFG.MY_NICK.toLowerCase();me.innerHTML=`<button type="button" class="pill cr" id="myst">● ${esc(u.nick)}</button><button type="button" id="out">Вийти</button>`;$('myst').addEventListener('click',()=>show({id:u.id,nick:u.nick}));$('out').addEventListener('click',()=>{sess.del('wg');CB.id=null;CB.rows=[];$('cab').hidden=true;meUI();show({nick:CFG.MY_NICK})})}
   else{me.hidden=true;lb.hidden=false;mine.hidden=false}
 }
 $('login').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:here})});

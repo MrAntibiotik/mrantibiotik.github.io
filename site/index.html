@@ -367,7 +367,7 @@ td small.th{display:block;color:var(--mute);font-size:11px}
         </div>
         <div class="glass hard rv" id="hard" hidden>
           <h3>Найскладніші танки на сервері EU</h3>
-          <p class="note">Пороги рахує Tomato.gg за боями гравців за останні дні, оновлюються щодня. Wargaming рахує свій поріг за 7 днів, тож у грі він може відрізнятися на кілька відсотків.</p>
+          <p class="note">Пороги оновлюються щодня. У грі поріг рахується за останні 7 днів, тож може відрізнятися на кілька відсотків.</p>
           <div class="hcols">
             <div><h4>Майстер: базовий досвід за бій</h4><ol id="hAce"></ol></div>
             <div><h4>3 позначки: шкода + допомога в середньому</h4><ol id="hMoe"></ol></div>
@@ -478,7 +478,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
     <div class="glass cab" id="memoe" hidden>
       <h4 class="meh">Граєш на 3 відмітки</h4>
-      <p class="note" id="memoen">Танки X–XI рівня з 1 або 2 відмітками, де до наступної відмітки бракує не більше 15%. Сумарка — твоя середня шкода + допомога на танку за весь час. Поріг на 3 відмітки — дані Tomato.gg для сервера EU.</p>
+      <p class="note" id="memoen">Танки X–XI рівня з 1 або 2 відмітками, де до наступної відмітки бракує не більше 15%. Сумарка — твоя середня шкода + допомога на танку за весь час.</p>
       <div class="tkl" id="mem"></div>
     </div>
     <div class="glass cab" id="megar" hidden>
@@ -505,7 +505,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <p class="note tkc" id="tcount">Завантажую список танків…</p>
     <div class="tkl" id="tkl" role="list"></div>
     <button class="pill ol morebtn" id="tmore" type="button" hidden>Показати ще</button>
-    <p class="note">Пороги Майстра й позначок: Tomato.gg (сервер EU), оновлюються щодня. Характеристики й зображення: офіційний API Wargaming.</p>
   </div>
 </section>
 <div class="tkm" id="tkm" hidden role="dialog" aria-modal="true" aria-labelledby="tkmh"><div class="tkm-in glass" id="tkmb"></div></div>
@@ -926,7 +925,7 @@ function render(){
   ];
   $('kp').innerHTML=K.map(k=>`<div><b${k[3]?` style="color:${k[3]}"`:''}>${k[1]}</b><span>${esc(k[0])}</span>${k[2]}</div>`).join('');
   table();
-  $('src').textContent=(EXP?'WN8 рахується за таблицею очікуваних значень XVM (оновлюється щодня). ':'Таблиця очікуваних значень недоступна — WN8 не рахується. ')+'Дані: офіційний API Wargaming (EU), усі режими боїв. Знімки статистики сайт робить щодня.';
+  $('src').textContent=(EXP?'':'Таблиця очікуваних значень недоступна — WN8 не рахується. ')+'Дані: офіційний API Wargaming (EU), усі режими боїв. Знімки статистики сайт робить щодня.';
 }
 
 const COLS=[['n','Танк'],['tier','Рів.'],['b','Бої'],['w','WN8'],['wr','Перемоги'],['dpg','Шкода'],['fr','Фраги'],['sp','Засвіт'],['sv','Вижив.'],['xp','Досвід'],['dr','Шк./отр.'],['ms','Майстер'],['moe','Позначки']];

@@ -421,7 +421,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <section id="v-tanks" data-view="tanks" hidden>
   <div class="wrap">
-    <div class="sh rv"><span class="ey">Довідник</span><h2>Танки гри</h2><p>Знайди танк і подивись, скільки треба на Майстра й на 3 позначки, характеристики та типове обладнання.</p></div>
+    <div class="sh rv"><span class="ey">Довідник</span><h2>Танки гри</h2><p>Знайди танк і подивись, скільки треба на Майстра й на 3 позначки, і характеристики.</p></div>
     <div class="glass tkf rv">
       <input type="search" id="tq" placeholder="Пошук танка за назвою" aria-label="Пошук танка">
       <select id="tt" aria-label="Рівень"><option value="">Усі рівні</option></select>
@@ -948,13 +948,6 @@ async function extras(id){
 /* ---------- довідник танків ---------- */
 const NAT={ussr:'СРСР',germany:'Німеччина',usa:'США',france:'Франція',uk:'Велика Британія',china:'Китай',japan:'Японія',czech:'Чехословаччина',sweden:'Швеція',poland:'Польща',italy:'Італія',intunion:'Міжнародний союз'};
 const TYN={HT:'ТТ',MT:'СТ',LT:'ЛТ',TD:'ПТ-САУ',SPG:'САУ'};
-const EQ={
-  HT:[['Досилач','швидша перезарядка (якщо доступний для гармати)'],['Стабілізатор вертикальної наводки','менший розкид під час руху й повороту'],['Покращене загартування','більше міцності, щоб довше розмінюватися шкодою']],
-  MT:[['Досилач','швидша перезарядка (якщо доступний для гармати)'],['Стабілізатор вертикальної наводки','точніша стрільба в русі'],['Покращена вентиляція','невеликий бонус до всіх характеристик']],
-  LT:[['Просвітлена оптика','більший огляд для засвіту'],['Стабілізатор вертикальної наводки','стрільба з ходу'],['Малошумна вихлопна система','краща маскування в русі']],
-  TD:[['Досилач','швидша перезарядка (якщо доступний для гармати)'],['Покращений привід наводки','швидше зведення'],['Маскувальна сітка','краща маскування на місці']],
-  SPG:[['Досилач','швидша перезарядка (якщо доступний для гармати)'],['Покращений привід наводки','швидше зведення'],['Покращена вентиляція','невеликий бонус до всіх характеристик']]
-};
 const TK={rows:null,view:[],shown:0,open:null};
 const slug=r=>r[0]+'-'+String(r[1]).replace(/[^0-9A-Za-zА-Яа-яЇїІіЄєҐґ]+/g,'-').replace(/^-|-$/g,'');
 function tkInit(){
@@ -994,14 +987,11 @@ async function tkOpen(id){
   if(!r){tkClose();return}
   TK.open=id;$('tkm').hidden=false;document.body.style.overflow='hidden';
   const thr=(a,lab,hi)=>a?`<div class="thr">${a.map((v,i)=>`<div class="${i===hi?'hi':''}"><b>${fmt(v)}</b><span>${lab[i]}</span></div>`).join('')}</div>`:'<p class="note">Немає даних для цього танка.</p>';
-  const eq=EQ[r[4]]||[];
   const head=(img)=>`<button class="x" type="button" aria-label="Закрити">×</button>
     <div class="hd"><div><h3 id="tkmh">${esc(r[2]||r[1])}</h3><div class="tags"><span>${ROM[r[3]]} рівень</span><span>${esc(TYN[r[4]]||r[4])}</span><span>${esc(NAT[r[5]]||r[5])}</span>${r[6]?'<span>преміум</span>':''}</div></div><img src="${esc(img||r[7])}" alt="${esc(r[1])}"></div>`;
   const rest=`<h4>Майстер — базовий досвід за бій</h4>${thr(r[8],['3-й ступінь','2-й ступінь','1-й ступінь','Майстер'],3)}
     <h4>Позначки на стволі — шкода + допомога в середньому</h4>${thr(r[9],['1 позначка','2 позначки','3 позначки','100%'],2)}
     <h4>Характеристики (топова комплектація)</h4><div class="spec" id="tspec"><div><span>Завантажую…</span></div></div>
-    <h4>Типове обладнання для класу</h4><div class="eq">${eq.map(([n,d])=>`<div><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join('')}</div>
-    <p class="note">Це типовий набір для ${esc(TYN[r[4]]||'класу')}, а не збірка саме цього танка. На деяких танках краще інше обладнання.</p>
     <div class="lnk"><button class="pill ol" type="button" id="tcopy">Скопіювати посилання</button></div>`;
   $('tkmb').innerHTML=head()+rest;
   $('tcopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{$('tcopy').textContent='Скопійовано ✓'})});

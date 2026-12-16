@@ -1168,7 +1168,7 @@ async function cabinet(p){
 }
 function meKpi(){
   const A=S.all;if(!A)return;
-  const k=[[A.w!=null?fmt(Math.round(A.w)):'—','WN8',A.w!=null?lv(A.w)[1]:''],[fmt(A.b||0),'Бої'],[fmt(A.wr,2)+'%','Перемоги'],[fmt(Math.round(A.dpg)),'Шкода за бій']];
+  const k=[[A.w!=null?fmt(Math.round(A.w)):'—','WN8',A.w!=null?lvt(A.w):''],[fmt(A.b||0),'Бої'],[fmt(A.wr,2)+'%','Перемоги'],[fmt(Math.round(A.dpg)),'Шкода за бій']];
   $('mekp').innerHTML=k.map(([v,n,c])=>`<div><b${c?` style="color:${c}"`:''}>${v}</b><span>${n}</span></div>`).join('');
 }
 function meTops(){
@@ -1176,7 +1176,7 @@ function meTops(){
   tkInit().then(()=>{
     const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
     const best=A.rows.filter(r=>r.tier>=8&&r.tier<=10&&r.b>=20&&r.w!=null&&byId[r.id]).sort((a,b)=>b.w-a.w).slice(0,5);
-    $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b style="color:${lv(r.w)[1]}">${fmt(Math.round(r.w))}</b><small>WN8</small>`,`<b>${fmt(Math.round(r.dpg))}</b><small>${fmt(r.b)} боїв · ${fmt(r.wr,1)}%</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')}`)).join('')||'<p class="note">Поки немає танків VIII–X рівня з 20+ боями.</p>';
+    $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b style="color:${lvt(r.w)}">${fmt(Math.round(r.w))}</b><small>WN8</small>`,`<b>${fmt(Math.round(r.dpg))}</b><small>сер. шкода · ${fmt(r.b)} боїв · ${fmt(r.wr,1)}% перемог</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')}`)).join('')||'<p class="note">Поки немає танків VIII–X рівня з 20+ боями.</p>';
     $('metop').hidden=false;
     const EX=S.ext||{};
     const near=[];

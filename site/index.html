@@ -780,6 +780,11 @@ const LV=[[300,'#930d0d','Дуже погано'],[450,'#cd3333','Погано']
 const lv=w=>LV.find(l=>w<l[0]);
 const LVT=['#ff7a6e','#f08a78','#f0a048','#e6d04a','#b8d45a','#86c25a','#6cc4ea','#86a8f2','#b892f0','#d6a6ff'];
 const lvt=w=>LVT[LV.findIndex(l=>w<l[0])];
+const WRC=[[46,'#ff7a6e'],[49,'#f0a048'],[52.5,'#e6d04a'],[57.5,'#86c25a'],[63,'#6cc4ea'],[1e9,'#b892f0']];
+const wrc=v=>v==null||isNaN(v)?'':WRC.find(l=>v<l[0])[1];
+const DMC=[[.6,'#ff7a6e'],[.8,'#f0a048'],[.95,'#e6d04a'],[1.15,'#86c25a'],[1.4,'#6cc4ea'],[1e9,'#b892f0']];
+const dmc=(id,d)=>{const e=EXP&&EXP.get&&EXP.get(+id);if(!e||!e.dmg||d==null||isNaN(d))return '';return DMC.find(l=>d/e.dmg<l[0])[1]};
+const cs=c=>c?` style="color:${c}"`:'';
 const onLv=w=>{const i=LV.findIndex(l=>w<l[0]);return i>=2&&i<=4?'#17130f':'#ffffff'};
 const TYPES={heavyTank:'ТТ',mediumTank:'СТ',lightTank:'ЛТ','AT-SPG':'ПТ',SPG:'САУ'};
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
@@ -909,7 +914,7 @@ function render(){
   const K=[
     ['WN8',st.w!=null&&st.b?fmt(Math.round(st.w)):'—',del(st.w,S.all.w,0),wc],
     ['Бої',fmt(st.b),''],
-    ['Перемоги',st.b?fmt(st.wr,2)+'%':'—',del(st.wr,S.all.wr,2,1)],
+    ['Перемоги',st.b?fmt(st.wr,2)+'%':'—',del(st.wr,S.all.wr,2,1),st.b?wrc(st.wr):''],
     ['Шкода за бій',st.b?fmt(Math.round(st.dpg)):'—',del(st.dpg,S.all.dpg,0)],
     ['Виживання',st.b?fmt(st.sv,1)+'%':'—',del(st.sv,S.all.sv,1,1)],
     ['Середній рівень',st.b?fmt(st.tier,2):'—',del(st.tier,S.all.tier,2)]
@@ -935,7 +940,7 @@ function table(){
   $('more').textContent=S.more?'Згорнути таблицю':'Показати всі танки ('+fmt(tot)+')';
   $('tb').innerHTML=rows.slice(0,lim).map(r=>{
     const c=r.w!=null?lvt(r.w):'';
-    const main=`<tr class="t" tabindex="0" data-id="${r.id}"><td>${esc(r.n)}<small>${esc(TYPES[r.type]||'')}</small></td><td>${ROM[r.tier]||'—'}</td><td>${fmt(r.b)}</td><td>${r.w!=null?`<span class="wp" style="background:${lv(r.w)[1]};color:${onLv(r.w)}">${fmt(Math.round(r.w))}</span>`:'—'}</td><td>${fmt(r.wr,1)}%</td><td>${fmt(Math.round(r.dpg))}</td><td>${fmt(r.fr,2)}</td><td>${fmt(r.sp,2)}</td><td>${fmt(r.sv,0)}%</td><td>${fmt(Math.round(r.xp))}</td><td>${fmt(r.dr,2)}</td><td>${msCell(r)}</td><td>${moeCell(r)}</td></tr>`;
+    const main=`<tr class="t" tabindex="0" data-id="${r.id}"><td>${esc(r.n)}<small>${esc(TYPES[r.type]||'')}</small></td><td>${ROM[r.tier]||'—'}</td><td>${fmt(r.b)}</td><td>${r.w!=null?`<span class="wp" style="background:${lv(r.w)[1]};color:${onLv(r.w)}">${fmt(Math.round(r.w))}</span>`:'—'}</td><td${cs(wrc(r.wr))}>${fmt(r.wr,1)}%</td><td${cs(dmc(r.id,r.dpg))}>${fmt(Math.round(r.dpg))}</td><td>${fmt(r.fr,2)}</td><td>${fmt(r.sp,2)}</td><td>${fmt(r.sv,0)}%</td><td>${fmt(Math.round(r.xp))}</td><td>${fmt(r.dr,2)}</td><td>${msCell(r)}</td><td>${moeCell(r)}</td></tr>`;
     return main+(S.open===r.id?detail(r):'');
   }).join('');
 }
@@ -1179,7 +1184,7 @@ async function cabinet(p){
 }
 function meKpi(){
   const A=S.all;if(!A)return;
-  const k=[[A.w!=null?fmt(Math.round(A.w)):'—','WN8',A.w!=null?lvt(A.w):''],[fmt(A.b||0),'Бої'],[fmt(A.wr,2)+'%','Перемоги'],[fmt(Math.round(A.dpg)),'Шкода за бій']];
+  const k=[[A.w!=null?fmt(Math.round(A.w)):'—','WN8',A.w!=null?lvt(A.w):''],[fmt(A.b||0),'Бої'],[fmt(A.wr,2)+'%','Перемоги',wrc(A.wr)],[fmt(Math.round(A.dpg)),'Шкода за бій']];
   $('mekp').innerHTML=k.map(([v,n,c])=>`<div><b${c?` style="color:${c}"`:''}>${v}</b><span>${n}</span></div>`).join('');
 }
 function meTops(){
@@ -1187,7 +1192,7 @@ function meTops(){
   tkInit().then(()=>{
     const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
     const best=A.rows.filter(r=>r.tier>=8&&r.tier<=10&&r.b>=20&&r.w!=null&&byId[r.id]).sort((a,b)=>b.w-a.w).slice(0,5);
-    $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b>${fmt(Math.round(r.dpg))}</b><small>сер. шкода</small>`,`<b>${fmt(r.b)} боїв</b><small style="white-space:nowrap">${fmt(r.wr,1)}% перемог</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')} · <span style="display:inline;white-space:nowrap"><span style="display:inline;font-weight:700;color:${lvt(r.w)}">${fmt(Math.round(r.w))}</span> WN8</span>`,1)).join('')||'<p class="note">Поки немає танків VIII–X рівня з 20+ боями.</p>';
+    $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b${cs(dmc(r.id,r.dpg))}>${fmt(Math.round(r.dpg))}</b><small>сер. шкода</small>`,`<b>${fmt(r.b)} боїв</b><small style="white-space:nowrap"><span${cs(wrc(r.wr))}>${fmt(r.wr,1)}%</span> перемог</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')} · <span style="display:inline;white-space:nowrap"><span style="display:inline;font-weight:700;color:${lvt(r.w)}">${fmt(Math.round(r.w))}</span> WN8</span>`,1)).join('')||'<p class="note">Поки немає танків VIII–X рівня з 20+ боями.</p>';
     $('metop').hidden=false;
     const EX=S.ext||{};
     const near=[];
@@ -1226,7 +1231,7 @@ function cabMore(){
   $('cgl').insertAdjacentHTML('beforeend',part.map(x=>{const r=x.r,mog=(EXm[r[0]]||{}).mog;
     const m1=x.mm===4?'<b class="ok">✓ Майстер</b><small>вже є</small>':r[8]?`<b>${fmt(r[8][3])}</b><small>${x.mx?'найкр. '+fmt(x.mx)+(x.mx<r[8][3]?' · бракує '+fmt(r[8][3]-x.mx):''):'досв. на Майстра'}</small>`:'<b>—</b><small>Майстер</small>';
     const st=mog!=null?'★'.repeat(mog)+'☆'.repeat(3-mog)+' · ':'',dd=x.dd!=null?fmt(Math.round(x.dd)):'—';
-    const dl=`<b>${dd}<span class="tku">сер. шкода</span></b>`;
+    const dl=`<b${cs(x.dd!=null?dmc(r[0],x.dd):'')}>${dd}<span class="tku">сер. шкода</span></b>`;
     const m2=mog===3?`${dl}<small><span class="ok">★★★</span> · 3 відмітки є</small>`:`${dl}<small>${st}${r[9]?'сумарка на 3 відм. '+fmt(r[9][2]):''}</small>`;
     return `<a class="tkr" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${fmt(x.b)} боїв</small></span><span class="v m1">${m1}</span><span class="v m2">${m2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`}).join(''));
   $('cgm').hidden=CB.shown>=CB.view.length;

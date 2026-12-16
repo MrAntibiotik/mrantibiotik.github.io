@@ -242,7 +242,7 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .tkr:hover{border-color:var(--cy);background:rgba(43,36,30,.85)}
 .tkr img{width:84px;height:52px;object-fit:contain}
 .tkr b{display:block;color:var(--cream);font-size:16px;font-weight:600}
-.tkr small{color:var(--mute);font-size:13px}
+.tkr small{color:var(--mute);font-size:13px}.tki{color:var(--mute);font-size:13px;font-weight:400;margin-left:8px;white-space:nowrap;display:inline-block}
 .tkr .v{text-align:right;font-variant-numeric:tabular-nums}
 .tkr .v b{font-size:16px}.tkr .v small{display:block;font-size:11px}
 .tkr .pr{color:#e9c46a;margin-left:6px;font-size:12px}
@@ -1135,7 +1135,7 @@ async function show(q){
 // ---------- мій кабінет (лише для свого акаунта після входу) ----------
 const CB={id:null,rows:[],shown:0};
 function cabUser(){const u=sess.get('wg');return u&&u.tok&&(!u.exp||u.exp*1000>Date.now())?u:null}
-const tkRow=(r,a,b2,sub)=>`<a class="tkr" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${sub}</small></span><span class="v m1">${a}</span><span class="v m2">${b2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
+const tkRow=(r,a,b2,sub,inl)=>`<a class="tkr" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}${inl?`<span class="tki">${sub}</span>`:''}</b>${inl?'':`<small>${sub}</small>`}</span><span class="v m1">${a}</span><span class="v m2">${b2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
 function meView(){
   const u=sess.get('wg');
   $('melog').hidden=!!cabUser();
@@ -1180,7 +1180,7 @@ function meTops(){
   tkInit().then(()=>{
     const byId={};for(const r of (TK.rows||[]))byId[r[0]]=r;
     const best=A.rows.filter(r=>r.tier>=8&&r.tier<=10&&r.b>=20&&r.w!=null&&byId[r.id]).sort((a,b)=>b.w-a.w).slice(0,5);
-    $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b>${fmt(Math.round(r.dpg))}</b><small>сер. шкода</small>`,`<b>${fmt(r.b)} боїв</b><small style="white-space:nowrap">${fmt(r.wr,1)}% перемог</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')} · <span style="display:inline;white-space:nowrap"><span style="display:inline;font-weight:700;color:${lvt(r.w)}">${fmt(Math.round(r.w))}</span> WN8</span>`)).join('')||'<p class="note">Поки немає танків VIII–X рівня з 20+ боями.</p>';
+    $('mew').innerHTML=best.map(r=>tkRow(byId[r.id],`<b>${fmt(Math.round(r.dpg))}</b><small>сер. шкода</small>`,`<b>${fmt(r.b)} боїв</b><small style="white-space:nowrap">${fmt(r.wr,1)}% перемог</small>`,`${ROM[r.tier]} · ${esc(TYN[byId[r.id][4]]||'')} · <span style="display:inline;white-space:nowrap"><span style="display:inline;font-weight:700;color:${lvt(r.w)}">${fmt(Math.round(r.w))}</span> WN8</span>`,1)).join('')||'<p class="note">Поки немає танків VIII–X рівня з 20+ боями.</p>';
     $('metop').hidden=false;
     const EX=S.ext||{};
     const near=[];

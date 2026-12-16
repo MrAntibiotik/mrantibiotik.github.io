@@ -478,7 +478,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
     <div class="glass cab" id="megar" hidden>
       <div class="cgh"><h4>Мої танки в ангарі <small id="cgn"></small></h4>
-        <select id="cgs" aria-label="Сортування танків в ангарі"><option value="ace">Найближче до Майстра</option><option value="moe">Найлегші на 3 відмітки</option><option value="tier">Спершу вищі рівні</option></select></div>
+        <select id="cgs" aria-label="Сортування танків в ангарі"><option value="tier">Спершу вищі рівні</option><option value="ace">Найскладніші на Майстра</option><option value="aceE">Найлегші на Майстра</option><option value="moe">Найскладніші на 3 позначки</option><option value="moeE">Найлегші на 3 позначки</option><option value="name">За назвою</option><option value="near">Найближче до Майстра</option></select></div>
       <div class="tkl" id="cgl"></div>
       <button class="pill ol morebtn" id="cgm" type="button" hidden>Показати ще</button>
       <p class="note">Wargaming віддає лише танки, на яких зіграно хоча б один бій. Танки з ангару без жодного бою тут не з'являться.</p>
@@ -1201,10 +1201,14 @@ function cabList(){
   let v=CB.rows.slice();
   // нічого не ховаємо: танки, де вже є Майстер / 3 відмітки або немає порогів, ідуть у кінці списку
   const gapA=x=>x.mm===4?1e9:x.r[8]?ace(x)-(x.mx||0):1e10;
-  const gapM=x=>((EXm[x.r[0]]||{}).mog||0)>=3?1e9:x.r[9]?moe(x):1e10;
-  if(so==='ace')v.sort((a,b)=>gapA(a)-gapA(b)||b.r[3]-a.r[3]);
-  else if(so==='moe')v.sort((a,b)=>gapM(a)-gapM(b)||b.r[3]-a.r[3]);
-  else v.sort((a,b)=>b.r[3]-a.r[3]);
+  const has=(x,i)=>x.r[i]?0:1;
+  if(so==='near')v.sort((a,b)=>gapA(a)-gapA(b)||b.r[3]-a.r[3]);
+  else if(so==='aceE')v.sort((a,b)=>has(a,8)-has(b,8)||ace(a)-ace(b));
+  else if(so==='ace')v.sort((a,b)=>has(a,8)-has(b,8)||ace(b)-ace(a));
+  else if(so==='moeE')v.sort((a,b)=>has(a,9)-has(b,9)||moe(a)-moe(b));
+  else if(so==='moe')v.sort((a,b)=>has(a,9)-has(b,9)||moe(b)-moe(a));
+  else if(so==='name')v.sort((a,b)=>String(a.r[1]).localeCompare(String(b.r[1]),'uk'));
+  else v.sort((a,b)=>b.r[3]-a.r[3]||moe(b)-moe(a));
   CB.view=v;CB.shown=0;$('cgl').innerHTML='';$('cgn').textContent='· '+fmt(CB.rows.length)+(CB.miss?' (ще '+CB.miss+' без даних у довіднику)':'');cabMore();
 }
 function cabMore(){

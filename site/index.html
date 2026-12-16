@@ -473,7 +473,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
     <div class="glass cab" id="memoe" hidden>
       <h4 class="meh">Граєш на 3 відмітки</h4>
-      <p class="note" id="memoen">Танки з 1 або 2 відмітками, де до наступної відмітки бракує не більше 15%. Сумарка — твоя середня шкода + допомога на танку за весь час. Поріг на 3 відмітки — дані Tomato.gg для сервера EU.</p>
+      <p class="note" id="memoen">Танки X–XI рівня з 1 або 2 відмітками, де до наступної відмітки бракує не більше 15%. Сумарка — твоя середня шкода + допомога на танку за весь час. Поріг на 3 відмітки — дані Tomato.gg для сервера EU.</p>
       <div class="tkl" id="mem"></div>
     </div>
     <div class="glass cab" id="megar" hidden>
@@ -1185,13 +1185,13 @@ function meTops(){
     const EX=S.ext||{};
     const near=[];
     for(const r of A.rows){
-      const x=EX[r.id],t=byId[r.id];if(!x||!t||!t[9]||!x.cb)continue;
+      const x=EX[r.id],t=byId[r.id];if(!x||!t||!t[9]||!x.cb||t[3]<10)continue;
       const m=x.mog||0;if(m<1||m>2)continue;
       const need=t[9][m],pct=x.cb/need;
       if(pct>=.85)near.push({t,m,need,cb:x.cb,pct});
     }
     near.sort((a,b)=>b.pct-a.pct);
-    $('mem').innerHTML=near.slice(0,5).map(o=>{const t3=o.t[9][2],d=Math.round(t3-o.cb);return tkRow(o.t,`<b>${fmt(Math.round(o.cb))}</b><small>твоя сумарка · ${'★'.repeat(o.m)}${'☆'.repeat(3-o.m)}</small>`,`<b class="${d<=0?'nb':''}">${fmt(t3)}</b><small>треба на 3 відмітки${d>0?' · бракує '+fmt(d):' · вже вистачає'}</small>`,`${ROM[o.t[3]]} · ${esc(TYN[o.t[4]]||'')}`)}).join('')||'<p class="note">Зараз немає танків, де до наступної відмітки бракує менше 15%.</p>';
+    $('mem').innerHTML=near.slice(0,5).map(o=>{const t3=o.t[9][2],d=Math.round(t3-o.cb);return tkRow(o.t,`<b>${fmt(Math.round(o.cb))}</b><small>твоя сумарка · ${'★'.repeat(o.m)}${'☆'.repeat(3-o.m)}</small>`,`<b class="${d<=0?'nb':''}">${fmt(t3)}</b><small>треба на 3 відмітки${d>0?' · бракує '+fmt(d):' · вже вистачає'}</small>`,`${ROM[o.t[3]]} · ${esc(TYN[o.t[4]]||'')}`)}).join('')||'<p class="note">Зараз немає танків X–XI рівня, де до наступної відмітки бракує менше 15%.</p>';
     $('memoe').hidden=!S.ext;
   });
 }

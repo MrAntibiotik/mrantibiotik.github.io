@@ -1072,7 +1072,7 @@ async function tkOpen(id){
     <h4>Характеристики (топова комплектація)</h4><div class="spec" id="tspec"><div><span>Завантажую…</span></div></div>
     <div class="lnk"><button class="pill ol" type="button" id="tcopy">Скопіювати посилання</button></div>`;
   $('tkmb').innerHTML=head()+rest;
-  $('tcopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'#tanks/'+slug(r)).then(()=>{$('tcopy').textContent='Скопійовано ✓'})});
+  $('tcopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.origin+'/t/'+slug(r)).then(()=>{$('tcopy').textContent='Скопійовано ✓'})});
   try{
     const v=(await api('encyclopedia/vehicles/',{tank_id:id,fields:'images.big_icon,modules_tree,default_profile'}))[id];
     if(TK.open!==id)return;

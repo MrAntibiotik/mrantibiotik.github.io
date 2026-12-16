@@ -130,7 +130,7 @@ a{color:inherit;text-decoration:none}
 .tile .ts{text-wrap:balance}
 .tile .tkl3 span{display:block;white-space:nowrap}
 
-.tile .tka{display:none}.tile .tvr{display:flex;align-items:baseline;gap:8px}.tile .tvr i{font-style:normal;font-size:15px;color:var(--mute);letter-spacing:.04em}@media(max-width:860px){.tile.big,.tiles a[href="#tanks"]{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:16px;row-gap:6px;min-height:0}
+.tile .tka{display:none}.tile .tvr{display:flex;align-items:baseline;gap:.22em}.tile .tvr i{font:500 .5em/1 "Cormorant Garamond",Georgia,serif;font-style:normal;color:inherit;opacity:.85}.tile .tvr{font:500 clamp(48px,7vw,76px)/1 "Cormorant Garamond",Georgia,serif}@media(max-width:860px){.tile.big,.tiles a[href="#tanks"]{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:16px;row-gap:6px;min-height:0}
 .tile.big .ti,.tiles a[href="#tanks"] .ti{grid-column:1;grid-row:1}
 .tile.big .tt,.tiles a[href="#tanks"] .tt{grid-column:1;grid-row:2}
 .tile.big .ta,.tiles a[href="#tanks"] .ta{grid-column:1;grid-row:3;align-self:end;margin-top:10px}
@@ -900,7 +900,7 @@ function render(){
   if(W!=null){const l=lv(W);$('wnv').textContent=fmt(Math.round(W));$('wnv').style.color=lvt(W);$('arc').setAttribute('stroke',l[1]);requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,W/3200)*327).toFixed(1)+' 327'));$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=onLv(W)}
   else{$('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');$('lvl').textContent='WN8 недоступний';$('lvl').style.background='rgba(243,236,226,.12)';$('lvl').style.color='#f3ece2'}
   $('pn').textContent=p.nick;
-  if(W!=null){$('tw8').textContent=fmt(Math.round(W));$('tw8').style.color=lvt(W);$('tw8l').textContent=lv(W)[2]}
+  if(W!=null){$('tw8').textContent=fmt(Math.round(W));$('tw8').parentNode.style.color=lvt(W);$('tw8l').textContent=lv(W)[2]}
   $('pinfo').textContent=`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}`;
   // вкладки
   $('tabs').innerHTML=PERIODS.map(([k,n])=>{const d=periodData(k);const b=d?Object.values(d.tanks).reduce((s,x)=>s+x[0],0):null;const lab=b==null?'—':(b===0&&d.info&&d.info.partial?'збір':fmt(b)+' б.');return `<button type="button" role="tab" data-p="${k}" aria-selected="${k===S.per}">${esc(n)}<small>${lab}</small></button>`}).join('');

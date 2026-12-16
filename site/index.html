@@ -295,7 +295,7 @@ td small.th{display:block;color:var(--mute);font-size:11px}
 .cres span{font-size:13px;color:var(--mute)}@media(max-width:620px){.cres b{font-size:16px;gap:5px}.cres b svg{width:17px;height:17px}.cres div{padding:12px}}
 .cgh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
 .cgh h4{font:600 16px Inter,sans-serif;color:var(--cream);margin:0}.cgh small{color:var(--mute);font-weight:500}
-.cgf{display:flex;gap:8px;min-width:0}.cgf select{min-width:0}#cgt{flex:none;width:126px}@media(max-width:620px){.cgf{width:100%}#cgs{flex:1}}.cgh select{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.6);color:var(--ink);font:inherit;font-size:14px}
+.cty{display:flex;gap:6px;flex-wrap:wrap;width:100%}.cty button{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}.cty button[aria-pressed=true]{background:rgba(243,236,226,.12);border-color:rgba(243,236,226,.35);color:var(--cream)}.cty button[aria-pressed=true]::before{content:'✓ ';opacity:.8}@media(max-width:620px){.cty{flex-wrap:nowrap}.cty button{flex:1 1 auto;padding:0 6px;white-space:nowrap}.cty button[aria-pressed=true]::before{content:none}.cty button[aria-pressed=false]{text-decoration:line-through;opacity:.7}}.cgf{display:flex;gap:8px;min-width:0}.cgf select{min-width:0}#cgt{flex:none;width:126px}@media(max-width:620px){.cgf{width:100%}#cgs{flex:1}}.cgh select{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.6);color:var(--ink);font:inherit;font-size:14px}
 .tkr .ok{color:#7fd08a}
 .hard h3{font-size:clamp(24px,3vw,32px)}
 .hcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:14px}
@@ -478,7 +478,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
     <div class="glass cab" id="megar" hidden>
       <div class="cgh"><h4>Мої танки в ангарі <small id="cgn"></small></h4>
-        <div class="cgf"><select id="cgt" aria-label="Рівень танків в ангарі"><option value="">Усі рівні</option><option value="11">XI рівень</option><option value="10">X рівень</option><option value="9">IX рівень</option><option value="8">VIII рівень</option><option value="7">VII рівень</option><option value="6">VI рівень</option><option value="5">V рівень</option><option value="4">IV рівень</option><option value="3">III рівень</option><option value="2">II рівень</option><option value="1">I рівень</option></select><select id="cgs" aria-label="Сортування танків в ангарі"><option value="tier">Спершу вищі рівні</option><option value="ace">Найскладніші на Майстра</option><option value="aceE">Найлегші на Майстра</option><option value="moe">Найскладніші на 3 позначки</option><option value="moeE">Найлегші на 3 позначки</option><option value="name">За назвою</option><option value="near">Найближче до Майстра</option></select></div></div>
+        <div class="cgf"><select id="cgt" aria-label="Рівень танків в ангарі"><option value="">Усі рівні</option><option value="11">XI рівень</option><option value="10">X рівень</option><option value="9">IX рівень</option><option value="8">VIII рівень</option><option value="7">VII рівень</option><option value="6">VI рівень</option><option value="5">V рівень</option><option value="4">IV рівень</option><option value="3">III рівень</option><option value="2">II рівень</option><option value="1">I рівень</option></select><select id="cgs" aria-label="Сортування танків в ангарі"><option value="tier">Спершу вищі рівні</option><option value="ace">Найскладніші на Майстра</option><option value="aceE">Найлегші на Майстра</option><option value="moe">Найскладніші на 3 позначки</option><option value="moeE">Найлегші на 3 позначки</option><option value="name">За назвою</option><option value="near">Найближче до Майстра</option></select></div>
+        <div class="cty" id="cty" role="group" aria-label="Типи техніки"><button type="button" data-t="LT" aria-pressed="true">ЛТ</button><button type="button" data-t="MT" aria-pressed="true">СТ</button><button type="button" data-t="HT" aria-pressed="true">ТТ</button><button type="button" data-t="TD" aria-pressed="true">ПТ-САУ</button><button type="button" data-t="SPG" aria-pressed="true">САУ</button></div></div>
       <div class="tkl" id="cgl"></div>
       <button class="pill ol morebtn" id="cgm" type="button" hidden>Показати ще</button>
       <p class="note">Wargaming віддає лише танки, на яких зіграно хоча б один бій. Танки з ангару без жодного бою тут не з'являться.</p>
@@ -1204,7 +1205,9 @@ function meTops(){
 function cabList(){
   const so=$('cgs').value,EXm=S.ext||{};
   const ace=x=>x.r[8]?x.r[8][3]:Infinity,moe=x=>x.r[9]?x.r[9][2]:Infinity;
-  const tv=+$('cgt').value;let v=tv?CB.rows.filter(x=>x.r[3]===tv):CB.rows.slice();
+  const tv=+$('cgt').value,ty=new Set([...document.querySelectorAll('#cty button[aria-pressed=true]')].map(b=>b.dataset.t));
+  let v=CB.rows.filter(x=>(!tv||x.r[3]===tv)&&ty.has(x.r[4]));
+  const flt=tv||ty.size<5;
   // нічого не ховаємо: танки, де вже є Майстер / 3 відмітки або немає порогів, ідуть у кінці списку
   const gapA=x=>x.mm===4?1e9:x.r[8]?ace(x)-(x.mx||0):1e10;
   const has=(x,i)=>x.r[i]?0:1;
@@ -1215,7 +1218,7 @@ function cabList(){
   else if(so==='moe')v.sort((a,b)=>has(a,9)-has(b,9)||moe(b)-moe(a));
   else if(so==='name')v.sort((a,b)=>String(a.r[1]).localeCompare(String(b.r[1]),'uk'));
   else v.sort((a,b)=>b.r[3]-a.r[3]||moe(b)-moe(a));
-  CB.view=v;CB.shown=0;$('cgl').innerHTML='';$('cgn').textContent='· '+(tv?fmt(v.length)+' з ':'')+fmt(CB.rows.length)+(CB.miss?' (ще '+CB.miss+' без даних у довіднику)':'');cabMore();if(!v.length)$('cgl').innerHTML='<p class="note">Немає танків цього рівня в ангарі.</p>';
+  CB.view=v;CB.shown=0;$('cgl').innerHTML='';$('cgn').textContent='· '+(flt?fmt(v.length)+' з ':'')+fmt(CB.rows.length)+(CB.miss?' (ще '+CB.miss+' без даних у довіднику)':'');cabMore();if(!v.length)$('cgl').innerHTML='<p class="note">Немає танків з такими фільтрами в ангарі.</p>';
 }
 function cabMore(){
   const EXm=S.ext||{};
@@ -1229,6 +1232,8 @@ function cabMore(){
   $('cgm').hidden=CB.shown>=CB.view.length;
 }
 $('cgs').addEventListener('change',cabList);$('cgt').addEventListener('change',cabList);
+(()=>{const bs=[...document.querySelectorAll('#cty button')];let off=[];try{off=JSON.parse(localStorage.getItem('cty_off')||'[]')}catch(e){}
+  bs.forEach(b=>{if(off.includes(b.dataset.t))b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')==='true';if(on&&bs.filter(x=>x.getAttribute('aria-pressed')==='true').length===1)return;b.setAttribute('aria-pressed',on?'false':'true');try{localStorage.setItem('cty_off',JSON.stringify(bs.filter(x=>x.getAttribute('aria-pressed')==='false').map(x=>x.dataset.t)))}catch(e){}cabList()})})})();
 $('melogin').addEventListener('click',()=>$('login').click());
 addEventListener('hashchange',()=>{if(location.hash.slice(1).split('/')[0]==='me')meView()});
 $('cgm').addEventListener('click',cabMore);

@@ -242,7 +242,7 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .tkr:hover{border-color:var(--cy);background:rgba(43,36,30,.85)}
 .tkr img{width:84px;height:52px;object-fit:contain}
 .tkr b{display:block;color:var(--cream);font-size:16px;font-weight:600}
-.tkr small{color:var(--mute);font-size:13px}.tkr.inl>span:nth-of-type(1)>b{display:flex;align-items:baseline;gap:8px;white-space:nowrap;min-width:0}.tki{color:var(--mute);font-size:13px;font-weight:400;white-space:nowrap;flex:none}@media(max-width:620px){.tkr.inl{grid-template-areas:'img info info info' 'img m1 m2 ch'}.tki{font-size:12px}.tkr.inl>span:nth-of-type(1)>b{gap:6px}}
+.tkr small{color:var(--mute);font-size:13px}.tkr.inl>span:nth-of-type(1)>b{display:flex;align-items:baseline;gap:8px;white-space:nowrap;min-width:0}.tku{color:var(--mute);font-size:11px;font-weight:400;margin-left:5px;white-space:nowrap;display:inline-block}.tkr .v b{max-width:100%;min-width:0}.tki{color:var(--mute);font-size:13px;font-weight:400;white-space:nowrap;flex:none}@media(max-width:620px){.tkr.inl{grid-template-areas:'img info info info' 'img m1 m2 ch'}.tki{font-size:12px}.tkr.inl>span:nth-of-type(1)>b{gap:6px}}
 .tkr .v{text-align:right;font-variant-numeric:tabular-nums}
 .tkr .v b{font-size:16px}.tkr .v small{display:block;font-size:11px}
 .tkr .pr{color:#e9c46a;margin-left:6px;font-size:12px}
@@ -1217,7 +1217,8 @@ function cabMore(){
   $('cgl').insertAdjacentHTML('beforeend',part.map(x=>{const r=x.r,mog=(EXm[r[0]]||{}).mog;
     const m1=x.mm===4?'<b class="ok">✓ Майстер</b><small>вже є</small>':r[8]?`<b>${fmt(r[8][3])}</b><small>${x.mx?'найкр. '+fmt(x.mx)+(x.mx<r[8][3]?' · бракує '+fmt(r[8][3]-x.mx):''):'досв. на Майстра'}</small>`:'<b>—</b><small>Майстер</small>';
     const st=mog!=null?'★'.repeat(mog)+'☆'.repeat(3-mog)+' · ':'',dd=x.dd!=null?fmt(Math.round(x.dd)):'—';
-    const m2=mog===3?`<b>${dd}</b><small><span class="ok">★★★</span> · 3 відмітки є</small>`:`<b>${dd}</b><small>${st}${r[9]?'на 3 відм. треба '+fmt(r[9][2]):'сер. шкода'}</small>`;
+    const dl=`<b>${dd}<span class="tku">сер. шкода</span></b>`;
+    const m2=mog===3?`${dl}<small><span class="ok">★★★</span> · 3 відмітки є</small>`:`${dl}<small>${st}${r[9]?'сумарка на 3 відм. '+fmt(r[9][2]):''}</small>`;
     return `<a class="tkr" data-inplace href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</b><small>${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${fmt(x.b)} боїв</small></span><span class="v m1">${m1}</span><span class="v m2">${m2}</span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`}).join(''));
   $('cgm').hidden=CB.shown>=CB.view.length;
 }

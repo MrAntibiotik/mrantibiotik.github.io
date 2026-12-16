@@ -25,6 +25,7 @@ a{color:inherit;text-decoration:none}
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
 .js .win.rv{transform:none}.js .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.dlc{display:block;margin:10px 0 4px;color:var(--ink)}.dlc b{color:var(--cream)}
 </style>
 <script>document.documentElement.classList.add('js');window.__rvT=setTimeout(function(){document.documentElement.classList.remove('js')},4000);window.onerror=function(m,u,l){var e=document.getElementById('jserr');if(e){e.hidden=false;e.textContent='Помилка скрипта: '+m+' (рядок '+l+')'}};</script>
 </head>
@@ -556,9 +557,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <h3 style="margin-top:14px">Модпак <span>Mr Antibiotik</span></h3>
         <p>Те, з чим я граю на стрімі: калькулятор броні, відмітки в бою, сесійна статистика і серверний приціл. Інсталятор сам знайде гру й папку версії та збереже резервну копію налаштувань.</p>
         <div class="row">
-          <a class="pill cr" id="dl-exe" href="/site/dl/MrAntibiotik_ModPack_2.4.2.1_v0.5.9.exe" download>Завантажити інсталятор</a>
-          <a class="pill ol" id="dl-zip" href="/site/dl/MrAntibiotik_ModPack_2.4.2.1_v0.5.9.zip" download>ZIP для ручного встановлення</a>
+          <a class="pill cr" id="dl-exe" href="/api/dl?p=/site/dl/MrAntibiotik_ModPack_2.4.2.1_v0.5.9.exe">Завантажити інсталятор</a>
+          <a class="pill ol" id="dl-zip" href="/api/dl?p=/site/dl/MrAntibiotik_ModPack_2.4.2.1_v0.5.9.zip">ZIP для ручного встановлення</a>
         </div>
+        <small class="dlc" id="dlc" hidden>⬇ Завантажень модпака: <b id="dln">—</b></small>
         <small>Інсталятор без цифрового підпису: якщо Windows покаже «Захищено ПК», натисни «Докладніше» → «Виконати все одно».</small>
       </div>
     </div>
@@ -645,7 +647,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </section>
 </main>
 <footer>
-  <div class="wrap"><span>© Mr Antibiotik · Слава Україні!</span><span>Статистика: офіційний API Wargaming</span></div>
+  <div class="wrap"><span>© Mr Antibiotik · Слава Україні!</span><span>Статистика: офіційний API Wargaming</span><span id="vis" hidden>👁 Відвідувань: <b id="visn">—</b> · сьогодні <b id="vist">—</b></span></div>
 </footer>
 <script>
 {
@@ -1302,6 +1304,15 @@ const u0=sess.get('wg');
 if(u0)show({id:u0.id});else show({nick:CFG.MY_NICK});
 if(location.hash.slice(1).split('/')[0]==='me')meView();
 }
+
+/* ---------- відвідування й завантаження ---------- */
+(()=>{let hit='';try{if(!sessionStorage.getItem('hit')){hit='?hit=1';sessionStorage.setItem('hit','1')}}catch(e){}
+  fetch('/api/stats'+hit).then(r=>r.json()).then(d=>{
+    if(d.visits){$('visn').textContent=fmt(d.visits);$('vist').textContent=fmt(d.today);$('vis').hidden=false}
+    if(d.dl){$('dln').textContent=fmt(d.dl);$('dlc').hidden=false}
+  }).catch(()=>{});
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#dl-exe,#dl-zip');if(a){const n=$('dln');if(n&&/\d/.test(n.textContent)){n.textContent=fmt(+n.textContent.replace(/\D/g,'')+1)}else{n.textContent='1';$('dlc').hidden=false}}});
+})();
 </script>
 </body>
 </html>

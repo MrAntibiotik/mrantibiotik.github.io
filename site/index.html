@@ -27,6 +27,7 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 .dlc{display:block;margin:10px 0 4px;color:var(--ink)}.dlc b{color:var(--cream)}
 .hstat{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:#efe5d6}.hstat span{padding:5px 12px;border-radius:999px;background:rgba(23,19,15,.45);border:1px solid var(--line)}.hstat b{color:var(--cream)}@media(max-width:860px){.hstat{justify-content:center}}
+.hkp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;align-self:stretch;width:100%}.hkp:empty{display:none}.hkp span{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--line)}.hkp b{font-weight:600;font-size:20px;line-height:1.15;color:var(--cream);font-variant-numeric:tabular-nums}.hkp b em{font-style:normal}.hkp small{font-size:12px;color:var(--mute)}@media(max-width:860px){.tiles .tile.big .hkp{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}.hkp b{font-size:17px}}
 </style>
 <script>document.documentElement.classList.add('js');window.__rvT=setTimeout(function(){document.documentElement.classList.remove('js')},4000);window.onerror=function(m,u,l){var e=document.getElementById('jserr');if(e){e.hidden=false;e.textContent='Помилка скрипта: '+m+' (рядок '+l+')'}};</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -39,7 +40,7 @@ a{color:inherit;text-decoration:none}
 <style>
 .hero{position:relative;min-height:min(100svh,880px);display:flex;flex-direction:column}
 .hero .wrap.bar{position:relative;z-index:20}
-@media(max-width:860px){.hero{min-height:0}.copy{padding:40px 0 140px}.copy .row{margin-bottom:24px}.scroll-cue{display:none}}
+@media(max-width:860px){.hero{min-height:0}.copy{padding-top:40px;padding-bottom:140px}.copy .row{margin-bottom:24px}.scroll-cue{display:none}}
 .scene{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 72% 42%,rgba(217,120,95,.16),transparent 70%),radial-gradient(ellipse 80% 60% at 20% 10%,rgba(243,236,226,.06),transparent 70%),#0d0b09}
 .scene svg{position:absolute;right:max(-60px,calc(50% - 640px));top:50%;width:min(620px,56vw);height:auto;transform:translateY(-52%);opacity:.95}
 .scene .sp1{transform-origin:50% 50%;animation:spin 90s linear infinite}
@@ -64,7 +65,7 @@ a{color:inherit;text-decoration:none}
 .menu a:hover{background:rgba(243,236,226,.08)}
 .watch{margin-left:0}
 @media(max-width:700px){.watch{display:none}.mid{margin-right:0}}
-.copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 0 120px}
+.copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:30px;padding-bottom:120px}
 .copy .live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);padding:6px 14px;border-radius:999px;background:rgba(23,19,15,.45);border:1px solid var(--line);margin-bottom:22px}
 .copy .live i{width:8px;height:8px;border-radius:50%;background:#e0604f;animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.25}}
@@ -162,7 +163,7 @@ a{color:inherit;text-decoration:none}
 </style>
 <section id="v-home" data-view="home" class="tiles-wrap">
   <div class="wrap tiles">
-    <a class="glass tile big" href="#wn8" data-cab><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Статистика по&nbsp;акаунту</span><span class="tv"><span class="tvr"><i>WN8</i><b id="tw8">—</b></span><small id="tw8l"></small></span><span class="ta">Відкрити →</span></a>
+    <a class="glass tile big" href="#wn8" data-cab><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Статистика по&nbsp;акаунту</span><span class="hkp" id="hkp"></span><span class="tv"><span class="tvr"><i>WN8</i><b id="tw8">—</b></span><small id="tw8l"></small></span><span class="ta">Відкрити →</span></a>
     <a class="glass tile" href="#tanks"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="14" width="17" height="5.5" rx="2.75" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="16.75" r="1" fill="currentColor"/><circle cx="11" cy="16.75" r="1" fill="currentColor"/><circle cx="16" cy="16.75" r="1" fill="currentColor"/><path d="M5 14l1.5-3h9l1.5 3M9 11V8.5h5.5L16 11M14.5 9.5H22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tt">Танки</span><span class="ts tkl3"><span>Досвід на майстра</span><span>Сумарка на 3 відмітки</span><span>Характеристики танків</span></span><span class="ta tka">Відкрити →</span></a>
     <a class="glass tile" href="#links"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 2-5 2z" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Де дивитись</span><span class="ts">Twitch, YouTube, TikTok, Telegram, Discord</span></a>
     <a class="glass tile" href="#donate"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="tt">Підтримати</span><span class="ts">Donatello, Donatik, Monobank, PayPal</span></a>
@@ -920,6 +921,7 @@ function render(){
   if(W!=null){const l=lv(W);$('wnv').textContent=fmt(Math.round(W));$('wnv').style.color=lvt(W);$('arc').setAttribute('stroke',l[1]);requestAnimationFrame(()=>$('arc').setAttribute('stroke-dasharray',(Math.min(1,W/3200)*327).toFixed(1)+' 327'));$('lvl').textContent=l[2];$('lvl').style.background=l[1];$('lvl').style.color=onLv(W)}
   else{$('wnv').textContent='—';$('wnv').style.color='';$('arc').setAttribute('stroke-dasharray','0 327');$('lvl').textContent='WN8 недоступний';$('lvl').style.background='rgba(243,236,226,.12)';$('lvl').style.color='#f3ece2'}
   $('pn').textContent=p.nick;
+  if(+p.id===CFG.MY_ID){const A=S.all;$('hkp').innerHTML=[[fmt(A.b),'боїв'],[`<em style="color:${wrc(A.wr)}">${fmt(A.wr,2)}%</em>`,'перемог'],[fmt(Math.round(A.dpg)),'шкода за бій'],[A.tier?fmt(A.tier,1):'—','сер. рівень']].map(([v,l])=>`<span><b>${v}</b><small>${l}</small></span>`).join('')}
   if(W!=null&&+p.id===CFG.MY_ID){$('tw8').textContent=fmt(Math.round(W));$('tw8').parentNode.style.color=lvt(W);$('tw8l').textContent=lv(W)[2]}
   $('pinfo').textContent=`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}`;
   // вкладки

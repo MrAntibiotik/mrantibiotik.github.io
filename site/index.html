@@ -126,10 +126,10 @@ a{color:inherit;text-decoration:none}
 .tile .tt{font:500 26px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--cream)}
 .tile .ts{font-size:14px;color:var(--mute)}
 .tile.big{grid-column:span 2;grid-row:span 2;justify-content:flex-start}
-@media(max-width:860px){.tile.big{grid-row:auto;grid-column:span 1}.tile .tv b{font-size:46px}.tiles a[href="#merch"]{grid-column:span 2}}
+@media(max-width:860px){.tile.big,.tiles a[href="#tanks"]{grid-row:auto;grid-column:span 2}.tile.big{min-height:0}.tile .tv b{font-size:46px}.tiles a[href="#merch"]{grid-column:span 2}}
 .tile .ts{text-wrap:balance}
 .tile .tkl3 span{display:block;white-space:nowrap}
-@media(max-width:860px){.tile .tkl3{font-size:12.5px;line-height:1.5}}
+
 .tile .tka{display:none}@media(max-width:860px){.tile .tka{display:block;margin-top:auto}}
 .tile .tv{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .tile .tv b{font:500 clamp(48px,7vw,76px)/1 "Cormorant Garamond",Georgia,serif}

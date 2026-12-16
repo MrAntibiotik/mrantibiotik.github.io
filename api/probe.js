@@ -3,11 +3,9 @@ module.exports = async (req, res) => {
   const u = q.get('u') || 'mastery/EU';
   const r = await fetch('https://tomato.gg/' + u, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36', 'Accept-Language': 'en' } });
   const h = await r.text();
-  const rows = (h.match(/<tr[\s>]/g) || []).length;
-  const links = [...new Set((h.match(/href="[^"]*(page|limit|offset|size|per)[^"]*"/gi) || []))].slice(0, 15);
-  const words = [...new Set((h.match(/[^<>]{0,40}(Page|page|Next|Showing|of \d+|rows)[^<>]{0,40}/g) || []))].slice(0, 15);
-  const tags = (h.match(/contour\/[a-z]+-[A-Za-z0-9_]+\.png/g) || []).length;
-  const apis = [...new Set((h.match(/["'](\/api\/[^"']{1,80}|https:\/\/api\.tomato\.gg[^"']{0,80})["']/g) || []))].slice(0, 15);
+  const re = /contour\/[a-z]+-[A-Za-z0-9_]+\.png/g; let m, n = 0, pos = [];
+  while ((m = re.exec(h))) { n++; if (n === 300 || n === 301) pos.push(m.index); }
+  const snip = pos.map(p => h.slice(p - 700, p + 300).replace(/</g, '[').replace(/>/g, ']'));
   res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify({ status: r.status, len: h.length, rows, tags, links, words, apis }, null, 1));
+  res.end(JSON.stringify({ snip }, null, 1));
 };

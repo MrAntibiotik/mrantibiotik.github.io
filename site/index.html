@@ -919,7 +919,8 @@ const dd=s=>s?new Date(s*1000).toLocaleDateString('uk-UA'):'—';
 async function server(q){
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
   try{
-    const r=await fetch('/api/player?'+new URLSearchParams(q),{signal:ac.signal});
+    const u=cabUser(),mine=u&&((q.id&&+q.id===+u.id)||(q.nick&&String(q.nick).toLowerCase()===String(u.nick).toLowerCase()));
+    const r=await fetch('/api/player?'+new URLSearchParams(q),{signal:ac.signal,headers:mine?{'X-WG-Token':u.tok}:{}});
     const ct=r.headers.get('content-type')||'';
     if(!ct.includes('json'))return null;
     const j=await r.json();if(!r.ok)throw new Error(j.error||'Помилка');
@@ -1203,6 +1204,7 @@ async function show(q){
   const h=await hist;
   if(my!==req)return;
   if(h&&h.history)msg(EXP?'':'Не вдалося завантажити таблицю WN8 — інші показники працюють.');
+  else if(h&&h.noHist==='login')msg('Історія періодів (сесія, 24 год, 7 днів…) ведеться лише для гравців, які увійшли через Wargaming. Показано статистику за весь час.');
   else msg('Історія періодів зараз недоступна, показано статистику за весь час.'+(h&&h.dbError?' ('+h.dbError+')':''));
 }
 

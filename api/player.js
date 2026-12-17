@@ -1,6 +1,7 @@
 // GET /api/player?nick=Нік  або  /api/player?id=123
 // Повертає поточну статистику по танках + знімки-початки для періодів.
 const L = require('./_lib');
+const MY_ID = 594803760; // історія завжди ведеться для акаунта каналу
 
 module.exports = async (req, res) => {
   try {
@@ -23,8 +24,19 @@ module.exports = async (req, res) => {
     cur.t = Date.now();
     cur.acc = info.statistics && info.statistics.all ? info.statistics.all.battles : 0;
 
-    let prev = [], b = { base: {}, snaps: {} }, dbError = null;
-    if (L.hasDB) {
+    let prev = [], b = { base: {}, snaps: {} }, dbError = null, allowed = id === MY_ID;
+    // історія періодів — лише для гравців, які хоч раз увійшли через Wargaming (токен перевіряється у WG і ніде не зберігається)
+    const tok = String(req.headers['x-wg-token'] || '');
+    if (L.hasDB && !allowed) {
+      try {
+        if (tok && /^[\w-]{20,80}$/.test(tok)) {
+          const pr = (await L.wg('account/info/', { account_id: id, access_token: tok, fields: 'private.credits' }))[id];
+          if (pr && pr.private) { allowed = true; await L.within(3000, L.redis([['SADD', 'authed', String(id)]])); }
+        }
+        if (!allowed) { const [m] = await L.within(3000, L.redis([['SISMEMBER', 'authed', String(id)]])); allowed = !!m; }
+      } catch (e) {}
+    }
+    if (L.hasDB && allowed) {
       try {
         await L.within(4000, (async () => {
           prev = await L.getIndex(id);
@@ -38,12 +50,12 @@ module.exports = async (req, res) => {
 
     L.send(res, 200, {
       id, nick: info.nickname, created: info.created_at, lastBattle: info.last_battle_time, wgr: info.global_rating,
-      history: L.hasDB && !dbError, dbError,
+      history: L.hasDB && allowed && !dbError, noHist: L.hasDB && !allowed ? 'login' : undefined, dbError: dbError ? 'База даних тимчасово недоступна' : null,
       first: prev.length ? prev[0][0] : null,
       now: { t: cur.t, total: cur.total, tanks: cur.tanks },
       base: b.base, snaps: b.snaps, veh
     });
   } catch (e) {
-    L.send(res, 502, { error: e.message });
+    L.send(res, 502, { error: /Wargaming|Гравця|Акаунт/.test(e.message) ? e.message : 'Сервер тимчасово недоступний' });
   }
 };

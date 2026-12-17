@@ -10,7 +10,8 @@ module.exports = async (req, res) => {
   try { await require('./_tanks').current(true); } catch (e) {}
   if (!L.hasDB) return L.send(res, 200, { skipped: 'База даних не підключена' });
   const t0 = Date.now();
-  const [ids] = await L.redis([['SMEMBERS', 'tracked']]);
+  const [au] = await L.redis([['SMEMBERS', 'authed']]);
+  const ids = [...new Set(['594803760', ...(au || [])])]; // лише акаунт каналу і гравці, що входили через Wargaming
   let checked = 0, saved = 0, errors = 0;
   for (let i = 0; i < ids.length; i += 100) {
     const ch = ids.slice(i, i + 100);

@@ -39,8 +39,10 @@ const CHECK = {
       // сторінка перегляду відео: у ній є channelId і позначка «наживо зараз» (isLiveNow)
       const h = await page('https://www.youtube.com/watch?v=' + id + '&hl=en');
       const own = h.includes('"channelId":"' + YT_CH + '"');
-      const now = /"isLiveNow":true/.test(h);
-      dbgy.push(id + ':' + h.length + ':' + own + ':' + now);
+      // у розмітці сторінки трансляції: isLiveBroadcast=True і ще немає дати завершення (endDate)
+      const bc = /itemprop="isLiveBroadcast" content="True"/.test(h), ended = /itemprop="endDate"/.test(h);
+      const now = /"isLiveNow":true/.test(h) || (bc && !ended);
+      dbgy.push(id + ':' + (bc ? 'bc' : '-') + (ended ? 'end' : '') + ':' + now);
       return own && now ? id : null;
     };
     const res = await Promise.allSettled(ids.map(chk));

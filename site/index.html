@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0d0b09;--bg2:#15110d;--ink:#f3ece2;--mute:#b5a895;--line:rgba(243,236,226,.13);--glass:rgba(52,42,33,.62);--glass2:rgba(243,236,226,.06);--cream:#f3ece2;--dark:#17130f;--up:#a6d38f;--dn:#ec9282;--cy:#f3ece2;--mg:#d9b98f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}
@@ -408,6 +408,7 @@ section{padding:80px 0}
 .fr h3 small{font:400 13px/1 Inter,system-ui,sans-serif;color:var(--mute);margin-left:6px}
 @media(min-width:861px){.fr .fri{padding:6px 8px}.fr .fri .av,.fr .fri .av img,.fr .fri .av em{width:36px;height:36px}}
 @media(max-width:860px){.tiles .fr{grid-row:auto;grid-column:span 2}}
+@media(min-width:521px) and (max-width:860px){#frl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}}
 .fr h3 small{display:block;margin:6px 0 0}
 .fr h3{font:500 26px/1.05 "Cormorant Garamond",Georgia,serif;margin:0;padding:18px 20px;color:var(--cream);border-bottom:1px solid var(--line)}
 #frl{padding:8px 10px}

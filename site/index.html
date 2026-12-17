@@ -1233,7 +1233,7 @@ function specHTML(p){
 window.tanksRoute=function(sub){
   tkInit().then(()=>{const id=parseInt(sub,10);if(id)tkOpen(id);else if(TK.open)tkClose()});
 };
-if(location.hash.slice(1).split('/')[0]==='tanks')tanksRoute(location.hash.slice(1).split('/')[1]||'');
+{const f=location.hash.slice(1)||location.pathname.replace(/^\/+|\/+$/g,'').replace(/^t\//,'tanks/');if(f.split('/')[0]==='tanks')tanksRoute(decodeURIComponent(f.split('/')[1]||''))}
 let req=0;
 function apply(p){
   if(S.extId!==String(p.id)){S.extId=String(p.id);S.ext=null;extras(p.id)}

@@ -27,14 +27,15 @@ async function get(url, opt = {}, ms = 7000) {
   } finally { clearTimeout(t); }
 }
 const ytNum = (txt) => {
-  const m = txt.match(/"content":"([\d.,]+)\s*([KMB])?\s+subscribers?"/) || txt.match(/"label":"([\d.,]+)\s*([KMB])?\s+subscribers?"/) || txt.match(/"simpleText":"([\d.,]+)\s*([KMB])?\s+subscribers?"/) || txt.match(/([\d.,]+)\s*([KMB])?\s+subscribers?"/);
-  if (!m) return null;
-  let n = Number(m[1].replace(/,/g, ''));
-  if (m[2] === 'K') n *= 1e3; else if (m[2] === 'M') n *= 1e6; else if (m[2] === 'B') n *= 1e9;
+  const M = { K: 1e3, M: 1e6, B: 1e9, thousand: 1e3, million: 1e6, 'тис.': 1e3, 'млн': 1e6 };
+  const m = txt.match(/"(?:content|label|simpleText|text)":"([\d.,\s\u00a0]+)\s*(K|M|B|thousand|million|тис\.|млн)?\s*(?:subscribers?|підписник\w*)"/);
+  if (!m) { ytNum.dbg = (txt.match(/.{0,50}(?:subscriber|підписник).{0,10}/) || [txt.slice(0, 60)])[0]; return null; }
+  let n = Number(m[1].replace(/[\s\u00a0]/g, '').replace(m[2] ? ',' : /,/g, m[2] ? '.' : ''));
+  n *= M[m[2]] || 1;
   return Math.round(n) || null;
 };
 // пробує джерела по черзі, повертає перше число
-async function first(...fns) { const er = []; for (const f of fns) { try { const v = await f(); if (v) return v; er.push('null'); } catch (e) { er.push(String(e && e.message || e).slice(0, 60)); } } throw new Error(er.join(' | ')); }
+async function first(...fns) { const er = []; for (const f of fns) { try { const v = await f(); if (v) return v; er.push('null' + (ytNum.dbg ? ':' + ytNum.dbg : '')); ytNum.dbg = ''; } catch (e) { er.push(String(e && e.message || e).slice(0, 60)); } } throw new Error(er.join(' | ')); }
 const num = s => { const n = Number(String(s).replace(/[^\d]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
 
 const SRC = {

@@ -1,6 +1,22 @@
 {
  "routes": [
   {
+   "src": "/icon-512\\.png",
+   "dest": "/site/icon-512.png"
+  },
+  {
+   "src": "/apple-touch-icon\\.png",
+   "dest": "/site/apple-touch-icon.png"
+  },
+  {
+   "src": "/favicon\\.ico",
+   "dest": "/site/favicon.ico"
+  },
+  {
+   "src": "/logo\\.svg",
+   "dest": "/site/logo.svg"
+  },
+  {
    "src": "/ti/([a-z0-9_\\-]+)\\.webp",
    "dest": "/api/page?v=img&t=$1"
   },

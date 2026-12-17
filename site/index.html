@@ -2,6 +2,10 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#14100d">
 <meta name="google-site-verification" content="MobJ3MuBB7yn_rIvfZv7DiLJirBkQ-8MMB_AfZHxtnU">
 <meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
 <title>Mr Antibiotik — ігрові стріми українською, калькулятор WN8 і модпак WoT</title>
@@ -30,6 +34,7 @@ a{color:inherit;text-decoration:none}
 .dlc{display:block;margin:10px 0 4px;color:var(--ink)}.dlc b{color:var(--cream)}
 .hstat{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:#efe5d6}.hstat span{padding:5px 12px;border-radius:999px;background:rgba(23,19,15,.45);border:1px solid var(--line)}.hstat b{color:var(--cream)}@media(max-width:860px){.hstat{justify-content:center}}
 .hkp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;align-self:stretch;width:100%}.hkp:empty{display:none}.hkp span{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--line)}.hkp b{font-weight:600;font-size:20px;line-height:1.15;color:var(--cream);font-variant-numeric:tabular-nums}.hkp b em{font-style:normal}.hkp small{font-size:12px;color:var(--mute)}@media(max-width:860px){.tiles .tile.big .hkp{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}.hkp b{font-size:17px}}
+.brand .lg{width:30px!important;height:30px;flex:none}.side .sbrand .lg{width:38px;height:38px;flex:none}.side .sbrand span{display:block}
 </style>
 <script>
 /* великі й широкі екрани: пропорційний масштаб і ширший контейнер, щоб не було порожніх полів */
@@ -54,7 +59,7 @@ fit();addEventListener('resize',fit)})();
 </head>
 <body>
 <nav class="menu side" id="menu" hidden aria-label="Розділи сайту">
-  <a class="sbrand" href="/"><b>Mr Antibiotik</b><small>Танки українською</small></a>
+  <a class="sbrand" href="/"><img class="lg" src="/logo.svg" alt="" width="34" height="34"><span><b>Mr Antibiotik</b><small>Танки українською</small></span></a>
   <a href="/"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="snt"><b>Головна</b><small>Стріми та новини каналу</small></span></a>
   <a href="#me"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="snt"><b>Мій кабінет</b><small>Ресурси, ангар, моя WN8</small></span></a>
   <a href="/wn8"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></svg></span><span class="snt"><b>Статистика WN8</b><small>Будь-який гравець</small></span></a>
@@ -84,12 +89,12 @@ fit();addEventListener('resize',fit)})();
 .hero>.wrap{width:100%}
 .bar{display:flex;align-items:center;gap:12px;padding:18px}
 .brand{display:flex;align-items:center;gap:10px;font:600 26px "Cormorant Garamond",Georgia,serif;color:var(--cream);white-space:nowrap}
-@media(max-width:520px){.brand{font-size:21px;gap:6px}.brand svg{width:24px}.mid .pill{padding:0 12px}}
+@media(max-width:520px){.brand{font-size:20px;gap:6px}.brand svg{width:24px}.brand .lg{width:24px!important;height:24px}.mid .pill{padding:0 12px}}
 .mid{margin:0 auto;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(23,19,15,.7);border:1px solid var(--line);position:relative}
 .mid .pill{min-height:38px;padding:0 16px;font-size:14px}
 .mid .mn{background:transparent;color:var(--ink);border:0}
 .side{position:fixed;z-index:70;top:12px;bottom:12px;left:12px;width:268px;padding:12px;border-radius:20px;background:linear-gradient(180deg,rgba(30,25,20,.97),rgba(20,16,13,.97));border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.side .sbrand{display:block;padding:10px 12px 14px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.side .sbrand{display:flex;align-items:center;gap:10px;padding:10px 12px 14px;margin-bottom:4px;border-bottom:1px solid var(--line)}
 .side .sbrand b{display:block;font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--cream)}
 .side .sbrand small{font-size:12px;color:var(--mute)}
 .side a:not(.sbrand){display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:14px;border:1px solid transparent;transition:background .15s,border-color .15s}
@@ -156,7 +161,7 @@ fit();addEventListener('resize',fit)})();
     <circle cx="112" cy="292" r="3.5" fill="#d9785f"/>
   </svg></div>
   <div class="wrap bar">
-    <a class="brand" href="/">Mr Antibiotik</a>
+    <a class="brand" href="/"><img class="lg" src="/logo.svg" alt="" width="34" height="34">Mr Antibiotik</a>
     <div class="mid">
       <button class="pill mn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Меню</button>
       <a class="pill cr" href="/donate">Підтримати</a>

@@ -11,7 +11,7 @@ const ACC = {
   tw: 'mr_antibiotik',
   tt: 'mr_antibiotik_',
   ig: 'mr_antibiotik_',
-  tg: 'Mr_Antibiotik_YouTube',
+  tg: 'Mr_Antibiotik_WOT_UA',
   dc: 'KZfZZMRqXY'
 };
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
@@ -26,34 +26,58 @@ async function get(url, opt = {}, ms = 7000) {
     return r;
   } finally { clearTimeout(t); }
 }
+const ytNum = (txt) => {
+  const m = txt.match(/"content":"([\d.,]+)\s*([KMB])?\s+subscribers?"/) || txt.match(/"label":"([\d.,]+)\s*([KMB])?\s+subscribers?"/) || txt.match(/"simpleText":"([\d.,]+)\s*([KMB])?\s+subscribers?"/) || txt.match(/([\d.,]+)\s*([KMB])?\s+subscribers?"/);
+  if (!m) return null;
+  let n = Number(m[1].replace(/,/g, ''));
+  if (m[2] === 'K') n *= 1e3; else if (m[2] === 'M') n *= 1e6; else if (m[2] === 'B') n *= 1e9;
+  return Math.round(n) || null;
+};
+// пробує джерела по черзі, повертає перше число
+async function first(...fns) { let last; for (const f of fns) { try { const v = await f(); if (v) return v; } catch (e) { last = e; } } if (last) throw last; return null; }
 const num = s => { const n = Number(String(s).replace(/[^\d]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
 
 const SRC = {
   async yt() {
     const k = process.env.YT_API_KEY;
-    if (k) {
-      const j = await (await get(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${ACC.yt.id}&key=${k}`)).json();
-      const s = j.items && j.items[0] && j.items[0].statistics;
-      if (s && !s.hiddenSubscriberCount) return num(s.subscriberCount);
-    }
-    const h = await (await get(`https://www.youtube.com/@${ACC.yt.handle}?hl=en&gl=US`, { headers: { Cookie: 'SOCS=CAI; CONSENT=YES+cb' } })).text();
-    // беремо лише рядок шапки каналу «N subscribers»; не subscriberCountText (він буває від інших каналів на сторінці)
-    const i = h.indexOf('pageHeaderRenderer');
-    const part = i > 0 ? h.slice(i, i + 60000) : h;
-    const m = part.match(/"content":"([\d.,]+)\s*([KMB])?\s+subscribers?"/) || part.match(/"label":"([\d.,]+)\s*([KMB])?\s+subscribers?"/) || part.match(/([\d.,]+)\s*([KMB])?\s+subscribers?"/);
-    if (!m) return null;
-    let n = Number(m[1].replace(/,/g, ''));
-    if (m[2] === 'K') n *= 1e3; else if (m[2] === 'M') n *= 1e6; else if (m[2] === 'B') n *= 1e9;
-    return Math.round(n) || null;
+    return first(
+      async () => {
+        if (!k) return null;
+        const j = await (await get(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${ACC.yt.id}&key=${k}`)).json();
+        const s = j.items && j.items[0] && j.items[0].statistics;
+        return s && !s.hiddenSubscriberCount ? num(s.subscriberCount) : null;
+      },
+      async () => { // внутрішній API YouTube — працює з серверів, де сторінку блокує згода на cookies
+        const r = await get('https://www.youtube.com/youtubei/v1/browse?prettyPrint=false', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ context: { client: { clientName: 'WEB', clientVersion: '2.20241201.00.00', hl: 'en', gl: 'US' } }, browseId: ACC.yt.id }) });
+        const t = await r.text(); const i = t.indexOf('pageHeaderRenderer');
+        return ytNum(i > 0 ? t.slice(i, i + 60000) : t);
+      },
+      async () => {
+        const h = await (await get(`https://www.youtube.com/@${ACC.yt.handle}?hl=en&gl=US`, { headers: { Cookie: 'SOCS=CAI; CONSENT=YES+cb' } })).text();
+        const i = h.indexOf('pageHeaderRenderer');
+        return ytNum(i > 0 ? h.slice(i, i + 60000) : h);
+      }
+    );
   },
   async tw() {
     const id = process.env.TWITCH_CLIENT_ID, sec = process.env.TWITCH_CLIENT_SECRET;
-    if (!id || !sec) return null;
-    const tok = (await (await get(`https://id.twitch.tv/oauth2/token?client_id=${id}&client_secret=${sec}&grant_type=client_credentials`, { method: 'POST' })).json()).access_token;
-    const hd = { 'Client-Id': id, Authorization: 'Bearer ' + tok };
-    const u = (await (await get(`https://api.twitch.tv/helix/users?login=${ACC.tw}`, { headers: hd })).json()).data[0];
-    const f = await (await get(`https://api.twitch.tv/helix/channels/followers?broadcaster_id=${u.id}&first=1`, { headers: hd })).json();
-    return typeof f.total === 'number' ? f.total : null;
+    return first(
+      async () => {
+        if (!id || !sec) return null;
+        const tok = (await (await get(`https://id.twitch.tv/oauth2/token?client_id=${id}&client_secret=${sec}&grant_type=client_credentials`, { method: 'POST' })).json()).access_token;
+        const hd = { 'Client-Id': id, Authorization: 'Bearer ' + tok };
+        const u = (await (await get(`https://api.twitch.tv/helix/users?login=${ACC.tw}`, { headers: hd })).json()).data[0];
+        const f = await (await get(`https://api.twitch.tv/helix/channels/followers?broadcaster_id=${u.id}&first=1`, { headers: hd })).json();
+        return typeof f.total === 'number' ? f.total : null;
+      },
+      async () => { // публічний GraphQL сайту Twitch, без ключів
+        const j = await (await get('https://gql.twitch.tv/gql', { method: 'POST', headers: { 'Client-Id': 'kimne78kx3ncx6brgo4mv6wki5h1ko', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: `query{user(login:"${ACC.tw}"){followers{totalCount}}}` }) })).json();
+        const n = j && j.data && j.data.user && j.data.user.followers && j.data.user.followers.totalCount;
+        return typeof n === 'number' ? n : null;
+      }
+    );
   },
   async dc() {
     const j = await (await get(`https://discord.com/api/v10/invites/${ACC.dc}?with_counts=true`)).json();
@@ -61,7 +85,7 @@ const SRC = {
   },
   async tg() {
     const h = await (await get(`https://t.me/${ACC.tg}`)).text();
-    const m = h.match(/tgme_page_extra">\s*([\d\s ]+)\s*(subscribers|members|підписник|учасник)/i);
+    const m = h.match(/tgme_page_extra">\s*([\d\s\u00a0 ]+?)\s*(subscribers?|members?|підписник|учасник)/i) || h.match(/counter_value">([\d.,KM]+)<\/span>\s*<span class="counter_type">subscribers?/i);
     return m ? num(m[1]) : null;
   },
   async tt() {
@@ -70,9 +94,11 @@ const SRC = {
     return m ? Number(m[1]) : null;
   },
   async ig() {
-    const r = await get(`https://www.instagram.com/api/v1/users/web_profile_info/?username=${ACC.ig}`, { headers: { 'x-ig-app-id': '936619743392459' } });
-    const j = await r.json();
-    return j && j.data && j.data.user && j.data.user.edge_followed_by ? j.data.user.edge_followed_by.count : null;
+    const pick = j => j && j.data && j.data.user && j.data.user.edge_followed_by ? j.data.user.edge_followed_by.count : null;
+    return first(
+      async () => pick(await (await get(`https://www.instagram.com/api/v1/users/web_profile_info/?username=${ACC.ig}`, { headers: { 'x-ig-app-id': '936619743392459' } })).json()),
+      async () => pick(await (await get(`https://i.instagram.com/api/v1/users/web_profile_info/?username=${ACC.ig}`, { headers: { 'x-ig-app-id': '936619743392459', 'User-Agent': 'Instagram 219.0.0.12.117 Android' } })).json())
+    );
   }
 };
 

@@ -34,15 +34,17 @@ const CHECK = {
     // Останні відео каналу з RSS → для кожного питаємо плеєр YouTube, чи це ефір просто зараз і чи це наш канал.
     const rss = await page('https://www.youtube.com/feeds/videos.xml?channel_id=' + YT_CH);
     const ids = [...rss.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>/g)].map(m => m[1]).slice(0, 6);
+    const dbgy = [];
     const chk = async id => {
       const r = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': UA },
         body: JSON.stringify({ videoId: id, context: { client: { clientName: 'WEB', clientVersion: '2.20241201.00.00', hl: 'en' } } }) });
       const j = await r.json(); const v = j.videoDetails || {};
+      dbgy.push(id + ':' + ((j.playabilityStatus || {}).status) + ':' + v.isLive + ':' + (v.channelId === YT_CH));
       return v.channelId === YT_CH && v.isLive === true ? id : null;
     };
     const res = await Promise.allSettled(ids.map(chk));
     const vid = res.map(x => x.status === 'fulfilled' ? x.value : null).find(Boolean);
-    return vid ? { live: true, url: 'https://www.youtube.com/watch?v=' + vid } : { live: false, n: ids.length };
+    return vid ? { live: true, url: 'https://www.youtube.com/watch?v=' + vid } : { live: false, dbg: dbgy.join(' ') };
   },
   async tt() {
     const h = await page('https://www.tiktok.com/@mr_antibiotik_/live');

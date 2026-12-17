@@ -31,15 +31,14 @@ const CHECK = {
     return s.stream ? { live: true, title: s.stream.title, game: s.stream.game && s.stream.game.displayName, viewers: s.stream.viewersCount } : { live: false };
   },
   async yt() {
-    // /live віддає сторінку трансляції лише коли канал в ефірі; інакше там канал і чужі рекомендовані ефіри.
-    // Тому ефір рахуємо тільки якщо це сторінка перегляду саме нашого каналу і вона позначена як «наживо зараз».
-    const h = await page('https://www.youtube.com/@mr_antibiotik/live?hl=en');
-    const vid = (h.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1];
-    if (!vid) return { live: false, dbg: req_dbg(h) };
-    const vd = h.match(new RegExp('"videoDetails":\\{"videoId":"' + vid + '"[^]*?"channelId":"(UC[\\w-]{22})"'));
-    const own = vd && vd[1] === YT_CH;
-    const live = own && /"isLiveNow":true/.test(h);
-    return live ? { live: true, url: 'https://www.youtube.com/watch?v=' + vid } : { live: false };
+    // Вбудований плеєр «поточний ефір каналу»: показує саме нашу трансляцію, якщо вона йде (без чужих рекомендацій).
+    const e = await page('https://www.youtube.com/embed/live_stream?channel=' + YT_CH + '&hl=en');
+    const ids = [...e.matchAll(/"videoId":"([\w-]{11})"/g)].map(m => m[1]);
+    const vid = ids[0];
+    const own = new RegExp('"channelId":"' + YT_CH + '"').test(e) || e.includes('\\"channelId\\":\\"' + YT_CH);
+    const live = !!vid && own && (/isLive(Now|Content|Broadcast)?\\?"\s*:\s*true/.test(e) || /\\"isLive\\":true/.test(e));
+    if (live) return { live: true, url: 'https://www.youtube.com/watch?v=' + vid };
+    return { live: false, dbg: (req_dbg(e) + ' ids:' + ids.slice(0, 3).join(',') + ' own:' + own + ' snip:' + ((e.match(/.{0,40}isLive.{0,40}/) || [''])[0])).slice(0, 300) };
   },
   async tt() {
     const h = await page('https://www.tiktok.com/@mr_antibiotik_/live');

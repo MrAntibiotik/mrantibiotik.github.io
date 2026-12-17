@@ -36,11 +36,12 @@ const CHECK = {
     const ids = [...rss.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>/g)].map(m => m[1]).slice(0, 6);
     const dbgy = [];
     const chk = async id => {
-      const r = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': UA },
-        body: JSON.stringify({ videoId: id, context: { client: { clientName: 'WEB', clientVersion: '2.20241201.00.00', hl: 'en' } } }) });
-      const j = await r.json(); const v = j.videoDetails || {};
-      dbgy.push(id + ':' + ((j.playabilityStatus || {}).status) + ':' + v.isLive + ':' + (v.channelId === YT_CH));
-      return v.channelId === YT_CH && v.isLive === true ? id : null;
+      // сторінка перегляду відео: у ній є channelId і позначка «наживо зараз» (isLiveNow)
+      const h = await page('https://www.youtube.com/watch?v=' + id + '&hl=en');
+      const own = h.includes('"channelId":"' + YT_CH + '"');
+      const now = /"isLiveNow":true/.test(h);
+      dbgy.push(id + ':' + h.length + ':' + own + ':' + now);
+      return own && now ? id : null;
     };
     const res = await Promise.allSettled(ids.map(chk));
     const vid = res.map(x => x.status === 'fulfilled' ? x.value : null).find(Boolean);

@@ -42,7 +42,8 @@ const CHECK = {
       // у розмітці сторінки трансляції: isLiveBroadcast=True і ще немає дати завершення (endDate)
       const bc = /itemprop="isLiveBroadcast" content="True"/.test(h), ended = /itemprop="endDate"/.test(h);
       const now = /"isLiveNow":true/.test(h) || (bc && !ended);
-      dbgy.push(id + ':' + (bc ? 'bc' : '-') + (ended ? 'end' : '') + ':' + now);
+      const mk = ['"isLive":true','BADGE_STYLE_TYPE_LIVE_NOW','liveStreamability','watching now','isLiveContent":true','"isUpcoming"','LOGIN_REQUIRED','actualStartTime','concurrentViewers','"isLiveDvrEnabled"','LIVE_STREAM_OFFLINE','playerMicroformatRenderer'].filter(k => h.includes(k)).join(',');
+      dbgy.push(id + ':' + mk + ':' + now);
       return own && now ? id : null;
     };
     const res = await Promise.allSettled(ids.map(chk));

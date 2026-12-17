@@ -1189,6 +1189,7 @@ document.addEventListener('click',e=>{
 });
 // 3D-рендер танка з офіційного танкопедійного CDN Wargaming (тег береться з назви іконки)
 const tkTag=r=>{const m=String(r[7]||'').match(/\/[a-z]+-([^/]+)\.png$/i);return m?m[1].toLowerCase():''};
+const tkThumb=r=>{const t=tkTag(r);return t?`/ti/${t}.webp`:r[7]};
 const tkRender=r=>{const t=tkTag(r);return t?`https://eu-wotp.wgcdn.co/dcont/tankopedia_images/${t}/${t}_image_resized.png`:''};
 const slug=r=>r[0]+'-'+String(r[1]).replace(/[^0-9A-Za-zА-Яа-яЇїІіЄєҐґ]+/g,'-').replace(/^-|-$/g,'');
 function tkInit(){
@@ -1217,7 +1218,7 @@ function tkFilter(){
 function tkMore(){
   const part=TK.view.slice(TK.shown,TK.shown+60);TK.shown+=part.length;
   const C=TKC[TK.mode];
-  if(C){$('tkl').insertAdjacentHTML('beforeend',part.map(r=>`<a class="tkt" role="listitem" href="/t/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="72" height="45"><span><span class="nm">${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</span><span class="tki">${ROM[r[3]]||''} · ${esc(NAT[r[5]]||r[5])} · ${esc(TYN[r[4]]||r[4])}</span></span>${r[C.k].map((x,i)=>`<span class="c${i===C.hl?' hl':''}">${fmt(x)}</span>`).join('')}</a>`).join(''));$('tmore').hidden=TK.shown>=TK.view.length;return}
+  if(C){$('tkl').insertAdjacentHTML('beforeend',part.map(r=>`<a class="tkt" role="listitem" href="/t/${esc(slug(r))}"><img src="${esc(tkThumb(r))}" data-fb="${esc(r[7])}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}" alt="" loading="lazy" width="72" height="45"><span><span class="nm">${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</span><span class="tki">${ROM[r[3]]||''} · ${esc(NAT[r[5]]||r[5])} · ${esc(TYN[r[4]]||r[4])}</span></span>${r[C.k].map((x,i)=>`<span class="c${i===C.hl?' hl':''}">${fmt(x)}</span>`).join('')}</a>`).join(''));$('tmore').hidden=TK.shown>=TK.view.length;return}
   $('tkl').insertAdjacentHTML('beforeend',part.map(r=>`<a class="tkr inl" role="listitem" href="/t/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b><span class="nm">${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</span><span class="tki">${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${esc(NAT[r[5]]||r[5])}</span></b></span><span class="v m1"><b>${r[8]?fmt(r[8][3]):'—'}</b><small>досв. на Майстра</small></span><span class="v m2"><b>${r[9]?fmt(r[9][2]):'—'}</b><small>на 3 позначки</small></span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`).join(''));
   $('tmore').hidden=TK.shown>=TK.view.length;
 }

@@ -1,6 +1,10 @@
 {
  "routes": [
   {
+   "src": "/ti/([a-z0-9_\\-]+)\\.webp",
+   "dest": "/api/page?v=img&t=$1"
+  },
+  {
    "src": "/robots.txt",
    "dest": "/site/robots.txt"
   },

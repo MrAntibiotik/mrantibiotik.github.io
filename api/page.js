@@ -36,9 +36,29 @@ async function sitemap(req, res) {
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+// Мініатюра 3D-рендера танка (офіційний CDN Wargaming), зменшена до 192×120 WebP і закешована на CDN сайту
+async function thumb(req, res) {
+  const t = String(new URL(req.url, BASE).searchParams.get('t') || '').toLowerCase();
+  if (!/^[a-z0-9_\-]{2,60}$/.test(t)) { res.statusCode = 400; return res.end('bad'); }
+  try {
+    const r = await fetch(`https://eu-wotp.wgcdn.co/dcont/tankopedia_images/${t}/${t}_image_resized.png`);
+    if (!r.ok) throw new Error(String(r.status));
+    const sharp = require('sharp');
+    const out = await sharp(Buffer.from(await r.arrayBuffer())).trim({ threshold: 2 }).resize(192, 120, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 80 }).toBuffer();
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'image/webp');
+    res.setHeader('Cache-Control', 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=2592000');
+    res.end(out);
+  } catch (e) {
+    res.statusCode = 404;
+    res.setHeader('Cache-Control', 'public, s-maxage=86400');
+    res.end('');
+  }
+}
 module.exports = async (req, res) => {
   const v = new URL(req.url, BASE).searchParams.get('v');
   if (v === 'sitemap') return sitemap(req, res);
+  if (v === 'img') return thumb(req, res);
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
   let h = tpl;
   if (P[v]) {

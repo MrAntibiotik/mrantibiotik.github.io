@@ -295,7 +295,7 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .tkm .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
 .tkm .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
 @media(max-width:700px){.tkm .hd{grid-template-columns:minmax(0,1fr)}}
-.tkm .hd img{width:100%;max-height:240px;object-fit:contain}
+.tkm .hd img{width:100%;max-height:300px;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
 .tkm h3{font-size:clamp(28px,4vw,40px);padding-right:40px}
 .tkm .tags{margin-top:10px}
 .tkm h4{font:600 15px Inter,sans-serif;color:var(--cream);margin:22px 0 10px}
@@ -1140,6 +1140,9 @@ async function extras(id){
 const NAT={ussr:'СРСР',germany:'Німеччина',usa:'США',france:'Франція',uk:'Велика Британія',china:'Китай',japan:'Японія',czech:'Чехословаччина',sweden:'Швеція',poland:'Польща',italy:'Італія',intunion:'Міжнародний союз'};
 const TYN={HT:'ТТ',MT:'СТ',LT:'ЛТ',TD:'ПТ-САУ',SPG:'САУ'};
 const TK={rows:null,view:[],shown:0,open:null};
+// 3D-рендер танка з офіційного танкопедійного CDN Wargaming (тег береться з назви іконки)
+const tkTag=r=>{const m=String(r[7]||'').match(/\/[a-z]+-([^/]+)\.png$/i);return m?m[1].toLowerCase():''};
+const tkRender=r=>{const t=tkTag(r);return t?`https://eu-wotp.wgcdn.co/dcont/tankopedia_images/${t}/${t}_image_resized.png`:''};
 const slug=r=>r[0]+'-'+String(r[1]).replace(/[^0-9A-Za-zА-Яа-яЇїІіЄєҐґ]+/g,'-').replace(/^-|-$/g,'');
 function tkInit(){
   if(TK.rows)return Promise.resolve();
@@ -1181,7 +1184,7 @@ async function tkOpen(id){
   TK.open=id;$('tkm').hidden=false;document.body.style.overflow='hidden';
   const thr=(a,lab,hi)=>a?`<div class="thr">${a.map((v,i)=>`<div class="${i===hi?'hi':''}"><b>${fmt(v)}</b><span>${lab[i]}</span></div>`).join('')}</div>`:'<p class="note">Немає даних для цього танка.</p>';
   const head=(img)=>`<button class="x" type="button" aria-label="Закрити">×</button>
-    <div class="hd"><div><h3 id="tkmh">${esc(r[2]||r[1])}</h3><div class="tags"><span>${ROM[r[3]]} рівень</span><span>${esc(TYN[r[4]]||r[4])}</span><span>${esc(NAT[r[5]]||r[5])}</span>${r[6]?'<span>преміум</span>':''}</div></div><img src="${esc(img||r[7])}" alt="${esc(r[1])}"></div>`;
+    <div class="hd"><div><h3 id="tkmh">${esc(r[2]||r[1])}</h3><div class="tags"><span>${ROM[r[3]]} рівень</span><span>${esc(TYN[r[4]]||r[4])}</span><span>${esc(NAT[r[5]]||r[5])}</span>${r[6]?'<span>преміум</span>':''}</div></div><img src="${esc(img||tkRender(r)||r[7])}" alt="${esc(r[1])}" data-fb="${esc(r[7])}" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}"></div>`;
   const rest=`<h4>Майстер — базовий досвід за бій</h4>${thr(r[8],['3-й ступінь','2-й ступінь','1-й ступінь','Майстер'],3)}
     <h4>Позначки на стволі — шкода + допомога в середньому</h4>${thr(r[9],['1 позначка','2 позначки','3 позначки','100%'],2)}
     <h4>Характеристики (топова комплектація)</h4><div class="spec" id="tspec"><div><span>Завантажую…</span></div></div>
@@ -1191,7 +1194,7 @@ async function tkOpen(id){
   try{
     const v=(await api('encyclopedia/vehicles/',{tank_id:id,fields:'images.big_icon,modules_tree,default_profile'}))[id];
     if(TK.open!==id)return;
-    if(v&&v.images&&v.images.big_icon){const im=$('tkmb').querySelector('.hd img');im.src=v.images.big_icon.replace(/^http:/,'https:')}
+    if(v&&v.images&&v.images.big_icon){const im=$('tkmb').querySelector('.hd img');const big=v.images.big_icon.replace(/^http:/,'https:');im.dataset.fb=big;if(!tkRender(r)||im.src===r[7])im.src=big}
     let prof=v&&v.default_profile;
     try{
       const top={};

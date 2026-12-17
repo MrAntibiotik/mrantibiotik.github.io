@@ -28,7 +28,8 @@ module.exports = async (req, res) => {
     p.push('Характеристики й обладнання українською.');
     const desc = p.join(' ');
     const u = `${BASE}/t/${encodeURI(slug(r))}`;
-    const img = r[7] ? r[7].replace('/vehicle/small/', '/vehicle/') : `${BASE}/og.png`;
+    const tg = (String(r[7] || '').match(/\/[a-z]+-([^/]+)\.png$/i) || [])[1];
+    const img = tg ? `https://eu-wotp.wgcdn.co/dcont/tankopedia_images/${tg.toLowerCase()}/${tg.toLowerCase()}_image_resized.png` : r[7] ? r[7].replace('/vehicle/small/', '/vehicle/') : `${BASE}/og.png`;
     const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: u, inLanguage: 'uk', image: img,
       about: { '@type': 'Thing', name: `${nm} (World of Tanks)` }, isPartOf: { '@id': `${BASE}/#site` },
       breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Головна', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name: 'Танки', item: BASE + '/tanks' }, { '@type': 'ListItem', position: 3, name: nm, item: u }] } };

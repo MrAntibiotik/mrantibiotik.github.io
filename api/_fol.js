@@ -52,12 +52,12 @@ const SRC = {
         const r = await get('https://www.youtube.com/youtubei/v1/browse?prettyPrint=false', { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ context: { client: { clientName: 'WEB', clientVersion: '2.20241201.00.00', hl: 'en', gl: 'US' } }, browseId: ACC.yt.id }) });
         const t = await r.text(); const i = t.indexOf('pageHeaderRenderer');
-        return ytNum(i > 0 ? t.slice(i, i + 60000) : t) || ytNum(t);
+        return ytNum(i > 0 ? t.slice(i, i + 60000) : t);
       },
       async () => {
         const h = await (await get(`https://www.youtube.com/@${ACC.yt.handle}?hl=en&gl=US`, { headers: { Cookie: 'SOCS=CAI; CONSENT=YES+cb' } })).text();
         const i = h.indexOf('pageHeaderRenderer');
-        return ytNum(i > 0 ? h.slice(i, i + 60000) : h) || ytNum(h);
+        return ytNum(i > 0 ? h.slice(i, i + 60000) : h);
       }
     );
   },
@@ -117,8 +117,8 @@ async function refresh(prev) {
     const man = num(process.env['SUBS_' + k.toUpperCase()] || '');
     if (man) { d[k] = { n: man, t: Date.now(), manual: true }; return; }
     const r = res[i];
-    if (r.status === 'fulfilled' && r.value) d[k] = { n: r.value, t: Date.now(), v: 2 };
-    else { if (old[k] && old[k].v === 2) d[k] = old[k]; err[k] = r.status === 'rejected' ? String(r.reason && r.reason.message || r.reason).slice(0, 120) : 'немає даних'; }
+    if (r.status === 'fulfilled' && r.value) d[k] = { n: r.value, t: Date.now(), v: 3 };
+    else { if (old[k] && old[k].v === 3) d[k] = old[k]; err[k] = r.status === 'rejected' ? String(r.reason && r.reason.message || r.reason).slice(0, 120) : 'немає даних'; }
   });
   const out = { t: Date.now(), d, err };
   mem = out;
@@ -130,7 +130,7 @@ async function current(force) {
   const prev = await load();
   if (force === 'hard') force = true;
   else if (force === 'soft') force = !prev || Date.now() - prev.t > 10 * 60e3;
-  if (prev && prev.d) for (const k of Object.keys(prev.d)) if (prev.d[k].v !== 2 && !prev.d[k].manual) delete prev.d[k];
+  if (prev && prev.d) for (const k of Object.keys(prev.d)) if (prev.d[k].v !== 3 && !prev.d[k].manual) delete prev.d[k];
   if (!force && prev && Date.now() - prev.t < DAY) return prev;
   try { return await L.within(9000, refresh(prev)); } catch (e) { return prev || { t: 0, d: {} }; }
 }

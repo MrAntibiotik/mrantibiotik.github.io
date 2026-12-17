@@ -6,7 +6,7 @@
   },
   {
    "src": "/sitemap.xml",
-   "dest": "/api/sitemap"
+   "dest": "/api/page?v=sitemap"
   },
   {
    "src": "/og.png",

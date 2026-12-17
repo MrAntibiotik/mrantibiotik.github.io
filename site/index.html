@@ -347,6 +347,7 @@ td small.th{display:block;color:var(--mute);font-size:11px}
 .req b{color:var(--cream)}.req .ok{color:#7fd08a}
 .hard{margin-top:18px;padding:26px 28px}
 .cab{margin-top:18px;padding:26px 28px}
+.mewn8{margin-top:18px}.mewn8 .find{display:none}
 @media(max-width:620px){.cab{padding:20px 16px}.cres b{font-size:16px;gap:5px}.cres b svg{width:18px;height:18px}.cres div{padding:12px 12px}.cres>:last-child:nth-child(odd){grid-column:1/-1}}
 .cab h3{font-size:clamp(26px,3.2vw,34px)}
 #v-me .cab+.cab{margin-top:14px}
@@ -565,12 +566,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <button class="pill cr" type="button" id="melogin">Увійти через Wargaming</button>
     </div>
     <div class="glass cab" id="cab" hidden>
-      <div class="mehd"><div><h3 id="menick">Мій кабінет</h3><p class="note" id="meinfo"></p></div><a class="pill ol" href="/wn8">Повна статистика WN8 →</a></div>
+      <div class="mehd"><div><h3 id="menick">Мій кабінет</h3><p class="note" id="meinfo"></p></div><button class="pill ol" type="button" id="mejump">Повна статистика WN8 ↓</button></div>
       <div class="kp mek" id="mekp"></div>
       <h4 class="meh">Ресурси акаунта</h4>
       <div class="cres" id="cres"></div>
       <p class="note">Видно лише тобі в цьому браузері. Дані йдуть напряму з Wargaming і на сервер сайту не передаються.</p>
     </div>
+    <div id="mewn8" class="mewn8" hidden></div>
     <div class="glass cab" id="metop" hidden>
       <h4 class="meh">Топ-5 танків за WN8</h4>
       <p class="note">Танки, на яких зіграно щонайменше 20 боїв, за весь час.</p>
@@ -832,6 +834,15 @@ function route(){
   document.querySelectorAll('.menu a').forEach(a=>{const hr=a.getAttribute('href');if(hr==='#'+v||hr==='/'+(v==='home'?'':v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('[data-view="'+v+'"] .rv').forEach(el=>{el.classList.add('on');const b=el.querySelector('[data-n]');if(b&&!b.dataset.done){b.dataset.done=1;count(b)}});
   window.scrollTo(0,0);
+  placeWn8(v);
+}
+// повна статистика WN8 у кабінеті: та сама панель, що й на сторінці WN8, переноситься в кабінет
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mejump'))$('mewn8').scrollIntoView({behavior:'smooth',block:'start'})});
+function placeWn8(v){
+  const w=document.querySelector('.win');if(!w)return;
+  const home=$('v-wn8').querySelector('.wrap'),me=$('mewn8');
+  if(v==='me'&&cabUser()){if(w.parentNode!==me)me.appendChild(w);me.hidden=false;w.classList.add('on')}
+  else if(w.parentNode!==home){home.insertBefore(w,home.firstChild);me.hidden=true}
 }
 addEventListener('hashchange',route);
 // справжні адреси розділів (/wn8, /tanks…) без перезавантаження сторінки
@@ -1352,6 +1363,7 @@ function meView(){
   if(!cabUser()){['cab','metop','memoe','megar'].forEach(i=>$(i).hidden=true);return}
   if(!S.p||String(S.p.id)!==String(u.id)){show({id:u.id});return}
   cabinet(S.p);
+  placeWn8('me');
 }
 async function cabinet(p){
   const u=cabUser();

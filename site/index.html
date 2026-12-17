@@ -391,7 +391,7 @@ section{padding:80px 0}
 .sh .ey{display:block;color:var(--mute);font-size:14px;margin-bottom:10px}
 .sh h2{font-size:clamp(38px,5.4vw,60px);color:var(--cream)}
 .sh p{margin:14px 0 0;color:var(--mute);font-size:17px}
-.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+.about{align-items:start;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 .about .glass{padding:28px}
 .about p{margin:0 0 14px;font-size:17px}
@@ -403,6 +403,25 @@ section{padding:80px 0}
 .nums span{color:var(--mute);font-size:14px}
 .nums b small{font-size:.5em;margin-left:2px}
 .nums>:last-child:nth-child(odd){grid-column:1/-1}
+.acol{display:grid;gap:12px;align-content:start;min-width:0}
+.about .fr{padding:0;overflow:hidden}
+.fr h3{font-family:inherit;margin:0;padding:16px 20px;font-size:18px;font-weight:600;color:var(--cream);border-bottom:1px solid var(--line)}
+#frl{padding:8px 10px}
+.fri{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;color:inherit;text-decoration:none;min-width:0}
+.fri:hover{background:rgba(255,255,255,.04)}
+.fri .av{position:relative;flex:none;width:42px;height:42px}
+.fri .av img,.fri .av em{width:42px;height:42px;border-radius:50%;display:block;object-fit:cover;background:#2a2420;border:1px solid var(--line)}
+.fri .av em{display:grid;place-items:center;font-style:normal;font-weight:600;color:var(--mute)}
+.fri .av i{position:absolute;right:-1px;top:-1px;width:11px;height:11px;border-radius:50%;background:#5c5550;border:2px solid #1a1513}
+.fri.on .av i{background:#e2483d;box-shadow:0 0 0 3px rgba(226,72,61,.25)}
+.fri.on .av img{border-color:#e2483d}
+.fri b{display:flex;align-items:center;gap:6px;color:var(--cream);font-weight:600;font-size:15px;min-width:0}
+.fri b u{text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.04em;color:#fff;background:#c8372d;border-radius:4px;padding:1px 5px;flex:none}
+.fri b s{text-decoration:none;font-size:10px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 4px;flex:none;font-weight:500}
+.fri .tx{min-width:0;flex:1}
+.fri small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fri small+small{color:#d9b48f}
+.frf{display:block;text-align:center;padding:13px;border-top:1px solid var(--line);color:#e2826f;font-weight:600;font-size:14px;text-decoration:none}
 .nums .glass{position:relative;overflow:hidden}
 .nums .glass:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pc)}
 .nums a{color:inherit;text-decoration:none;display:block}
@@ -460,7 +479,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <p>Разом до перемоги: частина донатів іде на підтримку ЗСУ.</p>
         <div class="tags"><span>World of Tanks</span><span>PUBG</span><span>Elden Ring</span><span>S.T.A.L.K.E.R.</span><span>та ін.</span></div>
       </div>
-      <div class="nums" id="nums"></div>
+      <div class="acol"><div class="nums" id="nums"></div>
+      <div class="glass fr rv" id="fr"><h3>Хто онлайн? <small style="color:var(--mute);font-weight:400;font-size:13px">· стрімери, яких рекомендую</small></h3><div id="frl"></div></div></div>
     </div>
   </div>
 </section>
@@ -765,6 +785,18 @@ fetch('/api/followers').then(r=>r.ok?r.json():null).then(j=>{
     document.querySelectorAll(`[data-fc="${k}"]`).forEach(el=>{el.textContent=el.closest('.mpl-s')?'· '+short(v.n):txt});
   }
 }).catch(()=>fillNums({}));
+/* ---------- Хто онлайн? ---------- */
+function friends(){
+  const el=$('frl');if(!el)return;
+  fetch('/api/friends').then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.d)return;
+    const L=[...j.d].sort((a,b)=>(b.live-a.live)||((b.viewers||0)-(a.viewers||0)));
+    el.innerHTML=L.map(x=>{
+      const sub=x.live?[x.title,[x.game,x.viewers!=null?fmt(x.viewers)+' '+plural(x.viewers,['глядач','глядачі','глядачів']):''].filter(Boolean).join(' · ')]:['не в ефірі'];
+      return `<a class="fri${x.live?' on':''}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="av">${x.av?`<img src="${esc(x.av)}" alt="${esc((x.name||'?')[0].toUpperCase())}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('em'),{textContent:this.alt}))">`:`<em>${esc((x.name||'?')[0].toUpperCase())}</em>`}<i></i></span><span class="tx"><b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name||x.h)}</span>${x.live?'<u>НАЖИВО</u>':''}<s>${x.p==='tw'?'Twitch':'YouTube'}</s></b>${sub.filter(Boolean).map(t=>`<small>${esc(t)}</small>`).join('')}</span></a>`}).join('');
+  }).catch(()=>{});
+}
+friends();setInterval(()=>{if(!document.hidden)friends()},150000);
 const NAME={tw:'Twitch',yt:'YouTube',tt:'TikTok'};
 const URLS={tw:'https://www.twitch.tv/mr_antibiotik',yt:'https://www.youtube.com/@mr_antibiotik/live',tt:'https://www.tiktok.com/@mr_antibiotik_/live'};
 function checkLive(){

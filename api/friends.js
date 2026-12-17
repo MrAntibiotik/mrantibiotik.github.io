@@ -1,0 +1,61 @@
+// «Хто онлайн?» — стрімери, яких рекомендує канал. Статус ефіру з Twitch (публічний GraphQL) і YouTube (сторінка /live).
+const LIST = [
+  { p: 'tw', h: 'nevtop' },
+  { p: 'yt', h: 'habwotnews28' },
+  { p: 'yt', h: 'KUBIKTVUA' },
+  { p: 'yt', h: 'mynameRomanov' },
+  { p: 'yt', h: 'gravecua' },
+  { p: 'yt', h: 'kylya_v_lob' }
+];
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+let mem = null;
+
+async function get(url, opt = {}, ms = 8000) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(url, { ...opt, signal: c.signal, headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9', Cookie: 'SOCS=CAI; CONSENT=YES+cb', ...(opt.headers || {}) } });
+    if (!r.ok) throw new Error(r.status);
+    return r;
+  } finally { clearTimeout(t); }
+}
+const dec = s => s == null ? null : s.replace(/\\u0026/g, '&').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\\"/g, '"');
+const meta = (h, p) => { const m = h.match(new RegExp(`<meta (?:property|name)="${p}" content="([^"]*)"`)); return m ? dec(m[1]) : null; };
+
+async function twitch(x) {
+  const q = `query{user(login:"${x.h}"){displayName profileImageURL(width:70) description stream{title viewersCount game{displayName}}}}`;
+  const j = await (await get('https://gql.twitch.tv/gql', { method: 'POST', headers: { 'Client-Id': 'kimne78kx3ncx6brgo4mv6wki5h1ko', 'Content-Type': 'application/json' }, body: JSON.stringify({ query: q }) })).json();
+  const u = j.data && j.data.user; if (!u) throw new Error('no user');
+  const s = u.stream;
+  return { name: u.displayName, av: u.profileImageURL, desc: u.description || '', live: !!s, title: s ? s.title : null, game: s && s.game ? s.game.displayName : null, viewers: s ? s.viewersCount : null, url: `https://www.twitch.tv/${x.h}` };
+}
+
+async function youtube(x) {
+  const [ch, lv] = await Promise.allSettled([get(`https://www.youtube.com/@${x.h}?hl=en`).then(r => r.text()), get(`https://www.youtube.com/@${x.h}/live?hl=en`).then(r => r.text())]);
+  const h = ch.status === 'fulfilled' ? ch.value : '';
+  const o = { name: meta(h, 'og:title') || x.h, av: meta(h, 'og:image'), desc: meta(h, 'og:description') || '', live: false, url: `https://www.youtube.com/@${x.h}` };
+  if (lv.status === 'fulfilled') {
+    const t = lv.value;
+    const live = /"isLiveNow":true/.test(t) || (/"isLive":true/.test(t) && !/"isUpcoming":true/.test(t));
+    if (live) {
+      const vid = (t.match(/"videoDetails":\{"videoId":"([\w-]{11})"/) || [])[1];
+      const tt = t.match(/"videoDetails":\{[^]*?"title":"((?:[^"\\]|\\.)*)"/);
+      const v = t.match(/"originalViewCount":"(\d+)"/) || t.match(/"concurrentViewers":"(\d+)"/) || t.match(/"viewCount":\{"runs":\[\{"text":"([\d,]+)"/);
+      const g = t.match(/"richMetadataRenderer":\{[^]*?"title":\{"simpleText":"((?:[^"\\]|\\.)*)"/);
+      Object.assign(o, { live: true, title: tt ? dec(tt[1]) : null, viewers: v ? Number(v[1].replace(/,/g, '')) : null, game: g ? dec(g[1]) : null, url: vid ? `https://www.youtube.com/watch?v=${vid}` : o.url + '/live' });
+    }
+  }
+  return o;
+}
+
+module.exports = async (req, res) => {
+  if (!mem || Date.now() - mem.t > 90e3) {
+    const old = mem ? mem.d : [];
+    const r = await Promise.allSettled(LIST.map(x => x.p === 'tw' ? twitch(x) : youtube(x)));
+    const d = LIST.map((x, i) => r[i].status === 'fulfilled' ? { p: x.p, h: x.h, ...r[i].value } : (old.find(o => o.h === x.h) || { p: x.p, h: x.h, name: x.h, live: false, url: x.p === 'tw' ? `https://www.twitch.tv/${x.h}` : `https://www.youtube.com/@${x.h}`, err: String(r[i].reason && r[i].reason.message || r[i].reason).slice(0, 80) }));
+    mem = { t: Date.now(), d };
+  }
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=300');
+  res.end(JSON.stringify(mem));
+};

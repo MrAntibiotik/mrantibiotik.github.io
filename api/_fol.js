@@ -16,6 +16,8 @@ const ACC = {
 };
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const DAY = 24 * 3600e3;
+// Число вручну (17.12.2026) — показується, лише коли автоматично отримати не вдалося
+const FALLBACK = { yt: 5855, ig: 4838 };
 let mem = null;
 
 async function get(url, opt = {}, ms = 7000) {
@@ -118,7 +120,7 @@ async function refresh(prev) {
     if (man) { d[k] = { n: man, t: Date.now(), manual: true }; return; }
     const r = res[i];
     if (r.status === 'fulfilled' && r.value) d[k] = { n: r.value, t: Date.now(), v: 3 };
-    else { if (old[k] && old[k].v === 3) d[k] = old[k]; err[k] = r.status === 'rejected' ? String(r.reason && r.reason.message || r.reason).slice(0, 120) : 'немає даних'; }
+    else { if (old[k] && old[k].v === 3) d[k] = old[k]; else if (FALLBACK[k]) d[k] = { n: FALLBACK[k], t: Date.now(), manual: true }; err[k] = r.status === 'rejected' ? String(r.reason && r.reason.message || r.reason).slice(0, 120) : 'немає даних'; }
   });
   const out = { t: Date.now(), d, err };
   mem = out;

@@ -125,7 +125,7 @@ a{color:inherit;text-decoration:none}
 <style>
 .tiles-wrap{position:relative;z-index:2;margin-top:-110px;padding:0 0 70px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(min-width:861px){.tiles a[href="#merch"]{grid-column:span 2}}
+
 @media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{display:flex;flex-direction:column;gap:6px;padding:20px;min-height:150px;transition:background .2s,transform .2s}
 .tile:hover{background:rgba(52,42,33,.97);transform:translateY(-2px)}
@@ -164,9 +164,9 @@ a{color:inherit;text-decoration:none}
 <section id="v-home" data-view="home" class="tiles-wrap">
   <div class="wrap tiles">
     <a class="glass tile big" href="#wn8" data-cab><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Статистика по&nbsp;акаунту</span><span class="hkp" id="hkp"></span><span class="tv"><span class="tvr"><i>WN8</i><b id="tw8">—</b></span><small id="tw8l"></small></span><span class="ta">Відкрити →</span></a>
+    <div class="glass fr" id="fr"><h3>Хто онлайн? <small>стрімери, яких рекомендую</small></h3><div id="frl"></div></div>
     <a class="glass tile" href="#tanks"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="14" width="17" height="5.5" rx="2.75" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="16.75" r="1" fill="currentColor"/><circle cx="11" cy="16.75" r="1" fill="currentColor"/><circle cx="16" cy="16.75" r="1" fill="currentColor"/><path d="M5 14l1.5-3h9l1.5 3M9 11V8.5h5.5L16 11M14.5 9.5H22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tt">Танки</span><span class="ts tkl3"><span>Досвід на майстра</span><span>Сумарка на 3 відмітки</span><span>Характеристики танків</span></span><span class="ta tka">Відкрити →</span></a>
     <a class="glass tile" href="#links"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 2-5 2z" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Де дивитись</span><span class="ts">Twitch, YouTube, TikTok, Telegram, Discord</span></a>
-    <div class="glass fr" id="fr"><h3>Хто онлайн? <small>· стрімери, яких рекомендую</small></h3><div id="frl"></div></div>
     <a class="glass tile" href="#donate"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="tt">Підтримати</span><span class="ts">Donatello, Donatik, Monobank, PayPal</span></a>
     <a class="glass tile" href="#about"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Про мене</span><span class="ts">Ветеран, бойовий медик, стрімер</span></a>
     <a class="glass tile" href="#mods"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-9 9H5v-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6l6 6" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="tt">Модпак</span><span class="ts">Калькулятор броні, відмітки, сесійка</span></a>
@@ -404,9 +404,11 @@ section{padding:80px 0}
 .nums span{color:var(--mute);font-size:14px}
 .nums b small{font-size:.5em;margin-left:2px}
 .nums>:last-child:nth-child(odd){grid-column:1/-1}
-.tiles .fr{padding:0;overflow:hidden;grid-column:span 2;grid-row:span 2;min-width:0}
+.tiles .fr{padding:0;overflow:hidden;grid-row:span 2;min-width:0}
 .fr h3 small{font:400 13px/1 Inter,system-ui,sans-serif;color:var(--mute);margin-left:6px}
-@media(max-width:860px){.tiles .fr{grid-row:auto;order:1}.tiles a[href="#about"],.tiles a[href="#mods"],.tiles a[href="#merch"]{order:2}.fr h3 small{display:block;margin:6px 0 0}}
+@media(min-width:861px){.fr .fri{padding:6px 8px}.fr .fri .av,.fr .fri .av img,.fr .fri .av em{width:36px;height:36px}}
+@media(max-width:860px){.tiles .fr{grid-row:auto;grid-column:span 2}}
+.fr h3 small{display:block;margin:6px 0 0}
 .fr h3{font:500 26px/1.05 "Cormorant Garamond",Georgia,serif;margin:0;padding:18px 20px;color:var(--cream);border-bottom:1px solid var(--line)}
 #frl{padding:8px 10px}
 .fri{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;color:inherit;text-decoration:none;min-width:0}

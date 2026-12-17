@@ -5,6 +5,7 @@ async function page(url, ms = 6000) {
   try { const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9' } }); return r.ok ? await r.text() : ''; }
   finally { clearTimeout(t); }
 }
+const YT_CH = 'UCwUh-jjOCO8iYfj8lG2Pz-w'; // канал @mr_antibiotik
 let tok = null;
 async function twitchApi() {
   const id = process.env.TWITCH_CLIENT_ID, sec = process.env.TWITCH_CLIENT_SECRET;
@@ -29,10 +30,15 @@ const CHECK = {
     return s.stream ? { live: true, title: s.stream.title, game: s.stream.game && s.stream.game.displayName, viewers: s.stream.viewersCount } : { live: false };
   },
   async yt() {
+    // /live віддає сторінку трансляції лише коли канал в ефірі; інакше там канал і чужі рекомендовані ефіри.
+    // Тому ефір рахуємо тільки якщо це сторінка перегляду саме нашого каналу і вона позначена як «наживо зараз».
     const h = await page('https://www.youtube.com/@mr_antibiotik/live');
-    const live = /"isLiveNow":true/.test(h) || (/"isLive":true/.test(h) && /"style":"LIVE"/.test(h));
-    const id = live && (h.match(/"videoId":"([\w-]{11})"/) || [])[1];
-    return { live, url: id ? 'https://www.youtube.com/watch?v=' + id : undefined };
+    const vid = (h.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1];
+    if (!vid) return { live: false };
+    const vd = h.match(new RegExp('"videoDetails":\\{"videoId":"' + vid + '"[^]*?"channelId":"(UC[\\w-]{22})"'));
+    const own = vd && vd[1] === YT_CH;
+    const live = own && /"isLiveNow":true/.test(h);
+    return live ? { live: true, url: 'https://www.youtube.com/watch?v=' + vid } : { live: false };
   },
   async tt() {
     const h = await page('https://www.tiktok.com/@mr_antibiotik_/live');

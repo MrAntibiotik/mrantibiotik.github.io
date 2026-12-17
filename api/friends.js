@@ -33,15 +33,18 @@ async function youtube(x) {
   const [ch, lv] = await Promise.allSettled([get(`https://www.youtube.com/@${x.h}?hl=en`).then(r => r.text()), get(`https://www.youtube.com/@${x.h}/live?hl=en`).then(r => r.text())]);
   const h = ch.status === 'fulfilled' ? ch.value : '';
   const o = { name: meta(h, 'og:title') || x.h, av: meta(h, 'og:image'), desc: meta(h, 'og:description') || '', live: false, url: `https://www.youtube.com/@${x.h}` };
-  if (lv.status === 'fulfilled') {
+  const chId = (h.match(/"externalId":"(UC[\w-]{22})"/) || h.match(/<meta itemprop="identifier" content="(UC[\w-]{22})"/) || [])[1];
+  if (lv.status === 'fulfilled' && chId) {
     const t = lv.value;
-    const live = /"isLiveNow":true/.test(t) || (/"isLive":true/.test(t) && !/"isUpcoming":true/.test(t));
+    // ефір лише якщо /live — це сторінка перегляду відео саме цього каналу (не чужі рекомендовані трансляції)
+    const vid = (t.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1];
+    const vd = vid && t.match(new RegExp('"videoDetails":\\{"videoId":"' + vid + '"[^]*?"channelId":"(UC[\\w-]{22})"'));
+    const live = !!(vd && vd[1] === chId && /"isLiveNow":true/.test(t));
     if (live) {
-      const vid = (t.match(/"videoDetails":\{"videoId":"([\w-]{11})"/) || [])[1];
       const tt = t.match(/"videoDetails":\{[^]*?"title":"((?:[^"\\]|\\.)*)"/);
-      const v = t.match(/"originalViewCount":"(\d+)"/) || t.match(/"concurrentViewers":"(\d+)"/) || t.match(/"viewCount":\{"runs":\[\{"text":"([\d,]+)"/);
+      const v = t.match(/"originalViewCount":"(\d+)"/) || t.match(/"concurrentViewers":"(\d+)"/);
       const g = t.match(/"richMetadataRenderer":\{[^]*?"title":\{"simpleText":"((?:[^"\\]|\\.)*)"/);
-      Object.assign(o, { live: true, title: tt ? dec(tt[1]) : null, viewers: v ? Number(v[1].replace(/,/g, '')) : null, game: g ? dec(g[1]) : null, url: vid ? `https://www.youtube.com/watch?v=${vid}` : o.url + '/live' });
+      Object.assign(o, { live: true, title: tt ? dec(tt[1]) : null, viewers: v ? Number(v[1]) : null, game: g ? dec(g[1]) : null, url: `https://www.youtube.com/watch?v=${vid}` });
     }
   }
   return o;

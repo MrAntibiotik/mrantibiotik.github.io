@@ -34,7 +34,7 @@ const ytNum = (txt) => {
   return Math.round(n) || null;
 };
 // пробує джерела по черзі, повертає перше число
-async function first(...fns) { let last; for (const f of fns) { try { const v = await f(); if (v) return v; } catch (e) { last = e; } } if (last) throw last; return null; }
+async function first(...fns) { const er = []; for (const f of fns) { try { const v = await f(); if (v) return v; er.push('null'); } catch (e) { er.push(String(e && e.message || e).slice(0, 60)); } } throw new Error(er.join(' | ')); }
 const num = s => { const n = Number(String(s).replace(/[^\d]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
 
 const SRC = {
@@ -127,7 +127,8 @@ async function refresh(prev) {
 
 async function current(force) {
   const prev = await load();
-  if (force === 'soft') force = !prev || Date.now() - prev.t > 10 * 60e3;
+  if (force === 'hard') force = true;
+  else if (force === 'soft') force = !prev || Date.now() - prev.t > 10 * 60e3;
   if (prev && prev.d) for (const k of Object.keys(prev.d)) if (prev.d[k].v !== 2 && !prev.d[k].manual) delete prev.d[k];
   if (!force && prev && Date.now() - prev.t < DAY) return prev;
   try { return await L.within(9000, refresh(prev)); } catch (e) { return prev || { t: 0, d: {} }; }

@@ -2,9 +2,10 @@
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 async function page(url, ms = 6000) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
-  try { const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9' } }); return r.ok ? await r.text() : ''; }
+  try { const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9', Cookie: 'SOCS=CAI; CONSENT=YES+cb' } }); return r.ok ? await r.text() : ''; }
   finally { clearTimeout(t); }
 }
+const req_dbg = h => (h.match(/<title>[^<]{0,80}/) || [''])[0] + ' len' + h.length;
 const YT_CH = 'UCwUh-jjOCO8iYfj8lG2Pz-w'; // канал @mr_antibiotik
 let tok = null;
 async function twitchApi() {
@@ -32,9 +33,9 @@ const CHECK = {
   async yt() {
     // /live віддає сторінку трансляції лише коли канал в ефірі; інакше там канал і чужі рекомендовані ефіри.
     // Тому ефір рахуємо тільки якщо це сторінка перегляду саме нашого каналу і вона позначена як «наживо зараз».
-    const h = await page('https://www.youtube.com/@mr_antibiotik/live');
+    const h = await page('https://www.youtube.com/@mr_antibiotik/live?hl=en');
     const vid = (h.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1];
-    if (!vid) return { live: false };
+    if (!vid) return { live: false, dbg: req_dbg(h) };
     const vd = h.match(new RegExp('"videoDetails":\\{"videoId":"' + vid + '"[^]*?"channelId":"(UC[\\w-]{22})"'));
     const own = vd && vd[1] === YT_CH;
     const live = own && /"isLiveNow":true/.test(h);

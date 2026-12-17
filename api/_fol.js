@@ -28,7 +28,7 @@ async function get(url, opt = {}, ms = 7000) {
 }
 const ytNum = (txt) => {
   const M = { K: 1e3, M: 1e6, B: 1e9, thousand: 1e3, million: 1e6, 'тис.': 1e3, 'млн': 1e6 };
-  const m = txt.match(/"(?:content|label|simpleText|text)":"([\d.,\s\u00a0]+)\s*(K|M|B|thousand|million|тис\.|млн)?\s*(?:subscribers?|підписник\w*)"/);
+  const m = txt.match(/"(?:content|label|simpleText|text)":"([\d.,\s\u00a0]+)\s*(K|M|B|thousand|million|тис\.|млн)?\s*(?:subscribers?|підписник[^"]*)"/);
   if (!m) { ytNum.dbg = (txt.match(/.{0,50}(?:subscriber|підписник).{0,10}/) || [txt.slice(0, 60)])[0]; return null; }
   let n = Number(m[1].replace(/[\s\u00a0]/g, '').replace(m[2] ? ',' : /,/g, m[2] ? '.' : ''));
   n *= M[m[2]] || 1;

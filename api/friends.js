@@ -34,18 +34,21 @@ async function youtube(x) {
   const h = ch.status === 'fulfilled' ? ch.value : '';
   const o = { name: meta(h, 'og:title') || x.h, av: meta(h, 'og:image'), desc: meta(h, 'og:description') || '', live: false, url: `https://www.youtube.com/@${x.h}` };
   const chId = (h.match(/"externalId":"(UC[\w-]{22})"/) || h.match(/<meta itemprop="identifier" content="(UC[\w-]{22})"/) || [])[1];
-  if (lv.status === 'fulfilled' && chId) {
-    const t = lv.value;
-    // ефір лише якщо /live — це сторінка перегляду відео саме цього каналу (не чужі рекомендовані трансляції)
-    const vid = (t.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1];
-    const vd = vid && t.match(new RegExp('"videoDetails":\\{"videoId":"' + vid + '"[^]*?"channelId":"(UC[\\w-]{22})"'));
-    const live = !!(vd && vd[1] === chId && /"isLiveNow":true/.test(t));
-    if (live) {
-      const tt = t.match(/"videoDetails":\{[^]*?"title":"((?:[^"\\]|\\.)*)"/);
-      const v = t.match(/"originalViewCount":"(\d+)"/) || t.match(/"concurrentViewers":"(\d+)"/);
-      const g = t.match(/"richMetadataRenderer":\{[^]*?"title":\{"simpleText":"((?:[^"\\]|\\.)*)"/);
-      Object.assign(o, { live: true, title: tt ? dec(tt[1]) : null, viewers: v ? Number(v[1]) : null, game: g ? dec(g[1]) : null, url: `https://www.youtube.com/watch?v=${vid}` });
-    }
+  if (chId) {
+    // ефір шукаємо серед останніх відео каналу (RSS) — лише трансляції самого цього каналу, які йдуть зараз
+    const rss = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${chId}`).then(r => r.text()).catch(() => '');
+    const ids = [...rss.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>/g)].map(m => m[1]).slice(0, 3);
+    const res = await Promise.allSettled(ids.map(async id => {
+      const t = await get(`https://www.youtube.com/watch?v=${id}&hl=en`).then(r => r.text());
+      const own = t.includes(`"channelId":"${chId}"`);
+      const now = /"isLiveNow":true/.test(t) || (t.includes('"isLive":true') && /watching now/i.test(t));
+      if (!own || !now) return null;
+      const tt = t.match(/<meta name="title" content="([^"]*)"/) || t.match(/"videoDetails":\{[^]*?"title":"((?:[^"\\]|\\.)*)"/);
+      const v = t.match(/"originalViewCount":"(\d+)"/) || t.match(/"concurrentViewers":"(\d+)"/) || t.match(/([\d,]+) watching now/);
+      return { id, title: tt ? dec(tt[1]) : null, viewers: v ? Number(String(v[1]).replace(/,/g, '')) : null };
+    }));
+    const hit = res.map(x => x.status === 'fulfilled' ? x.value : null).find(Boolean);
+    if (hit) Object.assign(o, { live: true, title: hit.title, viewers: hit.viewers, game: null, url: `https://www.youtube.com/watch?v=${hit.id}` });
   }
   return o;
 }

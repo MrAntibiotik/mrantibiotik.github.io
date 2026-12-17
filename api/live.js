@@ -5,7 +5,6 @@ async function page(url, ms = 6000) {
   try { const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9', Cookie: 'SOCS=CAI; CONSENT=YES+cb' } }); return r.ok ? await r.text() : ''; }
   finally { clearTimeout(t); }
 }
-const req_dbg = h => (h.match(/<title>[^<]{0,80}/) || [''])[0] + ' len' + h.length;
 const YT_CH = 'UCwUh-jjOCO8iYfj8lG2Pz-w'; // канал @mr_antibiotik
 let tok = null;
 async function twitchApi() {
@@ -33,22 +32,18 @@ const CHECK = {
   async yt() {
     // Останні відео каналу з RSS → для кожного питаємо плеєр YouTube, чи це ефір просто зараз і чи це наш канал.
     const rss = await page('https://www.youtube.com/feeds/videos.xml?channel_id=' + YT_CH);
-    const ids = [...rss.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>/g)].map(m => m[1]).slice(0, 6);
-    const dbgy = [];
+    const ids = [...rss.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>/g)].map(m => m[1]).slice(0, 4);
     const chk = async id => {
       // сторінка перегляду відео: у ній є channelId і позначка «наживо зараз» (isLiveNow)
       const h = await page('https://www.youtube.com/watch?v=' + id + '&hl=en');
       const own = h.includes('"channelId":"' + YT_CH + '"');
-      // у розмітці сторінки трансляції: isLiveBroadcast=True і ще немає дати завершення (endDate)
-      const bc = /itemprop="isLiveBroadcast" content="True"/.test(h), ended = /itemprop="endDate"/.test(h);
-      const now = /"isLiveNow":true/.test(h) || (bc && !ended);
-      const mk = ['"isLive":true','BADGE_STYLE_TYPE_LIVE_NOW','liveStreamability','watching now','isLiveContent":true','"isUpcoming"','LOGIN_REQUIRED','actualStartTime','concurrentViewers','"isLiveDvrEnabled"','LIVE_STREAM_OFFLINE','playerMicroformatRenderer'].filter(k => h.includes(k)).join(',');
-      dbgy.push(id + ':' + mk + ':' + now);
+      // повна сторінка має isLiveNow; коли YouTube віддає серверу урізану сторінку, ефір видно з "isLive":true + «watching now»
+      const now = /"isLiveNow":true/.test(h) || (h.includes('"isLive":true') && /watching now/i.test(h));
       return own && now ? id : null;
     };
     const res = await Promise.allSettled(ids.map(chk));
     const vid = res.map(x => x.status === 'fulfilled' ? x.value : null).find(Boolean);
-    return vid ? { live: true, url: 'https://www.youtube.com/watch?v=' + vid } : { live: false, dbg: dbgy.join(' ') };
+    return vid ? { live: true, url: 'https://www.youtube.com/watch?v=' + vid } : { live: false };
   },
   async tt() {
     const h = await page('https://www.tiktok.com/@mr_antibiotik_/live');

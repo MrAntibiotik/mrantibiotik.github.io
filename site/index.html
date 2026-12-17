@@ -815,7 +815,7 @@ const onLv=w=>{const i=LV.findIndex(l=>w<l[0]);return i>=2&&i<=4?'#17130f':'#fff
 const TYPES={heavyTank:'ТТ',mediumTank:'СТ',lightTank:'ЛТ','AT-SPG':'ПТ',SPG:'САУ'};
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
 (function(){const t=document.getElementById('tabs'),w=document.getElementById('tabsw');if(!t)return;const f=()=>w.style.setProperty('--fade',t.scrollLeft+t.clientWidth>=t.scrollWidth-4?0:1);t.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setTimeout(f,800);new MutationObserver(f).observe(t,{childList:true})})();
-const PERIODS=[['last','Останній бій'],['session','Сесія'],['d1','24 год'],['d7','7 днів'],['d30','30 днів'],['b1000','1000 боїв'],['all','Весь час']];
+const PERIODS=[['session','Сесія'],['d1','24 год'],['d7','7 днів'],['d30','30 днів'],['b1000','1000 боїв'],['all','Весь час']];
 $('scale').innerHTML=LV.map((l,i)=>`<i style="background:${l[1]}" title="${esc(l[2])}"></i>`).join('');
 $('scale').insertAdjacentHTML('afterend','<div class="scl">'+LV.map((l,i)=>`<span><i style="background:${l[1]}"></i>${i?fmt(LV[i-1][0]):'0'}${l[0]<1e9?'–'+fmt(l[0]-1):'+'} ${esc(l[2])}</span>`).join('')+'</div>');
 $('ft').innerHTML+=ROM.slice(1,12).map((r,i)=>`<option value="${i+1}">${r} рівень</option>`).join('');
@@ -935,8 +935,7 @@ function render(){
   $('flt').hidden=false;
   const st=S.per==='all'?S.all:agg(d.tanks,p.veh);S.cur=st;
   const nb=Object.values(d.tanks).reduce((s,x)=>s+x[0],0);
-  if(S.per==='last'&&d.info)$('base').textContent=d.info.exact?`Останній бій · ${dt(p.lastBattle?p.lastBattle*1000:d.info.at)}`:(d.info.n>1?`Сайт не бачив проміжних боїв — показано останні ${d.info.n} бої(в) разом, з ${dt(d.info.t)}. Щоб кожен бій рахувався окремо, тримай відкритою сторінку WN8 під час гри — вона оновлюється сама.`:'Даних про останній бій ще немає. Вкладка заповниться після наступного бою, якщо в цей час відкрита сторінка WN8 (вона оновлюється сама кожні 1,5 хв).');
-  else $('base').textContent=d.info?(nb===0&&d.info.partial?`Сайт збирає історію цього гравця з ${dt(d.info.t)}. Після цього боїв ще не було — період заповниться, щойно гравець зіграє (знімки щодня о 05:00 і під час кожного пошуку).`:`Від знімка ${dt(d.info.t)} до зараз${d.info.partial?' · історія коротша за період, показано все з першого знімка':''}`):`Усі бої акаунта${p.first?' · історія на сайті з '+dt(p.first)+', тому короткі періоди заповнюються поступово':''}`;
+  $('base').textContent=d.info?(nb===0&&d.info.partial?`Сайт збирає історію цього гравця з ${dt(d.info.t)}. Після цього боїв ще не було — період заповниться, щойно гравець зіграє (знімки щодня о 05:00 і під час кожного пошуку).`:`Від знімка ${dt(d.info.t)} до зараз${d.info.partial?' · історія коротша за період, показано все з першого знімка':''}`):`Усі бої акаунта${p.first?' · історія на сайті з '+dt(p.first)+', тому короткі періоди заповнюються поступово':''}`;
   const del=(v,a,dig,pct)=>{if(S.per==='all'||v==null||a==null||!st.b)return '';const x=v-a;if(Math.abs(x)<1e-9)return '';return `<i class="${x>0?'up':'dn'}">${x>0?'▲':'▼'} ${fmt(Math.abs(x),dig)}${pct?' п.п.':''}</i>`};
   const wc=st.w!=null&&st.b?lvt(st.w):'';
   const K=[
@@ -1149,9 +1148,6 @@ function apply(p){
   if(S.per!=='all'&&!periodData(S.per))S.per='all';
   render();
 }
-// автооновлення, поки відкрита сторінка WN8: робить знімки між боями (для «Останній бій» і сесії)
-setInterval(()=>{if(document.hidden||!S.p||!S.p.history||(location.hash.slice(1).split('/')[0]||'home')!=='wn8')return;const id=S.p.id,tot=S.p.now&&S.p.now.total;
-  server({id}).then(p=>{if(p&&p.history&&S.p&&S.p.id===id&&p.now.total!==tot)apply(p)}).catch(()=>{})},90000);
 async function show(q){
   const my=++req;S.p=null;S.open=null;
   skeleton();

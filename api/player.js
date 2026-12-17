@@ -30,20 +30,6 @@ module.exports = async (req, res) => {
           prev = await L.getIndex(id);
           b = await L.baselines(id, prev.slice(), cur);
           await L.maybeSnap(id, cur, prev);
-          // «Останній бій»: тримаємо два останні стани гравця (до і після останньої зміни кількості боїв)
-          const [lpRaw, lqRaw] = await L.redis([['GET', 'lp:' + id], ['GET', 'lq:' + id]]);
-          let lp = lpRaw ? JSON.parse(lpRaw) : null, lq = lqRaw ? JSON.parse(lqRaw) : null;
-          const st = { t: cur.t, total: cur.total, tanks: cur.tanks };
-          if (!lp) { await L.redis([['SET', 'lp:' + id, JSON.stringify(st)]]); lp = st; }
-          else if (cur.total > lp.total) { lq = lp; lp = st; await L.redis([['SET', 'lq:' + id, JSON.stringify(lq)], ['SET', 'lp:' + id, JSON.stringify(lp)]]); }
-          if (lq && lp.total === cur.total) {
-            const n = cur.total - lq.total;
-            b.base.last = { t: 'lq', total: lq.total, partial: false, exact: n === 1, n, at: lp.t };
-            b.snaps.lq = lq.tanks;
-          } else {
-            b.base.last = { t: 'lq', total: cur.total, partial: true, exact: false, n: 0 };
-            b.snaps.lq = cur.tanks;
-          }
         })());
       } catch (e) { dbError = e.message; prev = []; b = { base: {}, snaps: {} }; }
     }

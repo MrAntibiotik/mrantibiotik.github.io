@@ -769,7 +769,7 @@ const VIEWS={home:'',me:'Мій кабінет',wn8:'Статистика WN8',t
 const hero=$('top');
 let lastV='';
 function route(){
-  const full=location.hash.slice(1)||location.pathname.replace(/^\/+|\/+$/g,''),h=full.split('/')[0],sub=full.split('/')[1]||'';
+  const full=location.hash.slice(1)||location.pathname.replace(/^\/+|\/+$/g,'').replace(/^t\//,'tanks/'),h=full.split('/')[0],sub=decodeURIComponent(full.split('/')[1]||'');
   const v=Object.prototype.hasOwnProperty.call(VIEWS,h)&&h?h:'home';
   if(v==='tanks'&&window.tanksRoute)tanksRoute(sub);
   if(v===lastV&&v==='tanks')return;
@@ -777,8 +777,8 @@ function route(){
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   hero.classList.toggle('mini',v!=='home');
   $('ptl').textContent=VIEWS[v]||'';
-  if(!window.__t0)window.__t0=document.title;
-  document.title=v==='home'?'Mr Antibiotik — ігрові стріми українською, калькулятор WN8 і модпак WoT':(location.pathname==='/'+v&&!location.hash?window.__t0:VIEWS[v]+' · Mr Antibiotik');
+  if(!window.__t0){window.__t0=document.title;window.__p0=location.pathname}
+  document.title=location.pathname===window.__p0&&!location.hash?window.__t0:(v==='home'?'Mr Antibiotik — ігрові стріми українською, калькулятор WN8 і модпак WoT':VIEWS[v]+' · Mr Antibiotik');
   document.querySelectorAll('.menu a').forEach(a=>{const hr=a.getAttribute('href');if(hr==='#'+v||hr==='/'+(v==='home'?'':v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('[data-view="'+v+'"] .rv').forEach(el=>{el.classList.add('on');const b=el.querySelector('[data-n]');if(b&&!b.dataset.done){b.dataset.done=1;count(b)}});
   window.scrollTo(0,0);
@@ -789,8 +789,10 @@ document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target==='_blank')return;
   const v=a.getAttribute('href').replace(/^\/+|\/+$/g,'');
-  if(v!==''&&(!Object.prototype.hasOwnProperty.call(VIEWS,v)||v==='home'))return;
+  const isT=/^t\/\d+/.test(v);
+  if(!isT&&v!==''&&(!Object.prototype.hasOwnProperty.call(VIEWS,v)||v==='home'))return;
   e.preventDefault();
+  if(isT)TK.back=location.pathname+location.hash;
   if(location.pathname!=='/'+v||location.hash)history.pushState(null,'','/'+v);
   route();
 });
@@ -1142,7 +1144,7 @@ function tkFilter(){
 }
 function tkMore(){
   const part=TK.view.slice(TK.shown,TK.shown+60);TK.shown+=part.length;
-  $('tkl').insertAdjacentHTML('beforeend',part.map(r=>`<a class="tkr inl" role="listitem" href="#tanks/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b><span class="nm">${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</span><span class="tki">${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${esc(NAT[r[5]]||r[5])}</span></b></span><span class="v m1"><b>${r[8]?fmt(r[8][3]):'—'}</b><small>досв. на Майстра</small></span><span class="v m2"><b>${r[9]?fmt(r[9][2]):'—'}</b><small>на 3 позначки</small></span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`).join(''));
+  $('tkl').insertAdjacentHTML('beforeend',part.map(r=>`<a class="tkr inl" role="listitem" href="/t/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b><span class="nm">${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</span><span class="tki">${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${esc(NAT[r[5]]||r[5])}</span></b></span><span class="v m1"><b>${r[8]?fmt(r[8][3]):'—'}</b><small>досв. на Майстра</small></span><span class="v m2"><b>${r[9]?fmt(r[9][2]):'—'}</b><small>на 3 позначки</small></span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`).join(''));
   $('tmore').hidden=TK.shown>=TK.view.length;
 }
 ['tq','tt','tn','ty','ts','tp'].forEach(i=>$(i).addEventListener(i==='tq'?'input':'change',tkFilter));
@@ -1150,7 +1152,7 @@ $('tmore').addEventListener('click',tkMore);
 
 const AMMO={ARMOR_PIERCING:'ББ',ARMOR_PIERCING_CR:'БП',HOLLOW_CHARGE:'КС',HIGH_EXPLOSIVE:'ОФ',ARMOR_PIERCING_HE:'ББ-ОФ'};
 function tkClose(){$('tkm').hidden=true;document.body.style.overflow='';TK.open=null}
-const tkBackTo=()=>{history.replaceState(null,'',TK.back||'#tanks');TK.back=null};
+const tkBackTo=()=>{history.replaceState(null,'',TK.back||(location.hash?'#tanks':'/tanks'));TK.back=null};
 $('tkm').addEventListener('click',e=>{if(e.target.id==='tkm'||e.target.closest('.x')){tkBackTo();tkClose()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a.tkr[data-inplace]');if(!a)return;e.preventDefault();const id=parseInt(a.getAttribute('href').split('/')[1],10);TK.back=location.hash||'#';history.replaceState(null,'',a.getAttribute('href'));tkInit().then(()=>tkOpen(id))});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tkm').hidden){tkBackTo();tkClose()}});

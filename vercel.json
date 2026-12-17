@@ -6,7 +6,7 @@
   },
   {
    "src": "/sitemap.xml",
-   "dest": "/site/sitemap.xml"
+   "dest": "/api/sitemap"
   },
   {
    "src": "/og.png",
@@ -60,6 +60,9 @@
    "maxDuration": 60
   },
   "api/page.js": {
+   "includeFiles": "site/index.html"
+  },
+  "api/share.js": {
    "includeFiles": "site/index.html"
   }
  },

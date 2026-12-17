@@ -107,7 +107,7 @@ a{color:inherit;text-decoration:none}
         <a href="#home">Головна</a><a href="#me">Мій кабінет</a><a href="#wn8">Статистика WN8</a><a href="#tanks">Танки</a><a href="#about">Про мене</a><a href="#mods">Модпак</a><a href="#merch">Мерч</a><a href="#links">Де дивитись</a><a href="#donate">Донати</a>
       </nav>
     </div>
-    <a class="pill ol watch" id="watch" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">Дивитись стрім</a>
+    <span class="wwrap"><a class="pill ol watch" id="watch" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">Дивитись стрім</a><span class="wlist" id="wlist" hidden></span></span>
   </div>
   <div class="wrap copy">
     <span class="live" id="herolive"><i></i><span>Стріми на Twitch, YouTube і TikTok</span></span>
@@ -468,6 +468,14 @@ section{padding:80px 0}
 .mpl-s a.is-live{border-color:#c8372d}
 .mpl-s .fc{color:var(--mute);font-size:13px;margin-left:-2px}
 #watch.is-live{background:#c8372d;border-color:#c8372d;color:#fff}
+.wwrap{position:relative;display:inline-flex;flex:none}@media(max-width:700px){.wwrap{display:none}}
+.wwrap .watch{width:100%}
+.wlist{position:absolute;top:calc(100% + 6px);left:0;right:0;display:grid;gap:4px;padding:5px;border-radius:16px;background:rgba(30,25,20,.96);border:1px solid rgba(200,55,45,.55);z-index:25}
+.wlist[hidden]{display:none}
+.wlist a{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:11px;color:var(--cream);font-size:13.5px;text-decoration:none;white-space:nowrap}
+.wlist a:hover{background:rgba(200,55,45,.18)}
+.wlist a i{width:8px;height:8px;border-radius:50%;background:#e2483d;box-shadow:0 0 0 3px rgba(226,72,61,.25);flex:none}
+.wlist a small{margin-left:auto;color:var(--mute);font-size:12px}
 #herolive.is-live i{background:#e2483d}
 .lk .go{margin-left:auto;flex:none;font-size:13px;color:var(--cream);padding:6px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
@@ -817,12 +825,12 @@ function checkLive(){
     const w=$('watch'),h=$('herolive');
     if(on.length){
       w.classList.add('is-live');
-      if(on.length===1){const k=on[0];w.textContent='● Наживо на '+NAME[k];w.href=(j.d[k].url)||URLS[k];w.target='_blank'}
-      else{w.textContent='● Наживо: '+(on.length===2?on.map(x=>NAME[x]).join(' і '):on.length+' платформи');w.href='#links';w.removeAttribute('target')}
+      const k0=on[0];w.textContent='● Дивитись стрім';w.href=(j.d[k0].url)||URLS[k0];w.target='_blank';
+      const wl=$('wlist');wl.innerHTML=on.map(k=>`<a href="${esc(j.d[k].url||URLS[k])}" target="_blank" rel="noopener"><i></i>${NAME[k]}${j.d[k].viewers!=null?`<small>${fmt(j.d[k].viewers)}</small>`:''}</a>`).join('');wl.hidden=false;
       const pl=$('plat');on.slice().reverse().forEach(k=>{const c=pl.querySelector(`[data-k="${k}"]`);if(c)pl.prepend(c)});
       h.classList.add('is-live');h.lastElementChild.textContent='Зараз в ефірі: '+on.map(x=>NAME[x]).join(', ');
     }else{
-      w.classList.remove('is-live');w.textContent='Дивитись стрім';w.href=URLS.tw;w.target='_blank';
+      w.classList.remove('is-live');w.textContent='Дивитись стрім';w.href=URLS.tw;w.target='_blank';$('wlist').hidden=true;
       h.classList.remove('is-live');h.lastElementChild.textContent='Стріми на Twitch, YouTube і TikTok';
     }
   }).catch(()=>{});

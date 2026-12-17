@@ -29,7 +29,7 @@ async function get(url, opt = {}, ms = 7000) {
 const ytNum = (txt) => {
   const M = { K: 1e3, M: 1e6, B: 1e9, thousand: 1e3, million: 1e6, 'тис.': 1e3, 'млн': 1e6 };
   const m = txt.match(/"(?:content|label|simpleText|text)":"([\d.,\s\u00a0]+)\s*(K|M|B|thousand|million|тис\.|млн)?\s*(?:subscribers?|підписник[^"]*)"/);
-  if (!m) { ytNum.dbg = (txt.match(/.{0,50}(?:subscriber|підписник).{0,10}/) || [txt.slice(0, 60)])[0]; return null; }
+  if (!m) { ytNum.dbg = (txt.match(/.{0,50}(?:ubscriber|ідписник|metadataParts).{0,40}/) || ['len' + txt.length])[0]; return null; }
   let n = Number(m[1].replace(/[\s\u00a0]/g, '').replace(m[2] ? ',' : /,/g, m[2] ? '.' : ''));
   n *= M[m[2]] || 1;
   return Math.round(n) || null;
@@ -52,12 +52,12 @@ const SRC = {
         const r = await get('https://www.youtube.com/youtubei/v1/browse?prettyPrint=false', { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ context: { client: { clientName: 'WEB', clientVersion: '2.20241201.00.00', hl: 'en', gl: 'US' } }, browseId: ACC.yt.id }) });
         const t = await r.text(); const i = t.indexOf('pageHeaderRenderer');
-        return ytNum(i > 0 ? t.slice(i, i + 60000) : t);
+        return ytNum(i > 0 ? t.slice(i, i + 60000) : t) || ytNum(t);
       },
       async () => {
         const h = await (await get(`https://www.youtube.com/@${ACC.yt.handle}?hl=en&gl=US`, { headers: { Cookie: 'SOCS=CAI; CONSENT=YES+cb' } })).text();
         const i = h.indexOf('pageHeaderRenderer');
-        return ytNum(i > 0 ? h.slice(i, i + 60000) : h);
+        return ytNum(i > 0 ? h.slice(i, i + 60000) : h) || ytNum(h);
       }
     );
   },

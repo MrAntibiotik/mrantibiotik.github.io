@@ -272,6 +272,31 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;padding:6px 0}
 .dg div{font-size:14px}
 .tkf{display:flex;flex-wrap:wrap;gap:10px;padding:16px;align-items:center}
+.tkmode{display:inline-flex;gap:6px;padding:5px;margin:0 0 12px;border-radius:16px;background:rgba(28,23,19,.7);border:1px solid var(--line);max-width:100%;overflow-x:auto}
+.tkmode button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;background:none;color:var(--mute);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.tkmode button:hover{color:var(--cream)}
+.tkmode button[aria-selected="true"]{color:var(--cream);background:linear-gradient(180deg,rgba(217,120,95,.22),rgba(217,120,95,.08));border-color:rgba(217,120,95,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.tmi{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font:700 12px Inter,sans-serif}
+.tmi.mk{background:linear-gradient(135deg,transparent 42%,#e48a70 42% 52%,transparent 52%),linear-gradient(135deg,transparent 58%,#e48a70 58% 68%,transparent 68%),rgba(243,236,226,.08)}
+.tmi.ms{background:linear-gradient(180deg,#f1cf6b,#b98a2a);color:#2a1d07}
+.tkth,.tkt{display:grid;grid-template-columns:72px minmax(0,1fr) repeat(4,minmax(64px,96px));gap:10px;align-items:center}
+.tkth{padding:0 16px 8px;font-size:12px;color:var(--mute);position:sticky;top:0;z-index:2}
+.tkth>span{text-align:right}.tkth>span:nth-child(-n+2){text-align:left}
+.tkth button{all:unset;cursor:pointer;display:block;text-align:right;padding:6px 0;border-radius:8px}
+.tkth button:hover{color:var(--cream)}
+.tkth button.on{color:var(--cream);font-weight:700}
+.tkth button.hl{color:#e8b48a}
+.tkt{padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(28,23,19,.7);color:inherit;text-decoration:none;transition:border-color .15s,background .15s}
+.tkt:hover{border-color:rgba(243,236,226,.3);background:rgba(40,33,27,.85)}
+.tkt img{width:72px;height:45px;object-fit:contain}
+.tkt .nm{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkt .tki{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.tkt .c{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;color:#e6dccd}
+.tkt .c.hl{position:relative;font-weight:700;color:#f3c99a}
+.tkt .c.hl:before{content:"";position:absolute;inset:-8px -8px -8px -6px;border-radius:10px;background:rgba(217,120,95,.12);border:1px solid rgba(217,120,95,.28);z-index:-1}
+.tkt .c.hl{z-index:0}
+@media(max-width:700px){.tkth,.tkt{grid-template-columns:52px minmax(0,1fr) repeat(4,minmax(0,52px));gap:6px}.tkt{padding:8px 10px}.tkth{padding:0 10px 8px;font-size:11px}.tkt img{width:52px;height:33px}.tkt .c{font-size:12.5px}.tkt .nm{font-size:14px}.tkt .tki{font-size:11px}.tkmode button{padding:0 12px;font-size:14px}}
+@media(max-width:420px){.tkth,.tkt{grid-template-columns:minmax(0,1fr) repeat(4,minmax(0,46px))}.tkt img,.tkth>span:first-child{display:none}}
 .tkf input[type=search],.tkf select{flex:1 1 160px;min-width:0;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.6);color:var(--ink);font:inherit;font-size:15px}
 .tkf input[type=search]{flex:2 1 240px}
 .tkp{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;white-space:nowrap}
@@ -571,6 +596,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section id="v-tanks" data-view="tanks" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Довідник</span><h2>Танки гри</h2><p>Знайди танк і подивись, скільки треба на Майстра й на 3 позначки, і характеристики.</p></div>
+    <div class="tkmode rv" role="tablist" aria-label="Режим списку">
+      <button type="button" role="tab" data-m="marks"><span class="tmi mk"></span>Відмітки</button>
+      <button type="button" role="tab" data-m="mastery"><span class="tmi ms">M</span>Майстерність</button>
+      <button type="button" role="tab" data-m="all">Усі танки</button>
+    </div>
     <div class="glass tkf rv">
       <input type="search" id="tq" placeholder="Пошук танка за назвою" aria-label="Пошук танка">
       <select id="tt" aria-label="Рівень"><option value="">Усі рівні</option></select>
@@ -580,6 +610,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <label class="tkp"><input type="checkbox" id="tp"> лише преміум</label>
     </div>
     <p class="note tkc" id="tcount">Завантажую список танків…</p>
+    <div class="tkth" id="tkth" hidden></div>
     <div class="tkl" id="tkl" role="list"></div>
     <button class="pill ol morebtn" id="tmore" type="button" hidden>Показати ще</button>
   </div>
@@ -1139,12 +1170,29 @@ async function extras(id){
 /* ---------- довідник танків ---------- */
 const NAT={ussr:'СРСР',germany:'Німеччина',usa:'США',france:'Франція',uk:'Велика Британія',china:'Китай',japan:'Японія',czech:'Чехословаччина',sweden:'Швеція',poland:'Польща',italy:'Італія',intunion:'Міжнародний союз'};
 const TYN={HT:'ТТ',MT:'СТ',LT:'ЛТ',TD:'ПТ-САУ',SPG:'САУ'};
-const TK={rows:null,view:[],shown:0,open:null};
+const TK={rows:null,view:[],shown:0,open:null,mode:'marks',col:2,dir:-1};
+try{const q=new URLSearchParams(location.search).get('mode');TK.mode=q==='mastery'||q==='all'||q==='marks'?q:(localStorage.getItem('tkmode')||'marks')}catch(e){}
+const TKC={marks:{k:9,lab:['65% · 1','85% · 2','95% · 3','100%'],hl:2,note:'Сумарка (шкода + допомога) в середньому: 65% — 1 відмітка, 85% — 2, 95% — 3'},mastery:{k:8,lab:['III ст.','II ст.','I ст.','Майстер'],hl:3,note:'Базовий досвід за бій, без множників'}};
+function tkModeUI(){
+  document.querySelectorAll('.tkmode button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.m===TK.mode)));
+  $('ts').hidden=TK.mode!=='all';
+  const c=TKC[TK.mode],th=$('tkth');
+  if(!c){th.hidden=true;return}
+  th.hidden=false;
+  th.innerHTML='<span></span><span>Танк</span>'+c.lab.map((l,i)=>`<button type="button" data-c="${i}" class="${i===c.hl?'hl ':''}${i===TK.col?'on':''}">${l}${i===TK.col?(TK.dir<0?' ↓':' ↑'):''}</button>`).join('');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.tkmode button');
+  if(b){TK.mode=b.dataset.m;TK.col=TKC[TK.mode]?TKC[TK.mode].hl:0;TK.dir=-1;try{localStorage.setItem('tkmode',TK.mode)}catch(_){}tkModeUI();tkFilter();return}
+  const h=e.target.closest&&e.target.closest('#tkth button');
+  if(h){const c=+h.dataset.c;if(c===TK.col)TK.dir=-TK.dir;else{TK.col=c;TK.dir=-1}tkModeUI();tkFilter()}
+});
 // 3D-рендер танка з офіційного танкопедійного CDN Wargaming (тег береться з назви іконки)
 const tkTag=r=>{const m=String(r[7]||'').match(/\/[a-z]+-([^/]+)\.png$/i);return m?m[1].toLowerCase():''};
 const tkRender=r=>{const t=tkTag(r);return t?`https://eu-wotp.wgcdn.co/dcont/tankopedia_images/${t}/${t}_image_resized.png`:''};
 const slug=r=>r[0]+'-'+String(r[1]).replace(/[^0-9A-Za-zА-Яа-яЇїІіЄєҐґ]+/g,'-').replace(/^-|-$/g,'');
 function tkInit(){
+  tkModeUI();
   if(TK.rows)return Promise.resolve();
   return fetch('/api/tanks').then(r=>r.json()).then(j=>{
     TK.rows=(j.rows||[]).filter(r=>r[3]>0);
@@ -1159,6 +1207,8 @@ function tkFilter(){
   const q=$('tq').value.trim().toLowerCase(),t=+$('tt').value||0,n=$('tn').value,y=$('ty').value,pr=$('tp').checked,so=$('ts').value;
   let v=TK.rows.filter(r=>(!q||(r[1]+' '+r[2]).toLowerCase().includes(q))&&(!t||r[3]===t)&&(!n||r[5]===n)&&(!y||r[4]===y)&&(!pr||r[6]));
   const ace=r=>r[8]?r[8][3]:-1,moe=r=>r[9]?r[9][2]:-1;
+  const C=TKC[TK.mode];
+  if(C){v=v.filter(r=>r[C.k]);v.sort((a,b)=>(a[C.k][TK.col]-b[C.k][TK.col])*TK.dir);TK.view=v;TK.shown=0;$('tkl').innerHTML='';tkMore();$('tcount').textContent=v.length?`${C.note} · танків: ${fmt(v.length)}`:'Нічого не знайдено — зміни фільтри.';return}
   if(so==='aceE')v=v.filter(r=>r[8]);if(so==='moeE')v=v.filter(r=>r[9]);
   v.sort(so==='aceE'?(a,b)=>ace(a)-ace(b):so==='moeE'?(a,b)=>moe(a)-moe(b):so==='ace'?(a,b)=>ace(b)-ace(a):so==='moe'?(a,b)=>moe(b)-moe(a):so==='name'?(a,b)=>String(a[1]).localeCompare(String(b[1]),'uk'):(a,b)=>b[3]-a[3]||moe(b)-moe(a));
   TK.view=v;TK.shown=0;$('tkl').innerHTML='';tkMore();
@@ -1166,6 +1216,8 @@ function tkFilter(){
 }
 function tkMore(){
   const part=TK.view.slice(TK.shown,TK.shown+60);TK.shown+=part.length;
+  const C=TKC[TK.mode];
+  if(C){$('tkl').insertAdjacentHTML('beforeend',part.map(r=>`<a class="tkt" role="listitem" href="/t/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="72" height="45"><span><span class="nm">${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</span><span class="tki">${ROM[r[3]]||''} · ${esc(NAT[r[5]]||r[5])} · ${esc(TYN[r[4]]||r[4])}</span></span>${r[C.k].map((x,i)=>`<span class="c${i===C.hl?' hl':''}">${fmt(x)}</span>`).join('')}</a>`).join(''));$('tmore').hidden=TK.shown>=TK.view.length;return}
   $('tkl').insertAdjacentHTML('beforeend',part.map(r=>`<a class="tkr inl" role="listitem" href="/t/${esc(slug(r))}"><img src="${esc(r[7])}" alt="" loading="lazy" width="84" height="52"><span><b><span class="nm">${esc(r[1])}${r[6]?'<span class="pr">прем</span>':''}</span><span class="tki">${ROM[r[3]]||''} · ${esc(TYN[r[4]]||r[4])} · ${esc(NAT[r[5]]||r[5])}</span></b></span><span class="v m1"><b>${r[8]?fmt(r[8][3]):'—'}</b><small>досв. на Майстра</small></span><span class="v m2"><b>${r[9]?fmt(r[9][2]):'—'}</b><small>на 3 позначки</small></span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`).join(''));
   $('tmore').hidden=TK.shown>=TK.view.length;
 }

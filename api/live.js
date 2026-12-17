@@ -21,8 +21,12 @@ const CHECK = {
   async tw() {
     const a = await twitchApi().catch(() => null);
     if (a) return a;
-    const h = await page('https://www.twitch.tv/mr_antibiotik');
-    return { live: /"isLiveBroadcast":true/.test(h) };
+    // публічний GraphQL Twitch (без ключів)
+    const r = await fetch('https://gql.twitch.tv/gql', { method: 'POST', headers: { 'Client-Id': 'kimne78kx3ncx6brgo4mv6wki5h1ko', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: 'query{user(login:"mr_antibiotik"){stream{title viewersCount game{displayName}}}}' }) });
+    const s = ((await r.json()).data || {}).user;
+    if (!s) throw new Error('twitch');
+    return s.stream ? { live: true, title: s.stream.title, game: s.stream.game && s.stream.game.displayName, viewers: s.stream.viewersCount } : { live: false };
   },
   async yt() {
     const h = await page('https://www.youtube.com/@mr_antibiotik/live');

@@ -31,14 +31,18 @@ const CHECK = {
     return s.stream ? { live: true, title: s.stream.title, game: s.stream.game && s.stream.game.displayName, viewers: s.stream.viewersCount } : { live: false };
   },
   async yt() {
-    // Вбудований плеєр «поточний ефір каналу»: показує саме нашу трансляцію, якщо вона йде (без чужих рекомендацій).
-    const e = await page('https://www.youtube.com/embed/live_stream?channel=' + YT_CH + '&hl=en');
-    const ids = [...e.matchAll(/"videoId":"([\w-]{11})"/g)].map(m => m[1]);
-    const vid = ids[0];
-    const own = new RegExp('"channelId":"' + YT_CH + '"').test(e) || e.includes('\\"channelId\\":\\"' + YT_CH);
-    const live = !!vid && own && (/isLive(Now|Content|Broadcast)?\\?"\s*:\s*true/.test(e) || /\\"isLive\\":true/.test(e));
-    if (live) return { live: true, url: 'https://www.youtube.com/watch?v=' + vid };
-    return { live: false, dbg: (req_dbg(e) + ' ids:' + ids.slice(0, 3).join(',') + ' own:' + own + ' snip:' + ((e.match(/.{0,40}isLive.{0,40}/) || [''])[0])).slice(0, 300) };
+    // Останні відео каналу з RSS → для кожного питаємо плеєр YouTube, чи це ефір просто зараз і чи це наш канал.
+    const rss = await page('https://www.youtube.com/feeds/videos.xml?channel_id=' + YT_CH);
+    const ids = [...rss.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>/g)].map(m => m[1]).slice(0, 6);
+    const chk = async id => {
+      const r = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': UA },
+        body: JSON.stringify({ videoId: id, context: { client: { clientName: 'WEB', clientVersion: '2.20241201.00.00', hl: 'en' } } }) });
+      const j = await r.json(); const v = j.videoDetails || {};
+      return v.channelId === YT_CH && v.isLive === true ? id : null;
+    };
+    const res = await Promise.allSettled(ids.map(chk));
+    const vid = res.map(x => x.status === 'fulfilled' ? x.value : null).find(Boolean);
+    return vid ? { live: true, url: 'https://www.youtube.com/watch?v=' + vid } : { live: false, n: ids.length };
   },
   async tt() {
     const h = await page('https://www.tiktok.com/@mr_antibiotik_/live');

@@ -1,6 +1,10 @@
 {
  "routes": [
   {
+   "src": "/img/(.+)",
+   "dest": "/site/img/$1"
+  },
+  {
    "src": "/api/zvit",
    "dest": "/api/page?v=zl"
   },

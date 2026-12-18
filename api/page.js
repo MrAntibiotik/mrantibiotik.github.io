@@ -112,7 +112,7 @@ async function zphoto(req, res) {
 }
 async function zlistGet(req, res) {
   let v = '[]'; try { const [x] = await require('./_lib').redis([['GET', 'zvit']]); if (x) v = x; } catch (e) {}
-  res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=86400'); res.end(v);
+  res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=60, stale-while-revalidate=600'); res.end(v);
 }
 module.exports = async (req, res) => {
   const v = new URL(req.url, BASE).searchParams.get('v');

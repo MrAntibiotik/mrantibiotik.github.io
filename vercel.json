@@ -1,6 +1,14 @@
 {
  "routes": [
   {
+   "src": "/docs/(.+\\.pdf)",
+   "dest": "/site/docs/$1",
+   "headers": {
+    "Content-Disposition": "inline",
+    "Cache-Control": "public, max-age=86400"
+   }
+  },
+  {
    "src": "/img/(.+)",
    "dest": "/site/img/$1"
   },

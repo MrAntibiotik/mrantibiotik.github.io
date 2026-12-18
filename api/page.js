@@ -114,6 +114,17 @@ async function zlistGet(req, res) {
   let v = '[]'; try { const [x] = await require('./_lib').redis([['GET', 'zvit']]); if (x) v = x; } catch (e) {}
   res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=60, stale-while-revalidate=600'); res.end(v);
 }
+// Прев'ю публікацій про мене: картинка статті (og:image) зменшена до WebP і закешована на CDN сайту
+const OG_HOSTS = /^https:\/\/(cdn\d*\.suspilne\.media|novadoba\.com\.ua|ck-oda\.gov\.ua|provce\.ck\.ua|www\.smila-ua\.com)\//;
+async function ogimg(req, res) {
+  const u = String(new URL(req.url, BASE).searchParams.get('u') || '');
+  if (!OG_HOSTS.test(u)) { res.statusCode = 404; return res.end(''); }
+  try {
+    const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 mrantibiotik.com' } }); if (!r.ok) throw new Error(String(r.status));
+    const out = await require('sharp')(Buffer.from(await r.arrayBuffer())).rotate().resize(640, 360, { fit: 'cover', position: 'attention' }).webp({ quality: 78 }).toBuffer();
+    res.statusCode = 200; res.setHeader('Content-Type', 'image/webp'); res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000, immutable'); res.end(out);
+  } catch (e) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, s-maxage=3600'); res.end(''); }
+}
 module.exports = async (req, res) => {
   const v = new URL(req.url, BASE).searchParams.get('v');
   if (v === 'sitemap') return sitemap(req, res);
@@ -121,6 +132,7 @@ module.exports = async (req, res) => {
   if (v === 'mk') return mark(req, res);
   if (v === 'zup' && req.method === 'POST') return zup(req, res);
   if (v === 'zp') return zphoto(req, res);
+  if (v === 'og') return ogimg(req, res);
   if (v === 'zl') return zlistGet(req, res);
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
   let h = tpl;

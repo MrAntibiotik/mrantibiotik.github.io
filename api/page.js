@@ -107,12 +107,51 @@ async function zimg(req, res) {
     return send(out);
   } catch (e) { return fail(e.message); }
 }
+// Звіти по зборах: тексти й фото з публікацій Facebook, імпортовані один раз і збережені в базі сайту (zvit — групи зборів, zp:<ключ>:<n> — фото)
+const ZTOK = '385eb6474b5df80fa436c76098b7957d7e1ea99eeae5cfc5659d92b604696629';
+const readBody = req => new Promise((ok, no) => { let b = ''; req.on('data', c => { b += c; if (b.length > 4e6) no(new Error('big')); }); req.on('end', () => ok(b)); req.on('error', no); });
+async function zup(req, res) {
+  const L = require('./_lib');
+  const j = JSON.parse(await readBody(req));
+  if (require('crypto').createHash('sha256').update(String(j.tok || '')).digest('hex') !== ZTOK) { res.statusCode = 403; return res.end('no'); }
+  if (j.list) { await L.redis([['SET', 'zvit', JSON.stringify(j.list)]]); res.statusCode = 200; return res.end('list ok'); }
+  const k = String(j.k || ''); if (!/^[a-z0-9]{4,24}$/.test(k)) { res.statusCode = 400; return res.end('bad k'); }
+  const sharp = require('sharp'); const out = [];
+  await Promise.all((j.imgs || []).slice(0, 30).map(async (u, n) => {
+    try {
+      if (!/^https:\/\/[a-z0-9.\-]+\.fbcdn\.net\//.test(u)) throw new Error('host');
+      const r = await fetch(u); if (!r.ok) throw new Error(String(r.status));
+      const b = await sharp(Buffer.from(await r.arrayBuffer())).rotate().resize(1280, 1280, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 76 }).toBuffer();
+      const m = await sharp(b).metadata();
+      await L.redis([['SET', `zp:${k}:${n}`, b.toString('base64')]]);
+      out[n] = [m.width, m.height];
+    } catch (e) { out[n] = [0, 0, e.message]; }
+  }));
+  res.statusCode = 200; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(out));
+}
+async function zphoto(req, res) {
+  const q = new URL(req.url, BASE).searchParams, k = String(q.get('k') || ''), n = String(q.get('n') || '');
+  if (!/^[a-z0-9]{4,24}$/.test(k) || !/^\d{1,2}$/.test(n)) { res.statusCode = 404; return res.end(''); }
+  try {
+    const [b] = await require('./_lib').redis([['GET', `zp:${k}:${n}`]]);
+    if (!b) throw new Error('none');
+    res.statusCode = 200; res.setHeader('Content-Type', 'image/webp'); res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000, immutable');
+    return res.end(Buffer.from(b, 'base64'));
+  } catch (e) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, s-maxage=300'); return res.end(''); }
+}
+async function zlistGet(req, res) {
+  let v = '[]'; try { const [x] = await require('./_lib').redis([['GET', 'zvit']]); if (x) v = x; } catch (e) {}
+  res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=86400'); res.end(v);
+}
 module.exports = async (req, res) => {
   const v = new URL(req.url, BASE).searchParams.get('v');
   if (v === 'sitemap') return sitemap(req, res);
   if (v === 'img') return thumb(req, res);
   if (v === 'mk') return mark(req, res);
   if (v === 'zi') return zimg(req, res);
+  if (v === 'zup' && req.method === 'POST') return zup(req, res);
+  if (v === 'zp') return zphoto(req, res);
+  if (v === 'zl') return zlistGet(req, res);
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
   let h = tpl;
   if (P[v]) {

@@ -1,6 +1,14 @@
 {
  "routes": [
   {
+   "src": "/api/zvit",
+   "dest": "/api/page?v=zl"
+  },
+  {
+   "src": "/zp/([a-z0-9]+)-(\\d+)\\.webp",
+   "dest": "/api/page?v=zp&k=$1&n=$2"
+  },
+  {
    "src": "/zvit\\.json",
    "dest": "/site/zvit.json"
   },
@@ -92,7 +100,8 @@
    "maxDuration": 60
   },
   "api/page.js": {
-   "includeFiles": "site/{index.html,zvit.json}"
+   "includeFiles": "site/{index.html,zvit.json}",
+   "maxDuration": 60
   },
   "api/share.js": {
    "includeFiles": "site/index.html"

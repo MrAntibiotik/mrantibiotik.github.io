@@ -68,6 +68,7 @@ fit();addEventListener('resize',fit)})();
   <a href="/links"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9l5 2.5-5 2.5z"/></svg></span><span class="snt"><b>Де дивитись</b><small>Twitch · YouTube · TikTok</small></span></a>
   <a href="/about"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.5 12 21 12 21z"/></svg></span><span class="snt"><b>Про мене</b><small>Ветеран, бойовий медик</small></span></a>
   <a href="/donate"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2 2.6 5 3.3 5 1.6 5 3.6-2.2 3.1-5 3.1-5-1.2-5-3.1"/></svg></span><span class="snt"><b>Підтримати</b><small>Донати · частина на ЗСУ</small></span></a>
+  <a href="/zvit"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13l2 2 4-4"/></svg></span><span class="snt"><b>Звіти по зборах</b><small>На що пішли донати</small></span></a>
   <a href="/merch"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></span><span class="snt"><b>Мерч</b><small>Скоро</small></span></a>
 </nav>
 <div id="jserr" hidden style="position:sticky;top:0;z-index:99;background:#5a2a22;color:#f3ece2;padding:10px 16px;font:14px Inter,system-ui,sans-serif"></div>
@@ -233,6 +234,7 @@ fit();addEventListener('resize',fit)})();
     <a class="glass tile" href="/donate"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="tt">Підтримати</span><span class="ts">Donatello, Donatik, Monobank, PayPal</span></a>
     <a class="glass tile" href="/about"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Про мене</span><span class="ts">Ветеран, бойовий медик, стрімер</span></a>
     <a class="glass tile" href="/mods"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-9 9H5v-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6l6 6" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="tt">Модпак</span><span class="ts">Калькулятор броні, відмітки, сесійка</span></a>
+    <a class="glass zhome" href="/zvit" id="zhome"><div class="zh-t"><span class="ey">Прозорість</span><b>Звіти по зборах</b><small id="zhs">Збори для ЗСУ й постраждалих — тексти, фото і звіти з Facebook</small></div><div class="zh-p" id="zhp"></div><span class="pill ol">Усі звіти →</span></a>
     <a class="glass tile" href="/merch"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-1 1.5-2.3 2-4 2s-3-.5-4-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="tt">Мерч</span><span class="ts">Перша лінійка скоро</span></a>
   </div>
 </section>
@@ -540,6 +542,31 @@ section{padding:80px 0}
 .merch svg{width:100%;max-width:210px;height:auto;display:block;margin:0 auto 12px}
 .merch h3{font-size:24px}
 .merch p{color:var(--mute);margin:6px 0 0;font-size:14px}
+.zhome{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t b" "p p";gap:16px 20px;align-items:center;padding:24px 26px;color:inherit}
+.zh-t{grid-area:t;display:flex;flex-direction:column;gap:4px}.zh-t b{font:500 30px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--cream)}.zh-t small{color:var(--mute);font-size:14px}
+.zhome>.pill{grid-area:b;justify-self:end}
+.zh-p{grid-area:p;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.zh-p img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:rgba(243,236,226,.05)}
+@media(max-width:860px){.zhome{grid-column:span 2;grid-template-areas:"t" "p" "b";grid-template-columns:1fr}.zhome>.pill{justify-self:start}.zh-p{grid-template-columns:repeat(3,minmax(0,1fr))}.zh-p img:nth-child(n+4){display:none}}
+.zg{padding:24px 26px;margin-bottom:16px}
+.zg h3{font:500 clamp(24px,3vw,32px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--cream);margin:0}
+.zg .zm{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--mute);font-size:14px;margin:8px 0 6px}
+.zst{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(120,190,120,.14);color:#a9dba9;font-size:12px;font-weight:600}
+.zpost{position:relative;padding:18px 0 4px 22px;border-left:2px solid var(--line);margin-left:6px}
+.zpost:before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;border-radius:50%;background:#3a2f27;border:2px solid var(--mute)}
+.zpost.k-zvit:before{background:#7fbf7f;border-color:#a9dba9}.zpost.k-zbir:before{background:#e0806a;border-color:#f0a28f}.zpost.k-auk:before{background:#e9c46a;border-color:#f3d88f}
+.zph{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--mute)}
+.zk{padding:2px 9px;border-radius:999px;font-weight:700;font-size:11px;letter-spacing:.3px;text-transform:uppercase;background:rgba(243,236,226,.08);color:var(--ink)}
+.k-zvit .zk{background:rgba(120,190,120,.16);color:#a9dba9}.k-zbir .zk{background:rgba(224,128,106,.16);color:#f0a28f}.k-auk .zk{background:rgba(233,196,106,.16);color:#f3d88f}
+.zph a{margin-left:auto;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.ztx{white-space:pre-line;margin:10px 0 0;line-height:1.55;color:var(--ink);font-size:15px;overflow-wrap:anywhere}.ztx a{color:#f0a28f;text-decoration:underline}
+.zim{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px}
+.zim button{padding:0;border:0;background:rgba(243,236,226,.05);border-radius:10px;overflow:hidden;cursor:zoom-in;aspect-ratio:1}
+.zim img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.zim button:hover img{transform:scale(1.04)}
+.zlb{position:fixed;inset:0;z-index:200;background:rgba(8,6,5,.94);display:grid;place-items:center}
+.zlb[hidden]{display:none}.zlb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px}
+.zlb button{position:absolute;border:1px solid var(--line);background:rgba(20,16,13,.7);color:var(--cream);border-radius:50%;width:48px;height:48px;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.zlb .zx{top:16px;right:16px}.zlb .zpv{left:16px;top:50%;transform:translateY(-50%)}.zlb .znx{right:16px;top:50%;transform:translateY(-50%)}
+.zlb .zc{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:14px}
 .mbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 28px;margin-top:14px}
 .mbar p{margin:0;font-size:18px}
 .lk{display:flex;align-items:center;gap:14px;padding:16px 18px;transition:transform .2s,background .2s;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer}
@@ -577,7 +604,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .tiles a[href="/tanks"]{grid-column:1;grid-row:2}.tiles a[href="/mods"]{grid-column:1;grid-row:3}
 .tiles .fr{grid-column:2;grid-row:2/4}
 .tiles a[href="/links"]{grid-column:3;grid-row:2}.tiles a[href="/donate"]{grid-column:3;grid-row:3}
-.tiles a[href="/about"]{grid-column:1;grid-row:4}.tiles a[href="/merch"]{grid-column:2/4;grid-row:4}}
+.tiles a[href="/about"]{grid-column:1;grid-row:4}.tiles a[href="/merch"]{grid-column:2/4;grid-row:4}.tiles .zhome{grid-column:1/-1;grid-row:5}}
 </style>
 <main>
 <section id="v-about" data-view="about" hidden>
@@ -776,6 +803,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
+<section id="v-zvit" data-view="zvit" hidden>
+  <div class="wrap">
+    <div class="sh rv"><span class="ey">Прозорість</span><h2>Звіти по зборах</h2><p id="zsum">Збори, які я відкривав для захисників і постраждалих: оголошення, повний текст, фото і звіти. Оригінали — на моїй сторінці у Facebook.</p></div>
+    <div id="zlist"><p class="note">Завантажую звіти…</p></div>
+  </div>
+</section>
+<div class="zlb" id="zlb" hidden><button type="button" class="zx" aria-label="Закрити">×</button><button type="button" class="zn zpv" aria-label="Попереднє фото">‹</button><img alt=""><button type="button" class="zn znx" aria-label="Наступне фото">›</button><span class="zc"></span></div>
+
 <section id="v-links" data-view="links" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Платформи</span><h2>Де дивитись</h2></div>
@@ -854,13 +889,14 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(cons
 function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 /* ---------- сторінки ---------- */
-const VIEWS={home:'',me:'Мій кабінет',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
+const VIEWS={home:'',me:'Мій кабінет',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',zvit:'Звіти по зборах',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
 const hero=$('top');
 let lastV='';
 function route(){
   const full=location.hash.slice(1)||location.pathname.replace(/^\/+|\/+$/g,'').replace(/^t\//,'tanks/'),h=full.split('/')[0],sub=decodeURIComponent(full.split('/')[1]||'');
   const v=Object.prototype.hasOwnProperty.call(VIEWS,h)&&h?h:'home';
   if(v==='tanks'&&window.tanksRoute)tanksRoute(sub);
+  if(v==='zvit')setTimeout(()=>window.zRender&&window.zRender());
   if(v===lastV&&v==='tanks')return;
   lastV=v;
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
@@ -968,6 +1004,29 @@ const shapes={
   mug:`<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="46" y="50" width="96" height="110" rx="10" fill="#f3ece2"/><path d="M142 76h14a20 20 0 0 1 0 40h-14" fill="none" stroke="#f3ece2" stroke-width="8"/><text x="94" y="102" text-anchor="middle" fill="#2a221b" font-family="Cormorant Garamond,serif" font-weight="600" font-size="17">MR·A</text><text x="94" y="134" text-anchor="middle" fill="#2a221b" font-family="Inter,sans-serif" font-weight="600" font-size="11">GG WP</text></svg>`,
   sticker:`<svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-10 70 80)"><rect x="24" y="40" width="96" height="80" rx="14" fill="#2a221b" stroke="#f3ece2" stroke-width="1.5"/><g transform="translate(72 80)">${logo}</g></g><circle cx="140" cy="128" r="40" fill="#f3ece2"/><text x="140" y="134" text-anchor="middle" fill="#2a221b" font-family="Cormorant Garamond,serif" font-weight="600" font-size="20">Medic</text></svg>`
 };
+// ── Звіти по зборах (дані імпортовані з публікацій Facebook і зберігаються на сайті) ──
+const ZV={d:null,ph:[],i:0};
+const zKind=k=>k==='Звіт'?'k-zvit':k==='Збір'?'k-zbir':k==='Аукціон'?'k-auk':'';
+const zLink=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,u=>`<a href="${u}" target="_blank" rel="noopener nofollow">${u.length>60?u.slice(0,57)+'…':u}</a>`);
+const zSrc=(k,n)=>`/zp/${k}-${n}.webp`;
+function zDate(d){const m=String(d||'').match(/(\d+)\.(\d+)\.(\d+)/);return m?+m[3]*1e4+ +m[2]*100+ +m[1]:0}
+function zLoad(){if(ZV.p)return ZV.p;return ZV.p=fetch('/api/zvit').then(r=>r.json()).then(j=>{ZV.d=(Array.isArray(j)?j:[]).map(g=>({...g,end:Math.max(...g.posts.map(p=>zDate(p.d)))})).sort((a,b)=>b.end-a.end);return ZV.d}).catch(()=>ZV.d=[])}
+function zHome(){zLoad().then(d=>{if(!d.length){$('zhome').hidden=true;return}const P=d.reduce((a,g)=>a+g.posts.length,0),F=d.reduce((a,g)=>a+g.posts.reduce((b,p)=>b+p.img.length,0),0);$('zhs').textContent=`${d.length} закритих зборів · ${P} публікацій · ${F} фото — тексти й звіти з Facebook`;
+  const th=[];for(const g of d){const p=[...g.posts].reverse().find(p=>p.img.length);if(p)th.push([p.k,p.img[0][0],g.t]);if(th.length>=6)break}
+  $('zhp').innerHTML=th.map(([k,n,t])=>`<img src="${zSrc(k,n)}" alt="${esc(t)}" loading="lazy" width="200" height="200">`).join('')})}
+function zRender(){zLoad().then(d=>{if(!d.length){$('zlist').innerHTML='<p class="note">Звітів поки немає.</p>';return}
+  const P=d.reduce((a,g)=>a+g.posts.length,0),F=d.reduce((a,g)=>a+g.posts.reduce((b,p)=>b+p.img.length,0),0);
+  $('zsum').textContent=`${d.length} закритих зборів для захисників і постраждалих: оголошення, повний текст, фото і звіти (${P} публікацій, ${F} фото). Оригінали — на моїй сторінці у Facebook.`;
+  ZV.ph=[];
+  $('zlist').innerHTML=d.map(g=>{const ds=g.posts.map(p=>p.d).filter(Boolean);const range=ds.length?(ds[0]===ds[ds.length-1]?ds[0]:ds[0]+' — '+ds[ds.length-1]):'';
+    return `<article class="glass zg rv on"><h3>${esc(g.t)}</h3><div class="zm"><span class="zst">✓ Закрито</span><span>${esc(g.f)}</span>${range?`<span>${range}</span>`:''}</div>`+
+    g.posts.map(p=>`<div class="zpost ${zKind(p.kind)}"><div class="zph"><span class="zk">${esc(p.kind)}</span><span>${esc(p.d||'')}</span><a href="${esc(p.u)}" target="_blank" rel="noopener">Пост у Facebook ↗</a></div>${p.text?`<div class="ztx">${zLink(p.text)}</div>`:''}${p.img.length?`<div class="zim">${p.img.map(([n,w,h])=>{const i=ZV.ph.push({s:zSrc(p.k,n),t:g.t})-1;return `<button type="button" data-zi="${i}" aria-label="Відкрити фото"><img src="${zSrc(p.k,n)}" alt="${esc(g.t)}" loading="lazy" width="${w}" height="${h}"></button>`}).join('')}</div>`:''}</div>`).join('')+`</article>`}).join('')})}
+function zShow(i){const n=ZV.ph.length;if(!n)return;ZV.i=(i+n)%n;const b=$('zlb');b.querySelector('img').src=ZV.ph[ZV.i].s;b.querySelector('img').alt=ZV.ph[ZV.i].t;b.querySelector('.zc').textContent=(ZV.i+1)+' / '+n+' · '+ZV.ph[ZV.i].t;b.hidden=false;document.body.style.overflow='hidden'}
+function zHide(){$('zlb').hidden=true;document.body.style.overflow=''}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-zi]');if(t){zShow(+t.dataset.zi);return}
+  if(!$('zlb').hidden){if(e.target.closest('.zpv'))zShow(ZV.i-1);else if(e.target.closest('.znx'))zShow(ZV.i+1);else if(e.target.closest('.zx')||e.target.id==='zlb')zHide()}});
+addEventListener('keydown',e=>{if($('zlb').hidden)return;if(e.key==='Escape')zHide();if(e.key==='ArrowLeft')zShow(ZV.i-1);if(e.key==='ArrowRight')zShow(ZV.i+1)});
+window.zRender=zRender;zHome();if(document.querySelector('#v-zvit:not([hidden])'))zRender();
 $('merchgrid').innerHTML=MERCH.map(m=>`<div class="glass merch rv">${shapes[m.s]}<h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div>`).join('');
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 clearTimeout(window.__rvT);

@@ -78,35 +78,6 @@ async function mark(req, res) {
     res.end('');
   }
 }
-// Прев'ю звітів по зборах: картинка з публікації Facebook (og:image), один раз зменшена до WebP і збережена в базі сайту назавжди
-let ZV = null;
-const zList = () => ZV || (ZV = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'site', 'zvit.json'), 'utf8')));
-const unent = s => s.replace(/&amp;/g, '&').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
-async function zimg(req, res) {
-  const k = String(new URL(req.url, BASE).searchParams.get('k') || '');
-  const it = /^[a-z0-9]{6,20}$/.test(k) && zList().find(x => x.k === k);
-  const fail = (why) => { res.statusCode = 404; res.setHeader('X-Why', String(why).slice(0, 80)); res.setHeader('Cache-Control', 'public, s-maxage=600'); res.end(''); };
-  if (!it) return fail('unknown');
-  const L = require('./_lib');
-  const send = (buf) => { res.statusCode = 200; res.setHeader('Content-Type', 'image/webp'); res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000, immutable'); res.end(buf); };
-  try { const [b] = await L.redis([['GET', 'zi:' + k]]); if (b) return send(Buffer.from(b, 'base64')); } catch (e) { /* бази нема — тягнемо напряму */ }
-  try {
-    let src = '';
-    for (const ua of ['facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)', 'Mozilla/5.0 (compatible; Twitterbot/1.0)']) {
-      const r = await fetch(it.u, { headers: { 'User-Agent': ua, 'Accept-Language': 'uk' }, redirect: 'follow' });
-      const h = await r.text();
-      const m = h.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/) || h.match(/<meta[^>]+content="([^"]+)"[^>]+property="og:image"/);
-      if (m) { src = unent(m[1]); break; }
-    }
-    if (!src) return fail('no og:image');
-    const ir = await fetch(src);
-    if (!ir.ok) return fail('img ' + ir.status);
-    const sharp = require('sharp');
-    const out = await sharp(Buffer.from(await ir.arrayBuffer())).rotate().resize(640, 480, { fit: 'cover', position: 'attention' }).webp({ quality: 78 }).toBuffer();
-    try { await L.redis([['SET', 'zi:' + k, out.toString('base64')]]); } catch (e) {}
-    return send(out);
-  } catch (e) { return fail(e.message); }
-}
 // Звіти по зборах: тексти й фото з публікацій Facebook, імпортовані один раз і збережені в базі сайту (zvit — групи зборів, zp:<ключ>:<n> — фото)
 const ZTOK = '385eb6474b5df80fa436c76098b7957d7e1ea99eeae5cfc5659d92b604696629';
 const readBody = req => new Promise((ok, no) => { let b = ''; req.on('data', c => { b += c; if (b.length > 4e6) no(new Error('big')); }); req.on('end', () => ok(b)); req.on('error', no); });
@@ -148,7 +119,6 @@ module.exports = async (req, res) => {
   if (v === 'sitemap') return sitemap(req, res);
   if (v === 'img') return thumb(req, res);
   if (v === 'mk') return mark(req, res);
-  if (v === 'zi') return zimg(req, res);
   if (v === 'zup' && req.method === 'POST') return zup(req, res);
   if (v === 'zp') return zphoto(req, res);
   if (v === 'zl') return zlistGet(req, res);

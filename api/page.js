@@ -15,10 +15,12 @@ const P = {
     'Стріми Mr Antibiotik українською — Twitch, YouTube, TikTok, Telegram-канал «Польовий шпиталь», Discord та Instagram. Танки, PUBG та інші ігри.'],
   donate: ['Підтримати канал Mr Antibiotik — донати, частина йде на ЗСУ',
     'Підтримати українського стрімера Mr Antibiotik (Дорошенко Руслан): Donatello, Donatik, Monobank, PayPal. Частина донатів іде на підтримку ЗСУ.'],
+  zvit: ['Звіти по зборах Mr Antibiotik — на що пішли донати',
+    'Звіти по благодійних зборах стрімера Mr Antibiotik (Дорошенко Руслан): тепловізори, РЕБ, евак-авто, ПНБ, детектори дронів для 254 батальйону 118 бр ТрО, Охматдит. Фото і посилання на публікації.'],
   merch: ['Мерч Mr Antibiotik — скоро', 'Мерч каналу Mr Antibiotik: перша лінійка скоро.']
 };
 const T = require('./_tanks');
-const SM_PAGES = ['', 'wn8', 'tanks', 'mods', 'about', 'links', 'donate', 'merch'];
+const SM_PAGES = ['', 'wn8', 'tanks', 'mods', 'about', 'links', 'donate', 'zvit', 'merch'];
 const slug = r => r[0] + '-' + String(r[1]).replace(/[^0-9A-Za-zА-Яа-яЇїІіЄєҐґ]+/g, '-').replace(/^-|-$/g, '');
 const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 let tpl = null;
@@ -76,11 +78,41 @@ async function mark(req, res) {
     res.end('');
   }
 }
+// Прев'ю звітів по зборах: картинка з публікації Facebook (og:image), один раз зменшена до WebP і збережена в базі сайту назавжди
+let ZV = null;
+const zList = () => ZV || (ZV = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'site', 'zvit.json'), 'utf8')));
+const unent = s => s.replace(/&amp;/g, '&').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+async function zimg(req, res) {
+  const k = String(new URL(req.url, BASE).searchParams.get('k') || '');
+  const it = /^[a-z0-9]{6,20}$/.test(k) && zList().find(x => x.k === k);
+  const fail = (why) => { res.statusCode = 404; res.setHeader('X-Why', String(why).slice(0, 80)); res.setHeader('Cache-Control', 'public, s-maxage=600'); res.end(''); };
+  if (!it) return fail('unknown');
+  const L = require('./_lib');
+  const send = (buf) => { res.statusCode = 200; res.setHeader('Content-Type', 'image/webp'); res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000, immutable'); res.end(buf); };
+  try { const [b] = await L.redis([['GET', 'zi:' + k]]); if (b) return send(Buffer.from(b, 'base64')); } catch (e) { /* бази нема — тягнемо напряму */ }
+  try {
+    let src = '';
+    for (const ua of ['facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)', 'Mozilla/5.0 (compatible; Twitterbot/1.0)']) {
+      const r = await fetch(it.u, { headers: { 'User-Agent': ua, 'Accept-Language': 'uk' }, redirect: 'follow' });
+      const h = await r.text();
+      const m = h.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/) || h.match(/<meta[^>]+content="([^"]+)"[^>]+property="og:image"/);
+      if (m) { src = unent(m[1]); break; }
+    }
+    if (!src) return fail('no og:image');
+    const ir = await fetch(src);
+    if (!ir.ok) return fail('img ' + ir.status);
+    const sharp = require('sharp');
+    const out = await sharp(Buffer.from(await ir.arrayBuffer())).rotate().resize(640, 480, { fit: 'cover', position: 'attention' }).webp({ quality: 78 }).toBuffer();
+    try { await L.redis([['SET', 'zi:' + k, out.toString('base64')]]); } catch (e) {}
+    return send(out);
+  } catch (e) { return fail(e.message); }
+}
 module.exports = async (req, res) => {
   const v = new URL(req.url, BASE).searchParams.get('v');
   if (v === 'sitemap') return sitemap(req, res);
   if (v === 'img') return thumb(req, res);
   if (v === 'mk') return mark(req, res);
+  if (v === 'zi') return zimg(req, res);
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
   let h = tpl;
   if (P[v]) {

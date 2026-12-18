@@ -1,6 +1,14 @@
 {
  "routes": [
   {
+   "src": "/zvit\\.json",
+   "dest": "/site/zvit.json"
+  },
+  {
+   "src": "/zi/([a-z0-9]+)\\.webp",
+   "dest": "/api/page?v=zi&k=$1"
+  },
+  {
    "src": "/mk/([a-z0-9_]+)\\.webp",
    "dest": "/api/page?v=mk&t=$1"
   },
@@ -41,7 +49,7 @@
    "dest": "/site/google$1.html"
   },
   {
-   "src": "/(wn8|tanks|mods|about|links|donate|merch)",
+   "src": "/(wn8|tanks|mods|about|links|donate|zvit|merch)",
    "dest": "/api/page?v=$1"
   },
   {
@@ -84,7 +92,7 @@
    "maxDuration": 60
   },
   "api/page.js": {
-   "includeFiles": "site/index.html"
+   "includeFiles": "site/{index.html,zvit.json}"
   },
   "api/share.js": {
    "includeFiles": "site/index.html"

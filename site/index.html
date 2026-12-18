@@ -1009,18 +1009,19 @@ const ZV={d:null,ph:[],i:0};
 const zKind=k=>k==='Звіт'?'k-zvit':k==='Збір'?'k-zbir':k==='Аукціон'?'k-auk':'';
 const zLink=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,u=>`<a href="${u}" target="_blank" rel="noopener nofollow">${u.length>60?u.slice(0,57)+'…':u}</a>`);
 const zSrc=(k,n)=>`/zp/${k}-${n}.webp`;
+const zImgs=p=>[...(p.img||[]).map(([n,w,h])=>[zSrc(p.k,n),w,h]),...(p.src||[])];
 function zDate(d){const m=String(d||'').match(/(\d+)\.(\d+)\.(\d+)/);return m?+m[3]*1e4+ +m[2]*100+ +m[1]:0}
 function zLoad(){if(ZV.p)return ZV.p;return ZV.p=fetch('/api/zvit').then(r=>r.json()).then(j=>{ZV.d=(Array.isArray(j)?j:[]).map(g=>({...g,end:Math.max(...g.posts.map(p=>zDate(p.d)))})).sort((a,b)=>b.end-a.end);return ZV.d}).catch(()=>ZV.d=[])}
-function zHome(){zLoad().then(d=>{if(!d.length){$('zhome').hidden=true;return}const P=d.reduce((a,g)=>a+g.posts.length,0),F=d.reduce((a,g)=>a+g.posts.reduce((b,p)=>b+p.img.length,0),0);$('zhs').textContent=`${d.length} закритих зборів · ${P} публікацій · ${F} фото — тексти й звіти з Facebook`;
-  const th=[];for(const g of d){const p=[...g.posts].reverse().find(p=>p.img.length);if(p)th.push([p.k,p.img[0][0],g.t]);if(th.length>=6)break}
-  $('zhp').innerHTML=th.map(([k,n,t])=>`<img src="${zSrc(k,n)}" alt="${esc(t)}" loading="lazy" width="200" height="200">`).join('')})}
+function zHome(){zLoad().then(d=>{if(!d.length){$('zhome').hidden=true;return}const P=d.reduce((a,g)=>a+g.posts.length,0),F=d.reduce((a,g)=>a+g.posts.reduce((b,p)=>b+zImgs(p).length,0),0);$('zhs').textContent=`${d.length} закритих зборів · ${P} публікацій · ${F} фото — тексти й звіти з Facebook`;
+  const th=[];for(const g of d){const p=[...g.posts].reverse().find(p=>zImgs(p).length);if(p)th.push([zImgs(p)[0][0],g.t]);if(th.length>=6)break}
+  $('zhp').innerHTML=th.map(([u,t])=>`<img src="${esc(u)}" alt="${esc(t)}" loading="lazy" width="200" height="200">`).join('')})}
 function zRender(){zLoad().then(d=>{if(!d.length){$('zlist').innerHTML='<p class="note">Звітів поки немає.</p>';return}
-  const P=d.reduce((a,g)=>a+g.posts.length,0),F=d.reduce((a,g)=>a+g.posts.reduce((b,p)=>b+p.img.length,0),0);
+  const P=d.reduce((a,g)=>a+g.posts.length,0),F=d.reduce((a,g)=>a+g.posts.reduce((b,p)=>b+zImgs(p).length,0),0);
   $('zsum').textContent=`${d.length} закритих зборів для захисників і постраждалих: оголошення, повний текст, фото і звіти (${P} публікацій, ${F} фото). Оригінали — на моїй сторінці у Facebook.`;
   ZV.ph=[];
   $('zlist').innerHTML=d.map(g=>{const ds=g.posts.map(p=>p.d).filter(Boolean);const range=ds.length?(ds[0]===ds[ds.length-1]?ds[0]:ds[0]+' — '+ds[ds.length-1]):'';
     return `<article class="glass zg rv on"><h3>${esc(g.t)}</h3><div class="zm"><span class="zst">✓ Закрито</span><span>${esc(g.f)}</span>${range?`<span>${range}</span>`:''}</div>`+
-    g.posts.map(p=>`<div class="zpost ${zKind(p.kind)}"><div class="zph"><span class="zk">${esc(p.kind)}</span><span>${esc(p.d||'')}</span><a href="${esc(p.u)}" target="_blank" rel="noopener">Пост у Facebook ↗</a></div>${p.text?`<div class="ztx">${zLink(p.text)}</div>`:''}${p.img.length?`<div class="zim">${p.img.map(([n,w,h])=>{const i=ZV.ph.push({s:zSrc(p.k,n),t:g.t})-1;return `<button type="button" data-zi="${i}" aria-label="Відкрити фото"><img src="${zSrc(p.k,n)}" alt="${esc(g.t)}" loading="lazy" width="${w}" height="${h}"></button>`}).join('')}</div>`:''}</div>`).join('')+`</article>`}).join('')})}
+    g.posts.map(p=>`<div class="zpost ${zKind(p.kind)}"><div class="zph"><span class="zk">${esc(p.kind)}</span><span>${esc(p.d||'')}</span>${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener">${/instagram/.test(p.u)?'Instagram':'Пост у Facebook'} ↗</a>`:''}</div>${p.text?`<div class="ztx">${zLink(p.text)}</div>`:''}${zImgs(p).length?`<div class="zim">${zImgs(p).map(([u,w,h])=>{const i=ZV.ph.push({s:u,t:g.t})-1;return `<button type="button" data-zi="${i}" aria-label="Відкрити фото"><img src="${esc(u)}" alt="${esc(g.t)}" loading="lazy" width="${w}" height="${h}"></button>`}).join('')}</div>`:''}</div>`).join('')+`</article>`}).join('')})}
 function zShow(i){const n=ZV.ph.length;if(!n)return;ZV.i=(i+n)%n;const b=$('zlb');b.querySelector('img').src=ZV.ph[ZV.i].s;b.querySelector('img').alt=ZV.ph[ZV.i].t;b.querySelector('.zc').textContent=(ZV.i+1)+' / '+n+' · '+ZV.ph[ZV.i].t;b.hidden=false;document.body.style.overflow='hidden'}
 function zHide(){$('zlb').hidden=true;document.body.style.overflow=''}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-zi]');if(t){zShow(+t.dataset.zi);return}

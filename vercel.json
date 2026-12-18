@@ -1,6 +1,10 @@
 {
  "routes": [
   {
+   "src": "/mk/([a-z0-9_]+)\\.webp",
+   "dest": "/api/page?v=mk&t=$1"
+  },
+  {
    "src": "/icon-512\\.png",
    "dest": "/site/icon-512.png"
   },

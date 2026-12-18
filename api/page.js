@@ -55,10 +55,32 @@ async function thumb(req, res) {
     res.end('');
   }
 }
+// Іконки відміток на стволі (за нацією) і знаків класності — офіційні ресурси гри, зменшені до WebP і закешовані на CDN сайту
+const MK_RE = /^(?:(?:ussr|germany|usa|france|uk|china|japan|czech|sweden|poland|italy)_[123]|mastery_[1-4])$/;
+async function mark(req, res) {
+  const t = String(new URL(req.url, BASE).searchParams.get('t') || '');
+  if (!MK_RE.test(t)) { res.statusCode = 404; return res.end(''); }
+  const src = t.startsWith('mastery_') ? `mastery/mastery-${t.slice(8)}.png` : `gun_marks/${t}.png`;
+  try {
+    const r = await fetch(`https://fermaniwot.com/assets/imported/${src}`, { headers: { 'User-Agent': 'Mozilla/5.0 mrantibiotik.com' } });
+    if (!r.ok) throw new Error(String(r.status));
+    const sharp = require('sharp');
+    const out = await sharp(Buffer.from(await r.arrayBuffer())).trim({ threshold: 2 }).resize(96, 96, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 86 }).toBuffer();
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'image/webp');
+    res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=31536000, immutable');
+    res.end(out);
+  } catch (e) {
+    res.statusCode = 404;
+    res.setHeader('Cache-Control', 'public, s-maxage=3600');
+    res.end('');
+  }
+}
 module.exports = async (req, res) => {
   const v = new URL(req.url, BASE).searchParams.get('v');
   if (v === 'sitemap') return sitemap(req, res);
   if (v === 'img') return thumb(req, res);
+  if (v === 'mk') return mark(req, res);
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
   let h = tpl;
   if (P[v]) {

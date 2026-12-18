@@ -45,14 +45,26 @@ const CHECK = {
     const vid = res.map(x => x.status === 'fulfilled' ? x.value : null).find(Boolean);
     return vid ? { live: true, url: 'https://www.youtube.com/watch?v=' + vid } : { live: false };
   },
-  async tt() {
+  async tt(dbg) {
+    // 1) офіційний JSON сторінки LIVE; 2) запасний варіант — сама сторінка
+    let info = {};
+    try {
+      const t = await page('https://www.tiktok.com/api-live/user/room/?aid=1988&uniqueId=mr_antibiotik_&sourceType=54');
+      const j = JSON.parse(t || '{}'), d = j.data || {};
+      const st = (d.liveRoom && d.liveRoom.status) || (d.user && d.user.status);
+      info.api = t ? (st || 'nostatus') : 'empty';
+      if (st === 2) return { live: true, url: 'https://www.tiktok.com/@mr_antibiotik_/live', title: (d.liveRoom && d.liveRoom.title) || '', viewers: (d.liveRoom && d.liveRoom.liveRoomStats && d.liveRoom.liveRoomStats.userCount) || 0 };
+    } catch (e) { info.api = 'err ' + e.message; }
     const h = await page('https://www.tiktok.com/@mr_antibiotik_/live');
-    return { live: /"status":2[,}]/.test(h) && /"liveRoom"|"roomId":"\d+/.test(h) };
+    info.page = h.length;
+    const live = /"status":2[,}]/.test(h) && /"roomId":"\d{6,}/.test(h);
+    return dbg ? { live, dbg: info } : { live, url: 'https://www.tiktok.com/@mr_antibiotik_/live' };
   }
 };
 module.exports = async (req, res) => {
   const keys = Object.keys(CHECK);
-  const r = await Promise.allSettled(keys.map(k => CHECK[k]()));
+  const dbg = /[?&]dbg=1/.test(req.url || '');
+  const r = await Promise.allSettled(keys.map(k => CHECK[k](dbg)));
   const d = {};
   keys.forEach((k, i) => { d[k] = r[i].status === 'fulfilled' ? r[i].value : { live: false, error: true }; });
   res.statusCode = 200;

@@ -125,6 +125,24 @@ async function ogimg(req, res) {
     res.statusCode = 200; res.setHeader('Content-Type', 'image/webp'); res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000, immutable'); res.end(out);
   } catch (e) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, s-maxage=3600'); res.end(''); }
 }
+
+// WTR гравців для мода MrAntibiotik.WTR: /api/wtr?ids=1,2,3 (до 40 id) -> {r:{id:wtr}}. Без бази: один запит до WG.
+async function wtr(req, res) {
+  const raw = String(new URL(req.url, BASE).searchParams.get('ids') || '');
+  const ids = [...new Set(raw.split(',').map(x => x.trim()).filter(x => /^\d{1,12}$/.test(x)))].slice(0, 40);
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  if (!ids.length) { res.statusCode = 400; return res.end('{"r":{}}'); }
+  try {
+    const d = await require('./_lib').wg('account/info/', { account_id: ids.join(','), fields: 'global_rating' });
+    const r = {};
+    for (const id of ids) { const a = d && d[id]; if (a && typeof a.global_rating === 'number') r[id] = a.global_rating; }
+    res.statusCode = 200;
+    res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
+    res.end(JSON.stringify({ r }));
+  } catch (e) {
+    res.statusCode = 502; res.setHeader('Cache-Control', 'no-store'); res.end('{"r":{}}');
+  }
+}
 module.exports = async (req, res) => {
   const v = new URL(req.url, BASE).searchParams.get('v');
   if (v === 'sitemap') return sitemap(req, res);
@@ -134,6 +152,7 @@ module.exports = async (req, res) => {
   if (v === 'zp') return zphoto(req, res);
   if (v === 'og') return ogimg(req, res);
   if (v === 'zl') return zlistGet(req, res);
+  if (v === 'wtr') return wtr(req, res);
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
   let h = tpl;
   if (P[v]) {

@@ -2,8 +2,8 @@
 const L = require('./_lib');
 // Актуальні файли модпака: міняти тут разом із site/dl і кнопками в site/index.html
 const LATEST = {
-  exe: '/site/dl/MrAntibiotik_ModPack_2.4.2.2_v0.8.2.exe',
-  zip: '/site/dl/MrAntibiotik_ModPack_2.4.2.2_v0.8.2.zip',
+  exe: '/site/dl/MrAntibiotik_ModPack_2.4.2.2_v0.8.3.exe',
+  zip: '/site/dl/MrAntibiotik_ModPack_2.4.2.2_v0.8.3.zip',
 };
 module.exports = async (req, res) => {
   // Будь-яке старе посилання на модпак веде на актуальну версію, щоб не було 404.

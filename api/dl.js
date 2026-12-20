@@ -1,8 +1,16 @@
 // Лічильник завантажень модпака: /api/dl?p=/site/dl/<файл> — рахує і переадресовує на файл.
 const L = require('./_lib');
+// Актуальні файли модпака: міняти тут разом із site/dl і кнопками в site/index.html
+const LATEST = {
+  exe: '/site/dl/MrAntibiotik_ModPack_2.4.2.2_v0.7.9.exe',
+  zip: '/site/dl/MrAntibiotik_ModPack_2.4.2.2_v0.7.9.zip',
+};
 module.exports = async (req, res) => {
-  const p = String((req.query && req.query.p) || '');
-  const ok = /^\/site\/dl\/[\w.\-]+\.(exe|zip)$/.test(p);
+  // Будь-яке старе посилання на модпак веде на актуальну версію, щоб не було 404.
+  const raw = String((req.query && req.query.p) || '');
+  const m = /^\/site\/dl\/[\w.\-]+\.(exe|zip)$/.exec(raw) || /^(exe|zip)$/.exec(raw);
+  const ok = !!m;
+  const p = ok ? LATEST[m[1]] : '';
   const target = ok ? p : '/#mods';
   if (ok && L.hasDB) {
     const kind = p.endsWith('.zip') ? 'zip' : 'exe';

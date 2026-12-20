@@ -81,7 +81,24 @@
    "dest": "/site/index.html"
   },
   {
+   "src": "/modpack\\.(exe|zip)",
+   "dest": "/api/dl?p=$1"
+  },
+  {
    "handle": "filesystem"
+  },
+  {
+   "src": "/site/dl/.+\\.(exe|zip)",
+   "dest": "/api/dl?p=$1"
+  },
+  {
+   "src": "/dl/.+\\.(exe|zip)",
+   "dest": "/api/dl?p=$1"
+  },
+  {
+   "src": "/.*",
+   "status": 404,
+   "dest": "/site/404.html"
   }
  ],
  "crons": [

@@ -1641,7 +1641,7 @@ const tkRow=(r,a,b2,sub,inl=1)=>`<a class="tkr${inl?' inl':''}" data-inplace hre
 function meView(){
   const u=sess.get('wg');
   $('melog').hidden=!!cabUser();
-  if(!cabUser()){['cab','metop','memoe','megar','merp'].forEach(i=>$(i).hidden=true);return}
+  if(!cabUser()){['cab','metop','memoe','megar','merp'].forEach(i=>$(i).hidden=true);if(lastV==='me')placeWn8('me');return}
   if(!S.p||String(S.p.id)!==String(u.id)){show({id:u.id});return}
   cabinet(S.p);
   placeWn8('me');

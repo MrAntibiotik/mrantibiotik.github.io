@@ -4,6 +4,8 @@ const L = require('./_lib');
 const ADMIN_ID = 594803760;              // акаунт WG каналу — єдиний, хто бачить панель
 const MAX_BYTES = 10 * 1024 * 1024;      // 10 МБ
 const HEAD_BYTES = 3 * 1024 * 1024;      // скільки читати з початку файлу для розбору
+const ACH = require('./_ach.json');       // id нагороди з реплею -> [файл значка, назва]
+const PV = 2;                            // версія опису: старі записи перечитуються самі
 const KEY = 'rp';                        // Redis HASH: id -> JSON опису
 // Сховище підключене або старим ключем, або через OIDC (BLOB_STORE_ID) — так Vercel підключає нові сховища
 const hasBlob = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
@@ -63,6 +65,10 @@ function parseReplay(buf) {
     kills: p1.kills || 0,
     xp: p1.xp || 0,
     dur: r.common ? r.common.duration || 0 : 0,
+    pv: PV,
+    mom: p1.markOfMastery || 0,
+    marks: p1.marksOnGun || 0,
+    ach: [...new Set(p1.achievements || [])].map(i => ACH[i]).filter(Boolean).slice(0, 12),
     win: wt === 0 ? 0 : (wt === team ? 1 : -1)
   };
 }
@@ -78,6 +84,18 @@ async function tankInfo(tankId) {
 }
 
 const pub = x => ({ id: x.id, url: x.url, size: x.size, at: x.at, nick: (x.m && x.m.player) || x.up.nick, by: x.up.nick, st: x.st, clip: !!x.clip, video: x.video || '', m: x.m });
+// Дочитати нові поля (медалі, відмітки) для реплеїв, завантажених до їх появи
+async function upgrade(list) {
+  await Promise.all(list.filter(x => x.m.pv !== PV).slice(0, 4).map(async x => {
+    try {
+      const r = await fetch(x.url, { headers: { Range: 'bytes=0-' + (HEAD_BYTES - 1) } });
+      if (!r.ok) return;
+      x.m = { ...x.m, ...parseReplay(Buffer.from(await r.arrayBuffer())) };
+      await L.redis([['HSET', KEY, x.id, JSON.stringify(x)]]);
+    } catch (e) {}
+  }));
+  return list;
+}
 async function all() {
   const [h] = await L.redis([['HGETALL', KEY]]);
   const out = [];
@@ -92,8 +110,8 @@ async function handle(req, res) {
   if (!L.hasDB) return L.send(res, 503, { error: 'База даних недоступна' });
 
   if (a === 'list') {
-    const items = (await all()).filter(x => x.st === 'ok').map(pub);
-    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    const items = (await upgrade((await all()).filter(x => x.st === 'ok'))).map(pub);
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
     res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8');
     return res.end(JSON.stringify({ items, blob: hasBlob() }));
   }

@@ -48,7 +48,7 @@ async function thumb(req, res) {
     const r = await fetch(`https://eu-wotp.wgcdn.co/dcont/tankopedia_images/${t}/${t}_image_resized.png`);
     if (!r.ok) throw new Error(String(r.status));
     const sharp = require('sharp');
-    const out = await sharp(Buffer.from(await r.arrayBuffer())).trim({ threshold: 2 }).resize(192, 120, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 80 }).toBuffer();
+    const out = await sharp(Buffer.from(await r.arrayBuffer())).trim({ threshold: 2 }).resize(...(new URL(req.url, BASE).searchParams.get('b') ? [480, 300] : [192, 120]), { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 80 }).toBuffer();
     res.statusCode = 200;
     res.setHeader('Content-Type', 'image/webp');
     res.setHeader('Cache-Control', 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=2592000');

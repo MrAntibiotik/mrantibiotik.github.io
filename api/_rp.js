@@ -1,0 +1,182 @@
+// Реплеї гравців: завантаження у Vercel Blob, розбір .wotreplay, модерація лише для акаунта каналу.
+// Адреси (через /api/page?v=rp&a=...): token, submit, list, mine, admin, act.
+const L = require('./_lib');
+const ADMIN_ID = 594803760;              // акаунт WG каналу — єдиний, хто бачить панель
+const MAX_BYTES = 10 * 1024 * 1024;      // 10 МБ
+const HEAD_BYTES = 3 * 1024 * 1024;      // скільки читати з початку файлу для розбору
+const KEY = 'rp';                        // Redis HASH: id -> JSON опису
+const hasBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
+
+const readBody = req => new Promise((ok, no) => { let b = ''; req.on('data', c => { b += c; if (b.length > 1e5) no(new Error('big')); }); req.on('end', () => ok(b)); req.on('error', no); });
+
+// Токен WG справжній і належить саме цьому акаунту (WG віддає приватні поля лише власнику токена).
+async function wgOwner(id, tok) {
+  id = parseInt(id, 10);
+  if (!id || !/^[\w-]{20,80}$/.test(String(tok || ''))) return null;
+  try {
+    const d = await L.wg('account/info/', { account_id: id, access_token: tok, fields: 'nickname,private.credits' });
+    const a = d && d[id];
+    return a && a.private ? { id, nick: a.nickname } : null;
+  } catch (e) { return null; }
+}
+
+// .wotreplay: 4 байти сигнатура, 4 байти кількість JSON-блоків, далі [довжина][JSON]...
+function parseReplay(buf) {
+  if (buf.length < 16 || buf.readUInt32LE(0) !== 0x11343212) throw new Error('Це не файл реплею World of Tanks.');
+  const n = buf.readUInt32LE(4);
+  let p = 8; const blocks = [];
+  for (let i = 0; i < Math.min(n, 3); i++) {
+    if (p + 4 > buf.length) break;
+    const len = buf.readUInt32LE(p); p += 4;
+    if (len <= 0 || p + len > buf.length) break;
+    blocks.push(buf.slice(p, p + len).toString('utf8')); p += len;
+  }
+  if (!blocks.length) throw new Error('Не вдалося прочитати реплей.');
+  const a = JSON.parse(blocks[0]);
+  if (blocks.length < 2) throw new Error('У реплеї немає результатів бою — потрібен реплей бою, дограного до кінця.');
+  const b = JSON.parse(blocks[1]);
+  const r = Array.isArray(b) ? b[0] : null;
+  if (!r || !r.personal) throw new Error('У реплеї немає результатів бою.');
+  const key = Object.keys(r.personal).find(k => k !== 'avatar');
+  const p1 = r.personal[key] || {};
+  const av = r.personal.avatar || {};
+  const team = p1.team || av.team;
+  const wt = r.common ? r.common.winnerTeam : null;
+  return {
+    arena: String(r.arenaUniqueID || ''),
+    pid: p1.accountDBID || av.accountDBID || a.playerID || 0,
+    player: a.playerName || '',
+    tank_id: parseInt(p1.typeCompDescr || key, 10) || 0,
+    vtag: a.playerVehicle || '',
+    map: a.mapDisplayName || a.mapName || '',
+    mapCode: a.mapName || '',
+    date: a.dateTime || '',
+    server: a.serverName || '',
+    ver: String(a.clientVersionFromXml || '').replace(/^.*v\./, '').replace(/\s*#.*$/, '').trim(),
+    dmg: p1.damageDealt || 0,
+    radio: p1.damageAssistedRadio || 0,
+    track: p1.damageAssistedTrack || 0,
+    stun: p1.damageAssistedStun || 0,
+    blocked: p1.damageBlockedByArmor || 0,
+    spot: p1.spotted || 0,
+    kills: p1.kills || 0,
+    xp: p1.xp || 0,
+    dur: r.common ? r.common.duration || 0 : 0,
+    win: wt === 0 ? 0 : (wt === team ? 1 : -1)
+  };
+}
+
+async function tankInfo(tankId) {
+  try {
+    const d = await L.wg('encyclopedia/vehicles/', { tank_id: tankId, fields: 'name,short_name,tier,type,nation,images.big_icon', language: 'uk' })
+      .catch(() => L.wg('encyclopedia/vehicles/', { tank_id: tankId, fields: 'name,short_name,tier,type,nation,images.big_icon' }));
+    const v = d && d[tankId];
+    if (v) return { name: v.name || v.short_name, tier: v.tier, type: v.type, nation: v.nation, img: v.images && v.images.big_icon || '' };
+  } catch (e) {}
+  return { name: '#' + tankId, tier: 0, type: '', nation: '', img: '' };
+}
+
+const pub = x => ({ id: x.id, url: x.url, size: x.size, at: x.at, nick: x.up.nick, st: x.st, clip: !!x.clip, video: x.video || '', m: x.m });
+async function all() {
+  const [h] = await L.redis([['HGETALL', KEY]]);
+  const out = [];
+  if (Array.isArray(h)) { for (let i = 0; i < h.length; i += 2) out.push(JSON.parse(h[i + 1])); }
+  else if (h) { for (const k in h) out.push(JSON.parse(h[k])); }
+  return out.sort((a, b) => b.at - a.at);
+}
+
+async function handle(req, res) {
+  const q = new URL(req.url, 'http://x').searchParams;
+  const a = q.get('a');
+  if (!L.hasDB) return L.send(res, 503, { error: 'База даних недоступна' });
+
+  if (a === 'list') {
+    const items = (await all()).filter(x => x.st === 'ok').map(pub);
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    return res.end(JSON.stringify({ items, blob: hasBlob() }));
+  }
+
+  const hid = req.headers['x-wg-id'], htok = req.headers['x-wg-token'];
+
+  if (a === 'mine' || a === 'admin') {
+    const who = await wgOwner(hid, htok);
+    if (!who) return L.send(res, 401, { error: 'Увійди через Wargaming ще раз.' });
+    const list = await all();
+    if (a === 'admin') {
+      if (who.id !== ADMIN_ID) return L.send(res, 403, { error: 'Немає доступу.' });
+      return L.send(res, 200, { items: list.map(x => ({ ...pub(x), upId: x.up.id })), blob: hasBlob() });
+    }
+    return L.send(res, 200, { items: list.filter(x => x.up.id === who.id).map(pub), admin: who.id === ADMIN_ID, blob: hasBlob() });
+  }
+
+  if (req.method !== 'POST') return L.send(res, 405, { error: 'Метод не підтримується' });
+  if (!hasBlob()) return L.send(res, 503, { error: 'Сховище реплеїв ще не підключене.' });
+  const body = JSON.parse(await readBody(req) || '{}');
+
+  if (a === 'token') {
+    const { handleUpload } = require('@vercel/blob/client');
+    try {
+      const out = await handleUpload({
+        request: req, body,
+        onBeforeGenerateToken: async (pathname, clientPayload) => {
+          let cp = {}; try { cp = JSON.parse(clientPayload || '{}'); } catch (e) {}
+          const who = await wgOwner(cp.id, cp.tok);
+          if (!who) throw new Error('Увійди через Wargaming, щоб завантажити реплей.');
+          if (!/^replays\/[\w.-]+\.wotreplay$/.test(pathname)) throw new Error('Потрібен файл .wotreplay');
+          return { allowedContentTypes: ['application/octet-stream'], maximumSizeInBytes: MAX_BYTES, addRandomSuffix: true, tokenPayload: String(who.id) };
+        }
+      });
+      return L.send(res, 200, out);
+    } catch (e) { return L.send(res, 400, { error: e.message }); }
+  }
+
+  if (a === 'submit') {
+    const who = await wgOwner(body.id, body.tok);
+    if (!who) return L.send(res, 401, { error: 'Увійди через Wargaming ще раз.' });
+    const url = String(body.url || '');
+    let host = ''; try { host = new URL(url).host; } catch (e) {}
+    if (!/\.blob\.vercel-storage\.com$/.test(host)) return L.send(res, 400, { error: 'Невірне посилання на файл.' });
+    const { del } = require('@vercel/blob');
+    const drop = () => del(url).catch(() => {});
+    let m;
+    try {
+      const r = await fetch(url, { headers: { Range: 'bytes=0-' + (HEAD_BYTES - 1) } });
+      if (!r.ok && r.status !== 206) throw new Error('Не вдалося прочитати завантажений файл.');
+      m = parseReplay(Buffer.from(await r.arrayBuffer()));
+    } catch (e) { await drop(); return L.send(res, 400, { error: e.message }); }
+    const own = (m.pid && +m.pid === who.id) || (m.player && m.player.toLowerCase() === String(who.nick).toLowerCase());
+    if (!own) { await drop(); return L.send(res, 400, { error: `Це бій гравця ${m.player || 'невідомо'}. Завантажувати можна лише свої бої.` }); }
+    const id = (m.arena || Date.now().toString(36)) + '-' + who.id;
+    const [exists] = await L.redis([['HEXISTS', KEY, id]]);
+    if (exists) { await drop(); return L.send(res, 409, { error: 'Цей бій уже завантажено.' }); }
+    const t = await tankInfo(m.tank_id);
+    const item = { id, url, path: String(body.pathname || ''), size: +body.size || 0, at: Date.now(), up: who, st: 'new', clip: false, video: '', m: { ...m, tank: t.name, tier: t.tier, type: t.type, nation: t.nation, img: t.img } };
+    await L.redis([['HSET', KEY, id, JSON.stringify(item)]]);
+    return L.send(res, 200, { ok: true, item: pub(item) });
+  }
+
+  if (a === 'act') {
+    const who = await wgOwner(hid, htok);
+    if (!who || who.id !== ADMIN_ID) return L.send(res, 403, { error: 'Немає доступу.' });
+    const rid = String(body.rid || '');
+    const [raw] = await L.redis([['HGET', KEY, rid]]);
+    if (!raw) return L.send(res, 404, { error: 'Реплей не знайдено.' });
+    const it = JSON.parse(raw);
+    if (body.op === 'del') {
+      const { del } = require('@vercel/blob');
+      await del(it.url).catch(() => {});
+      await L.redis([['HDEL', KEY, rid]]);
+      return L.send(res, 200, { ok: true });
+    }
+    if (body.op === 'ok') it.st = 'ok';
+    else if (body.op === 'hide') it.st = 'new';
+    else if (body.op === 'clip') { it.clip = !!body.clip; it.video = /^https:\/\/[^\s"'<>]{4,300}$/.test(body.video || '') ? body.video : ''; }
+    else return L.send(res, 400, { error: 'Невідома дія.' });
+    await L.redis([['HSET', KEY, rid, JSON.stringify(it)]]);
+    return L.send(res, 200, { ok: true, item: pub(it) });
+  }
+  return L.send(res, 400, { error: 'Невідома дія.' });
+}
+
+module.exports = { handle, parseReplay };

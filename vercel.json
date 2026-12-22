@@ -1,6 +1,10 @@
 {
  "routes": [
   {
+   "src": "/api/rp",
+   "dest": "/api/page?v=rp"
+  },
+  {
    "src": "/api/wtr",
    "dest": "/api/page?v=wtr"
   },
@@ -65,7 +69,7 @@
    "dest": "/site/google$1.html"
   },
   {
-   "src": "/(wn8|tanks|mods|about|links|donate|zvit|merch)",
+   "src": "/(wn8|tanks|mods|about|links|donate|zvit|replays|merch)",
    "dest": "/api/page?v=$1"
   },
   {

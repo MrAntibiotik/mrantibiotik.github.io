@@ -69,6 +69,7 @@ fit();addEventListener('resize',fit)})();
   <a href="/about"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.5 12 21 12 21z"/></svg></span><span class="snt"><b>Про мене</b><small>Ветеран, бойовий медик</small></span></a>
   <a href="/donate"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2 2.6 5 3.3 5 1.6 5 3.6-2.2 3.1-5 3.1-5-1.2-5-3.1"/></svg></span><span class="snt"><b>Підтримати</b><small>Донати · частина на ЗСУ</small></span></a>
   <a href="/zvit"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13l2 2 4-4"/></svg></span><span class="snt"><b>Звіти по зборах</b><small>На що пішли донати</small></span></a>
+  <a href="/replays"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span><span class="snt"><b>Реплеї</b><small>Найкращі бої гравців</small></span></a>
   <a href="/merch"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></span><span class="snt"><b>Мерч</b><small>Скоро</small></span></a>
 </nav>
 <div id="jserr" hidden style="position:sticky;top:0;z-index:99;background:#5a2a22;color:#f3ece2;padding:10px 16px;font:14px Inter,system-ui,sans-serif"></div>
@@ -235,6 +236,7 @@ fit();addEventListener('resize',fit)})();
     <a class="glass tile" href="/about"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Про мене</span><span class="ts">Ветеран, бойовий медик, стрімер</span></a>
     <a class="glass tile" href="/mods"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-9 9H5v-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6l6 6" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="tt">Модпак</span><span class="ts">Калькулятор броні, відмітки, сесійка</span></a>
     <a class="glass zhome" href="/zvit" id="zhome"><div class="zh-t"><span class="ey">Прозорість</span><b>Звіти по зборах</b><small id="zhs">Збори для ЗСУ й постраждалих — тексти, фото і звіти з Facebook</small></div><div class="zh-p" id="zhp"></div><span class="pill ol">Усі звіти →</span></a>
+    <a class="glass zhome rphome" href="/replays" id="rphome"><div class="zh-t"><span class="ey">Найкращі бої</span><b>Реплеї гравців</b><small id="rphs">Завантаж свій реплей — найкращі бої потраплять у відео на каналі</small></div><div class="zh-p rph-p" id="rphp"></div><span class="pill ol">Усі реплеї →</span></a>
     <a class="glass tile" href="/merch"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-1 1.5-2.3 2-4 2s-3-.5-4-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="tt">Мерч</span><span class="ts">Перша лінійка скоро</span></a>
   </div>
 </section>
@@ -620,7 +622,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .tiles a[href="/tanks"]{grid-column:1;grid-row:2}.tiles a[href="/mods"]{grid-column:1;grid-row:3}
 .tiles .fr{grid-column:2;grid-row:2/4}
 .tiles a[href="/links"]{grid-column:3;grid-row:2}.tiles a[href="/donate"]{grid-column:3;grid-row:3}
-.tiles a[href="/about"]{grid-column:1;grid-row:4}.tiles a[href="/merch"]{grid-column:2/4;grid-row:4}.tiles .zhome{grid-column:1/-1;grid-row:5}}
+.tiles a[href="/about"]{grid-column:1;grid-row:4}.tiles a[href="/merch"]{grid-column:2/4;grid-row:4}.tiles .zhome{grid-column:1/-1;grid-row:5}.tiles .rphome{grid-column:1/-1;grid-row:6}}
+.rpup,.rpadm{padding:22px 24px;margin:0 0 22px}
+.rpup h3,.rpadm h3,.rpbar h3{margin:0 0 10px;font:500 24px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--cream)}
+.rpup p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.rpdrop{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rpdrop input[type=file]{max-width:100%;color:var(--mute);font-size:14px}
+.rpprev{margin:14px 0 0;padding:14px;border:1px dashed var(--line);border-radius:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rpprev .bad{color:#f0a28f}
+.rpbarp{height:6px;border-radius:6px;background:rgba(243,236,226,.1);overflow:hidden;margin:10px 0 0;flex-basis:100%}.rpbarp i{display:block;height:100%;width:0;background:var(--cream);transition:width .2s}
+.rpmine{margin:16px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.rpmine div{display:flex;gap:10px;flex-wrap:wrap;color:var(--mute)}.rpmine b{color:var(--ink)}
+.rpst{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(233,196,106,.16);color:#f3d88f}.rpst.ok{background:rgba(120,190,120,.16);color:#a9dba9}
+.rpbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px}.rpbar small{color:var(--mute);font:14px Inter,system-ui,sans-serif}
+.rpbar select{background:rgba(38,31,25,.94);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:14px Inter,system-ui,sans-serif}
+.rpbar label{color:var(--mute);font-size:14px}
+.rpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.rpc{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.rpt{display:flex;gap:12px;align-items:center}.rpt img{width:96px;height:60px;object-fit:contain;flex:none}
+.rpt b{display:block;color:var(--cream);font-size:17px}.rpt small{color:var(--mute);font-size:13px}
+.rpt .rpr{margin-left:auto;flex:none;font-size:12px;padding:3px 9px;border-radius:999px}
+.rpr.w{background:rgba(120,190,120,.16);color:#a9dba9}.rpr.l{background:rgba(224,128,106,.16);color:#f0a28f}.rpr.d{background:rgba(243,236,226,.1);color:var(--mute)}
+.rps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.rps div{background:rgba(243,236,226,.05);border-radius:10px;padding:8px 4px}.rps b{display:block;color:var(--cream);font-size:18px}.rps small{color:var(--mute);font-size:11px}
+.rpf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute)}.rpf .pill{margin-left:auto;min-height:36px;padding:0 14px;font-size:13px}
+.rpclip{color:#a9dba9}
+.rpa{width:100%;border-collapse:collapse;font-size:13px}.rpa td,.rpa th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.rpa th{color:var(--mute);font-weight:500}
+.rpa button,.rpa a.b{font:12px Inter,system-ui,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;margin:2px;display:inline-block}
+.rpa input{width:150px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:4px 6px;font-size:12px}
+.rpwrap{overflow-x:auto}
+.rph-p img{object-fit:contain!important;padding:6px}
 </style>
 <main>
 <section id="v-about" data-view="about" hidden>
@@ -853,6 +884,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </section>
 <div class="zlb" id="zlb" hidden><button type="button" class="zx" aria-label="Закрити">×</button><button type="button" class="zn zpv" aria-label="Попереднє фото">‹</button><img alt=""><button type="button" class="zn znx" aria-label="Наступне фото">›</button><span class="zc"></span></div>
 
+<section id="v-replays" data-view="replays" hidden>
+  <div class="wrap">
+    <div class="sh rv"><span class="ey">Найкращі бої</span><h2>Реплеї гравців</h2><p>Найкращі бої гравців World of Tanks. Завантаж свій реплей — після перевірки він з'явиться тут, а найкращі бої потраплять у відео на каналі.</p></div>
+    <div class="glass rpup" id="rpup"></div>
+    <div class="glass rpadm" id="rpadm" hidden></div>
+    <div class="rpbar"><h3>Схвалені реплеї <small id="rpcnt"></small></h3><label>Сортувати: <select id="rpsort"><option value="new">спочатку нові</option><option value="dmg">за шкодою</option><option value="spot">за допомогою на світ</option></select></label></div>
+    <div class="rpgrid" id="rplist"><p class="note">Завантажую реплеї…</p></div>
+  </div>
+</section>
+
 <section id="v-links" data-view="links" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Платформи</span><h2>Де дивитись</h2></div>
@@ -931,7 +972,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(cons
 function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 /* ---------- сторінки ---------- */
-const VIEWS={home:'',me:'Мій кабінет',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',zvit:'Звіти по зборах',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
+const VIEWS={home:'',me:'Мій кабінет',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',zvit:'Звіти по зборах',replays:'Реплеї гравців',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
 const hero=$('top');
 let lastV='';
 function route(){
@@ -939,6 +980,7 @@ function route(){
   const v=Object.prototype.hasOwnProperty.call(VIEWS,h)&&h?h:'home';
   if(v==='tanks'&&window.tanksRoute)tanksRoute(sub);
   if(v==='zvit')setTimeout(()=>window.zRender&&window.zRender());
+  if(v==='replays')setTimeout(()=>window.rpRender&&window.rpRender());
   if(v===lastV&&v==='tanks')return;
   lastV=v;
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
@@ -1071,6 +1113,72 @@ document.addEventListener('click',e=>{const ab=e.target.closest&&e.target.closes
   if(!$('zlb').hidden){if(e.target.closest('.zpv'))zShow(ZV.i-1);else if(e.target.closest('.znx'))zShow(ZV.i+1);else if(e.target.closest('.zx')||e.target.id==='zlb')zHide()}});
 addEventListener('keydown',e=>{if($('zlb').hidden)return;if(e.key==='Escape')zHide();if(e.key==='ArrowLeft')zShow(ZV.i-1);if(e.key==='ArrowRight')zShow(ZV.i+1)});
 window.zRender=zRender;zHome();if(document.querySelector('#v-zvit:not([hidden])'))zRender();
+
+/* ---------- реплеї гравців ---------- */
+const RP={items:null,p:null,busy:false};
+const RW=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+const rpApi=(a,opt)=>fetch('/api/page?v=rp&a='+a,opt).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Помилка '+r.status));return j});
+const rpUser=()=>{const u=sess.get('wg');return u&&u.id&&u.tok&&(!u.exp||u.exp*1000>Date.now())?u:null};
+const rpHdr=u=>({'x-wg-id':String(u.id),'x-wg-token':u.tok});
+const rpRes=w=>w===1?'<span class="rpr w">Перемога</span>':w===0?'<span class="rpr d">Нічия</span>':'<span class="rpr l">Поразка</span>';
+const rpDate=d=>String(d||'').replace(/^(\d+\.\d+\.\d+)\s+(\d+:\d+).*$/,'$1 о $2');
+function rpCard(x){const m=x.m||{};
+  return `<article class="glass rpc rv on"><div class="rpt">${m.img?`<img src="${esc(m.img)}" alt="${esc(m.tank)}" loading="lazy" width="96" height="60">`:''}<div><b>${esc(RW[m.tier]||'')} ${esc(m.tank||'')}</b><small>${esc(m.map||'')} · ${esc(rpDate(m.date))}</small></div>${rpRes(m.win)}</div>
+  <div class="rps"><div><b>${fmt(m.dmg||0)}</b><small>Шкода</small></div><div><b>${fmt((m.radio||0)+(m.track||0))}</b><small>На світ</small></div><div><b>${m.kills||0}</b><small>Фраги</small></div><div><b>${m.spot||0}</b><small>Засвітив</small></div></div>
+  <div class="rpf"><span>Гравець: <b>${esc(x.nick)}</b></span>${x.clip?(x.video?`<a class="rpclip" href="${esc(x.video)}" target="_blank" rel="noopener">▶ Нарізка</a>`:'<span class="rpclip">✓ Нарізка готова</span>'):''}<a class="pill ol" href="${esc(x.url)}?download=1" download>Скачати</a></div></article>`}
+function rpLoad(force){if(RP.p&&!force)return RP.p;return RP.p=rpApi('list').then(j=>RP.items=j.items||[]).catch(()=>RP.items=[])}
+function rpList(){const it=(RP.items||[]).slice(),s=$('rpsort').value;
+  if(s==='dmg')it.sort((a,b)=>(b.m.dmg||0)-(a.m.dmg||0));else if(s==='spot')it.sort((a,b)=>((b.m.radio||0)+(b.m.track||0))-((a.m.radio||0)+(a.m.track||0)));
+  $('rpcnt').textContent=it.length?'· '+it.length:'';
+  $('rplist').innerHTML=it.length?it.map(rpCard).join(''):'<p class="note">Схвалених реплеїв ще немає — завантаж перший!</p>'}
+function rpHome(){rpLoad().then(it=>{if(!it.length)return;const top=it.slice().sort((a,b)=>(b.m.dmg||0)-(a.m.dmg||0)).slice(0,6);
+  $('rphs').textContent=`${it.length} ${it.length%10===1&&it.length%100!==11?'реплей':it.length%10>=2&&it.length%10<=4&&(it.length%100<10||it.length%100>=20)?'реплеї':'реплеїв'} · найкращий бій — ${fmt(top[0].m.dmg||0)} шкоди на ${top[0].m.tank}`;
+  $('rphp').innerHTML=top.filter(x=>x.m.img).map(x=>`<img src="${esc(x.m.img)}" alt="${esc(x.m.tank)}" loading="lazy" width="160" height="100">`).join('')})}
+// читання реплею в браузері — щоб одразу показати бій і не завантажувати чужий
+async function rpParse(file){const buf=await file.slice(0,3*1024*1024).arrayBuffer(),dv=new DataView(buf);
+  if(buf.byteLength<16||dv.getUint32(0,true)!==0x11343212)throw new Error('Це не файл реплею World of Tanks.');
+  const n=dv.getUint32(4,true),td=new TextDecoder();let p=8;const bl=[];
+  for(let i=0;i<Math.min(n,2);i++){const len=dv.getUint32(p,true);p+=4;if(p+len>buf.byteLength)break;bl.push(td.decode(new Uint8Array(buf,p,len)));p+=len}
+  const a=JSON.parse(bl[0]);if(bl.length<2)throw new Error('У реплеї немає результатів бою — потрібен бій, дограний до кінця.');
+  const r=JSON.parse(bl[1])[0],k=Object.keys(r.personal).find(x=>x!=='avatar'),pp=r.personal[k]||{};
+  return{player:a.playerName,pid:pp.accountDBID||a.playerID,map:a.mapDisplayName||a.mapName,date:a.dateTime,veh:String(a.playerVehicle||'').replace(/^[^-]+-/,'').replace(/_/g,' '),dmg:pp.damageDealt||0,radio:(pp.damageAssistedRadio||0)+(pp.damageAssistedTrack||0),kills:pp.kills||0,win:r.common.winnerTeam===0?0:r.common.winnerTeam===pp.team?1:-1}}
+async function rpMine(u){const box=$('rpminel');if(!box)return;try{const j=await rpApi('mine',{headers:rpHdr(u)});
+  box.innerHTML=j.items.length?'<h3 style="font-size:19px;margin:6px 0">Мої реплеї</h3>'+j.items.map(x=>`<div><b>${esc(x.m.tank)}</b><span>${esc(x.m.map)}</span><span>${fmt(x.m.dmg)} шкоди</span><span class="rpst${x.st==='ok'?' ok':''}">${x.st==='ok'?'Опубліковано':'На перевірці'}</span>${x.clip?'<span class="rpst ok">Нарізка готова</span>':''}</div>`).join(''):'';
+  if(j.admin)rpAdmin(u)}catch(e){box.innerHTML=''}}
+function rpUpUI(){const u=rpUser(),box=$('rpup');
+  if(!u){box.innerHTML='<h3>Завантажити свій реплей</h3><p>Щоб надіслати реплей, увійди через Wargaming — так сайт перевірить, що бій твій. Пароль сайт не бачить.</p><button type="button" class="pill cr" id="rplogin"><b>WG</b>&nbsp;Увійти через Wargaming</button>';
+    $('rplogin').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:location.origin+'/replays'})});$('rpadm').hidden=true;return}
+  box.innerHTML=`<h3>Завантажити свій реплей</h3><p>Файл .wotreplay до 10 МБ, лише твій бій, дограний до кінця. Реплеї лежать у папці гри <b>replays</b>. Після перевірки бій з'явиться на сторінці.</p>
+    <div class="rpdrop"><input type="file" id="rpfile" accept=".wotreplay"><button type="button" class="pill cr" id="rpsend" disabled>Надіслати</button><span style="color:var(--mute);font-size:13px">Ти увійшов як <b>${esc(u.nick)}</b></span></div><div id="rpprev"></div><div class="rpmine" id="rpminel"></div>`;
+  let parsed=null;
+  $('rpfile').addEventListener('change',async e=>{const f=e.target.files[0];parsed=null;$('rpsend').disabled=true;if(!f)return;
+    const pv=$('rpprev');
+    if(f.size>10*1024*1024){pv.innerHTML='<div class="rpprev"><span class="bad">Файл більший за 10 МБ.</span></div>';return}
+    try{const m=await rpParse(f);
+      const own=(m.pid&&+m.pid===+u.id)||String(m.player).toLowerCase()===String(u.nick).toLowerCase();
+      pv.innerHTML=`<div class="rpprev"><div><b>${esc(m.veh)}</b> · ${esc(m.map)} · ${esc(rpDate(m.date))}</div><div>${fmt(m.dmg)} шкоди · ${fmt(m.radio)} на світ · ${m.kills} фрагів</div>${rpRes(m.win)}${own?'':`<div class="bad" style="flex-basis:100%">Це бій гравця ${esc(m.player)}. Можна завантажувати лише свої бої.</div>`}</div>`;
+      if(own){parsed=m;$('rpsend').disabled=false}}
+    catch(err){pv.innerHTML=`<div class="rpprev"><span class="bad">${esc(err.message||'Не вдалося прочитати реплей.')}</span></div>`}});
+  $('rpsend').addEventListener('click',async()=>{const f=$('rpfile').files[0];if(!f||!parsed||RP.busy)return;RP.busy=true;$('rpsend').disabled=true;
+    const pv=$('rpprev');pv.insertAdjacentHTML('beforeend','<div class="rpprev" id="rpprog"><span>Завантажую…</span><div class="rpbarp"><i id="rpbari"></i></div></div>');
+    try{const {upload}=await import('/site/js/blob-client.js');
+      const name='replays/'+(f.name.replace(/[^\w.-]+/g,'_').replace(/\.wotreplay$/i,'')||'replay').slice(0,80)+'.wotreplay';
+      const b=await upload(name,f,{access:'public',handleUploadUrl:'/api/page?v=rp&a=token',clientPayload:JSON.stringify({id:u.id,tok:u.tok}),contentType:'application/octet-stream',multipart:f.size>4e6,onUploadProgress:p=>{const i=$('rpbari');if(i)i.style.width=p.percentage+'%'}});
+      await rpApi('submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:u.id,tok:u.tok,url:b.url,pathname:b.pathname,size:f.size})});
+      $('rpprog').innerHTML='<span style="color:#a9dba9">✓ Реплей надіслано! Після перевірки він з\'явиться на сторінці.</span>';$('rpfile').value='';rpMine(u)}
+    catch(err){$('rpprog').innerHTML=`<span class="bad">${esc(err.message||'Не вдалося завантажити.')}</span>`;$('rpsend').disabled=false}
+    RP.busy=false});
+  rpMine(u)}
+async function rpAdmin(u){const box=$('rpadm');box.hidden=false;box.innerHTML='<h3>Панель реплеїв</h3><p class="note">Завантажую…</p>';
+  try{const j=await rpApi('admin',{headers:rpHdr(u)});const it=j.items;const mb=it.reduce((a,x)=>a+(x.size||0),0)/1048576;
+    box.innerHTML=`<h3>Панель реплеїв <small style="font:14px Inter,system-ui,sans-serif;color:var(--mute)">${it.length} шт. · ${mb.toFixed(1).replace('.',',')} МБ з 1024 МБ${j.blob?'':' · сховище не підключене'}</small></h3><div class="rpwrap"><table class="rpa"><thead><tr><th>Статус</th><th>Гравець</th><th>Танк</th><th>Карта</th><th>Шкода</th><th>На світ</th><th>Фраги</th><th>Нарізка</th><th>Дії</th></tr></thead><tbody>${it.map(x=>`<tr data-rid="${esc(x.id)}"><td><span class="rpst${x.st==='ok'?' ok':''}">${x.st==='ok'?'Опубліковано':'Нове'}</span></td><td>${esc(x.nick)}</td><td>${esc(RW[x.m.tier]||'')} ${esc(x.m.tank)}</td><td>${esc(x.m.map)}<br><small style="color:var(--mute)">${esc(rpDate(x.m.date))}</small></td><td>${fmt(x.m.dmg)}</td><td>${fmt((x.m.radio||0)+(x.m.track||0))}</td><td>${x.m.kills}</td><td><input placeholder="посилання на відео" value="${esc(x.video||'')}"><button data-op="clip" data-clip="${x.clip?0:1}">${x.clip?'✓ Готова':'Позначити'}</button></td><td>${x.st==='ok'?'<button data-op="hide">Сховати</button>':'<button data-op="ok">Схвалити</button>'}<a class="b" href="${esc(x.url)}?download=1" download>Скачати</a><button data-op="del">Видалити</button></td></tr>`).join('')}</tbody></table></div>`;
+    box.querySelectorAll('button[data-op]').forEach(bt=>bt.addEventListener('click',async()=>{const tr=bt.closest('tr'),op=bt.dataset.op;
+      if(op==='del'&&!confirm('Видалити реплей разом із файлом? Це не можна скасувати.'))return;
+      bt.disabled=true;try{await rpApi('act',{method:'POST',headers:{...rpHdr(u),'Content-Type':'application/json'},body:JSON.stringify({rid:tr.dataset.rid,op,clip:bt.dataset.clip==='1',video:tr.querySelector('input').value.trim()})});rpAdmin(u);rpLoad(true).then(rpList)}catch(err){alert(err.message);bt.disabled=false}}))}
+  catch(e){box.hidden=true}}
+function rpRender(){rpUpUI();rpLoad().then(rpList)}
+$('rpsort').addEventListener('change',rpList);
+window.rpRender=rpRender;rpHome();if(document.querySelector('#v-replays:not([hidden])'))rpRender();
 $('merchgrid').innerHTML=MERCH.map(m=>`<div class="glass merch rv">${shapes[m.s]}<h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div>`).join('');
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 clearTimeout(window.__rvT);
@@ -1605,7 +1713,7 @@ const here=location.origin+location.pathname;
 const qs=new URLSearchParams(location.search);
 if(qs.get('status')==='ok'&&qs.get('account_id')){
   sess.set('wg',{id:+qs.get('account_id'),nick:qs.get('nickname')||'',tok:qs.get('access_token')||'',exp:+(qs.get('expires_at')||0)});
-  history.replaceState(null,'',here+'#me');dispatchEvent(new HashChangeEvent('hashchange'));
+  if(location.pathname==='/replays'){history.replaceState(null,'',here);setTimeout(()=>{route();window.rpRender&&window.rpRender()})}else{history.replaceState(null,'',here+'#me');dispatchEvent(new HashChangeEvent('hashchange'))}
 }else if(qs.get('status')==='error'){history.replaceState(null,'',here+'#wn8');msg('Вхід скасовано або не вдався.')}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-cab]');if(!a)return;let u=null;try{u=sess.get('wg')}catch(_){}if(u&&u.id){e.preventDefault();location.hash='#me'}});
 function meUI(){

@@ -17,10 +17,12 @@ const P = {
     'Підтримати українського стрімера Mr Antibiotik (Дорошенко Руслан): Donatello, Donatik, Monobank, PayPal. Частина донатів іде на підтримку ЗСУ.'],
   zvit: ['Звіти по зборах Mr Antibiotik — на що пішли донати',
     'Звіти по благодійних зборах стрімера Mr Antibiotik (Дорошенко Руслан): тепловізори, РЕБ, евак-авто, ПНБ, детектори дронів для 254 батальйону 118 бр ТрО, Охматдит. Фото і посилання на публікації.'],
+  replays: ['Реплеї гравців World of Tanks — найкращі бої · Mr Antibiotik',
+    'Реплеї найкращих боїв World of Tanks від гравців: танк, карта, шкода, засвіт, фраги і результат. Завантаж свій реплей — найкращі бої потраплять у відео Mr Antibiotik.'],
   merch: ['Мерч Mr Antibiotik — скоро', 'Мерч каналу Mr Antibiotik: перша лінійка скоро.']
 };
 const T = require('./_tanks');
-const SM_PAGES = ['', 'wn8', 'tanks', 'mods', 'about', 'links', 'donate', 'zvit', 'merch'];
+const SM_PAGES = ['', 'wn8', 'tanks', 'mods', 'about', 'links', 'donate', 'zvit', 'replays', 'merch'];
 const slug = r => r[0] + '-' + String(r[1]).replace(/[^0-9A-Za-zА-Яа-яЇїІіЄєҐґ]+/g, '-').replace(/^-|-$/g, '');
 const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 let tpl = null;
@@ -153,6 +155,7 @@ module.exports = async (req, res) => {
   if (v === 'og') return ogimg(req, res);
   if (v === 'zl') return zlistGet(req, res);
   if (v === 'wtr') return wtr(req, res);
+  if (v === 'rp') return require('./_rp').handle(req, res).catch(e => { res.statusCode = 500; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify({ error: 'Помилка сервера: ' + e.message })); });
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
   let h = tpl;
   if (P[v]) {

@@ -5,7 +5,8 @@ const ADMIN_ID = 594803760;              // акаунт WG каналу — є�
 const MAX_BYTES = 10 * 1024 * 1024;      // 10 МБ
 const HEAD_BYTES = 3 * 1024 * 1024;      // скільки читати з початку файлу для розбору
 const KEY = 'rp';                        // Redis HASH: id -> JSON опису
-const hasBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
+// Сховище підключене або старим ключем, або через OIDC (BLOB_STORE_ID) — так Vercel підключає нові сховища
+const hasBlob = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
 const readBody = req => new Promise((ok, no) => { let b = ''; req.on('data', c => { b += c; if (b.length > 1e5) no(new Error('big')); }); req.on('end', () => ok(b)); req.on('error', no); });
 
@@ -115,20 +116,23 @@ async function handle(req, res) {
   const body = JSON.parse(await readBody(req) || '{}');
 
   if (a === 'token') {
-    const { handleUpload } = require('@vercel/blob/client');
+    const { handleUploadPresigned } = require('@vercel/blob/client');
+    const { issueSignedToken } = require('@vercel/blob');
     try {
-      const out = await handleUpload({
+      const out = await handleUploadPresigned({
         request: req, body,
-        onBeforeGenerateToken: async (pathname, clientPayload) => {
+        getSignedToken: async (pathname, clientPayload) => {
           let cp = {}; try { cp = JSON.parse(clientPayload || '{}'); } catch (e) {}
           const who = await wgOwner(cp.id, cp.tok);
           if (!who) throw new Error('Увійди через Wargaming, щоб завантажити реплей.');
           if (!/^replays\/[\w.-]+\.wotreplay$/.test(pathname)) throw new Error('Потрібен файл .wotreplay');
-          return { allowedContentTypes: ['application/octet-stream'], maximumSizeInBytes: MAX_BYTES, addRandomSuffix: true, tokenPayload: String(who.id) };
+          const opts = { allowedContentTypes: ['application/octet-stream'], maximumSizeInBytes: MAX_BYTES };
+          const token = await issueSignedToken({ operations: ['put'], validUntil: Date.now() + 15 * 60e3, ...opts });
+          return { token, urlOptions: { ...opts, addRandomSuffix: true } };
         }
       });
       return L.send(res, 200, out);
-    } catch (e) { return L.send(res, 400, { error: e.message }); }
+    } catch (e) { return L.send(res, 400, { error: String(e.message || e).replace(/^Vercel Blob: /, '') }); }
   }
 
   if (a === 'submit') {

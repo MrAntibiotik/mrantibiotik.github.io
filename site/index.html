@@ -1166,9 +1166,9 @@ function rpUpUI(){const u=rpUser(),box=$('rpup');
     catch(err){pv.innerHTML=`<div class="rpprev"><span class="bad">${esc(err.message||'Не вдалося прочитати реплей.')}</span></div>`}});
   $('rpsend').addEventListener('click',async()=>{const f=$('rpfile').files[0];if(!f||!parsed||RP.busy)return;RP.busy=true;$('rpsend').disabled=true;
     const pv=$('rpprev');pv.insertAdjacentHTML('beforeend','<div class="rpprev" id="rpprog"><span>Завантажую…</span><div class="rpbarp"><i id="rpbari"></i></div></div>');
-    try{const {upload}=await import('/site/js/blob-client.js');
+    try{const {uploadPresigned}=await import('/site/js/blob-client.js?v=2');
       const name='replays/'+(f.name.replace(/[^\w.-]+/g,'_').replace(/\.wotreplay$/i,'')||'replay').slice(0,80)+'.wotreplay';
-      const b=await upload(name,f,{access:'public',handleUploadUrl:'/api/page?v=rp&a=token',clientPayload:JSON.stringify({id:u.id,tok:u.tok}),contentType:'application/octet-stream',multipart:f.size>4e6,onUploadProgress:p=>{const i=$('rpbari');if(i)i.style.width=p.percentage+'%'}});
+      const b=await uploadPresigned(name,f,{access:'public',handleUploadUrl:'/api/page?v=rp&a=token',clientPayload:JSON.stringify({id:u.id,tok:u.tok}),contentType:'application/octet-stream',onUploadProgress:p=>{const i=$('rpbari');if(i)i.style.width=p.percentage+'%'}});
       await rpApi('submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:u.id,tok:u.tok,url:b.url,pathname:b.pathname,size:f.size})});
       $('rpprog').innerHTML='<span style="color:#a9dba9">✓ Реплей надіслано! Після перевірки він з\'явиться на сторінці.</span>';$('rpfile').value='';rpMine(u)}
     catch(err){$('rpprog').innerHTML=`<span class="bad">${esc(err.message||'Не вдалося завантажити.')}</span>`;$('rpsend').disabled=false}

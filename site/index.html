@@ -695,6 +695,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <div class="cres" id="cres"></div>
       <p class="note">Видно лише тобі в цьому браузері. Дані йдуть напряму з Wargaming і на сервер сайту не передаються.</p>
     </div>
+    <div class="glass cab" id="merp" hidden>
+      <div class="mehd"><div><h4 class="meh" style="margin:0">Мої реплеї</h4><p class="note" id="merpn">Бої, які ти надіслав на сайт: що вже опубліковано, а що ще на перевірці.</p></div><a class="pill ol" href="/replays">Завантажити реплей →</a></div>
+      <div class="rpgrid" id="merpl" style="margin-top:14px"></div>
+    </div>
     <div id="mewn8" class="mewn8" hidden></div>
     <div class="glass cab" id="metop" hidden>
       <h4 class="meh">Топ-5 танків за WN8</h4>
@@ -1178,6 +1182,11 @@ async function rpAdmin(u){const box=$('rpadm');box.hidden=false;box.innerHTML='<
       bt.disabled=true;try{await rpApi('act',{method:'POST',headers:{...rpHdr(u),'Content-Type':'application/json'},body:JSON.stringify({rid:tr.dataset.rid,op,clip:bt.dataset.clip==='1',video:tr.querySelector('input').value.trim()})});rpAdmin(u);rpLoad(true).then(rpList)}catch(err){alert(err.message);bt.disabled=false}}))}
   catch(e){box.hidden=true}}
 function rpRender(){rpUpUI();rpLoad().then(rpList)}
+async function meReplays(u){const box=$('merp');if(!rpUser())return;
+  try{const j=await rpApi('mine',{headers:rpHdr(rpUser())});box.hidden=false;
+    $('merpn').textContent=j.items.length?`Надіслано ${j.items.length}: опубліковано ${j.items.filter(x=>x.st==='ok').length}, на перевірці ${j.items.filter(x=>x.st!=='ok').length}.`:'Ти ще не надсилав реплеїв. Завантаж свій найкращий бій — він може потрапити у відео на каналі.';
+    $('merpl').innerHTML=j.items.map(x=>rpCard(x).replace('<div class="rpf">',`<div class="rpf"><span class="rpst${x.st==='ok'?' ok':''}">${x.st==='ok'?'Опубліковано':'На перевірці'}</span>`)).join('')}
+  catch(e){box.hidden=true}}
 $('rpsort').addEventListener('change',rpList);
 window.rpRender=rpRender;rpHome();if(document.querySelector('#v-replays:not([hidden])'))rpRender();
 $('merchgrid').innerHTML=MERCH.map(m=>`<div class="glass merch rv">${shapes[m.s]}<h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div>`).join('');
@@ -1615,7 +1624,7 @@ const tkRow=(r,a,b2,sub,inl=1)=>`<a class="tkr${inl?' inl':''}" data-inplace hre
 function meView(){
   const u=sess.get('wg');
   $('melog').hidden=!!cabUser();
-  if(!cabUser()){['cab','metop','memoe','megar'].forEach(i=>$(i).hidden=true);return}
+  if(!cabUser()){['cab','metop','memoe','megar','merp'].forEach(i=>$(i).hidden=true);return}
   if(!S.p||String(S.p.id)!==String(u.id)){show({id:u.id});return}
   cabinet(S.p);
   placeWn8('me');
@@ -1628,6 +1637,7 @@ async function cabinet(p){
   meKpi();
   $('cab').hidden=false;
   meTops();
+  meReplays(u);
   if(CB.id===u.id&&CB.rows.length){$('megar').hidden=false;return}
   CB.id=u.id;
   try{

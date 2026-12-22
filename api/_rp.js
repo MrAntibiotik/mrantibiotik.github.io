@@ -76,7 +76,7 @@ async function tankInfo(tankId) {
   return { name: '#' + tankId, tier: 0, type: '', nation: '', img: '' };
 }
 
-const pub = x => ({ id: x.id, url: x.url, size: x.size, at: x.at, nick: x.up.nick, st: x.st, clip: !!x.clip, video: x.video || '', m: x.m });
+const pub = x => ({ id: x.id, url: x.url, size: x.size, at: x.at, nick: (x.m && x.m.player) || x.up.nick, by: x.up.nick, st: x.st, clip: !!x.clip, video: x.video || '', m: x.m });
 async function all() {
   const [h] = await L.redis([['HGETALL', KEY]]);
   const out = [];
@@ -146,8 +146,9 @@ async function handle(req, res) {
       m = parseReplay(Buffer.from(await r.arrayBuffer()));
     } catch (e) { await drop(); return L.send(res, 400, { error: e.message }); }
     const own = (m.pid && +m.pid === who.id) || (m.player && m.player.toLowerCase() === String(who.nick).toLowerCase());
-    if (!own) { await drop(); return L.send(res, 400, { error: `Це бій гравця ${m.player || 'невідомо'}. Завантажувати можна лише свої бої.` }); }
-    const id = (m.arena || Date.now().toString(36)) + '-' + who.id;
+    // власник каналу може завантажувати будь-які реплеї
+    if (!own && who.id !== ADMIN_ID) { await drop(); return L.send(res, 400, { error: `Це бій гравця ${m.player || 'невідомо'}. Завантажувати можна лише свої бої.` }); }
+    const id = (m.arena || Date.now().toString(36)) + '-' + (m.pid || who.id);
     const [exists] = await L.redis([['HEXISTS', KEY, id]]);
     if (exists) { await drop(); return L.send(res, 409, { error: 'Цей бій уже завантажено.' }); }
     const t = await tankInfo(m.tank_id);

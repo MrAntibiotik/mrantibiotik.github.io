@@ -1153,14 +1153,14 @@ async function rpMine(u){const box=$('rpminel');if(!box)return;try{const j=await
 function rpUpUI(){const u=rpUser(),box=$('rpup');
   if(!u){box.innerHTML='<h3>Завантажити свій реплей</h3><p>Щоб надіслати реплей, увійди через Wargaming — так сайт перевірить, що бій твій. Пароль сайт не бачить.</p><button type="button" class="pill cr" id="rplogin"><b>WG</b>&nbsp;Увійти через Wargaming</button>';
     $('rplogin').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:location.origin+'/replays'})});$('rpadm').hidden=true;return}
-  box.innerHTML=`<h3>Завантажити свій реплей</h3><p>Файл .wotreplay до 10 МБ, лише твій бій, дограний до кінця. Реплеї лежать у папці гри <b>replays</b>. Після перевірки бій з'явиться на сторінці.</p>
+  box.innerHTML=`<h3>Завантажити свій реплей</h3><p>Файл .wotreplay до 10 МБ, ${+u.id===CFG.MY_ID?'будь-який бій (ти власник каналу)':'лише твій бій'}, дограний до кінця. Реплеї лежать у папці гри <b>replays</b>. Після перевірки бій з'явиться на сторінці.</p>
     <div class="rpdrop"><input type="file" id="rpfile" accept=".wotreplay"><button type="button" class="pill cr" id="rpsend" disabled>Надіслати</button><span style="color:var(--mute);font-size:13px">Ти увійшов як <b>${esc(u.nick)}</b></span></div><div id="rpprev"></div><div class="rpmine" id="rpminel"></div>`;
   let parsed=null;
   $('rpfile').addEventListener('change',async e=>{const f=e.target.files[0];parsed=null;$('rpsend').disabled=true;if(!f)return;
     const pv=$('rpprev');
     if(f.size>10*1024*1024){pv.innerHTML='<div class="rpprev"><span class="bad">Файл більший за 10 МБ.</span></div>';return}
     try{const m=await rpParse(f);
-      const own=(m.pid&&+m.pid===+u.id)||String(m.player).toLowerCase()===String(u.nick).toLowerCase();
+      const own=(m.pid&&+m.pid===+u.id)||String(m.player).toLowerCase()===String(u.nick).toLowerCase()||+u.id===CFG.MY_ID;
       pv.innerHTML=`<div class="rpprev"><div><b>${esc(m.veh)}</b> · ${esc(m.map)} · ${esc(rpDate(m.date))}</div><div>${fmt(m.dmg)} шкоди · ${fmt(m.radio)} на світ · ${m.kills} фрагів</div>${rpRes(m.win)}${own?'':`<div class="bad" style="flex-basis:100%">Це бій гравця ${esc(m.player)}. Можна завантажувати лише свої бої.</div>`}</div>`;
       if(own){parsed=m;$('rpsend').disabled=false}}
     catch(err){pv.innerHTML=`<div class="rpprev"><span class="bad">${esc(err.message||'Не вдалося прочитати реплей.')}</span></div>`}});

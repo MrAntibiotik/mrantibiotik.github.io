@@ -133,7 +133,7 @@ fit();addEventListener('resize',fit)})();
 .hfh{display:block;margin:8px 4px 0;font-size:12px;line-height:1.45;color:rgba(239,229,214,.6)}
 .hrow{margin-top:14px}
 @media(min-width:861px){.hfind{margin-left:0}}
-.copy .hstat{margin:0 0 14px}.copy .hstat[hidden]{display:flex;visibility:hidden}.bar:has(.hfind){align-items:flex-start}.bar:has(.hfind) .mid{margin:0}
+.copy .hstat{margin:0 0 22px}.copy .hstat:has(+.is-live){margin-bottom:14px}.copy .hstat[hidden]{display:flex;visibility:hidden}.bar:has(.hfind){align-items:flex-start}.bar:has(.hfind) .mid{margin:0}
 .bar .hfind{flex:1;min-width:0;max-width:600px;margin:0 auto;padding:0;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .bar .hfl,.bar .hfh{display:none}.bar .hfa{margin:9px 6px 0;font-size:13px;justify-content:space-between}.bar .hfa .hdot{display:none}
 .hero.mini .hfind{visibility:hidden;height:0;overflow:hidden}
@@ -176,7 +176,7 @@ fit();addEventListener('resize',fit)})();
   </div>
   <div class="wrap copy">
     <div class="hstat" id="hstat" hidden><span>👁 <b id="hv">—</b> відвідувань</span><span>⬇ <b id="hd">—</b> завантажень модпака</span></div>
-    <span class="live" id="herolive"><i></i><span>Стріми на Twitch, YouTube і TikTok</span></span>
+    <span class="live" id="herolive"><i></i><span></span></span>
     <h1>Ігрові стріми українською від бойового медика</h1>
     <p>World of Tanks, PUBG, Elden Ring, S.T.A.L.K.E.R. та інші. Спокійна атмосфера, чесна гра і підтримка ЗСУ.</p>
     <div class="hfind">
@@ -619,7 +619,7 @@ section{padding:80px 0}
 .wlist a:hover{background:rgba(200,55,45,.18)}
 .wlist a i{width:8px;height:8px;border-radius:50%;background:#e2483d;box-shadow:0 0 0 3px rgba(226,72,61,.25);flex:none}
 .wlist a small{margin-left:auto;color:var(--mute);font-size:12px}
-#herolive.is-live i{background:#e2483d}
+#herolive:not(.is-live){display:none}#herolive.is-live i{background:#e2483d}
 .lk .go{margin-left:auto;flex:none;font-size:13px;color:var(--cream);padding:6px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
@@ -1096,7 +1096,7 @@ function checkLive(){
       h.classList.add('is-live');h.lastElementChild.textContent='Зараз в ефірі: '+on.map(x=>NAME[x]).join(', ');
     }else{
       w.classList.remove('is-live');w.textContent='Дивитись стрім';w.href=URLS.tw;w.target='_blank';$('wlist').hidden=true;
-      h.classList.remove('is-live');h.lastElementChild.textContent='Стріми на Twitch, YouTube і TikTok';
+      h.classList.remove('is-live');
     }
   }).catch(()=>{});
 }

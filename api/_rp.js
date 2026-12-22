@@ -83,7 +83,18 @@ async function tankInfo(tankId) {
   return { name: '#' + tankId, tier: 0, type: '', nation: '', img: '' };
 }
 
-const pub = x => ({ id: x.id, url: x.url, size: x.size, at: x.at, nick: (x.m && x.m.player) || x.up.nick, by: x.up.nick, st: x.st, clip: !!x.clip, video: x.video || '', m: x.m });
+// Посилання на нарізку: лише https і лише свій сервіс. '' — порожньо, null — не підходить
+const HOSTS = { yt: /^((www|m)\.)?youtube\.com$|^youtu\.be$/, ig: /^(www\.)?instagram\.com$/ };
+function cleanLink(k, v) {
+  v = String(v || '').trim();
+  if (!v) return '';
+  if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+  let u; try { u = new URL(v); } catch (e) { return null; }
+  if (!HOSTS[k].test(u.hostname) || u.pathname.length < 2 || v.length > 300) return null;
+  u.protocol = 'https:'; u.username = ''; u.password = '';
+  return u.href;
+}
+const pub = x => ({ id: x.id, url: x.url, size: x.size, at: x.at, nick: (x.m && x.m.player) || x.up.nick, by: x.up.nick, st: x.st, clip: !!x.clip, yt: x.yt || '', ig: x.ig || '', m: x.m });
 // Дочитати нові поля (медалі, відмітки) для реплеїв, завантажених до їх появи
 async function upgrade(list) {
   await Promise.all(list.filter(x => x.m.pv !== PV).slice(0, 4).map(async x => {
@@ -174,7 +185,7 @@ async function handle(req, res) {
     const [exists] = await L.redis([['HEXISTS', KEY, id]]);
     if (exists) { await drop(); return L.send(res, 409, { error: 'Цей бій уже завантажено.' }); }
     const t = await tankInfo(m.tank_id);
-    const item = { id, url, path: String(body.pathname || ''), size: +body.size || 0, at: Date.now(), up: who, st: 'new', clip: false, video: '', m: { ...m, tank: t.name, tier: t.tier, type: t.type, nation: t.nation, img: t.img } };
+    const item = { id, url, path: String(body.pathname || ''), size: +body.size || 0, at: Date.now(), up: who, st: 'new', clip: false, yt: '', ig: '', m: { ...m, tank: t.name, tier: t.tier, type: t.type, nation: t.nation, img: t.img } };
     await L.redis([['HSET', KEY, id, JSON.stringify(item)]]);
     return L.send(res, 200, { ok: true, item: pub(item) });
   }
@@ -194,7 +205,13 @@ async function handle(req, res) {
     }
     if (body.op === 'ok') it.st = 'ok';
     else if (body.op === 'hide') it.st = 'new';
-    else if (body.op === 'clip') { it.clip = !!body.clip; it.video = /^https:\/\/[^\s"'<>]{4,300}$/.test(body.video || '') ? body.video : ''; }
+    else if (body.op === 'clip') it.clip = !!body.clip;
+    else if (body.op === 'links') {
+      const yt = cleanLink('yt', body.yt), ig = cleanLink('ig', body.ig);
+      if (yt === null) return L.send(res, 400, { error: 'Перше поле — лише для посилання на YouTube.' });
+      if (ig === null) return L.send(res, 400, { error: 'Друге поле — лише для посилання на Instagram.' });
+      it.yt = yt; it.ig = ig; if (yt || ig) it.clip = true;
+    }
     else return L.send(res, 400, { error: 'Невідома дія.' });
     await L.redis([['HSET', KEY, rid, JSON.stringify(it)]]);
     return L.send(res, 200, { ok: true, item: pub(it) });

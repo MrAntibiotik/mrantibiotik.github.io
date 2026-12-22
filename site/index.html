@@ -653,9 +653,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .rps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-bottom:1px solid var(--line)}
 .rps div{padding:12px 4px}.rps div+div{border-left:1px solid var(--line)}.rps b{display:block;color:var(--cream);font-size:20px;white-space:nowrap}.rps .hot b{color:#e9c46a}.rps small{color:var(--mute);font-size:12px}
 .rpmd{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}.rpmd img{width:40px;height:40px;object-fit:contain}
-.rpf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:12px 16px;margin-top:auto}.rpact{margin-left:auto;display:flex;align-items:center;gap:8px}.rpsoc{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);transition:background .2s}.rpsoc:hover{background:rgba(243,236,226,.12)}.rpsoc svg{width:21px;height:21px}.rpsoc.yt{color:#ff5a4d}.rpsoc.ig{color:#f08bb4}
+.rpf{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);padding:12px 16px;margin-top:auto}.rpact{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px}.rpsoc{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);transition:background .2s}.rpsoc:hover{background:rgba(243,236,226,.12)}.rpsoc svg{width:21px;height:21px}.rpsoc.yt{color:#ff5a4d}.rpsoc.ig{color:#f08bb4}
 .rpf .pill{min-height:36px;padding:0 14px;font-size:13px}
-.rpwho b{display:block;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.rpwho{min-width:0;flex:1}.rpwho b{display:block;color:var(--ink);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpwho small{white-space:nowrap}
+.rpout{background:none;border:0;padding:4px;color:var(--cream);font:inherit;text-decoration:underline;cursor:pointer}.mebt{display:flex;flex-wrap:wrap;gap:8px}
 .rpclip{color:#a9dba9}
 .rpa{width:100%;border-collapse:collapse;font-size:13px}.rpa td,.rpa th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.rpa th{color:var(--mute);font-weight:500}
 .rpa button,.rpa a.b{font:12px Inter,system-ui,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;margin:2px;display:inline-block}
@@ -698,7 +699,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <button class="pill cr" type="button" id="melogin">Увійти через Wargaming</button>
     </div>
     <div class="glass cab" id="cab" hidden>
-      <div class="mehd"><div><h3 id="menick">Мій кабінет</h3><p class="note" id="meinfo"></p></div><button class="pill ol" type="button" id="mejump">Повна статистика WN8 ↓</button></div>
+      <div class="mehd"><div><h3 id="menick">Мій кабінет</h3><p class="note" id="meinfo"></p></div><div class="mebt"><button class="pill ol" type="button" id="mejump">Повна статистика WN8 ↓</button><button class="pill ol" type="button" data-logout>Вийти з акаунта</button></div></div>
       <div class="kp mek" id="mekp"></div>
       <h4 class="meh">Ресурси акаунта</h4>
       <div class="cres" id="cres"></div>
@@ -1170,7 +1171,7 @@ function rpUpUI(){const u=rpUser(),box=$('rpup');
   if(!u){box.innerHTML='<h3>Завантажити свій реплей</h3><p>Щоб надіслати реплей, увійди через Wargaming — так сайт перевірить, що бій твій. Пароль сайт не бачить.</p><button type="button" class="pill cr" id="rplogin"><b>WG</b>&nbsp;Увійти через Wargaming</button>';
     $('rplogin').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:location.origin+'/replays'})});$('rpadm').hidden=true;return}
   box.innerHTML=`<h3>Завантажити свій реплей</h3><p>Файл .wotreplay до 10 МБ, ${+u.id===CFG.MY_ID?'будь-який бій (ти власник каналу)':'лише твій бій'}, дограний до кінця. Реплеї лежать у папці гри <b>replays</b>. Після перевірки бій з'явиться на сторінці.</p>
-    <div class="rpdrop"><input type="file" id="rpfile"><button type="button" class="pill cr" id="rpsend" disabled>Надіслати</button><span style="color:var(--mute);font-size:13px">Ти увійшов як <b>${esc(u.nick)}</b></span></div><div id="rpprev"></div><div class="rpmine" id="rpminel"></div>`;
+    <div class="rpdrop"><input type="file" id="rpfile"><button type="button" class="pill cr" id="rpsend" disabled>Надіслати</button><span style="color:var(--mute);font-size:13px">Ти увійшов як <b>${esc(u.nick)}</b> · <button type="button" class="rpout" data-logout>Вийти</button></span></div><div id="rpprev"></div><div class="rpmine" id="rpminel"></div>`;
   let parsed=null;
   $('rpfile').addEventListener('change',async e=>{const f=e.target.files[0];parsed=null;$('rpsend').disabled=true;if(!f)return;
     const pv=$('rpprev');
@@ -1201,7 +1202,7 @@ function rpRender(){rpUpUI();rpLoad().then(rpList)}
 async function meReplays(u){const box=$('merp');if(!rpUser())return;
   try{const j=await rpApi('mine',{headers:rpHdr(rpUser())});box.hidden=false;
     $('merpn').textContent=j.items.length?`Надіслано ${j.items.length}: опубліковано ${j.items.filter(x=>x.st==='ok').length}, на перевірці ${j.items.filter(x=>x.st!=='ok').length}.`:'Ти ще не надсилав реплеїв. Завантаж свій найкращий бій — він може потрапити у відео на каналі.';
-    $('merpl').innerHTML=j.items.map(x=>rpCard(x).replace('<div class="rpf">',`<div class="rpf"><span class="rpst${x.st==='ok'?' ok':''}">${x.st==='ok'?'Опубліковано':'На перевірці'}</span>`)).join('')}
+    $('merpl').innerHTML=j.items.map(x=>rpCard(x).replace('<div class="rpf">',`<div style="padding:10px 16px 0"><span class="rpst${x.st==='ok'?' ok':''}">${x.st==='ok'?'Опубліковано':'На перевірці'}</span></div><div class="rpf">`)).join('')}
   catch(e){box.hidden=true}}
 $('rpsort').addEventListener('change',rpList);
 window.rpRender=rpRender;rpHome();if(document.querySelector('#v-replays:not([hidden])'))rpRender();
@@ -1743,10 +1744,12 @@ if(qs.get('status')==='ok'&&qs.get('account_id')){
   if(location.pathname==='/replays'){history.replaceState(null,'',here);setTimeout(()=>{route();window.rpRender&&window.rpRender()})}else{history.replaceState(null,'',here+'#me');dispatchEvent(new HashChangeEvent('hashchange'))}
 }else if(qs.get('status')==='error'){history.replaceState(null,'',here+'#wn8');msg('Вхід скасовано або не вдався.')}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-cab]');if(!a)return;let u=null;try{u=sess.get('wg')}catch(_){}if(u&&u.id){e.preventDefault();location.hash='#me'}});
+function logout(){sess.del('wg');CB.id=null;CB.rows=[];meView();meUI();placeWn8(lastV);if(document.querySelector('#v-replays:not([hidden])'))rpUpUI();show({nick:CFG.MY_NICK});if(lastV==='me')window.scrollTo(0,0)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-logout]'))logout()});
 function meUI(){
   const u=sess.get('wg'),me=$('me'),lb=$('login');
   const mine=$('mine');
-  if(u){me.hidden=false;lb.hidden=true;mine.hidden=+u.id===CFG.MY_ID;me.innerHTML=`<button type="button" class="pill cr" id="myst">● ${esc(u.nick)}</button><button type="button" id="out">Вийти</button>`;$('myst').addEventListener('click',()=>{location.hash='#me'});$('out').addEventListener('click',()=>{sess.del('wg');CB.id=null;CB.rows=[];meView();meUI();show({nick:CFG.MY_NICK})})}
+  if(u){me.hidden=false;lb.hidden=true;mine.hidden=+u.id===CFG.MY_ID;me.innerHTML=`<button type="button" class="pill cr" id="myst">● ${esc(u.nick)}</button><button type="button" id="out">Вийти</button>`;$('myst').addEventListener('click',()=>{location.hash='#me'});$('out').addEventListener('click',logout)}
   else{me.hidden=true;lb.hidden=false;mine.hidden=false}
   try{heroMe()}catch(_){}
 }

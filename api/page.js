@@ -155,6 +155,7 @@ module.exports = async (req, res) => {
   if (v === 'og') return ogimg(req, res);
   if (v === 'zl') return zlistGet(req, res);
   if (v === 'wtr') return wtr(req, res);
+  if (v === 'mywtr') return require('./_wtr')(req, res);
   if (v === 'rp') return require('./_rp').handle(req, res).catch(e => { res.statusCode = 500; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify({ error: 'Помилка сервера: ' + e.message })); });
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
   let h = tpl;

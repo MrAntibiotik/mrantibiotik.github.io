@@ -94,7 +94,8 @@ function cleanLink(k, v) {
   u.protocol = 'https:'; u.username = ''; u.password = '';
   return u.href;
 }
-const pub = x => ({ id: x.id, url: x.url, size: x.size, at: x.at, nick: (x.m && x.m.player) || x.up.nick, by: x.up.nick, st: x.st, clip: !!x.clip, yt: x.yt || '', ig: x.ig || '', m: x.m });
+// без посилання на файл: скачувати може лише власник каналу
+const pub = x => ({ id: x.id, size: x.size, at: x.at, nick: (x.m && x.m.player) || x.up.nick, by: x.up.nick, st: x.st, clip: !!x.clip, yt: x.yt || '', ig: x.ig || '', m: x.m });
 // Дочитати нові поля (медалі, відмітки) для реплеїв, завантажених до їх появи
 async function upgrade(list) {
   await Promise.all(list.filter(x => x.m.pv !== PV).slice(0, 4).map(async x => {
@@ -135,7 +136,7 @@ async function handle(req, res) {
     const list = await all();
     if (a === 'admin') {
       if (who.id !== ADMIN_ID) return L.send(res, 403, { error: 'Немає доступу.' });
-      return L.send(res, 200, { items: list.map(x => ({ ...pub(x), upId: x.up.id })), blob: hasBlob() });
+      return L.send(res, 200, { items: list.map(x => ({ ...pub(x), url: x.url, upId: x.up.id })), blob: hasBlob() });
     }
     return L.send(res, 200, { items: list.filter(x => x.up.id === who.id).map(pub), admin: who.id === ADMIN_ID, blob: hasBlob() });
   }
@@ -192,11 +193,13 @@ async function handle(req, res) {
 
   if (a === 'act') {
     const who = await wgOwner(hid, htok);
-    if (!who || who.id !== ADMIN_ID) return L.send(res, 403, { error: 'Немає доступу.' });
+    if (!who) return L.send(res, 401, { error: 'Увійди через Wargaming ще раз.' });
     const rid = String(body.rid || '');
     const [raw] = await L.redis([['HGET', KEY, rid]]);
     if (!raw) return L.send(res, 404, { error: 'Реплей не знайдено.' });
     const it = JSON.parse(raw);
+    // гравець може лише видалити власний реплей, решта дій — для власника каналу
+    if (who.id !== ADMIN_ID && !(body.op === 'del' && it.up.id === who.id)) return L.send(res, 403, { error: 'Немає доступу.' });
     if (body.op === 'del') {
       const { del } = require('@vercel/blob');
       await del(it.url).catch(() => {});

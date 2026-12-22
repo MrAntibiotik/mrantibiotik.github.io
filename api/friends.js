@@ -45,7 +45,7 @@ async function youtube(x) {
       const own = t.includes(`"channelId":"${chId}"`);
       const now = /"isLiveNow":true/.test(t) || (t.includes('"isLive":true') && /watching now/i.test(t));
       if (!own || !now) return null;
-      const tt = t.match(/<meta name="title" content="([^"]*)"/) || t.match(/"videoDetails":\{[^]*?"title":"((?:[^"\\]|\\.)*)"/);
+      const tt = t.match(/<meta name="title" content="([^"]+)"/) || t.match(/<meta property="og:title" content="([^"]+)"/) || t.match(/"videoDetails":\{[^]*?"title":"((?:[^"\\]|\\.)*)"/);
       const v = t.match(/"originalViewCount":"(\d+)"/) || t.match(/"concurrentViewers":"(\d+)"/) || t.match(/([\d,]+) watching now/);
       return { id, title: tt ? dec(tt[1]) : null, viewers: v ? Number(String(v[1]).replace(/,/g, '')) : null };
     }));

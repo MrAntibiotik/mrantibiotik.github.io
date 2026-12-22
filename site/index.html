@@ -124,6 +124,12 @@ fit();addEventListener('resize',fit)})();
 #hq{flex:1;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,236,226,.25);background:rgba(243,236,226,.06);color:var(--ink);font:500 16px Inter,system-ui,sans-serif;outline:none}
 #hq:focus{border-color:rgba(243,236,226,.6);background:rgba(243,236,226,.1)}
 #hsf .pill{min-height:48px;flex:none}
+#sf,#hsf{position:relative}
+.nkh{position:absolute;z-index:40;top:54px;left:0;width:min(100%,420px);padding:6px;border-radius:16px;background:#1d1814;border:1px solid rgba(243,236,226,.22);box-shadow:0 18px 50px rgba(0,0,0,.6);text-align:left}.nkh[hidden]{display:none}
+.nkh button{border:0;background:none;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer;border-radius:10px;min-height:40px}
+.nkt{display:flex;justify-content:space-between;align-items:center;padding:0 4px 0 12px;font-size:12px;color:var(--mute)}.nkt button{font-size:12px;color:var(--mute);min-height:32px;padding:0 8px}
+.nkr{display:flex}.nkr [data-n]{flex:1;min-width:0;text-align:left;padding:0 12px;overflow:hidden;text-overflow:ellipsis}.nkr [data-x]{width:40px;color:var(--mute);font-size:18px}
+.nkh button:hover,.nkh button.on{background:rgba(243,236,226,.1);color:var(--cream)}
 .hfa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 4px 0;font-size:14px}
 .hwg{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--cream);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
 .hwg b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#b3261e;color:#fff;font-size:10px;letter-spacing:.02em}
@@ -1621,7 +1627,7 @@ async function show(q){
   const fast=direct(q).then(async p=>{await exp;if(my===req&&!(S.p&&S.p.history))apply(p);return p});
   const hist=server(q).then(async p=>{await exp;if(p&&my===req&&p.history)apply(p);return p}).catch(e=>({error:e}));
   let first=null;
-  try{first=await fast}catch(err){const h=await hist;if(h&&!h.error&&my===req){apply(h)}else if(my===req){msg(err.message);return}}
+  try{first=await fast;if(q.nick&&first)nickSave(first.nick)}catch(err){const h=await hist;if(h&&!h.error&&my===req){apply(h)}else if(my===req){msg(err.message);return}}
   if(my!==req)return;
   msg(EXP?'Історія періодів підвантажується…':'Не вдалося завантажити таблицю WN8 — інші показники працюють.');
   const h=await hist;
@@ -1779,6 +1785,23 @@ function meUI(){
 $('login').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:here})});
 $('sf').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(/^[A-Za-z0-9_]{3,24}$/.test(v))show({nick:v});else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});
 $('mine').addEventListener('click',()=>show({id:CFG.MY_ID}));
+/* ---------- останні пошуки: лише в браузері відвідувача, на сервер не йдуть ---------- */
+function nickList(){const l=store.get('nicks');return Array.isArray(l)?l.filter(x=>typeof x==='string'&&/^\w{3,24}$/.test(x)):[]}
+function nickSave(n){store.set('nicks',[n,...nickList().filter(x=>x.toLowerCase()!==String(n).toLowerCase())].slice(0,8))}
+[['sf','q'],['hsf','hq']].forEach(([f,i])=>{
+  const form=$(f),inp=$(i),box=document.createElement('div');box.className='nkh';box.hidden=true;form.append(box);let cur=-1;
+  const hide=()=>{box.hidden=true;cur=-1};
+  const draw=()=>{const v=inp.value.trim().toLowerCase(),l=nickList().filter(n=>n.toLowerCase().includes(v)&&n.toLowerCase()!==v);cur=-1;box.hidden=!l.length;
+    box.innerHTML='<div class="nkt"><span>Останні пошуки</span><button type="button" data-clr>Очистити</button></div>'+l.map(n=>`<div class="nkr"><button type="button" data-n="${esc(n)}">${esc(n)}</button><button type="button" data-x="${esc(n)}" aria-label="Прибрати ${esc(n)}">×</button></div>`).join('')};
+  const pick=n=>{inp.value=n;hide();inp.blur();form.requestSubmit()};
+  inp.addEventListener('focus',()=>{draw();if(inp.value)inp.select()});inp.addEventListener('click',()=>{if(box.hidden)draw()});inp.addEventListener('input',draw);
+  form.addEventListener('focusout',e=>{if(!form.contains(e.relatedTarget))hide()});form.addEventListener('submit',hide);
+  box.addEventListener('mousedown',e=>e.preventDefault());
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n)return pick(b.dataset.n);store.set('nicks','clr' in b.dataset?[]:nickList().filter(x=>x!==b.dataset.x));inp.focus();draw()});
+  inp.addEventListener('keydown',e=>{const it=[...box.querySelectorAll('[data-n]')];if(e.key==='Escape')return hide();if(box.hidden||!it.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cur=(cur+(e.key==='ArrowDown'?1:cur<0?0:-1)+it.length)%it.length;it.forEach((b,k)=>b.classList.toggle('on',k===cur))}
+    else if(e.key==='Enter'&&cur>=0){e.preventDefault();pick(it[cur].dataset.n)}});
+});
 // пошук і вхід на головній
 const goWn8=()=>{if(location.pathname!=='/wn8'||location.hash)history.pushState(null,'','/wn8');route()};
 $('hsf').addEventListener('submit',e=>{e.preventDefault();const v=$('hq').value.trim();goWn8();$('q').value=v;if(/^[A-Za-z0-9_]{3,24}$/.test(v))show({nick:v});else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});

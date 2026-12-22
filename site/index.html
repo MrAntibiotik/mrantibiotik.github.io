@@ -134,6 +134,8 @@ fit();addEventListener('resize',fit)})();
 .hrow{margin-top:14px}
 @media(min-width:861px){.hfind{margin-left:0}}
 .copy .hstat{margin:0 0 22px}.copy .hstat:has(+.is-live){margin-bottom:14px}.copy .hstat[hidden]{display:flex;visibility:hidden}.bar:has(.hfind){align-items:flex-start}.bar:has(.hfind) .mid{margin:0}
+.midw{display:contents}.hstat a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1280px){.midw{display:flex;flex-direction:column;align-items:flex-start}.bar .hstat{margin:8px 0 0;gap:6px;flex-wrap:nowrap;white-space:nowrap;font-size:12.5px}.bar .hstat span{padding:4px 10px}.bar .hstat[hidden]{display:flex;visibility:hidden}.hero.mini .bar .hstat{display:none}}
 .bar .hfind{flex:1;min-width:0;max-width:600px;margin:0 auto;padding:0;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .bar .hfl,.bar .hfh{display:none}.bar .hfa{margin:9px 6px 0;font-size:13px;justify-content:space-between}.bar .hfa .hdot{display:none}
 .hero.mini .hfind{visibility:hidden;height:0;overflow:hidden}
@@ -168,14 +170,14 @@ fit();addEventListener('resize',fit)})();
   </svg></div>
   <div class="wrap bar">
     <a class="brand" href="/"><img class="lg" src="/logo.svg" alt="" width="34" height="34">Mr Antibiotik</a>
-    <div class="mid">
+    <div class="midw"><div class="mid">
       <button class="pill mn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Меню</button>
       <a class="pill cr" href="/donate">Підтримати</a>
-    </div>
+    </div></div>
     <span class="wwrap"><a class="pill ol watch" id="watch" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">Дивитись стрім</a><span class="wlist" id="wlist" hidden></span></span>
   </div>
   <div class="wrap copy">
-    <div class="hstat" id="hstat" hidden><span>👁 <b id="hv">—</b> відвідувань</span><span>⬇ <b id="hd">—</b> завантажень модпака</span></div>
+    <div class="hstat" id="hstat" hidden><span>👁 <b id="hv">—</b> відвідувань</span><span>⬇ <b id="hd">—</b> завантажень <a href="/mods">модпака</a></span></div>
     <span class="live" id="herolive"><i></i><span></span></span>
     <h1>Ігрові стріми українською від бойового медика</h1>
     <p>World of Tanks, PUBG, Elden Ring, S.T.A.L.K.E.R. та інші. Спокійна атмосфера, чесна гра і підтримка ЗСУ.</p>
@@ -186,7 +188,7 @@ fit();addEventListener('resize',fit)})();
       <small class="hfh">Вхід — на офіційному сайті Wargaming: відкриває «Мій кабінет» (гараж, боні, золото) і зберігає історію сесій.</small>
     </div>
     <script>/* на широкому екрані пошук статистики стоїть у верхньому рядку між «Підтримати» і «Дивитись стрім» */
-    (()=>{const f=document.querySelector('.hfind'),h=f.nextElementSibling,q=matchMedia('(min-width:1280px)'),m=()=>q.matches?document.querySelector('.bar .wwrap').before(f):h.before(f);m();q.addEventListener('change',m)})()</script>
+    (()=>{const f=document.querySelector('.hfind'),h=f.nextElementSibling,st=document.getElementById('hstat'),q=matchMedia('(min-width:1280px)'),m=()=>{if(q.matches){document.querySelector('.bar .wwrap').before(f);document.querySelector('.midw').append(st)}else{h.before(f);document.getElementById('herolive').before(st)}};m();q.addEventListener('change',m)})()</script>
     <div class="row hrow"><a class="pill ol" href="/links">Де дивитись стріми</a></div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span></span></div>

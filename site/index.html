@@ -174,7 +174,7 @@ fit();addEventListener('resize',fit)})();
       <button class="pill mn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Меню</button>
       <a class="pill cr" href="/donate">Підтримати</a>
     </div></div>
-    <span class="wwrap"><a class="pill ol watch" id="watch" href="https://www.twitch.tv/mr_antibiotik" target="_blank" rel="noopener">Дивитись стрім</a><span class="wlist" id="wlist" hidden></span></span>
+    <span class="wwrap"><a class="pill ol watch" id="watch" href="/links">Дивитись стрім</a><span class="wlist" id="wlist" hidden></span></span>
   </div>
   <div class="wrap copy">
     <div class="hstat" id="hstat" hidden><span>👁 <b id="hv">—</b> відвідувань</span><span>⬇ <b id="hd">—</b> завантажень <a href="/mods">модпака</a></span></div>
@@ -1097,7 +1097,7 @@ function checkLive(){
       const pl=$('plat');on.slice().reverse().forEach(k=>{const c=pl.querySelector(`[data-k="${k}"]`);if(c)pl.prepend(c)});
       h.classList.add('is-live');h.lastElementChild.textContent='Зараз в ефірі: '+on.map(x=>NAME[x]).join(', ');
     }else{
-      w.classList.remove('is-live');w.textContent='Дивитись стрім';w.href=URLS.tw;w.target='_blank';$('wlist').hidden=true;
+      w.classList.remove('is-live');w.textContent='Дивитись стрім';w.href='/links';w.removeAttribute('target');$('wlist').hidden=true;
       h.classList.remove('is-live');
     }
   }).catch(()=>{});

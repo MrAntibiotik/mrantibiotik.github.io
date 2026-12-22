@@ -6,7 +6,8 @@ const LIST = [
   { p: 'yt', h: 'mynameRomanov' },
   { p: 'yt', h: 'gravecua' },
   { p: 'yt', h: 'kylya_v_lob' },
-  { p: 'yt', h: 'wot.enthusiast', tw: 'enthusiast_wot' } // є на обох платформах
+  { p: 'yt', h: 'wot.enthusiast', tw: 'enthusiast_wot' }, // tw — той самий стример на Twitch
+  { p: 'yt', h: 'DualisticWOT', tw: 'dualisticwot' }
 ];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 let mem = null;

@@ -1570,8 +1570,8 @@ function tkInit(){
 }
 function tkFilter(){
   if(!TK.rows)return;
-  const q=$('tq').value.trim().toLowerCase(),t=+$('tt').value||0,n=$('tn').value,y=$('ty').value,pr=$('tp').checked,so=$('ts').value;
-  let v=TK.rows.filter(r=>(!q||(r[1]+' '+r[2]).toLowerCase().includes(q))&&(!t||r[3]===t)&&(!n||r[5]===n)&&(!y||r[4]===y)&&(!pr||r[6]));
+  const q=nz($('tq').value),t=+$('tt').value||0,n=$('tn').value,y=$('ty').value,pr=$('tp').checked,so=$('ts').value;
+  let v=TK.rows.filter(r=>(!q||nz(r[1]+' '+r[2]).includes(q))&&(!t||r[3]===t)&&(!n||r[5]===n)&&(!y||r[4]===y)&&(!pr||r[6]));
   const ace=r=>r[8]?r[8][3]:-1,moe=r=>r[9]?r[9][2]:-1;
   const C=TKC[TK.mode];
   if(C){v=v.filter(r=>r[C.k]);v.sort((a,b)=>(a[C.k][TK.col]-b[C.k][TK.col])*TK.dir);TK.view=v;TK.shown=0;$('tkl').innerHTML='';tkMore();$('tcount').textContent=v.length?`${C.note} · танків: ${fmt(v.length)}`:'Нічого не знайдено — зміни фільтри.';return}
@@ -1655,6 +1655,9 @@ function specHTML(p){
   return out.join('')||'<div><span>Немає даних.</span></div>';
 }
 /* ---------- рекомендоване обладнання ---------- */
+const TRL={а:'a',б:'b',в:'v',г:'g',ґ:'g',д:'d',е:'e',є:'e',ё:'e',э:'e',ж:'zh',з:'z',и:'i',і:'i',ї:'i',ы:'y',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ь:'',ъ:'',ю:'yu',я:'ya'};
+const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[а-яёієїґ]/g,c=>TRL[c]??c).replace(/[^a-z0-9]/g,'').replace(/kh/g,'h').replace(/obi?y?e?kt|object|objekt/g,'obj').replace(/ob(?=\d)/g,'obj').replace(/c/g,'s');
+
 const EQN={rammer:'Гарматний досилач',aimingStabilizer:'Стабілізатор вертикальної наводки',enhancedAimDrives:'Посилені механізми наводки',improvedVentilation:'Поліпшена вентиляція',coatedOptics:'Просвітлена оптика',commandersView:'Командирський оглядовий прилад',stereoscope:'Стереотруба',camouflageNet:'Маскувальна сітка',additionalInvisibilityDevice:'Малошумна система вихлопу',turbocharger:'Турбонагнітач',grousers:'Додаткові ґрунтозачепи',improvedRotationMechanism:'Поліпшені механізми повороту',antifragmentationLining:'Протиосколковий підбій',extraHealthReserve:'Поліпшене загартування',improvedConfiguration:'Змінене компонування',improvedRadioCommunication:'Поліпшене радіообладнання',improvedSights:'Поліпшений приціл',modernizedAimDrivesAimingStabilizer:'Система керування вогнем',modernizedExtraHealthReserveAntifragmentationLining:'Комплекс поліпшення живучості',modernizedImprovedSightsEnhancedAimDrives:'Система підвищення влучності',modernizedTurbochargerRotationMechanism:'Система підвищення рухливості',radar:'Радар',stealthRadar:'Радар прихованості',removedRpmLimiter:'Знятий обмежувач обертів'};
 const FMN={additionalGrousers:'Додаткові ґрунтозачепи',betterFriction:'Легкосплавні вузли кріплення',improvedAimingHandling:'Нові механізми наведення',improvedCamouflage:'Поліпшене маскування',improvedChassisDurability:'Посилена ходова',improvedChassisStability:'Стабілізація ходової',improvedEnginePower:'Форсування двигуна',improvedGunBreech:'Поліпшений затвор',improvedLightFilters:'Антиблікове покриття фар',improvedMuzzleBreak:'Поліпшене дульне гальмо',improvedObservationDevice:'Налаштування оглядових приладів',improvedProjectileRifling:'Поліпшені нарізи ствола',improvedReflexScopes:'Поліпшені коліматорні приціли',improvedScope:'Поліпшений приціл',improvedSelfRepairingTracks:'Самовідновлення гусениць',improvedSelfRepairingWheels:'Самовідновлення коліс',improvedSharpnessVisor:'Чіткіші оглядові щілини',improvedSpallingResistance:'Захист від уламків',improvedSpeedIndicator:'Налаштування системи вприскування',improvedSpeedIndicatorBackwards:'Налаштування заднього ходу',improvedTurretRingStability:'Стабілізація погона башти',improvedTurretTurningWheels:'Поліпшені механізми повороту башти',increasedSensitivityOptics:'Чутливіша оптика',increasedThickness:'Потовщена броня',reinforcedInteriorModules:'Підвищена міцність модулів',reinforcedStructure:'Посилена конструкція'};
 const EQ={d:null,p:null,view:[],shown:0};
@@ -1682,8 +1685,8 @@ function eqInit(){
 }
 function eqFilter(){
   if(!TK.rows||!EQ.d)return;
-  const q=$('eqq').value.trim().toLowerCase(),t=+$('eqt').value||0,y=$('eqy').value,n=$('eqn').value;
-  const v=TK.rows.filter(r=>EQ.d[r[0]]&&(!q||(r[1]+' '+r[2]).toLowerCase().includes(q))&&(!t||r[3]===t)&&(!y||r[4]===y)&&(!n||r[5]===n));
+  const q=nz($('eqq').value),t=+$('eqt').value||0,y=$('eqy').value,n=$('eqn').value;
+  const v=TK.rows.filter(r=>EQ.d[r[0]]&&(!q||nz(r[1]+' '+r[2]).includes(q))&&(!t||r[3]===t)&&(!y||r[4]===y)&&(!n||r[5]===n));
   v.sort((a,b)=>b[3]-a[3]||String(a[1]).localeCompare(String(b[1]),'uk'));
   EQ.view=v;EQ.shown=0;$('eql').innerHTML='';eqMore();
   $('eqc').textContent=v.length?`Танків зі збірками: ${fmt(v.length)}`:'Нічого не знайдено — зміни фільтри.';

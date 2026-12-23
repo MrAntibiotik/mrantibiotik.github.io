@@ -64,6 +64,7 @@ fit();addEventListener('resize',fit)})();
   <a href="#me"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="snt"><b>Мій кабінет</b><small>Ресурси, ангар, моя WN8</small></span></a>
   <a href="/wn8"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></svg></span><span class="snt"><b>Статистика WN8</b><small>Будь-який гравець</small></span></a>
   <a href="/tanks"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="13.5" width="17" height="5.5" rx="2.75"/><path d="M6 13.5l1.5-4h7l1.5 4M11 9.5V7h10"/></svg></span><span class="snt"><b>Танки</b><small>Відмітки й Майстер</small></span></a>
+  <a href="/equip"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><span class="snt"><b>Обладнання</b><small>Що ставити на танк</small></span></a>
   <a href="/mods"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><span class="snt"><b>Модпак</b><small>Моди українською</small></span></a>
   <a href="/replays"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span><span class="snt"><b>Реплеї</b><small>Найкращі бої гравців</small></span></a>
   <a href="/links"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9l5 2.5-5 2.5z"/></svg></span><span class="snt"><b>Де дивитись</b><small>Twitch · YouTube · TikTok</small></span></a>
@@ -357,6 +358,26 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .tkp{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;white-space:nowrap}
 .tkc{margin:14px 2px}
 .tkl{display:grid;gap:8px}
+.eql{display:grid;gap:8px}
+.eqr{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(28,23,19,.7);color:inherit;text-decoration:none;transition:border-color .15s,background .15s}
+.eqr:hover{border-color:var(--cy);background:rgba(43,36,30,.85)}
+.eqr>img{width:84px;height:52px;object-fit:contain}
+.eqr b{display:block;color:var(--cream);font-size:16px;font-weight:600}
+.eqr small{color:var(--mute);font-size:13px}
+.eqr .ic3{display:flex;gap:6px;justify-content:flex-end}
+.eqr .fm5{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.eqr .var{display:flex;align-items:center;gap:8px;justify-content:flex-end}.eqr .var+.var{margin-top:6px}.eqr .var em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
+.eqm{width:46px;height:46px;padding:4px;border-radius:12px;background:rgba(13,11,9,.65);border:1px solid var(--line)}
+.fmm{width:30px;height:30px;padding:2px;border-radius:8px;background:rgba(13,11,9,.65);border:1px solid var(--line)}
+@media(max-width:620px){.eqr{grid-template-columns:64px minmax(0,1fr);row-gap:8px}.eqr>img{width:64px;height:40px}.eqr .ic3w{grid-column:1/-1}.eqr .ic3,.eqr .var{justify-content:flex-start}.eqm{width:42px;height:42px}}
+.eqb{display:grid;gap:14px}
+.eqb .row{display:flex;flex-wrap:wrap;gap:10px}
+.eqb .it{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;background:rgba(13,11,9,.5);border:1px solid var(--line);font-size:14px;color:var(--ink);flex:1 1 200px;min-width:0}
+.eqb .it img{width:44px;height:44px;flex:none}
+.eqb .it.f{flex:1 1 220px;font-size:13.5px}.eqb .it.f img{width:36px;height:36px}
+.eqb .it span{min-width:0}.eqb .it small{display:block;color:var(--mute);font-size:12px}
+.eqb .lab{font-size:13px;color:var(--mute);margin:0 0 -4px}
+.det .eqb{margin-top:14px}.det .eqh{font:600 14px Inter,sans-serif;color:var(--cream);margin:16px 0 8px}
 .tkr{display:grid;grid-template-columns:84px minmax(0,1fr) 110px 110px 34px;-webkit-tap-highlight-color:transparent;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(28,23,19,.7);color:inherit;text-decoration:none;transition:border-color .15s,background .15s,transform .12s ease}
 .tkr:active{transform:scale(.98);background:rgba(58,48,40,.9);border-color:var(--cy)}
 .tkr .ch{justify-self:end;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(243,236,226,.12);border:1px solid rgba(243,236,226,.28);color:var(--cream);transition:transform .15s,background .15s,color .15s}
@@ -771,6 +792,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 <div class="tkm" id="tkm" hidden role="dialog" aria-modal="true" aria-labelledby="tkmh"><div class="tkm-in glass" id="tkmb"></div></div>
+<section id="v-equip" data-view="equip" hidden>
+  <div class="wrap">
+    <div class="sh rv"><span class="ey">Збірки</span><h2>Рекомендоване обладнання</h2><p>Три слоти обладнання і польова модернізація для танків. Натисни на танк, щоб побачити назви й характеристики.</p></div>
+    <div class="glass tkf rv">
+      <input type="search" id="eqq" placeholder="Пошук танка за назвою" aria-label="Пошук танка">
+      <select id="eqt" aria-label="Рівень"><option value="">Усі рівні</option></select>
+      <select id="eqy" aria-label="Тип"><option value="">Усі типи</option><option value="HT">Важкі (ТТ)</option><option value="MT">Середні (СТ)</option><option value="LT">Легкі (ЛТ)</option><option value="TD">ПТ-САУ</option><option value="SPG">САУ</option></select>
+      <select id="eqn" aria-label="Нація"><option value="">Усі нації</option></select>
+    </div>
+    <p class="note tkc" id="eqc">Завантажую збірки…</p>
+    <div class="eql" id="eql" role="list"></div>
+    <button class="pill ol morebtn" id="eqmore" type="button" hidden>Показати ще</button>
+  </div>
+</section>
 <section id="v-mods" data-view="mods" hidden>
   <style>
   .mp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center;padding:28px;margin-bottom:18px}
@@ -1008,7 +1043,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(cons
 function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 /* ---------- сторінки ---------- */
-const VIEWS={home:'',me:'Мій кабінет',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',zvit:'Звіти по зборах',replays:'Реплеї гравців',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
+const VIEWS={home:'',me:'Мій кабінет',wn8:'Статистика WN8',tanks:'Танки',equip:'Обладнання',about:'Про мене',mods:'Модпак',zvit:'Звіти по зборах',replays:'Реплеї гравців',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
 const hero=$('top');
 let lastV='';
 function route(){
@@ -1017,6 +1052,7 @@ function route(){
   if(v==='tanks'&&window.tanksRoute)tanksRoute(sub);
   if(v==='zvit')setTimeout(()=>window.zRender&&window.zRender());
   if(v==='replays')setTimeout(()=>window.rpRender&&window.rpRender());
+  if(v==='equip')setTimeout(()=>window.eqInit&&eqInit());
   if(v===lastV&&v==='tanks')return;
   lastV=v;
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
@@ -1441,13 +1477,17 @@ function reqBox(r){
   }
   return h+'</div>';
 }
+function eqDet(r){
+  if(!EQ.d){eqLoad().then(()=>{if(S.open===r.id&&EQ.d&&EQ.d[r.id])table()});return ''}
+  const h=eqBlock(r.id);return h?'<p class="eqh">Рекомендоване обладнання</p>'+h:'';
+}
 function detail(r){
-  if(!r.e)return `<tr class="det"><td colspan="${COLS.length}"><div class="in">Для цього танка немає очікуваних значень WN8.${reqBox(r)}</div></td></tr>`;
+  if(!r.e)return `<tr class="det"><td colspan="${COLS.length}"><div class="in">Для цього танка немає очікуваних значень WN8.${reqBox(r)}${eqDet(r)}</div></td></tr>`;
   const m=[['Шкода',r.avg.dmg,r.e.dmg,0],['Фраги',r.avg.frag,r.e.frag,2],['Засвіт',r.avg.spot,r.e.spot,2],['Захист бази',r.avg.def,r.e.def,2],['Перемоги, %',r.avg.win,r.e.win,1]];
   const box=m.map(([n,a,e,dg])=>{const q=e?a/e:0;const w=Math.min(100,q*50);return `<div>${esc(n)}: <b>${fmt(a,dg)}</b> / очік. ${fmt(e,dg)}<div class="bar"><i style="width:${w}%;background:${q>=1?'#4be37a':'#ff5a6a'}"></i><s></s></div></div>`}).join('');
   const nxt=LV.find(l=>r.w<l[0]);let need='';
   if(nxt&&nxt[0]<1e9){const x=needDmg(r.avg,r.e,nxt[0]);if(x)need=`<p class="need">Щоб вийти на ${fmt(nxt[0])} WN8 («${esc(LV[LV.indexOf(nxt)+1]?LV[LV.indexOf(nxt)+1][2]:nxt[2])}»), за інших рівних треба в середньому <b>${fmt(Math.round(x))}</b> шкоди за бій.</p>`}
-  return `<tr class="det"><td colspan="${COLS.length}"><div class="in"><div class="dg">${box}</div>${need}${reqBox(r)}</div></td></tr>`;
+  return `<tr class="det"><td colspan="${COLS.length}"><div class="in"><div class="dg">${box}</div>${need}${reqBox(r)}${eqDet(r)}</div></td></tr>`;
 }
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.per=b.dataset.p;S.open=null;render()});
@@ -1566,9 +1606,11 @@ async function tkOpen(id){
     <div class="hd"><div><h3 id="tkmh">${esc(r[2]||r[1])}</h3><div class="tags"><span>${ROM[r[3]]} рівень</span><span>${esc(TYN[r[4]]||r[4])}</span><span>${esc(NAT[r[5]]||r[5])}</span>${r[6]?'<span>преміум</span>':''}</div></div><img src="${esc(img||tkRender(r)||r[7])}" alt="${esc(r[1])}" data-fb="${esc(r[7])}" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}"></div>`;
   const rest=`<h4>Майстер — базовий досвід за бій</h4>${thr(r[8],['3-й ступінь','2-й ступінь','1-й ступінь','Майстер'],3,i=>msImg(i+1))}
     <h4>Позначки на стволі — шкода + допомога в середньому</h4>${thr(r[9],['1 позначка','2 позначки','3 позначки','100%'],2,i=>i<3?mkImg(r[5],i+1):'')}
+    <div id="teq"></div>
     <h4>Характеристики (топова комплектація)</h4><div class="spec" id="tspec"><div><span>Завантажую…</span></div></div>
     <div class="lnk"><button class="pill ol" type="button" id="tcopy">Скопіювати посилання</button></div>`;
   $('tkmb').innerHTML=head()+rest;
+  eqLoad().then(()=>{if(TK.open!==id)return;const h=eqBlock(id);if(h)$('teq').innerHTML='<h4>Рекомендоване обладнання</h4>'+h});
   $('tcopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.origin+'/t/'+slug(r)).then(()=>{$('tcopy').textContent='Скопійовано ✓'})});
   try{
     const v=(await api('encyclopedia/vehicles/',{tank_id:id,fields:'images.big_icon,modules_tree,default_profile'}))[id];
@@ -1612,6 +1654,50 @@ function specHTML(p){
   if(p.weight)add('Маса',fmt(p.weight/1000,1)+' т');
   return out.join('')||'<div><span>Немає даних.</span></div>';
 }
+/* ---------- рекомендоване обладнання ---------- */
+const EQN={rammer:'Гарматний досилач',aimingStabilizer:'Стабілізатор вертикальної наводки',enhancedAimDrives:'Посилені механізми наводки',improvedVentilation:'Поліпшена вентиляція',coatedOptics:'Просвітлена оптика',commandersView:'Командирський оглядовий прилад',stereoscope:'Стереотруба',camouflageNet:'Маскувальна сітка',additionalInvisibilityDevice:'Малошумна система вихлопу',turbocharger:'Турбонагнітач',grousers:'Додаткові ґрунтозачепи',improvedRotationMechanism:'Поліпшені механізми повороту',antifragmentationLining:'Протиосколковий підбій',extraHealthReserve:'Поліпшене загартування',improvedConfiguration:'Змінене компонування',improvedRadioCommunication:'Поліпшене радіообладнання',improvedSights:'Поліпшений приціл',modernizedAimDrivesAimingStabilizer:'Система керування вогнем',modernizedExtraHealthReserveAntifragmentationLining:'Комплекс поліпшення живучості',modernizedImprovedSightsEnhancedAimDrives:'Система підвищення влучності',modernizedTurbochargerRotationMechanism:'Система підвищення рухливості',radar:'Радар',stealthRadar:'Радар прихованості',removedRpmLimiter:'Знятий обмежувач обертів'};
+const FMN={additionalGrousers:'Додаткові ґрунтозачепи',betterFriction:'Легкосплавні вузли кріплення',improvedAimingHandling:'Нові механізми наведення',improvedCamouflage:'Поліпшене маскування',improvedChassisDurability:'Посилена ходова',improvedChassisStability:'Стабілізація ходової',improvedEnginePower:'Форсування двигуна',improvedGunBreech:'Поліпшений затвор',improvedLightFilters:'Антиблікове покриття фар',improvedMuzzleBreak:'Поліпшене дульне гальмо',improvedObservationDevice:'Налаштування оглядових приладів',improvedProjectileRifling:'Поліпшені нарізи ствола',improvedReflexScopes:'Поліпшені коліматорні приціли',improvedScope:'Поліпшений приціл',improvedSelfRepairingTracks:'Самовідновлення гусениць',improvedSelfRepairingWheels:'Самовідновлення коліс',improvedSharpnessVisor:'Чіткіші оглядові щілини',improvedSpallingResistance:'Захист від уламків',improvedSpeedIndicator:'Налаштування системи вприскування',improvedSpeedIndicatorBackwards:'Налаштування заднього ходу',improvedTurretRingStability:'Стабілізація погона башти',improvedTurretTurningWheels:'Поліпшені механізми повороту башти',increasedSensitivityOptics:'Чутливіша оптика',increasedThickness:'Потовщена броня',reinforcedInteriorModules:'Підвищена міцність модулів',reinforcedStructure:'Посилена конструкція'};
+const EQ={d:null,p:null,view:[],shown:0};
+function eqLoad(){if(!EQ.p)EQ.p=fetch('/site/data/equip.json').then(r=>r.json()).then(j=>{EQ.d=j;return j}).catch(()=>{EQ.p=null;return null});return EQ.p}
+const eqImg=(n,c)=>`<img class="${c||'eqm'}" src="/site/img/eq/${esc(n)}.webp" alt="${esc(EQN[n]||n)}" title="${esc(EQN[n]||n)}" width="46" height="46" loading="lazy">`;
+const fmImg=(n,c)=>`<img class="${c||'fmm'}" src="/site/img/fm/${esc(n)}.webp" alt="${esc(FMN[n]||n)}" title="${esc(FMN[n]||n)}" width="30" height="30" loading="lazy">`;
+// повний блок: назви поруч зі значками (вікно танка, статистика гравця)
+function eqBlock(id){
+  const b=EQ.d&&EQ.d[id];if(!b)return '';
+  let h='<div class="eqb">';
+  for(const [lab,e] of b.b){h+=(lab?`<p class="lab">${esc(lab)}</p>`:'')+'<div class="row">'+e.map(n=>`<div class="it">${eqImg(n,'')}<span>${esc(EQN[n]||n)}</span></div>`).join('')+'</div>'}
+  if(b.f&&b.f.length)h+='<p class="lab">Польова модернізація</p><div class="row">'+b.f.map(n=>`<div class="it f">${fmImg(n,'')}<span>${esc(FMN[n]||n)}</span></div>`).join('')+'</div>';
+  return h+'</div>';
+}
+function eqInit(){
+  return Promise.all([tkInit(),eqLoad()]).then(()=>{
+    if(!TK.rows||!EQ.d){$('eqc').textContent='Не вдалося завантажити збірки. Онови сторінку трохи згодом.';return}
+    if(!$('eqt').options[1]){
+      const rows=TK.rows.filter(r=>EQ.d[r[0]]);
+      $('eqt').innerHTML='<option value="">Усі рівні</option>'+[...new Set(rows.map(r=>r[3]))].sort((a,b)=>b-a).map(t=>`<option value="${t}">${ROM[t]} рівень</option>`).join('');
+      $('eqn').innerHTML='<option value="">Усі нації</option>'+[...new Set(rows.map(r=>r[5]))].sort((a,b)=>(NAT[a]||a).localeCompare(NAT[b]||b,'uk')).map(n=>`<option value="${esc(n)}">${esc(NAT[n]||n)}</option>`).join('');
+    }
+    eqFilter();
+  });
+}
+function eqFilter(){
+  if(!TK.rows||!EQ.d)return;
+  const q=$('eqq').value.trim().toLowerCase(),t=+$('eqt').value||0,y=$('eqy').value,n=$('eqn').value;
+  const v=TK.rows.filter(r=>EQ.d[r[0]]&&(!q||(r[1]+' '+r[2]).toLowerCase().includes(q))&&(!t||r[3]===t)&&(!y||r[4]===y)&&(!n||r[5]===n));
+  v.sort((a,b)=>b[3]-a[3]||String(a[1]).localeCompare(String(b[1]),'uk'));
+  EQ.view=v;EQ.shown=0;$('eql').innerHTML='';eqMore();
+  $('eqc').textContent=v.length?`Танків зі збірками: ${fmt(v.length)}`:'Нічого не знайдено — зміни фільтри.';
+}
+function eqMore(){
+  const part=EQ.view.slice(EQ.shown,EQ.shown+40);EQ.shown+=part.length;
+  $('eql').insertAdjacentHTML('beforeend',part.map(r=>{const b=EQ.d[r[0]];
+    const vars=b.b.map(([lab,e])=>`<div class="var">${lab?`<em>${esc(lab)}</em>`:''}<span class="ic3">${e.map(x=>eqImg(x)).join('')}</span></div>`).join('');
+    return `<a class="eqr" role="listitem" href="/t/${esc(slug(r))}"><img src="${esc(tkThumb(r))}" data-fb="${esc(r[7])}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}" alt="" loading="lazy" width="84" height="52"><span><b>${esc(r[1])}</b><small>${ROM[r[3]]} · ${esc(TYN[r[4]]||r[4])} · ${esc(NAT[r[5]]||r[5])}</small>${b.f&&b.f.length?`<span class="fm5">${b.f.map(x=>fmImg(x)).join('')}</span>`:''}</span><span class="ic3w">${vars}</span></a>`}).join(''));
+  $('eqmore').hidden=EQ.shown>=EQ.view.length;
+}
+['eqq','eqt','eqy','eqn'].forEach(i=>$(i).addEventListener(i==='eqq'?'input':'change',eqFilter));
+$('eqmore').addEventListener('click',eqMore);
+window.eqInit=eqInit;
 window.tanksRoute=function(sub){
   tkInit().then(()=>{const id=parseInt(sub,10);if(id)tkOpen(id);else if(TK.open)tkClose()});
 };

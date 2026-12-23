@@ -128,7 +128,7 @@ async function ogimg(req, res) {
   } catch (e) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, s-maxage=3600'); res.end(''); }
 }
 
-// Особистий рейтинг (global_rating, не WTR) гравців для мода MrAntibiotik.WTR: /api/wtr?ids=1,2,3 (до 40 id) -> {r:{id:wtr}}. Без бази: один запит до WG.
+// Особистий рейтинг (global_rating, не WTR) гравців для старих версій мода MrAntibiotik.WTR (до 1.2.2; нові беруть справжній WTR із сайту WG): /api/wtr?ids=1,2,3 (до 40 id) -> {r:{id:wtr}}. Без бази: один запит до WG.
 async function wtr(req, res) {
   const raw = String(new URL(req.url, BASE).searchParams.get('ids') || '');
   const ids = [...new Set(raw.split(',').map(x => x.trim()).filter(x => /^\d{1,12}$/.test(x)))].slice(0, 40);

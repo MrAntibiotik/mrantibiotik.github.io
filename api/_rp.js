@@ -1,5 +1,7 @@
 // Реплеї гравців: завантаження у Vercel Blob, розбір .wotreplay, модерація лише для акаунта каналу.
-// Адреси (через /api/page?v=rp&a=...): token, submit, list, mine, admin, act.
+// Адреси (через /api/page?v=rp&a=...): token, submit, list, mine, admin, act;
+// для програми «Різак» (ключ RIZAK_KEY у змінних Vercel, заголовок x-rizak-key): feed, cut.
+const crypto = require('crypto');
 const L = require('./_lib');
 const ADMIN_ID = 594803760;              // акаунт WG каналу — єдиний, хто бачить панель
 const MAX_BYTES = 10 * 1024 * 1024;      // 10 МБ
@@ -116,6 +118,17 @@ async function all() {
   return out.sort((a, b) => b.at - a.at);
 }
 
+// Різак (програма нарізки на ПК каналу): ключ має збігатися з RIZAK_KEY. Без ключа в налаштуваннях — вимкнено.
+function rizakOk(req) {
+  const key = String(process.env.RIZAK_KEY || '');
+  const got = String(req.headers['x-rizak-key'] || '');
+  if (key.length < 24 || got.length !== key.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(got), Buffer.from(key));
+}
+// для Різака: схвалені й ще не нарізані — з посиланням на файл
+const feedItem = x => ({ id: x.id, url: x.url, nick: (x.m && x.m.player) || x.up.nick, tank: x.m.tank, tier: x.m.tier,
+  map: x.m.map, dmg: x.m.dmg, assist: (x.m.radio || 0) + (x.m.track || 0), kills: x.m.kills, ver: x.m.ver, at: x.at });
+
 async function handle(req, res) {
   const q = new URL(req.url, 'http://x').searchParams;
   const a = q.get('a');
@@ -126,6 +139,19 @@ async function handle(req, res) {
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
     res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8');
     return res.end(JSON.stringify({ items, blob: hasBlob() }));
+  }
+
+  if (a === 'feed' || a === 'cut') {
+    if (!rizakOk(req)) return L.send(res, 401, { error: 'Невірний ключ Різака (RIZAK_KEY).' });
+    if (a === 'feed') return L.send(res, 200, { items: (await all()).filter(x => x.st === 'ok' && !x.clip).map(feedItem) });
+    if (req.method !== 'POST') return L.send(res, 405, { error: 'Метод не підтримується' });
+    const rid = String(JSON.parse(await readBody(req) || '{}').rid || '');
+    const [raw] = await L.redis([['HGET', KEY, rid]]);
+    if (!raw) return L.send(res, 404, { error: 'Реплей не знайдено.' });
+    const it = JSON.parse(raw);
+    it.clip = true;                         // у підписника — «✓ Нарізка готова»
+    await L.redis([['HSET', KEY, rid, JSON.stringify(it)]]);
+    return L.send(res, 200, { ok: true });
   }
 
   const hid = req.headers['x-wg-id'], htok = req.headers['x-wg-token'];

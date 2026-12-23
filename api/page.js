@@ -128,22 +128,30 @@ async function ogimg(req, res) {
   } catch (e) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, s-maxage=3600'); res.end(''); }
 }
 
-// Особистий рейтинг (global_rating, не WTR) гравців для старих версій мода MrAntibiotik.WTR (до 1.2.2; нові беруть справжній WTR із сайту WG): /api/wtr?ids=1,2,3 (до 40 id) -> {r:{id:wtr}}. Без бази: один запит до WG.
+// Особистий рейтинг (global_rating) гравців для мода MrAntibiotik.WTR (рейтинг у Tab): /api/wtr?ids=1,2,3 (до 40 id) -> {r:{id:рейтинг}}.
+// Регіон — за номером акаунта (EU, NA, Asia); ключ WG лишається на сайті.
+const WG_HOSTS = [[500000000, 999999999, 'eu'], [1000000000, 1999999999, 'com'], [2000000000, 4999999999, 'asia']];
 async function wtr(req, res) {
   const raw = String(new URL(req.url, BASE).searchParams.get('ids') || '');
   const ids = [...new Set(raw.split(',').map(x => x.trim()).filter(x => /^\d{1,12}$/.test(x)))].slice(0, 40);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   if (!ids.length) { res.statusCode = 400; return res.end('{"r":{}}'); }
-  try {
-    const d = await require('./_lib').wg('account/info/', { account_id: ids.join(','), fields: 'global_rating' });
-    const r = {};
-    for (const id of ids) { const a = d && d[id]; if (a && typeof a.global_rating === 'number') r[id] = a.global_rating; }
-    res.statusCode = 200;
-    res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
-    res.end(JSON.stringify({ r }));
-  } catch (e) {
-    res.statusCode = 502; res.setHeader('Cache-Control', 'no-store'); res.end('{"r":{}}');
-  }
+  const groups = {};
+  for (const id of ids) { const n = Number(id); const h = WG_HOSTS.find(([lo, hi]) => n >= lo && n <= hi); if (h) (groups[h[2]] = groups[h[2]] || []).push(id); }
+  const r = {}; let okAny = false;
+  await Promise.all(Object.entries(groups).map(async ([reg, list]) => {
+    try {
+      const q = new URLSearchParams({ application_id: process.env.WG_APP_ID || '4e4175ecdae38d650775029d51b92d54', account_id: list.join(','), fields: 'global_rating' });
+      const j = await (await fetch('https://api.worldoftanks.' + reg + '/wot/account/info/?' + q)).json();
+      if (j.status !== 'ok') return;
+      okAny = true;
+      for (const id of list) { const a = j.data && j.data[id]; if (a && typeof a.global_rating === 'number') r[id] = a.global_rating; }
+    } catch (e) {}
+  }));
+  if (!okAny && Object.keys(groups).length) { res.statusCode = 502; res.setHeader('Cache-Control', 'no-store'); return res.end('{"r":{}}'); }
+  res.statusCode = 200;
+  res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
+  res.end(JSON.stringify({ r }));
 }
 module.exports = async (req, res) => {
   const v = new URL(req.url, BASE).searchParams.get('v');

@@ -1897,28 +1897,26 @@ async function wrLoad(u){
 }
 function wrTank(byId,id){const r=byId[id];return r?{n:r[1],img:r[7],tier:r[3]}:{n:'#'+id,img:'',tier:0}}
 function wrSlides(d){
-  const S=[],st=d.st,y=new Date().getFullYear(),yr=d.yr&&!d.yr.noKey?d.yr:null,rc=yr&&yr.recent;
-  const yb=wnum(rc,['battles','battlesCount','total_battles']);
+  const S=[],st=d.st,y=new Date().getFullYear();
+  // рік: різниця між поточними боями по танках і точкою відліку сайту
+  const Y=d.yr&&d.yr.now&&d.yr.tb?d.yr:null,yt={};let yb=0,yw=0,yd=0,yf=0,ys=0,from=null;
+  if(Y){from=Y.tb.t;for(const id in Y.now.tanks){const n=Y.now.tanks[id],o=Y.tb.tanks[id]||[0,0,0,0,0,0,0,0,0];const db=n[0]-o[0];if(db>0){yt[id]=[db,n[1]-o[1]];yb+=db;yw+=n[1]-o[1];yd+=n[2]-o[2];yf+=n[3]-o[3];ys+=n[6]-o[6]}}}
+  const late=from&&from>Date.UTC(y,0,4),fromS=from?new Date(from).toLocaleDateString('uk-UA'):'';
   // 1. обкладинка
-  S.push(`<div class="wk an">Підсумки року</div><div class="wmid an">${esc(d.nick)}</div><div class="wbig an">${y}</div><p class="wsm an">${yb?`Рік рахуємо з 1 січня ${y}: ці цифри дає tomato.gg. Рекорди, медалі й відмітки — за весь час акаунта, з даних Wargaming.`:`Рекорди, медалі й відмітки — за весь час акаунта, з даних Wargaming${yr===null||(d.yr&&d.yr.noKey)?'. Річна статистика з’явиться трохи згодом.':'.'}`}</p>`);
-  // 2. бої за рік (tomato) або за весь час
-  if(yb){
-    const wr=wnum(rc,['winrate','winRate','wr']),wins=wnum(rc,['wins']),dpg=wnum(rc,['dpg','damage','avgDamage','damage_dealt']),wn8=wnum(rc,['wn8','WN8']);
-    const wrp=wr!=null?(wr>1?wr:wr*100):(wins!=null?wins/yb*100:null);
-    let bars='';
-    if(Array.isArray(yr.months)&&yr.months.length){
-      const m=new Array(12).fill(0);
-      for(const s of yr.months){const t=s.date||s.start||s.timestamp||s.time||s.month||s.period;const dt=t!=null?new Date(typeof t==='number'&&t<1e12?t*1000:t):null;const b=wnum(s,['battles','battlesCount']);if(dt&&!isNaN(dt)&&dt.getFullYear()===y&&b)m[dt.getMonth()]+=b}
-      const mx=Math.max(...m,1);bars=`<div class="wbars an">${m.map((v,i)=>`<div><small>${v?fmt(v):''}</small><i style="height:${Math.round(v/mx*100)}%"></i><span>${WRMON[i]}</span></div>`).join('')}</div>`;
-    }
-    S.push(`<div class="wbig an">${fmt(yb)}</div><div class="wmid an">боїв у ${y} році</div><div class="wkp an">${wrp!=null?`<div><small>Перемог</small><b>${fmt(wrp,1)}%</b></div>`:''}${dpg!=null?`<div><small>Сер. шкода</small><b>${fmt(Math.round(dpg))}</b></div>`:''}${wn8!=null?`<div><small>WN8</small><b>${fmt(Math.round(wn8))}</b></div>`:''}</div>${bars}`);
-  }else{
-    S.push(`<div class="wbig an">${fmt(st.battles||0)}</div><div class="wmid an">боїв за весь час</div><div class="wkp an"><div><small>Перемог</small><b>${fmt(st.battles?st.wins/st.battles*100:0,1)}%</b></div><div><small>Вижив у</small><b>${fmt(st.battles?st.survived_battles/st.battles*100:0,1)}%</b></div><div><small>Знищено танків</small><b>${fmt(st.frags||0)}</b></div></div>`);
+  S.push(`<div class="wk an">Підсумки року</div><div class="wmid an">${esc(d.nick)}</div><div class="wbig an">${y}</div><p class="wsm an">${Y?(late?`Рік сайт рахує з ${fromS} — відтоді, як ти вперше увійшов. З наступного року — з 1 січня.`:`Рік рахуємо з 1 січня ${y}.`)+' Рекорди, медалі й відмітки — за весь час акаунта.':'Рекорди, медалі й відмітки — за весь час акаунта, з даних Wargaming.'}</p>`);
+  // 2. бої за рік або за весь час
+  if(yb>0){
+    let bars='';const M=Y.months;
+    if(Array.isArray(M)&&M.some(v=>v>0)){const mx=Math.max(...M,1);bars=`<div class="wbars an">${M.map((v,i)=>`<div><small>${v?fmt(v):''}</small><i style="height:${Math.round(v/mx*100)}%"></i><span>${WRMON[i]}</span></div>`).join('')}</div>`}
+    S.push(`<div class="wbig an">${fmt(yb)}</div><div class="wmid an">боїв ${late?'з '+fromS:'у '+y+' році'}</div><div class="wkp an"><div><small>Перемог</small><b>${fmt(yw/yb*100,1)}%</b></div><div><small>Сер. шкода</small><b>${fmt(Math.round(yd/yb))}</b></div><div><small>Шкоди всього</small><b>${fmt(yd)}</b></div><div><small>Знищено</small><b>${fmt(yf)}</b></div><div><small>Вижив</small><b>${fmt(ys/yb*100,1)}%</b></div></div>${bars}`);
   }
+  S.push(`<div class="wbig an">${fmt(st.battles||0)}</div><div class="wmid an">боїв за весь час</div><div class="wkp an"><div><small>Перемог</small><b>${fmt(st.battles?st.wins/st.battles*100:0,1)}%</b></div><div><small>Вижив у</small><b>${fmt(st.battles?st.survived_battles/st.battles*100:0,1)}%</b></div><div><small>Знищено танків</small><b>${fmt(st.frags||0)}</b></div></div>`);
+  d.yt=yt;d.yb=yb;
   // 3. улюблений танк
-  const top=d.tanks.filter(t=>t.all&&t.all.battles).sort((a,b)=>b.all.battles-a.all.battles).slice(0,6);
+  const yrTop=d.yb>=20?Object.entries(d.yt).map(([id,v])=>({tank_id:+id,all:{battles:v[0],wins:v[1]}})):null;
+  const top=(yrTop||d.tanks.filter(t=>t.all&&t.all.battles)).sort((a,b)=>b.all.battles-a.all.battles).slice(0,6);
   if(top.length){const f=wrTank(d.byId,top[0].tank_id),fb=top[0].all;const mx=top[1]?top[1].all.battles:1;
-    S.push(`<div class="wk an">Твоє серце належить</div><div class="wtk an"><div><div class="wmid">${esc(f.n)}</div><p class="wsub">${fmt(fb.battles)} боїв разом, ${fmt(fb.wins/fb.battles*100,1)}% перемог.</p></div>${f.img?`<img src="${esc(f.img)}" alt="">`:''}</div>${top.length>1?`<div class="wlist an">${top.slice(1).map(t=>{const k=wrTank(d.byId,t.tank_id);return`<div><span>${esc(k.n)}</span><i style="width:${Math.round(t.all.battles/mx*100)}%"></i><b>${fmt(t.all.battles)}</b></div>`}).join('')}</div>`:''}`)}
+    S.push(`<div class="wk an">${yrTop?'Цього року':'За весь час'} твоє серце належить</div><div class="wtk an"><div><div class="wmid">${esc(f.n)}</div><p class="wsub">${fmt(fb.battles)} боїв разом, ${fmt(fb.wins/fb.battles*100,1)}% перемог.</p></div>${f.img?`<img src="${esc(f.img)}" alt="">`:''}</div>${top.length>1?`<div class="wlist an">${top.slice(1).map(t=>{const k=wrTank(d.byId,t.tank_id);return`<div><span>${esc(k.n)}</span><i style="width:${Math.round(t.all.battles/mx*100)}%"></i><b>${fmt(t.all.battles)}</b></div>`}).join('')}</div>`:''}`)}
   // 4. шкода, засвіт, блок
   const asg=Math.round((st.avg_damage_assisted||0)*(st.battles||0)),blk=Math.round((st.avg_damage_blocked||0)*(st.battles||0));
   S.push(`<div class="wbig cr an">${fmt(st.damage_dealt||0)}</div><div class="wmid an">шкоди нанесено</div><p class="wsub an">А ще ${fmt(asg)} шкоди по твоєму засвіту й гуслі — і ${fmt(blk)} заблоковано бронею.</p><div class="wkp an"><div><small>Шкода</small><b>${fmt(st.damage_dealt||0)}</b></div><div><small>Засвіт і гуслі</small><b>${fmt(asg)}</b></div><div><small>Блок бронею</small><b>${fmt(blk)}</b></div><div><small>Засвічено ворогів</small><b>${fmt(st.spotted||0)}</b></div></div>`);
@@ -1940,7 +1938,7 @@ function wrSlides(d){
   S.push(`<div class="wk an">Відмітки й класність</div><div class="wkp an"><div><small>3 відмітки</small><b>${fmt(mk[3])}</b></div><div><small>2 відмітки</small><b>${fmt(mk[2])}</b></div><div><small>1 відмітка</small><b>${fmt(mk[1])}</b></div></div><div class="wkp an"><div><small>Майстер</small><b>${fmt(ms[4])}</b></div><div><small>I ступінь</small><b>${fmt(ms[3])}</b></div><div><small>II ступінь</small><b>${fmt(ms[2])}</b></div><div><small>III ступінь</small><b>${fmt(ms[1])}</b></div></div><div class="wbig an">🌲 ${fmt(d.trees)}</div><p class="wsub an">дерев зрубано. Лісники досі шукають винного.</p>`);
   // 9. картка
   const fav=top.length?wrTank(d.byId,top[0].tank_id).n:'—';
-  S.push(`<div class="wcard an"><div class="wk">Mr Antibiotik · ${y}</div><h4>${esc(d.nick)}</h4><div class="wkp"><div><small>Боїв${yb?' за рік':''}</small><b>${fmt(yb||st.battles||0)}</b></div><div><small>Перемог</small><b>${fmt(st.battles?st.wins/st.battles*100:0,1)}%</b></div></div><div class="wkp"><div><small>Улюблений танк</small><b>${esc(fav)}</b></div><div><small>Рекорд шкоди</small><b>${fmt(st.max_damage||0)}</b></div></div><div class="wkp"><div><small>3 відмітки</small><b>${fmt(mk[3])}</b></div><div><small>Майстрів</small><b>${fmt(ms[4])}</b></div><div><small>Нагород</small><b>${fmt(tot)}</b></div></div></div><div class="wbt an"><button type="button" class="pill cr" id="wrsh">Поділитися</button><button type="button" class="pill ol" id="wrag">Переглянути ще раз</button></div>${yb?'<p class="wsm an" style="text-align:center;align-self:center">Річна статистика: <a href="https://tomato.gg" target="_blank" rel="noopener">tomato.gg</a></p>':''}`);
+  S.push(`<div class="wcard an"><div class="wk">Mr Antibiotik · ${y}</div><h4>${esc(d.nick)}</h4><div class="wkp"><div><small>Боїв${d.yb?' за рік':''}</small><b>${fmt(d.yb||st.battles||0)}</b></div><div><small>Перемог</small><b>${fmt(st.battles?st.wins/st.battles*100:0,1)}%</b></div></div><div class="wkp"><div><small>Улюблений танк</small><b>${esc(fav)}</b></div><div><small>Рекорд шкоди</small><b>${fmt(st.max_damage||0)}</b></div></div><div class="wkp"><div><small>3 відмітки</small><b>${fmt(mk[3])}</b></div><div><small>Майстрів</small><b>${fmt(ms[4])}</b></div><div><small>Нагород</small><b>${fmt(tot)}</b></div></div></div><div class="wbt an"><button type="button" class="pill cr" id="wrsh">Поділитися</button><button type="button" class="pill ol" id="wrag">Переглянути ще раз</button></div>`);
   return S;
 }
 function wrGo(i){const sl=[...$('wrs').children];if(!sl.length)return;i=Math.max(0,Math.min(sl.length-1,i));

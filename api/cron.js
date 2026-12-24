@@ -25,6 +25,7 @@ module.exports = async (req, res) => {
       if (Date.now() - t0 > 50e3) return L.send(res, 200, { checked, saved, errors, stopped: 'time' });
       const a = info[id]; checked++;
       if (!a || !a.statistics) continue;
+      try { await require('./_yr').ensureBase(id, new Date().getUTCFullYear()); } catch (e) {}
       try {
         const idx = await L.getIndex(id);
         const last = idx[idx.length - 1];

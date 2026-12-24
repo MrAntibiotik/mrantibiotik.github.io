@@ -73,6 +73,23 @@
    "dest": "/site/google$1.html"
   },
   {
+   "src": "/(en|cs|pl)/?",
+   "dest": "/api/page?v=&l=$1"
+  },
+  {
+   "src": "/(en|cs|pl)/(wn8|tanks|mods|about|links|donate|zvit|replays|merch|me)/?",
+   "dest": "/api/page?v=$2&l=$1"
+  },
+  {
+   "src": "/(en|cs|pl)/t/(.+)",
+   "dest": "/api/share?s=$2&l=$1"
+  },
+  {
+   "src": "/(en|cs|pl)/equip",
+   "status": 301,
+   "headers": {"Location": "/$1/tanks"}
+  },
+  {
    "src": "/equip",
    "status": 301,
    "headers": {"Location": "/tanks"}

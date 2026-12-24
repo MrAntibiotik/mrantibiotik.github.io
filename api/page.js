@@ -22,6 +22,7 @@ const P = {
   merch: ['Мерч Mr Antibiotik — скоро', 'Мерч каналу Mr Antibiotik: перша лінійка скоро.']
 };
 const T = require('./_tanks');
+const I = require('./_i18n');
 const SM_PAGES = ['', 'wn8', 'tanks', 'mods', 'about', 'links', 'donate', 'zvit', 'replays', 'merch'];
 const slug = r => r[0] + '-' + String(r[1]).replace(/[^0-9A-Za-zА-Яа-яЇїІіЄєҐґ]+/g, '-').replace(/^-|-$/g, '');
 const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -30,12 +31,15 @@ async function sitemap(req, res) {
   const day = new Date().toISOString().slice(0, 10);
   let rows = [];
   try { rows = (await T.current(false)).rows || []; } catch (e) {}
-  const u = SM_PAGES.map(p => `<url><loc>${BASE}/${p}</loc><lastmod>${day}</lastmod><priority>${p ? '0.8' : '1.0'}</priority></url>`)
-    .concat(rows.map(r => `<url><loc>${x(BASE + '/t/' + encodeURI(slug(r)))}</loc><lastmod>${day}</lastmod><priority>${r[3] >= 8 ? '0.6' : '0.4'}</priority></url>`));
+  // кожна сторінка — чотирма мовами, з посиланнями на інші мовні версії (hreflang)
+  const alt = p => I.LANGS.map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${x(I.url(l, p))}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${x(I.url('uk', p))}"/>`;
+  const one = (p, pr) => I.LANGS.map(l => `<url><loc>${x(I.url(l, p))}</loc>${alt(p)}<lastmod>${day}</lastmod><priority>${pr}</priority></url>`).join('\n');
+  const u = SM_PAGES.map(p => one('/' + p, p ? '0.8' : '1.0'))
+    .concat(rows.map(r => one('/t/' + encodeURI(slug(r)), r[3] >= 8 ? '0.6' : '0.4')));
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
-  res.end(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${u.join('\n')}\n</urlset>\n`);
+  res.end(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${u.join('\n')}\n</urlset>\n`);
 }
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -166,7 +170,9 @@ module.exports = async (req, res) => {
   if (v === 'mywtr') return require('./_wtr')(req, res);
   if (v === 'rp') return require('./_rp').handle(req, res).catch(e => { res.statusCode = 500; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify({ error: 'Помилка сервера: ' + e.message })); });
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
+  const lang = I.pick(new URL(req.url, BASE).searchParams.get('l'));
   let h = tpl;
+  const known = !!P[v] || v === '' || v === 'me';
   if (P[v]) {
     const [t, d] = P[v], u = `${BASE}/${v}`;
     h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(t)}</title>`)
@@ -176,7 +182,9 @@ module.exports = async (req, res) => {
       .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(t)}">`)
       .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(d)}">`);
   }
-  res.statusCode = P[v] ? 200 : 404;
+  h = I.localize(h, lang, '/' + (known ? v : ''));
+  if (v === 'me') h = h.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
+  res.statusCode = known ? 200 : 404;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   res.end(h);

@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const T = require('./_tanks');
 const I = require('./_i18n');
+const S = require('./_ssr');
 const TR = {
   en: { ty: { LT: 'light tank', MT: 'medium tank', HT: 'heavy tank', TD: 'tank destroyer', SPG: 'SPG' }, nat: { ussr: 'USSR', germany: 'Germany', usa: 'USA', france: 'France', uk: 'UK', china: 'China', japan: 'Japan', czech: 'Czechoslovakia', sweden: 'Sweden', poland: 'Poland', italy: 'Italy', intunion: 'Intl. Union' },
     title: (nm, t) => `${nm} — combined damage for 3 marks, Ace Tanker XP · tier ${t} · WoT`, head: (nm, nat, ty, t, pr) => `${nm} (${nat}, tier ${t} ${ty}${pr ? ', premium' : ''}).`,
@@ -32,8 +33,8 @@ module.exports = async (req, res) => {
   const lang = I.pick(req.query && req.query.l), X = TR[lang];
   const id = parseInt(s, 10);
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
-  let r = null;
-  try { const out = await T.current(false); r = (out.rows || []).find(x => x[0] === id) || null; } catch (e) {}
+  let r = null, rows = [];
+  try { const out = await T.current(false); rows = out.rows || []; r = rows.find(x => x[0] === id) || null; } catch (e) {}
   let h = tpl;
   if (r) {
     const nm = r[1], tier = ROM[r[3]] || '', ty = TYN[r[4]] || r[4], nat = NAT[r[5]] || r[5];
@@ -65,6 +66,7 @@ module.exports = async (req, res) => {
       .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${esc(img)}">`)
       .replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
     h = I.localize(h, lang, tp, [title, desc]);
+    h = S.put(h, S.tank(r, rows, lang, desc));
   } else {
     h = h.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   }

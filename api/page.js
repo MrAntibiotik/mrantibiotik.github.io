@@ -184,6 +184,7 @@ module.exports = async (req, res) => {
   }
   h = I.localize(h, lang, '/' + (known ? v : ''));
   if (v === 'me') h = h.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
+  if (v === 'tanks') { try { const out = await T.current(false); if (out.rows && out.rows.length) h = require('./_ssr').put(h, require('./_ssr').list(out.rows, lang)); } catch (e) {} }
   res.statusCode = known ? 200 : 404;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');

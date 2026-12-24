@@ -57,6 +57,10 @@
    "dest": "/api/page?v=img&t=$1"
   },
   {
+   "src": "/6be9f64e9938f59b014ff5d1714814bf\\.txt",
+   "dest": "/site/6be9f64e9938f59b014ff5d1714814bf.txt"
+  },
+  {
    "src": "/robots.txt",
    "dest": "/site/robots.txt"
   },

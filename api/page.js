@@ -27,6 +27,23 @@ const SM_PAGES = ['', 'wn8', 'tanks', 'mods', 'about', 'links', 'donate', 'zvit'
 const slug = r => r[0] + '-' + String(r[1]).replace(/[^0-9A-Za-zА-Яа-яЇїІіЄєҐґ]+/g, '-').replace(/^-|-$/g, '');
 const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 let tpl = null;
+// IndexNow: повідомити Bing, Seznam, Yandex, Naver про всі сторінки сайту (не частіше разу на 7 днів)
+const INK = '6be9f64e9938f59b014ff5d1714814bf';
+async function indexnow(force) {
+  const L = require('./_lib');
+  if (L.hasDB && !force) { try { const [t] = await L.redis([['GET', 'indexnow']]); if (t && Date.now() - +t < 7 * 864e5) return { skipped: 'recent' }; } catch (e) {} }
+  let rows = []; try { rows = (await T.current(false)).rows || []; } catch (e) {}
+  const paths = SM_PAGES.map(p => '/' + p).concat(rows.map(r => '/t/' + encodeURI(slug(r))));
+  const urls = []; for (const p of paths) for (const l of I.LANGS) urls.push(I.url(l, p));
+  const out = [];
+  for (let i = 0; i < urls.length; i += 9000) {
+    const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host: 'www.mrantibiotik.com', key: INK, keyLocation: `${BASE}/${INK}.txt`, urlList: urls.slice(i, i + 9000) }) });
+    out.push(r.status);
+  }
+  if (L.hasDB) { try { await L.redis([['SET', 'indexnow', String(Date.now())]]); } catch (e) {} }
+  return { urls: urls.length, status: out };
+}
 async function sitemap(req, res) {
   const day = new Date().toISOString().slice(0, 10);
   let rows = [];
@@ -160,6 +177,7 @@ async function wtr(req, res) {
 module.exports = async (req, res) => {
   const v = new URL(req.url, BASE).searchParams.get('v');
   if (v === 'sitemap') return sitemap(req, res);
+  if (v === 'indexnow') { const o = await indexnow(false).catch(e => ({ error: e.message })); res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify(o)); }
   if (v === 'img') return thumb(req, res);
   if (v === 'mk') return mark(req, res);
   if (v === 'zup' && req.method === 'POST') return zup(req, res);
@@ -190,3 +208,4 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   res.end(h);
 };
+module.exports.indexnow = indexnow;

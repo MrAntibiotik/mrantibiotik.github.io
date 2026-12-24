@@ -73,7 +73,12 @@
    "dest": "/site/google$1.html"
   },
   {
-   "src": "/(wn8|tanks|equip|mods|about|links|donate|zvit|replays|merch)",
+   "src": "/equip",
+   "status": 301,
+   "headers": {"Location": "/tanks"}
+  },
+  {
+   "src": "/(wn8|tanks|mods|about|links|donate|zvit|replays|merch)",
    "dest": "/api/page?v=$1"
   },
   {

@@ -59,7 +59,7 @@ function localize(h, lang, p, meta) {
   h = h.replace('<html lang="uk">', `<html lang="${l}">`)
     .replace('<script src="/site/i18n/engine.js"></script>', `<script src="/site/i18n/${l}.js"></script>\n<script src="/site/i18n/engine.js"></script>`)
     .replace(/<meta property="og:locale" content="[^"]*">/, `<meta property="og:locale" content="${LOC[l]}">\n<meta property="og:locale:alternate" content="uk_UA">`);
-  const m = meta || (META[l] || {})[p.replace(/^\//, '')];
+  const m = meta || (META[l] || {})[p.replace(/^\//, '')] || (META[l] || {})[''];
   if (m) {
     h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(m[0])}</title>`)
       .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(m[1])}">`)

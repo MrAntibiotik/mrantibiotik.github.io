@@ -77,6 +77,12 @@
       var core = k.slice(a ? a[0].length : 0, b ? k.length - b[0].length : k.length).trim();
       if (core && core !== k) { var cv = tr1(core, (deep || 0) + 1); if (cv != null) return (a ? a[0] : '') + cv + (b ? b[0] : ''); }
     }
+    // латиниця чи числа поруч з українським словом: «V ТТ», «фоловерів Twitch», «Показати всі танки (193)»
+    var a2 = k.match(/^[^А-Яа-яЇїІіЄєҐґ«]+/), b2 = k.match(/[^А-Яа-яЇїІіЄєҐґ»]+$/);
+    if ((a2 || b2) && !(a && b && a2 && b2 && a[0] === a2[0] && b[0] === b2[0])) {
+      var core2 = k.slice(a2 ? a2[0].length : 0, b2 ? k.length - b2[0].length : k.length);
+      if (core2 && core2 !== k && /^\S/.test(core2)) { var cv2 = tr1(core2.trim(), (deep || 0) + 1); if (cv2 != null) return (a2 ? a2[0] : '') + cv2 + (b2 ? b2[0] : ''); }
+    }
     return null;
   }
   function tr(s) {
@@ -86,6 +92,8 @@
     var a = s.match(/^\s*/)[0], b = s.match(/\s*$/)[0];
     return a + v + b;
   }
+  // назви з довідника Wargaming (карти, нагороди) — догружаються мовою сторінки
+  window.i18nAdd = function (o) { var n = 0; for (var k in o) if (o.hasOwnProperty(k) && !D.hasOwnProperty(k)) { D[k] = o[k]; n++; } if (n) doEl(document.body || document.documentElement); };
   window.t = function (s) { var v = tr(String(s)); return v == null ? s : v; };
   var OUT = new WeakMap(), AT = ['title', 'placeholder', 'aria-label', 'alt', 'data-tip', 'label'];
   function skip(el) { for (; el && el.nodeType === 1; el = el.parentNode) { var n = el.nodeName; if (n === 'SCRIPT' || n === 'STYLE' || n === 'TEXTAREA' || el.getAttribute('translate') === 'no') return true; } return false; }

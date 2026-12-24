@@ -1356,6 +1356,13 @@ async function api(method,params){
   if(j.status!=='ok')throw new Error((j.error&&j.error.message)||'Помилка API Wargaming');
   return j.data;
 }
+// не українською: назви карт і нагород із довідника Wargaming мовою сторінки (кеш на добу)
+(function(){if(!window.LANG||LANG==='uk'||!window.i18nAdd)return;const K='wgnames-'+LANG;
+  try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<864e5){i18nAdd(c.d);return}}catch(e){}
+  const get=(m,f,l)=>fetch(CFG.API+m+'?'+new URLSearchParams({application_id:CFG.APP_ID,language:l,fields:f})).then(r=>r.json()).then(j=>j.status==='ok'?j.data:{}).catch(()=>({}));
+  Promise.all([get('encyclopedia/arenas/','arena_id,name_i18n','uk'),get('encyclopedia/arenas/','arena_id,name_i18n',LANG),get('encyclopedia/achievements/','name,name_i18n','uk'),get('encyclopedia/achievements/','name,name_i18n',LANG)]).then(([au,al,cu,cl])=>{
+    const d={};for(const k in au)if(al[k]&&au[k].name_i18n)d[au[k].name_i18n]=al[k].name_i18n;for(const k in cu)if(cl[k]&&cu[k].name_i18n)d[cu[k].name_i18n.replace(/\s+/g,' ').trim()]=cl[k].name_i18n;
+    try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}))}catch(e){}i18nAdd(d)})})();
 async function direct(q){
   let id=q.id;
   if(!id){const d=await api('account/list/',{search:q.nick,type:'exact'});if(!d||!d.length)throw new Error('Гравця «'+q.nick+'» не знайдено на сервері EU');id=d[0].account_id}

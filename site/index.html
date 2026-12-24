@@ -69,6 +69,7 @@ fit();addEventListener('resize',fit)})();
   <a class="sbrand" href="/"><img class="lg" src="/logo.svg" alt="" width="34" height="34"><span><b>Mr Antibiotik</b><small>Танки українською</small></span></a>
   <a href="/"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="snt"><b>Головна</b><small>Стріми та новини каналу</small></span></a>
   <a href="#me"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="snt"><b>Мій кабінет</b><small>Ресурси, ангар, моя WN8</small></span></a>
+  <a href="/pidsumky"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="snt"><b>Підсумки року</b><small>Твій рік у танках</small></span></a>
   <a href="/wn8"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></svg></span><span class="snt"><b>Статистика WN8</b><small>Будь-який гравець</small></span></a>
   <a href="/tanks"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="13.5" width="17" height="5.5" rx="2.75"/><path d="M6 13.5l1.5-4h7l1.5 4M11 9.5V7h10"/></svg></span><span class="snt"><b>Танки</b><small>Відмітки й Майстер</small></span></a>
   <a href="/mods"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><span class="snt"><b>Модпак</b><small>Моди українською</small></span></a>
@@ -739,7 +740,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <button class="pill cr" type="button" id="melogin">Увійти через Wargaming</button>
     </div>
     <div class="glass cab" id="cab" hidden>
-      <div class="mehd"><div><h3 id="menick">Мій кабінет</h3><p class="note" id="meinfo"></p></div><div class="mebt"><button class="pill ol" type="button" id="mejump">Повна статистика WN8 ↓</button><button class="pill ol" type="button" data-logout>Вийти з акаунта</button></div></div>
+      <div class="mehd"><div><h3 id="menick">Мій кабінет</h3><p class="note" id="meinfo"></p></div><div class="mebt"><a class="pill cr" href="/pidsumky">Підсумки року ★</a><button class="pill ol" type="button" id="mejump">Повна статистика WN8 ↓</button><button class="pill ol" type="button" data-logout>Вийти з акаунта</button></div></div>
       <div class="kp mek" id="mekp"></div>
       <h4 class="meh">Ресурси акаунта</h4>
       <div class="cres" id="cres"></div>
@@ -769,6 +770,41 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <div class="tkl" id="cgl"></div>
       <button class="pill ol morebtn" id="cgm" type="button" hidden>Показати ще</button>
       <p class="note">Wargaming віддає лише танки, на яких зіграно хоча б один бій. Танки з ангару без жодного бою тут не з'являться.</p>
+    </div>
+  </div>
+</section>
+<style>
+.wr{max-width:980px;margin:0 auto}
+.wrst{position:relative;min-height:min(72svh,620px);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 80% 20%,rgba(217,120,95,.18),transparent 70%),linear-gradient(160deg,#1d1712,#0f0c0a);border:1px solid var(--line)}
+.wrsl{position:absolute;inset:0;overflow-y:auto;padding:clamp(22px,5vw,56px);display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;transform:translateX(40px);transition:opacity .45s,transform .45s;pointer-events:none}
+.wrsl.on{opacity:1;transform:none;pointer-events:auto}.wrsl.out{transform:translateX(-40px)}
+.wrsl .wk{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.wrsl .wbig{font:800 clamp(54px,12vw,128px)/1 Inter,system-ui,sans-serif;color:var(--cream);letter-spacing:-.03em}
+.wrsl .wbig.cr{color:#e9735a}.wrsl .wmid{font:800 clamp(26px,5vw,48px)/1.1 Inter,system-ui,sans-serif;color:var(--cream)}
+.wrsl .wsub{font-size:clamp(16px,2.2vw,20px);color:var(--ink);max-width:640px}.wrsl .wsm{font-size:14px;color:var(--mute);max-width:640px}
+.wrsl.on .an{animation:wrin .7s both}.wrsl.on .an:nth-child(2){animation-delay:.12s}.wrsl.on .an:nth-child(3){animation-delay:.24s}.wrsl.on .an:nth-child(4){animation-delay:.36s}.wrsl.on .an:nth-child(5){animation-delay:.48s}.wrsl.on .an:nth-child(6){animation-delay:.6s}
+@keyframes wrin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.wkp{display:flex;flex-wrap:wrap;gap:10px}.wkp div{background:rgba(243,236,226,.07);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:110px}.wkp small{display:block;font-size:12px;color:var(--mute)}.wkp b{font-size:20px;color:var(--cream)}
+.wbars{display:flex;align-items:flex-end;gap:6px;height:130px;max-width:640px}.wbars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mute)}.wbars i{display:block;width:100%;border-radius:5px 5px 0 0;background:linear-gradient(#e9735a,#9a4636);min-height:2px;transition:height .9s}.wbars span{margin-top:4px}
+.wtk{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.wtk img{width:min(300px,60vw);height:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+.wlist{display:grid;gap:6px;max-width:640px}.wlist div{display:grid;grid-template-columns:minmax(120px,1fr) 2fr auto;gap:10px;align-items:center;font-size:14px}.wlist i{display:block;height:10px;border-radius:5px;background:#c7845f}
+.wmed{display:flex;flex-wrap:wrap;gap:12px}.wmed figure{margin:0;width:92px;text-align:center;font-size:12px;color:var(--mute)}.wmed img{width:64px;height:auto}.wmed b{display:block;color:var(--cream);font-size:15px}
+.wcard{align-self:center;width:min(420px,100%);background:#17120e;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px}.wcard h4{margin:0;font-size:22px;color:var(--cream)}
+.wcard .wkp div{min-width:0;flex:1}.wbt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.wrnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}.wrb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(243,236,226,.06);color:var(--ink);font-size:24px;cursor:pointer}.wrb:disabled{opacity:.3;cursor:default}
+.wrdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.wrdots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(243,236,226,.25);cursor:pointer}.wrdots button[aria-current]{background:#e9735a;width:22px;border-radius:5px}
+@media(prefers-reduced-motion:reduce){.wrsl{transition:none}.wrsl.on .an{animation:none}}
+</style>
+<section id="v-pidsumky" data-view="pidsumky" hidden>
+  <div class="wrap">
+    <div class="glass cab" id="wrlog" hidden>
+      <h3>Підсумки року</h3>
+      <p class="note">Увійди через Wargaming — і побачиш свій рік у танках: бої, улюблений танк, шкоду, промахи, найкращий бій, медалі й відмітки.</p>
+      <button class="pill cr" type="button" id="wrlogin">Увійти через Wargaming</button>
+    </div>
+    <div class="wr" id="wr" hidden>
+      <div class="wrst" id="wrs" aria-live="polite"><div class="wrsl on"><p class="note">Збираю твій рік…</p></div></div>
+      <div class="wrnav"><button type="button" class="wrb" id="wrp" aria-label="Назад">‹</button><div class="wrdots" id="wrd"></div><button type="button" class="wrb" id="wrn" aria-label="Далі">›</button></div>
     </div>
   </div>
 </section>
@@ -1028,7 +1064,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(cons
 function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 /* ---------- сторінки ---------- */
-const VIEWS={home:'',me:'Мій кабінет',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',zvit:'Звіти по зборах',replays:'Реплеї гравців',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
+const VIEWS={home:'',me:'Мій кабінет',pidsumky:'Підсумки року',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',zvit:'Звіти по зборах',replays:'Реплеї гравців',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
 const hero=$('top');
 let lastV='';
 function route(){
@@ -1037,6 +1073,7 @@ function route(){
   if(v==='tanks'&&window.tanksRoute)tanksRoute(sub);
   if(v==='zvit')setTimeout(()=>window.zRender&&window.zRender());
   if(v==='replays')setTimeout(()=>window.rpRender&&window.rpRender());
+  if(v==='pidsumky')setTimeout(()=>window.wrRender&&window.wrRender());
   if(v===lastV&&v==='tanks')return;
   lastV=v;
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
@@ -1838,6 +1875,99 @@ if(qs.get('status')==='ok'&&qs.get('account_id')){
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-cab]');if(!a)return;let u=null;try{u=sess.get('wg')}catch(_){}if(u&&u.id){e.preventDefault();location.hash='#me'}});
 function logout(){sess.del('wg');CB.id=null;CB.rows=[];meView();meUI();placeWn8(lastV);if(document.querySelector('#v-replays:not([hidden])'))rpUpUI();show({nick:CFG.MY_NICK});if(lastV==='me')window.scrollTo(0,0)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-logout]'))logout()});
+/* ---------- підсумки року (як Wrapped): дані WG + рік із tomato.gg ---------- */
+const WR={i:0,n:0,load:null,id:null};
+const WRMED=[['medalKolobanov','Медаль Колобанова'],['heroesOfRassenay','Медаль героїв Расейняя'],['medalRadleyWalters','Медаль Редлі-Волтерса'],['medalLafayettePool','Медаль Пула'],['medalPascucci','Медаль Паскуччі'],['medalFadin','Медаль Фадіна'],['medalBillotte','Медаль Бійота'],['medalNikolas','Медаль Ніколса'],['medalTarczay','Медаль Тарцая'],['medalDeLanglade','Медаль де Ланглада'],['medalBurda','Медаль Бурди'],['medalOrlik','Медаль Орлика'],['medalOskin','Медаль Оськіна'],['medalHalonen','Медаль Халонена'],['medalTamadaYoshio','Медаль Йошіо Тамада'],['medalDumitru','Медаль Думітру'],['medalLehvaslaiho','Медаль Лехвеслайхо'],['medalBrunoPietro','Медаль Бруно'],['medalWittmann','Медаль Бьольтера'],['medalCrucialContribution','Вирішальний внесок'],['medalBrothersInArms','Брати по зброї'],['mainGun','Основний калібр'],['raider','Рейдер'],['kamikaze','Камікадзе'],['warrior','Воїн']];
+const WRSER=[['titleSniper','Стрілець','влучань поспіль'],['invincible','Невразливий','боїв поспіль без втрати міцності'],['diehard','Живучий','боїв поспіль живим'],['handOfDeath','Коса Смерті','знищень поспіль'],['armorPiercer','Бронебійник','пробиттів поспіль']];
+const WRMON=['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+const wnum=(o,ks)=>{if(!o)return null;for(const k of ks){const v=o[k];if(v!=null&&v!==''&&!isNaN(+v))return +v}return null};
+async function wrLoad(u){
+  await tkInit();
+  const byId={};for(const r of TK.rows||[])byId[r[0]]=r;
+  const S_='battles,wins,damage_dealt,frags,spotted,shots,hits,piercings,avg_damage_blocked,avg_damage_assisted,max_damage,max_damage_tank_id,max_frags,max_frags_tank_id,max_xp,max_xp_tank_id,survived_battles,xp';
+  const [inf,ach,ts,ta,yr]=await Promise.all([
+    api('account/info/',{account_id:u.id,access_token:u.tok,fields:'nickname,created_at,statistics.trees_cut,'+S_.split(',').map(f=>'statistics.all.'+f).join(',')}),
+    api('account/achievements/',{account_id:u.id}).catch(()=>({})),
+    api('tanks/stats/',{account_id:u.id,access_token:u.tok,fields:'tank_id,mark_of_mastery,all.battles,all.wins'}).catch(()=>({})),
+    api('tanks/achievements/',{account_id:u.id,fields:'tank_id,achievements'}).catch(()=>({})),
+    fetch('/api/yr?id='+u.id,{headers:{'X-WG-Token':u.tok}}).then(r=>r.json()).catch(()=>null)
+  ]);
+  const a=inf[u.id]||{},st=(a.statistics||{}).all||{};
+  return {u,byId,nick:a.nickname||u.nick,created:a.created_at,st,trees:(a.statistics||{}).trees_cut||0,ach:(ach[u.id]||{}),tanks:ts[u.id]||[],tach:ta[u.id]||[],yr};
+}
+function wrTank(byId,id){const r=byId[id];return r?{n:r[1],img:r[7],tier:r[3]}:{n:'#'+id,img:'',tier:0}}
+function wrSlides(d){
+  const S=[],st=d.st,y=new Date().getFullYear(),yr=d.yr&&!d.yr.noKey?d.yr:null,rc=yr&&yr.recent;
+  const yb=wnum(rc,['battles','battlesCount','total_battles']);
+  // 1. обкладинка
+  S.push(`<div class="wk an">Підсумки року</div><div class="wmid an">${esc(d.nick)}</div><div class="wbig an">${y}</div><p class="wsm an">${yb?`Рік рахуємо з 1 січня ${y}: ці цифри дає tomato.gg. Рекорди, медалі й відмітки — за весь час акаунта, з даних Wargaming.`:`Рекорди, медалі й відмітки — за весь час акаунта, з даних Wargaming${yr===null||(d.yr&&d.yr.noKey)?'. Річна статистика з’явиться трохи згодом.':'.'}`}</p>`);
+  // 2. бої за рік (tomato) або за весь час
+  if(yb){
+    const wr=wnum(rc,['winrate','winRate','wr']),wins=wnum(rc,['wins']),dpg=wnum(rc,['dpg','damage','avgDamage','damage_dealt']),wn8=wnum(rc,['wn8','WN8']);
+    const wrp=wr!=null?(wr>1?wr:wr*100):(wins!=null?wins/yb*100:null);
+    let bars='';
+    if(Array.isArray(yr.months)&&yr.months.length){
+      const m=new Array(12).fill(0);
+      for(const s of yr.months){const t=s.date||s.start||s.timestamp||s.time||s.month||s.period;const dt=t!=null?new Date(typeof t==='number'&&t<1e12?t*1000:t):null;const b=wnum(s,['battles','battlesCount']);if(dt&&!isNaN(dt)&&dt.getFullYear()===y&&b)m[dt.getMonth()]+=b}
+      const mx=Math.max(...m,1);bars=`<div class="wbars an">${m.map((v,i)=>`<div><small>${v?fmt(v):''}</small><i style="height:${Math.round(v/mx*100)}%"></i><span>${WRMON[i]}</span></div>`).join('')}</div>`;
+    }
+    S.push(`<div class="wbig an">${fmt(yb)}</div><div class="wmid an">боїв у ${y} році</div><div class="wkp an">${wrp!=null?`<div><small>Перемог</small><b>${fmt(wrp,1)}%</b></div>`:''}${dpg!=null?`<div><small>Сер. шкода</small><b>${fmt(Math.round(dpg))}</b></div>`:''}${wn8!=null?`<div><small>WN8</small><b>${fmt(Math.round(wn8))}</b></div>`:''}</div>${bars}`);
+  }else{
+    S.push(`<div class="wbig an">${fmt(st.battles||0)}</div><div class="wmid an">боїв за весь час</div><div class="wkp an"><div><small>Перемог</small><b>${fmt(st.battles?st.wins/st.battles*100:0,1)}%</b></div><div><small>Вижив у</small><b>${fmt(st.battles?st.survived_battles/st.battles*100:0,1)}%</b></div><div><small>Знищено танків</small><b>${fmt(st.frags||0)}</b></div></div>`);
+  }
+  // 3. улюблений танк
+  const top=d.tanks.filter(t=>t.all&&t.all.battles).sort((a,b)=>b.all.battles-a.all.battles).slice(0,6);
+  if(top.length){const f=wrTank(d.byId,top[0].tank_id),fb=top[0].all;const mx=top[1]?top[1].all.battles:1;
+    S.push(`<div class="wk an">Твоє серце належить</div><div class="wtk an"><div><div class="wmid">${esc(f.n)}</div><p class="wsub">${fmt(fb.battles)} боїв разом, ${fmt(fb.wins/fb.battles*100,1)}% перемог.</p></div>${f.img?`<img src="${esc(f.img)}" alt="">`:''}</div>${top.length>1?`<div class="wlist an">${top.slice(1).map(t=>{const k=wrTank(d.byId,t.tank_id);return`<div><span>${esc(k.n)}</span><i style="width:${Math.round(t.all.battles/mx*100)}%"></i><b>${fmt(t.all.battles)}</b></div>`}).join('')}</div>`:''}`)}
+  // 4. шкода, засвіт, блок
+  const asg=Math.round((st.avg_damage_assisted||0)*(st.battles||0)),blk=Math.round((st.avg_damage_blocked||0)*(st.battles||0));
+  S.push(`<div class="wbig cr an">${fmt(st.damage_dealt||0)}</div><div class="wmid an">шкоди нанесено</div><p class="wsub an">А ще ${fmt(asg)} шкоди по твоєму засвіту й гуслі — і ${fmt(blk)} заблоковано бронею.</p><div class="wkp an"><div><small>Шкода</small><b>${fmt(st.damage_dealt||0)}</b></div><div><small>Засвіт і гуслі</small><b>${fmt(asg)}</b></div><div><small>Блок бронею</small><b>${fmt(blk)}</b></div><div><small>Засвічено ворогів</small><b>${fmt(st.spotted||0)}</b></div></div>`);
+  // 5. промахи
+  if(st.shots){const miss=st.shots-st.hits;
+    S.push(`<div class="wbig an">${fmt(miss)}</div><div class="wmid an">снарядів у молоко</div><p class="wsub an">Це ${fmt(miss/st.shots*100,0)} з кожних 100 пострілів. Будинки, пагорби й небо передають вітання.</p><div class="wkp an"><div><small>Пострілів</small><b>${fmt(st.shots)}</b></div><div><small>Влучань</small><b>${fmt(st.hits/st.shots*100,1)}%</b></div>${st.hits?`<div><small>Пробиттів з влучань</small><b>${fmt(st.piercings/st.hits*100,1)}%</b></div>`:''}</div>`)}
+  // 6. найкращий бій
+  if(st.max_damage){const t=wrTank(d.byId,st.max_damage_tank_id),tf=wrTank(d.byId,st.max_frags_tank_id),tx=wrTank(d.byId,st.max_xp_tank_id);
+    S.push(`<div class="wk an">Бій, про який розкажеш онукам</div><div class="wtk an"><div><div class="wbig cr">${fmt(st.max_damage)}</div><p class="wsub">шкоди за один бій на ${esc(t.n)}</p></div>${t.img?`<img src="${esc(t.img)}" alt="">`:''}</div><div class="wkp an"><div><small>Найбільше знищень</small><b>${fmt(st.max_frags||0)} · ${esc(tf.n)}</b></div><div><small>Найбільше досвіду</small><b>${fmt(st.max_xp||0)} · ${esc(tx.n)}</b></div></div>`)}
+  // 7. медалі
+  const A=d.ach.achievements||{},MS=d.ach.max_series||{};
+  const tot=Object.values(A).reduce((s,v)=>s+(+v||0),0);
+  const got=WRMED.filter(([k])=>A[k]).sort((a,b)=>A[a[0]]-A[b[0]]).slice(0,10);
+  const ser=WRSER.filter(([k])=>MS[k]).map(([k,n,w])=>`<div><small>${esc(n)}</small><b>${fmt(MS[k])}</b> <small>${w}</small></div>`).join('');
+  S.push(`<div class="wbig an">${fmt(tot)}</div><div class="wmid an">нагород за весь час</div>${got.length?`<div class="wmed an">${got.map(([k,n])=>`<figure><img src="/img/ach/${k}.webp" alt="" loading="lazy"><b>×${fmt(A[k])}</b>${esc(n)}</figure>`).join('')}</div>`:''}${ser?`<div class="wkp an">${ser}</div>`:''}`);
+  // 8. відмітки, майстри, дерева
+  const mk=[0,0,0,0];for(const t of d.tach){const m=(t.achievements||{}).marksOnGun||0;if(m>=1&&m<=3)mk[m]++}
+  const ms=[0,0,0,0,0];for(const t of d.tanks)if(t.mark_of_mastery)ms[t.mark_of_mastery]++;
+  S.push(`<div class="wk an">Відмітки й класність</div><div class="wkp an"><div><small>3 відмітки</small><b>${fmt(mk[3])}</b></div><div><small>2 відмітки</small><b>${fmt(mk[2])}</b></div><div><small>1 відмітка</small><b>${fmt(mk[1])}</b></div></div><div class="wkp an"><div><small>Майстер</small><b>${fmt(ms[4])}</b></div><div><small>I ступінь</small><b>${fmt(ms[3])}</b></div><div><small>II ступінь</small><b>${fmt(ms[2])}</b></div><div><small>III ступінь</small><b>${fmt(ms[1])}</b></div></div><div class="wbig an">🌲 ${fmt(d.trees)}</div><p class="wsub an">дерев зрубано. Лісники досі шукають винного.</p>`);
+  // 9. картка
+  const fav=top.length?wrTank(d.byId,top[0].tank_id).n:'—';
+  S.push(`<div class="wcard an"><div class="wk">Mr Antibiotik · ${y}</div><h4>${esc(d.nick)}</h4><div class="wkp"><div><small>Боїв${yb?' за рік':''}</small><b>${fmt(yb||st.battles||0)}</b></div><div><small>Перемог</small><b>${fmt(st.battles?st.wins/st.battles*100:0,1)}%</b></div></div><div class="wkp"><div><small>Улюблений танк</small><b>${esc(fav)}</b></div><div><small>Рекорд шкоди</small><b>${fmt(st.max_damage||0)}</b></div></div><div class="wkp"><div><small>3 відмітки</small><b>${fmt(mk[3])}</b></div><div><small>Майстрів</small><b>${fmt(ms[4])}</b></div><div><small>Нагород</small><b>${fmt(tot)}</b></div></div></div><div class="wbt an"><button type="button" class="pill cr" id="wrsh">Поділитися</button><button type="button" class="pill ol" id="wrag">Переглянути ще раз</button></div>${yb?'<p class="wsm an" style="text-align:center;align-self:center">Річна статистика: <a href="https://tomato.gg" target="_blank" rel="noopener">tomato.gg</a></p>':''}`);
+  return S;
+}
+function wrGo(i){const sl=[...$('wrs').children];if(!sl.length)return;i=Math.max(0,Math.min(sl.length-1,i));
+  sl.forEach((el,k)=>{el.classList.toggle('on',k===i);el.classList.toggle('out',k<i)});WR.i=i;
+  $('wrp').disabled=i===0;$('wrn').disabled=i===sl.length-1;
+  [...$('wrd').children].forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+async function wrRender(){
+  const u=cabUser();$('wrlog').hidden=!!u;$('wr').hidden=!u;if(!u)return;
+  if(WR.id===u.id&&WR.n)return wrGo(WR.i);
+  WR.id=u.id;WR.n=0;$('wrs').innerHTML='<div class="wrsl on"><p class="note">Збираю твій рік…</p></div>';$('wrd').innerHTML='';
+  try{const d=await wrLoad(u);const S=wrSlides(d);
+    $('wrs').innerHTML=S.map(h=>`<div class="wrsl">${h}</div>`).join('');WR.n=S.length;
+    $('wrd').innerHTML=S.map((_,k)=>`<button type="button" aria-label="Слайд ${k+1}"></button>`).join('');
+    wrGo(0);
+  }catch(e){WR.id=null;$('wrs').innerHTML=`<div class="wrsl on"><p class="note">Не вдалося зібрати підсумки: ${esc(e.message||e)}. Спробуй оновити сторінку.</p></div>`}
+}
+$('wrp').addEventListener('click',()=>wrGo(WR.i-1));$('wrn').addEventListener('click',()=>wrGo(WR.i+1));
+$('wrd').addEventListener('click',e=>{const b=e.target.closest('button');if(b)wrGo([...$('wrd').children].indexOf(b))});
+$('wrs').addEventListener('click',e=>{
+  if(e.target.closest('#wrag'))return wrGo(0);
+  if(e.target.closest('#wrsh')){const url=location.origin+(window.LP||'')+'/pidsumky',t='Мої підсумки року в World of Tanks';
+    if(navigator.share)navigator.share({title:t,url}).catch(()=>{});else navigator.clipboard&&navigator.clipboard.writeText(url).then(()=>{e.target.textContent='Посилання скопійовано'})}
+});
+document.addEventListener('keydown',e=>{if(lastV!=='pidsumky'||$('wr').hidden)return;if(e.key==='ArrowRight')wrGo(WR.i+1);if(e.key==='ArrowLeft')wrGo(WR.i-1)});
+(()=>{let x0=null;const el=$('wrs');el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)wrGo(WR.i+(dx<0?1:-1));x0=null})})();
+$('wrlogin').addEventListener('click',()=>$('login').click());
+window.wrRender=wrRender;
 function meUI(){
   const u=sess.get('wg'),me=$('me'),lb=$('login');
   const mine=$('mine');

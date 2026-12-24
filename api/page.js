@@ -186,11 +186,12 @@ module.exports = async (req, res) => {
   if (v === 'zl') return zlistGet(req, res);
   if (v === 'wtr') return wtr(req, res);
   if (v === 'mywtr') return require('./_wtr')(req, res);
+  if (v === 'yr') return require('./_yr')(req, res).catch(e => { res.statusCode = 500; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify({ error: e.message })); });
   if (v === 'rp') return require('./_rp').handle(req, res).catch(e => { res.statusCode = 500; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify({ error: 'Помилка сервера: ' + e.message })); });
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
   const lang = I.pick(new URL(req.url, BASE).searchParams.get('l'));
   let h = tpl;
-  const known = !!P[v] || v === '' || v === 'me';
+  const known = !!P[v] || v === '' || v === 'me' || v === 'pidsumky';
   if (P[v]) {
     const [t, d] = P[v], u = `${BASE}/${v}`;
     h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(t)}</title>`)
@@ -201,7 +202,7 @@ module.exports = async (req, res) => {
       .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(d)}">`);
   }
   h = I.localize(h, lang, '/' + (known ? v : ''));
-  if (v === 'me') h = h.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
+  if (v === 'me' || v === 'pidsumky') h = h.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
   if (v === 'tanks') { try { const out = await T.current(false); if (out.rows && out.rows.length) h = require('./_ssr').put(h, require('./_ssr').list(out.rows, lang)); } catch (e) {} }
   res.statusCode = known ? 200 : 404;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

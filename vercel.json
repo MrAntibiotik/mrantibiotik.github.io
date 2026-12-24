@@ -9,6 +9,10 @@
    "dest": "/api/page?v=wtr"
   },
   {
+   "src": "/api/yr",
+   "dest": "/api/page?v=yr"
+  },
+  {
    "src": "/docs/(.+\\.pdf)",
    "dest": "/site/docs/$1",
    "headers": {
@@ -81,7 +85,7 @@
    "dest": "/api/page?v=&l=$1"
   },
   {
-   "src": "/(en|cs|pl|fr)/(wn8|tanks|mods|about|links|donate|zvit|replays|merch|me)/?",
+   "src": "/(en|cs|pl|fr)/(wn8|tanks|mods|about|links|donate|zvit|replays|merch|me|pidsumky)/?",
    "dest": "/api/page?v=$2&l=$1"
   },
   {
@@ -105,6 +109,10 @@
   {
    "src": "/me",
    "dest": "/site/index.html"
+  },
+  {
+   "src": "/pidsumky",
+   "dest": "/api/page?v=pidsumky"
   },
   {
    "src": "/t/(.+)",

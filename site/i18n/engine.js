@@ -1,11 +1,11 @@
 /* Мови сайту: українська — основна, /en /cs /pl — переклади.
    Словник (window.I18N) підвантажує сервер для /en /cs /pl; тут — адреси, перемикач і переклад тексту сторінки. */
 (function () {
-  var LS = ['uk', 'en', 'cs', 'pl'];
-  var m = location.pathname.match(/^\/(en|cs|pl)(?=\/|$)/);
+  var LS = ['uk', 'en', 'cs', 'pl', 'fr'];
+  var m = location.pathname.match(/^\/(en|cs|pl|fr)(?=\/|$)/);
   var L = m ? m[1] : 'uk', LP = m ? '/' + L : '';
   window.LANG = L; window.LP = LP;
-  window.PATH = function () { return location.pathname.replace(/^\/(en|cs|pl)(?=\/|$)/, '') || '/'; };
+  window.PATH = function () { return location.pathname.replace(/^\/(en|cs|pl|fr)(?=\/|$)/, '') || '/'; };
   var stored = null; try { stored = localStorage.getItem('lang'); } catch (e) {}
   function detect() {
     var ls = navigator.languages || [navigator.language || ''];
@@ -14,7 +14,8 @@
       if (c === 'uk' || c === 'ru' || c === 'be') return 'uk';
       if (c === 'cs' || c === 'sk') return 'cs';
       if (c === 'pl') return 'pl';
-      if (c === 'en' || c === 'de' || c === 'fr' || c === 'es' || c === 'it' || c === 'pt' || c === 'nl') return 'en';
+      if (c === 'fr') return 'fr';
+      if (c === 'en' || c === 'de' || c === 'es' || c === 'it' || c === 'pt' || c === 'nl') return 'en';
     }
     return 'uk';
   }
@@ -42,7 +43,7 @@
   if (LP) ['pushState', 'replaceState'].forEach(function (k) {
     var f = history[k];
     history[k] = function (s, t, u) {
-      if (typeof u === 'string' && u.charAt(0) === '/' && !/^\/(en|cs|pl)(\/|$)/.test(u)) u = LP + (u === '/' ? '' : u);
+      if (typeof u === 'string' && u.charAt(0) === '/' && !/^\/(en|cs|pl|fr)(\/|$)/.test(u)) u = LP + (u === '/' ? '' : u);
       return f.call(history, s, t, u);
     };
   });

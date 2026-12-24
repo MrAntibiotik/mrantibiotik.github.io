@@ -1,8 +1,8 @@
 // Мови сайту для сервера: заголовки й описи сторінок, hreflang, мова документа.
 // Українська — без префікса; /en /cs /pl — переклади (текст сторінки перекладає /site/i18n/engine.js).
 const BASE = 'https://www.mrantibiotik.com';
-const LANGS = ['uk', 'en', 'cs', 'pl'];
-const LOC = { uk: 'uk_UA', en: 'en_GB', cs: 'cs_CZ', pl: 'pl_PL' };
+const LANGS = ['uk', 'en', 'cs', 'pl', 'fr'];
+const LOC = { uk: 'uk_UA', en: 'en_GB', cs: 'cs_CZ', pl: 'pl_PL', fr: 'fr_FR' };
 const pick = l => (LANGS.includes(l) ? l : 'uk');
 
 const META = {
@@ -41,9 +41,21 @@ const META = {
     zvit: ['Raporty ze zbiórek Mr Antibiotik — na co poszły wpłaty', 'Raporty z charytatywnych zbiórek streamera Mr Antibiotik: termowizory, systemy WRE, auta ewakuacyjne, noktowizory, detektory dronów dla 254. batalionu 118. brygady OT, Ochmatdyt. Zdjęcia i linki do wpisów.'],
     replays: ['Powtórki graczy World of Tanks — najlepsze bitwy · Mr Antibiotik', 'Powtórki najlepszych bitew World of Tanks od graczy: czołg, mapa, obrażenia, asysta, zniszczenia, medale i wynik. Wgraj swoją powtórkę — najlepsze bitwy trafią do filmów Mr Antibiotik.'],
     merch: ['Merch Mr Antibiotik — wkrótce', 'Merch kanału Mr Antibiotik: pierwsza kolekcja już wkrótce.']
+  },
+  fr: {
+    '': ['Mr Antibiotik — streams de jeux en ukrainien, calculateur WN8 et modpack WoT', 'Mr Antibiotik (Ruslan Doroshenko) — vétéran, infirmier de combat et streamer ukrainien de World of Tanks. Calculateur WN8, dégâts combinés pour 3 marques, XP pour l\'As, modpack WoT.'],
+    wn8: ['Calculateur WN8 pour World of Tanks — statistiques de session, 24 h, 7 jours · Mr Antibiotik', 'Calculateur WN8 gratuit pour World of Tanks : entre un pseudo et vois le WN8, les dégâts et le taux de victoire sur la session, 24 heures, 7 et 30 jours, 1000 batailles et toute la période. Par le streamer Mr Antibiotik.'],
+    tanks: ['Chars WoT : dégâts combinés pour 3 marques, XP pour l\'As, caractéristiques · Mr Antibiotik', 'Tous les chars de World of Tanks : combien de dégâts combinés (dégâts + assistance) il faut pour 1, 2 et 3 marques, l\'XP pour l\'As et les classes, caractéristiques, blindage et équipement.'],
+    mods: ['Modpack WoT pour 2.4 — marques, As, statistiques de session · Mr Antibiotik', 'Modpack gratuit pour World of Tanks 2.4 par Mr Antibiotik : pourcentage de marque en bataille, XP pour l\'As au garage, statistiques de session, réticule serveur, réclamation automatique des récompenses. Installateur ou ZIP.'],
+    about: ['Ruslan Doroshenko — Mr Antibiotik, vétéran et streamer World of Tanks', 'Ruslan Serhiyovych Doroshenko (Mr Antibiotik) — vétéran, infirmier de combat 2022–2023, streamer ukrainien de World of Tanks, PUBG, Elden Ring, S.T.A.L.K.E.R. Aucun contenu russe.'],
+    links: ['Où regarder les streams de Mr Antibiotik : Twitch, YouTube, TikTok, Telegram, Discord', 'Les streams de Mr Antibiotik en ukrainien — Twitch, YouTube, TikTok, la chaîne Telegram « Hôpital de campagne », Discord et Instagram. Chars, PUBG et autres jeux.'],
+    donate: ['Soutenir la chaîne Mr Antibiotik — dons, une partie va aux Forces armées', 'Soutiens le streamer ukrainien Mr Antibiotik (Ruslan Doroshenko) : Donatello, Donatik, Monobank, PayPal. Une partie des dons soutient les Forces armées de l\'Ukraine.'],
+    zvit: ['Rapports des collectes de Mr Antibiotik — où sont allés les dons', 'Rapports des collectes caritatives du streamer Mr Antibiotik : caméras thermiques, brouilleurs, véhicules d\'évacuation, vision nocturne, détecteurs de drones pour le 254e bataillon de la 118e brigade, Okhmatdyt. Photos et liens vers les publications.'],
+    replays: ['Replays des joueurs World of Tanks — meilleures batailles · Mr Antibiotik', 'Replays des meilleures batailles World of Tanks des joueurs : char, carte, dégâts, assistance, destructions, médailles et résultat. Envoie ton replay — les meilleures batailles vont dans les vidéos de Mr Antibiotik.'],
+    merch: ['Merch Mr Antibiotik — bientôt', 'Merch de la chaîne Mr Antibiotik : la première collection arrive bientôt.']
   }
 };
-const OGD = { en: 'A veteran and combat medic streams World of Tanks in Ukrainian. WN8 calculator, combined damage for 3 marks, WoT modpack.', cs: 'Veterán a bojový zdravotník streamuje World of Tanks v ukrajinštině. Kalkulačka WN8, kombinované poškození na 3 značky, modpack pro WoT.', pl: 'Weteran i medyk polowy streamuje World of Tanks po ukraińsku. Kalkulator WN8, łączne obrażenia na 3 biegłości, modpack do WoT.' };
+const OGD = { en: 'A veteran and combat medic streams World of Tanks in Ukrainian. WN8 calculator, combined damage for 3 marks, WoT modpack.', cs: 'Veterán a bojový zdravotník streamuje World of Tanks v ukrajinštině. Kalkulačka WN8, kombinované poškození na 3 značky, modpack pro WoT.', pl: 'Weteran i medyk polowy streamuje World of Tanks po ukraińsku. Kalkulator WN8, łączne obrażenia na 3 biegłości, modpack do WoT.', fr: 'Un vétéran et infirmier de combat streame World of Tanks en ukrainien. Calculateur WN8, dégâts combinés pour 3 marques, modpack WoT.' };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const url = (l, p) => BASE + (l === 'uk' ? '' : '/' + l) + (p === '/' ? (l === 'uk' ? '/' : '') : p);

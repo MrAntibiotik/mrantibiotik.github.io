@@ -13,7 +13,10 @@ const TR = {
     marks: (a, b, c) => `Kombinované poškození (poškození + asistence) na značky: 1 — ${a}, 2 — ${b}, 3 — ${c}.`, ace: (a, b) => `Zkušenosti na Mistra — ${a}, 1. třída — ${b}.`, tail: 'Parametry a vybavení.', home: 'Domů', tanks: 'Tanky' },
   pl: { ty: { LT: 'czołg lekki', MT: 'czołg średni', HT: 'czołg ciężki', TD: 'niszczyciel czołgów', SPG: 'artyleria' }, nat: { ussr: 'ZSRR', germany: 'Niemcy', usa: 'USA', france: 'Francja', uk: 'Wielka Brytania', china: 'Chiny', japan: 'Japonia', czech: 'Czechosłowacja', sweden: 'Szwecja', poland: 'Polska', italy: 'Włochy', intunion: 'Unia Międzynarodowa' },
     title: (nm, t) => `${nm} — łączne obrażenia na 3 biegłości, doświadczenie na Asa · poziom ${t} · WoT`, head: (nm, nat, ty, t, pr) => `${nm} (${nat}, ${ty} poziomu ${t}${pr ? ', premium' : ''}).`,
-    marks: (a, b, c) => `Łączne obrażenia (obrażenia + asysta) na biegłości: 1 — ${a}, 2 — ${b}, 3 — ${c}.`, ace: (a, b) => `Doświadczenie na Asa Pancernego — ${a}, 1. klasa — ${b}.`, tail: 'Parametry i wyposażenie.', home: 'Strona główna', tanks: 'Czołgi' }
+    marks: (a, b, c) => `Łączne obrażenia (obrażenia + asysta) na biegłości: 1 — ${a}, 2 — ${b}, 3 — ${c}.`, ace: (a, b) => `Doświadczenie na Asa Pancernego — ${a}, 1. klasa — ${b}.`, tail: 'Parametry i wyposażenie.', home: 'Strona główna', tanks: 'Czołgi' },
+  fr: { ty: { LT: 'char léger', MT: 'char moyen', HT: 'char lourd', TD: 'chasseur de chars', SPG: 'artillerie' }, nat: { ussr: 'URSS', germany: 'Allemagne', usa: 'États-Unis', france: 'France', uk: 'Royaume-Uni', china: 'Chine', japan: 'Japon', czech: 'Tchécoslovaquie', sweden: 'Suède', poland: 'Pologne', italy: 'Italie', intunion: 'Union intl.' },
+    title: (nm, t) => `${nm} — dégâts combinés pour 3 marques, XP pour l'As · rang ${t} · WoT`, head: (nm, nat, ty, t, pr) => `${nm} (${nat}, ${ty} de rang ${t}${pr ? ', premium' : ''}).`,
+    marks: (a, b, c) => `Dégâts combinés (dégâts + assistance) pour les marques : 1 — ${a}, 2 — ${b}, 3 — ${c}.`, ace: (a, b) => `XP pour l'As — ${a}, 1re classe — ${b}.`, tail: 'Caractéristiques et équipement.', home: 'Accueil', tanks: 'Chars' }
 };
 const BASE = 'https://www.mrantibiotik.com';
 const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];

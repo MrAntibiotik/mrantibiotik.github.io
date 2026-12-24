@@ -137,6 +137,9 @@ fit();addEventListener('resize',fit)})();
 #hq:focus{border-color:rgba(243,236,226,.6);background:rgba(243,236,226,.1)}
 #hsf .pill{min-height:48px;flex:none}
 #sf,#hsf{position:relative}
+.rq{display:flex;gap:6px;flex:1;min-width:0}.rq input{min-width:0}
+.reg{flex:none;min-height:44px;padding:0 10px;border-radius:999px;border:1px solid rgba(243,236,226,.25);background:rgba(243,236,226,.06);color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;outline:none}
+.reg option{background:#1a1410;color:#f3ece2}#hsf .reg{min-height:48px}
 .nkh{position:absolute;z-index:40;top:54px;left:0;width:min(100%,420px);padding:6px;border-radius:16px;background:#1d1814;border:1px solid rgba(243,236,226,.22);box-shadow:0 18px 50px rgba(0,0,0,.6);text-align:left}.nkh[hidden]{display:none}
 .nkh button{border:0;background:none;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer;border-radius:10px;min-height:40px}
 .nkt{display:flex;justify-content:space-between;align-items:center;padding:0 4px 0 12px;font-size:12px;color:var(--mute)}.nkt button{font-size:12px;color:var(--mute);min-height:32px;padding:0 8px}
@@ -202,7 +205,7 @@ fit();addEventListener('resize',fit)})();
     <p>World of Tanks, PUBG, Elden Ring, S.T.A.L.K.E.R. та інші. Спокійна атмосфера, чесна гра і підтримка ЗСУ.</p>
     <div class="hfind">
       <span class="hfl">Перевір свою статистику World of Tanks</span>
-      <form id="hsf"><input id="hq" type="text" placeholder="Перевір свою статистику: нікнейм" autocomplete="off" aria-label="Нікнейм гравця World of Tanks" enterkeyhint="search"><button class="pill cr" type="submit">Перевірити WN8</button></form>
+      <form id="hsf"><div class="rq"><select class="reg" aria-label="Сервер Wargaming"><option value="eu">EU</option><option value="na">NA</option><option value="asia">Asia</option></select><input id="hq" type="text" placeholder="Перевір свою статистику: нікнейм" autocomplete="off" aria-label="Нікнейм гравця World of Tanks" enterkeyhint="search"></div><button class="pill cr" type="submit">Перевірити WN8</button></form>
       <div class="hfa" id="hfa"><button type="button" class="hwg" id="hlogin"><b>WG</b> Увійти через Wargaming</button><span class="hdot">·</span><a href="/wn8" class="hml">Статистика Mr Antibiotik →</a></div>
       <small class="hfh">Вхід — на офіційному сайті Wargaming: відкриває «Мій кабінет» (гараж, боні, золото) і зберігає історію сесій.</small>
     </div>
@@ -476,7 +479,7 @@ td small.th{display:block;color:var(--mute);font-size:11px}
       <div class="wbody">
         <div class="find">
           <form id="sf">
-            <input id="q" type="text" placeholder="Нікнейм гравця" autocomplete="off" aria-label="Нікнейм гравця">
+            <div class="rq"><select class="reg" aria-label="Сервер Wargaming"><option value="eu">EU</option><option value="na">NA</option><option value="asia">Asia</option></select><input id="q" type="text" placeholder="Нікнейм гравця" autocomplete="off" aria-label="Нікнейм гравця"></div>
             <button class="pill cr" type="submit">Знайти</button>
           </form>
           <button class="pill ol" id="login" type="button">Увійти через Wargaming</button>
@@ -1223,7 +1226,7 @@ async function rpMine(u){const box=$('rpminel');if(!box)return;try{const j=await
   if(j.admin)rpAdmin(u)}catch(e){box.innerHTML=''}}
 function rpUpUI(){const u=rpUser(),box=$('rpup');
   if(!u){box.innerHTML='<h3>Завантажити свій реплей</h3><p>Щоб надіслати реплей, увійди через Wargaming — так сайт перевірить, що бій твій. Пароль сайт не бачить.</p><button type="button" class="pill cr" id="rplogin"><b>WG</b>&nbsp;Увійти через Wargaming</button>';
-    $('rplogin').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:location.origin+LP+'/replays'})});$('rpadm').hidden=true;return}
+    $('rplogin').addEventListener('click',()=>{location.href=HOSTS[REG]+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:location.origin+LP+'/replays'})});$('rpadm').hidden=true;return}
   box.innerHTML=`<h3>Завантажити свій реплей</h3><p>Файл .wotreplay до 10 МБ, ${+u.id===CFG.MY_ID?'будь-який бій (ти власник каналу)':'лише твій бій'}, дограний до кінця. Реплеї лежать у папці гри <b>replays</b>. Після перевірки бій з'явиться на сторінці.</p>
     <div class="rpdrop"><input type="file" id="rpfile"><button type="button" class="pill cr" id="rpsend" disabled>Надіслати</button><span style="color:var(--mute);font-size:13px">Ти увійшов як <b>${esc(u.nick)}</b> · <button type="button" class="rpout" data-logout>Вийти</button></span></div><div id="rpprev"></div><div class="rpmine" id="rpminel"></div>`;
   let parsed=null;
@@ -1339,6 +1342,12 @@ const S={p:null,per:'all',sort:{k:'b',d:-1},open:null,all:null,cur:null,more:fal
 const msg=t=>{const m=$('msg');m.textContent=t||'';m.classList.toggle('on',!!t)};
 const dt=t=>new Date(t).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const dd=s=>s?new Date(s*1000).toLocaleDateString('uk-UA'):'—';
+// регіони Wargaming: EU, NA, Asia. Регіон акаунта видно з його номера; для пошуку за ніком — вибраний сервер.
+const HOSTS={eu:'https://api.worldoftanks.eu/wot/',na:'https://api.worldoftanks.com/wot/',asia:'https://api.worldoftanks.asia/wot/'},REGN={eu:'EU',na:'NA',asia:'Asia'};
+const regOf=id=>{const n=+String(id).split(',')[0];return n>=2e9?'asia':n>=1e9?'na':'eu'};
+let REG=(()=>{try{const r=localStorage.getItem('reg');return HOSTS[r]?r:'eu'}catch(e){return 'eu'}})();
+function setReg(r){if(!HOSTS[r])return;REG=r;try{localStorage.setItem('reg',r)}catch(e){}document.querySelectorAll('select.reg').forEach(s=>{s.value=r})}
+document.querySelectorAll('select.reg').forEach(s=>{s.value=REG;s.addEventListener('change',()=>setReg(s.value))});
 
 // дані через сервер на Vercel, а без нього — напряму з API Wargaming (без історії)
 async function server(q){
@@ -1352,8 +1361,9 @@ async function server(q){
     return j;
   }finally{clearTimeout(to)}
 }
-async function api(method,params){
-  const r=await fetch(CFG.API+method+'?'+new URLSearchParams({application_id:CFG.APP_ID,...params}));
+async function api(method,params,reg){
+  const host=HOSTS[reg]||(params&&params.account_id?HOSTS[regOf(params.account_id)]:CFG.API);
+  const r=await fetch(host+method+'?'+new URLSearchParams({application_id:CFG.APP_ID,...params}));
   const j=await r.json();
   if(j.status!=='ok')throw new Error((j.error&&j.error.message)||'Помилка API Wargaming');
   return j.data;
@@ -1367,7 +1377,7 @@ async function api(method,params){
     try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}))}catch(e){}i18nAdd(d)})})();
 async function direct(q){
   let id=q.id;
-  if(!id){const d=await api('account/list/',{search:q.nick,type:'exact'});if(!d||!d.length)throw new Error('Гравця «'+q.nick+'» не знайдено на сервері EU');id=d[0].account_id}
+  if(!id){const rg=HOSTS[q.r]?q.r:'eu';const d=await api('account/list/',{search:q.nick,type:'exact'},rg);if(!d||!d.length)throw new Error('Гравця «'+q.nick+'» не знайдено на сервері '+REGN[rg]);id=d[0].account_id}
   const [info,st]=await Promise.all([
     api('account/info/',{account_id:id,fields:'nickname,last_battle_time,created_at,global_rating'}),
     api('tanks/stats/',{account_id:id,fields:'tank_id,all.battles,all.wins,all.damage_dealt,all.frags,all.spotted,all.dropped_capture_points,all.survived_battles,all.xp,all.damage_received'})
@@ -1376,7 +1386,7 @@ async function direct(q){
   const tanks={};let total=0;
   for(const t of (st[id]||[])){const x=t.all;if(!x.battles)continue;tanks[t.tank_id]=[x.battles,x.wins,x.damage_dealt,x.frags,x.spotted,x.dropped_capture_points,x.survived_battles,x.xp,x.damage_received];total+=x.battles}
   const ids=Object.keys(tanks),veh={};
-  for(let i=0;i<ids.length;i+=100){const ch=ids.slice(i,i+100);const v=await api('encyclopedia/vehicles/',{tank_id:ch.join(','),fields:'short_name,tier,type,nation'});for(const k of ch){const x=v[k];veh[k]=x?[x.short_name,x.tier,x.type,x.nation]:['#'+k,0,'','']}}
+  for(let i=0;i<ids.length;i+=100){const ch=ids.slice(i,i+100);const v=await api('encyclopedia/vehicles/',{tank_id:ch.join(','),fields:'short_name,tier,type,nation'},'eu');{const lk=ch.filter(k=>!v[k]),rg=regOf(id);if(rg!=='eu'&&lk.length)try{Object.assign(v,await api('encyclopedia/vehicles/',{tank_id:lk.join(','),fields:'short_name,tier,type,nation'},rg))}catch(e){}}for(const k of ch){const x=v[k];veh[k]=x?[x.short_name,x.tier,x.type,x.nation]:['#'+k,0,'','']}}
   return {id,nick:a.nickname,created:a.created_at,lastBattle:a.last_battle_time,wgr:a.global_rating,history:false,first:null,now:{t:Date.now(),total,tanks},base:{},snaps:{},veh};
 }
 
@@ -1397,7 +1407,7 @@ function render(){
   $('pn').textContent=p.nick;
   if(+p.id===CFG.MY_ID){const A=S.all;$('hkp').innerHTML=[[fmt(A.b),'боїв'],[`<em style="color:${wrc(A.wr)}">${fmt(A.wr,2)}%</em>`,'перемог'],[fmt(Math.round(A.dpg)),'шкода за бій'],[A.tier?fmt(A.tier,1):'—','сер. рівень']].map(([v,l])=>`<span><b>${v}</b><small>${l}</small></span>`).join('')}
   if(W!=null&&+p.id===CFG.MY_ID){$('tw8').textContent=fmt(Math.round(W));$('tw8').parentNode.style.color=lvt(W);$('tw8l').textContent=lv(W)[2]}
-  $('pinfo').textContent=`Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}`;
+  $('pinfo').textContent=`Сервер ${REGN[regOf(p.id)]} · Акаунт з ${dd(p.created)} · останній бій ${dd(p.lastBattle)}`;
   // вкладки
   $('tabs').innerHTML=PERIODS.map(([k,n])=>{const d=periodData(k);const b=d?Object.values(d.tanks).reduce((s,x)=>s+x[0],0):null;const lab=b==null?'—':(b===0&&d.info&&d.info.partial?'збір':fmt(b)+' б.');return `<button type="button" role="tab" data-p="${k}" aria-selected="${k===S.per}">${esc(n)}<small>${lab}</small></button>`}).join('');
   {const t=$('tabs'),sel=t.querySelector('[aria-selected=true]');if(sel)t.scrollLeft=Math.max(0,sel.offsetLeft-t.clientWidth/2+sel.offsetWidth/2)}
@@ -1840,8 +1850,8 @@ function meUI(){
   else{me.hidden=true;lb.hidden=false;mine.hidden=false}
   try{heroMe()}catch(_){}
 }
-$('login').addEventListener('click',()=>{location.href=CFG.API+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:here})});
-$('sf').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(/^[A-Za-z0-9_]{3,24}$/.test(v))show({nick:v});else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});
+$('login').addEventListener('click',()=>{location.href=HOSTS[REG]+'auth/login/?'+new URLSearchParams({application_id:CFG.APP_ID,redirect_uri:here})});
+$('sf').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(/^[A-Za-z0-9_]{3,24}$/.test(v))show({nick:v,r:REG});else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});
 $('mine').addEventListener('click',()=>show({id:CFG.MY_ID}));
 /* ---------- останні пошуки: лише в браузері відвідувача, на сервер не йдуть ---------- */
 function nickList(){const l=store.get('nicks');return Array.isArray(l)?l.filter(x=>typeof x==='string'&&/^\w{3,24}$/.test(x)):[]}
@@ -1862,7 +1872,7 @@ function nickSave(n){store.set('nicks',[n,...nickList().filter(x=>x.toLowerCase(
 });
 // пошук і вхід на головній
 const goWn8=()=>{if(PATH()!=='/wn8'||location.hash)history.pushState(null,'','/wn8');route()};
-$('hsf').addEventListener('submit',e=>{e.preventDefault();const v=$('hq').value.trim();goWn8();$('q').value=v;if(/^[A-Za-z0-9_]{3,24}$/.test(v))show({nick:v});else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});
+$('hsf').addEventListener('submit',e=>{e.preventDefault();const v=$('hq').value.trim();goWn8();$('q').value=v;if(/^[A-Za-z0-9_]{3,24}$/.test(v))show({nick:v,r:REG});else msg('Нікнейм: 3–24 символи, латиниця, цифри, «_».')});
 $('hlogin').addEventListener('click',()=>{const u=sess.get('wg');if(u&&u.id){location.hash='#me';return}$('login').click()});
 function heroMe(){const u=sess.get('wg');if(u&&u.id){$('hlogin').innerHTML=`<b>WG</b> ● ${esc(u.nick)} — Мій кабінет →`;$('hq').placeholder='Нікнейм іншого гравця'}else{$('hlogin').innerHTML='<b>WG</b> Увійти через Wargaming';$('hq').placeholder='Нікнейм у грі'}}
 heroMe();addEventListener('hashchange',heroMe);

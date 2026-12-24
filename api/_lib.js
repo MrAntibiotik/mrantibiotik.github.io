@@ -1,6 +1,10 @@
 // Спільні функції серверної частини (Vercel). Файли з "_" не стають адресами.
 const WG_ID = process.env.WG_APP_ID || '4e4175ecdae38d650775029d51b92d54';
 const WG = 'https://api.worldoftanks.eu/wot/';
+// Регіони Wargaming: EU, NA (.com), Asia. Регіон акаунта видно з його номера.
+const HOSTS = { eu: WG, na: 'https://api.worldoftanks.com/wot/', asia: 'https://api.worldoftanks.asia/wot/' };
+const REGN = { eu: 'EU', na: 'NA', asia: 'Asia' };
+function regOf(id) { const n = Number(String(id).split(',')[0]); return n >= 2e9 ? 'asia' : n >= 1e9 ? 'na' : 'eu'; }
 const RURL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
 const RTOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
 const TCP = process.env.REDIS_URL || process.env.STORAGE_URL || process.env.STORAGE_REDIS_URL || '';
@@ -25,9 +29,10 @@ function send(res, code, obj) {
   res.end(JSON.stringify(obj));
 }
 
-async function wg(method, params) {
+async function wg(method, params, reg) {
   const q = new URLSearchParams({ application_id: WG_ID, ...params });
-  const r = await fetch(WG + method + '?' + q);
+  const host = HOSTS[reg] || (params && params.account_id ? HOSTS[regOf(params.account_id)] : WG);
+  const r = await fetch(host + method + '?' + q);
   const j = await r.json();
   if (j.status !== 'ok') throw new Error((j.error && j.error.message) || 'Помилка API Wargaming');
   return j.data;
@@ -111,7 +116,7 @@ async function baselines(id, prev, cur) {
 }
 
 // Назви, рівні, типи, нації танків (кеш у базі)
-async function vehicles(ids, noDB) {
+async function vehicles(ids, noDB, reg) {
   const out = {}; let miss = ids.slice();
   const useDB = hasDB && !noDB;
   if (useDB && ids.length) {
@@ -122,6 +127,9 @@ async function vehicles(ids, noDB) {
   for (let i = 0; i < miss.length; i += 100) {
     const ch = miss.slice(i, i + 100);
     const d = await wg('encyclopedia/vehicles/', { tank_id: ch.join(','), fields: 'short_name,tier,type,nation' });
+    // танки, яких немає в довіднику EU (регіональні), — з довідника регіону гравця
+    const lack = ch.filter(id => !d[id]);
+    if (reg && reg !== 'eu' && lack.length) { try { Object.assign(d, await wg('encyclopedia/vehicles/', { tank_id: lack.join(','), fields: 'short_name,tier,type,nation' }, reg)); } catch (e) {} }
     const set = [];
     for (const id of ch) {
       const v = d[id];
@@ -139,4 +147,4 @@ function within(ms, pr) {
   return Promise.race([pr, new Promise((_, rej) => { t = setTimeout(() => rej(new Error('База відповідає надто довго')), ms); })]).finally(() => clearTimeout(t));
 }
 
-module.exports = { within, WG_ID, hasDB, H, send, wg, redis, fetchTanks, getIndex, saveSnap, maybeSnap, baselines, vehicles };
+module.exports = { within, WG_ID, HOSTS, REGN, regOf, hasDB, H, send, wg, redis, fetchTanks, getIndex, saveSnap, maybeSnap, baselines, vehicles };

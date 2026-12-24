@@ -13,8 +13,10 @@ module.exports = async (req, res) => {
   const [au] = await L.redis([['SMEMBERS', 'authed']]);
   const ids = [...new Set(['594803760', ...(au || [])])]; // лише акаунт каналу і гравці, що входили через Wargaming
   let checked = 0, saved = 0, errors = 0;
-  for (let i = 0; i < ids.length; i += 100) {
-    const ch = ids.slice(i, i + 100);
+  // пачки по 100 — окремо для кожного регіону (EU, NA, Asia)
+  const chunks = [];
+  for (const r of Object.keys(L.HOSTS)) { const g = ids.filter(x => L.regOf(x) === r); for (let i = 0; i < g.length; i += 100) chunks.push(g.slice(i, i + 100)); }
+  for (const ch of chunks) {
     let info;
     try { info = await L.wg('account/info/', { account_id: ch.join(','), fields: 'statistics.all.battles' }); }
     catch (e) { errors++; continue; }

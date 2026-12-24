@@ -37,11 +37,11 @@ async function indexnow(force) {
   const urls = []; for (const p of paths) for (const l of I.LANGS) urls.push(I.url(l, p));
   const out = [];
   for (let i = 0; i < urls.length; i += 9000) {
-    const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    const r = await fetch(force === 'bing' ? 'https://www.bing.com/indexnow' : force === 'yandex' ? 'https://yandex.com/indexnow' : 'https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
       body: JSON.stringify({ host: 'www.mrantibiotik.com', key: INK, keyLocation: `${BASE}/${INK}.txt`, urlList: urls.slice(i, i + 9000) }) });
-    out.push(r.status);
+    out.push(r.status + ' ' + (await r.text()).slice(0, 200));
   }
-  if (L.hasDB) { try { await L.redis([['SET', 'indexnow', String(Date.now())]]); } catch (e) {} }
+  if (L.hasDB && out.every(x => /^20/.test(x))) { try { await L.redis([['SET', 'indexnow', String(Date.now())]]); } catch (e) {} }
   return { urls: urls.length, status: out };
 }
 async function sitemap(req, res) {
@@ -177,7 +177,7 @@ async function wtr(req, res) {
 module.exports = async (req, res) => {
   const v = new URL(req.url, BASE).searchParams.get('v');
   if (v === 'sitemap') return sitemap(req, res);
-  if (v === 'indexnow') { const o = await indexnow(false).catch(e => ({ error: e.message })); res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify(o)); }
+  if (v === 'indexnow') { const f = new URL(req.url, BASE).searchParams.get('f'); const o = await indexnow(['1', 'bing', 'yandex'].includes(f) ? f : false).catch(e => ({ error: e.message })); res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify(o)); }
   if (v === 'img') return thumb(req, res);
   if (v === 'mk') return mark(req, res);
   if (v === 'zup' && req.method === 'POST') return zup(req, res);

@@ -73,7 +73,7 @@ void main(){
   const VS_P = `
 precision highp float;
 attribute vec3 aP, aD; attribute vec2 aK;
-uniform mat3 uR; uniform vec2 uRes; uniform float uE, uMode, uT, uClose, uPass, uSz;
+uniform mat3 uR; uniform vec2 uRes; uniform float uE, uMode, uT, uClose, uPass, uSz, uZoom;
 varying vec3 vC; varying float vA, vM;
 const float TANH=${TANH.toFixed(2)}, CAM=${CAM.toFixed(2)};
 void main(){
@@ -96,8 +96,8 @@ void main(){
   }
   if((uPass<.5&&w.z>0.)||(uPass>.5&&w.z<=0.)){gl_Position=vec4(9.);gl_PointSize=0.;return;}
   float z=CAM-w.z;
-  gl_Position=vec4(w.x/z/TANH*uRes.y/uRes.x,w.y/z/TANH,0.,1.);
-  gl_PointSize=uSz*uRes.y*.5/TANH/z*(uMode<.5?(.6+aK.y*.8):(.8+aK.y*.5));
+  gl_Position=vec4(w.x/z/TANH*uZoom*uRes.y/uRes.x,w.y/z/TANH*uZoom,0.,1.);
+  gl_PointSize=uSz*uRes.y*.5/TANH*uZoom/z*(uMode<.5?(.6+aK.y*.8):(.8+aK.y*.5));
   vA=a; vM=uMode;
 }`;
   const FS_P = `
@@ -153,7 +153,7 @@ void main(){
     let uP, bufS, bufG, NS = 0, NG = 0;
     if (PP) {
       const V = n => gl.getUniformLocation(PP, n);
-      uP = { R: V('uR'), res: V('uRes'), E: V('uE'), mode: V('uMode'), T: V('uT'), close: V('uClose'), pass: V('uPass'), sz: V('uSz') };
+      uP = { R: V('uR'), res: V('uRes'), E: V('uE'), mode: V('uMode'), T: V('uT'), close: V('uClose'), pass: V('uPass'), sz: V('uSz'), zoom: V('uZoom') };
       const s = surfacePoints(NS = o.points || 2200), g = granules(NG = 260);
       bufS = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufS); gl.bufferData(gl.ARRAY_BUFFER, s, gl.STATIC_DRAW);
       bufG = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufG); gl.bufferData(gl.ARRAY_BUFFER, g, gl.STATIC_DRAW);
@@ -187,7 +187,7 @@ void main(){
       gl.enableVertexAttribArray(K); gl.vertexAttribPointer(K, 2, gl.FLOAT, false, 32, 24);
     }
     function points(M, pass, now) {
-      gl.useProgram(PP); gl.uniformMatrix3fv(uP.R, false, M); gl.uniform2f(uP.res, W, H); gl.uniform1f(uP.pass, pass);
+      gl.useProgram(PP); gl.uniformMatrix3fv(uP.R, false, M); gl.uniform2f(uP.res, W, H); gl.uniform1f(uP.pass, pass); gl.uniform1f(uP.zoom, o.zoom);
       if (S.e > .001 && S.e < 1.5) { attrs(bufS); gl.uniform1f(uP.mode, 0); gl.uniform1f(uP.E, S.e); gl.uniform1f(uP.sz, .028); gl.drawArrays(gl.POINTS, 0, NS); }
       if (S.gT >= 0) { attrs(bufG); gl.uniform1f(uP.mode, 1); gl.uniform1f(uP.T, (now - S.gT) / 1000); gl.uniform1f(uP.close, S.gClose === 1e9 ? 1e9 : (S.gClose - S.gT) / 1000); gl.uniform1f(uP.sz, .05); gl.drawArrays(gl.POINTS, 0, NG); }
     }
@@ -323,8 +323,8 @@ void main(){
     kick();
     return {
       burst, open, splash, info, gyro: askGyro, needGyroPermission: needPerm, toggle, kick,
-      get isOpen() { return S.sepT > 0; },
-      project(x, y, z) { const r = cv.getBoundingClientRect(), zz = CAM - z; return { x: (x / zz / TANH * r.height * .5) + r.width / 2, y: r.height / 2 - (y / zz / TANH * r.height * .5), s: CAM / zz, z }; },
+      get isOpen() { return S.sepT > 0; }, get zoom() { return o.zoom; },
+      project(x, y, z) { const r = cv.getBoundingClientRect(), zz = CAM - z; return { x: (x / zz / TANH * o.zoom * r.height * .5) + r.width / 2, y: r.height / 2 - (y / zz / TANH * o.zoom * r.height * .5), s: CAM / zz, z }; },
       spin(v) { S.spin += v || 8; kick(); },
       set(k, v) { o[k] = v; if (k === 'still') { still = v; info.mode = v ? 'static' : 'live'; } kick(); },
       destroy() { alive = false; cancelAnimationFrame(raf); io && io.disconnect(); ro && ro.disconnect(); document.removeEventListener('visibilitychange', onVis); removeEventListener('deviceorientation', onOri); removeEventListener('pointermove', move); removeEventListener('pointermove', onMove); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); const x = gl.getExtension('WEBGL_lose_context'); x && x.loseContext(); }

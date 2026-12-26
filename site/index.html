@@ -101,12 +101,30 @@ html.k3s #k3s{display:flex}html.k3s body{overflow:hidden}
 .k3o svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .k3o b{font-size:11px;font-weight:600;line-height:1.15;white-space:nowrap;text-shadow:0 1px 6px #000,0 0 2px #000}
 .ob.b .k3o{pointer-events:none}
-@media(min-width:861px){html.k3on .hero:not(.mini) .scene .fl{display:none}}
+html.k3on .hero:not(.mini) .scene .fl{display:none}
 html.k3on .hero:not(.mini) .copy{position:relative;z-index:2;pointer-events:none}
 html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
-.k3m{position:relative;height:min(62vh,400px);margin:0 0 14px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(40% 12% at 50% 88%,rgba(0,0,0,.55),transparent 70%),#15110d}
-.k3m{width:100%}.k3m[hidden]{display:none}
-.k3m #k3{inset:0}
+#k3>.k3fx{display:none;z-index:0}
+#k3 .k3x{display:none}
+/* телефон: капсула у фоні під заголовком, язичок збоку виносить її поверх тексту */
+@media(max-width:860px){
+  #k3.back{opacity:.42;pointer-events:none}#k3.back .k3h{display:none}
+  #k3.front{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;z-index:9000;opacity:1;background:rgba(13,11,9,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:k3in .35s ease}
+  #k3.front>.k3fx{display:block}
+  #k3.front .k3x{display:grid;place-items:center;position:absolute;z-index:5;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(243,236,226,.08);color:var(--cream);font-size:24px;line-height:1;cursor:pointer}
+  #k3.front .k3h{bottom:max(18px,env(safe-area-inset-bottom))}
+  html.k3front body{overflow:hidden}
+}
+@keyframes k3in{from{opacity:0;transform:scale(.97)}}
+.k3tab{display:none}
+@media(max-width:860px){
+  html.k3on:not(.k3front) .hero:not(.mini) .k3tab{display:flex}
+  .k3tab{position:absolute;z-index:5;right:0;align-items:center;gap:6px;padding:10px 10px 10px 12px;border:1px solid rgba(233,115,90,.45);border-right:0;border-radius:22px 0 0 22px;background:rgba(21,17,13,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);font:600 12px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 18px rgba(233,115,90,.25);animation:k3t 3s ease-in-out infinite}
+  .k3tab img{width:22px;height:22px;transform:rotate(0deg)}
+  .k3tab svg{width:12px;height:12px}
+}
+@keyframes k3t{50%{box-shadow:0 0 26px rgba(233,115,90,.55);transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){.k3tab{animation:none}}
 @media(prefers-reduced-motion:reduce){.k3fx:after,.k3fx i,.rg g,.rg circle,.scene .k3g{animation:none!important}.k3fx i{opacity:.2}}
 </style>
 <script>/* 3D-заставка: раз за візит, не для ботів і не в режимі «менше руху» */
@@ -308,7 +326,7 @@ html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
 .menu a[aria-current=page]{background:rgba(243,236,226,.12)}
 </style>
 <section id="v-home" data-view="home" class="tiles-wrap">
-<div class="wrap"><div class="k3m" id="k3m" hidden><div class="k3fx"><svg class="rg" viewBox="0 0 400 400" aria-hidden="true"><g class="r1"><circle cx="200" cy="200" r="180" fill="none" stroke="#f3ece2" stroke-width="1.5" stroke-dasharray="3 11" opacity=".45"/></g><g class="r2"><circle cx="200" cy="200" r="150" fill="none" stroke="#d9785f" stroke-width="2.5" stroke-dasharray="90 40 10 40" opacity=".7"/></g><g class="r3"><circle cx="200" cy="200" r="118" fill="none" stroke="rgba(243,236,226,.16)"/></g><g class="r4"><circle cx="200" cy="200" r="70" fill="none" stroke="rgba(243,236,226,.12)"/></g><g class="d1"><circle cx="200" cy="20" r="4" fill="#f3ece2" opacity=".75"/></g><g class="d2"><circle cx="200" cy="82" r="3.5" fill="#d9785f"/></g><g class="d3"><circle cx="350" cy="200" r="2.5" fill="#f3ece2" opacity=".5"/></g><g class="wv"><circle cx="200" cy="200" r="118" fill="none" stroke="#d9785f" stroke-width="2"/><circle cx="200" cy="200" r="118" fill="none" stroke="#f3ece2" stroke-width="1"/></g></svg></div></div></div>
+</div>
   <div class="wrap tiles">
     <a class="glass tile big" href="/wn8" data-cab><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Статистика по&nbsp;акаунту</span><span class="hkp" id="hkp"></span><span class="tv"><span class="tvr"><i>WN8</i><b id="tw8">—</b></span><small id="tw8l"></small><span class="twt" id="twt" hidden><img id="twti" alt="" width="64" height="64"><span class="tvr"><i>WTR</i><b id="twtv"></b></span><small id="twtl"></small></span></span><span class="ta">Відкрити →</span></a>
     <div class="glass zhome rphome" id="rphome"><div class="zh-t"><span class="ey">Найкращі бої</span><b>Топ-3 реплеї тижня</b><small id="rphs">Завантаж свій реплей — найкращі бої потраплять сюди й у відео на каналі</small></div><div class="rpgrid rptop" id="rphp" hidden></div><a class="pill ol" href="/replays">Усі реплеї →</a></div>
@@ -2129,7 +2147,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
 })();
 }
 </script>
-<script src="/js/kapsula.js?v=7"></script>
+<script src="/js/kapsula.js?v=8"></script>
 <script>/* 3D-капсула: заставка, лого, капсула на головній з гранулами-розділами */
 (function(){
   if(!window.Kapsula)return document.documentElement.classList.remove('k3s');
@@ -2156,22 +2174,40 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
     w.parentNode.addEventListener('pointerenter',()=>L.spin(10));w.parentNode.addEventListener('pointerdown',()=>L.spin(14));
   });
   // --- капсула на головній ---
-  const hero=document.querySelector('header.hero'), svg=hero&&hero.querySelector('.scene svg'), mob=document.getElementById('k3m');
-  if(!hero||!svg||!mob)return;
+  const hero=document.querySelector('header.hero'), svg=hero&&hero.querySelector('.scene svg');
+  if(!hero||!svg)return;
   const box=document.createElement('div');box.id='k3';
-  box.innerHTML='<div class="ob b"></div><canvas aria-label="'+T('3D-капсула: торкнись, щоб відкрити')+'"></canvas><div class="ob f"></div><div class="k3h">'+T('торкнись — відкрити · двічі — розсипати')+'</div>';
+  box.innerHTML='<div class="k3fx"><svg class="rg" viewBox="0 0 400 400" aria-hidden="true"><g class="r1"><circle cx="200" cy="200" r="180" fill="none" stroke="#f3ece2" stroke-width="1.5" stroke-dasharray="3 11" opacity=".45"/></g><g class="r2"><circle cx="200" cy="200" r="150" fill="none" stroke="#d9785f" stroke-width="2.5" stroke-dasharray="90 40 10 40" opacity=".7"/></g><g class="r3"><circle cx="200" cy="200" r="118" fill="none" stroke="rgba(243,236,226,.16)"/></g><g class="r4"><circle cx="200" cy="200" r="70" fill="none" stroke="rgba(243,236,226,.12)"/></g><g class="d1"><circle cx="200" cy="20" r="4" fill="#f3ece2" opacity=".75"/></g><g class="d2"><circle cx="200" cy="82" r="3.5" fill="#d9785f"/></g><g class="d3"><circle cx="350" cy="200" r="2.5" fill="#f3ece2" opacity=".5"/></g><g class="wv"><circle cx="200" cy="200" r="118" fill="none" stroke="#d9785f" stroke-width="2"/><circle cx="200" cy="200" r="118" fill="none" stroke="#f3ece2" stroke-width="1"/></g></svg></div><button type="button" class="k3x" aria-label="'+T('Закрити')+'">×</button><div class="ob b"></div><canvas aria-label="'+T('3D-капсула: торкнись, щоб відкрити')+'"></canvas><div class="ob f"></div><div class="k3h">'+T('торкнись — відкрити · двічі — розсипати')+'</div>';
   const cv=box.querySelector('canvas'),ob=box.querySelector('.ob.b'),of=box.querySelector('.ob.f');
+  box.querySelectorAll('.k3fx').forEach(f=>dust(f,22));
   const wide=matchMedia('(min-width:861px)');
+  const tab=document.createElement('button');tab.type='button';tab.className='k3tab';tab.setAttribute('aria-label',T('Відкрити 3D-капсулу'));
+  tab.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2 4 6l4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><img src="/logo.svg" alt="">';
+  hero.appendChild(tab);
+  let front=false;
+  function setFront(on){
+    front=on; H.classList.toggle('k3front',on); place();
+    if(on){history.pushState({k3:1},'');box.querySelector('.k3fx').classList.add('pulse')}
+    else if(K&&K.isOpen)K.toggle(false);
+  }
+  tab.addEventListener('click',()=>setFront(true));
+  box.querySelector('.k3x').addEventListener('click',()=>{if(history.state&&history.state.k3)history.back();else setFront(false)});
+  addEventListener('popstate',()=>{if(front)setFront(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&front)box.querySelector('.k3x').click()});
   function place(){
     const home=!hero.classList.contains('mini');
-    if(wide.matches){
-      mob.hidden=true; if(box.parentNode!==hero)hero.appendChild(box);
-      const hr=hero.getBoundingClientRect(),r=svg.getBoundingClientRect(),k=.9;
+    if(box.parentNode!==hero)hero.appendChild(box);
+    if(wide.matches&&front){front=false;H.classList.remove('k3front')}
+    box.classList.toggle('front',!wide.matches&&front); box.classList.toggle('back',!wide.matches&&!front);
+    if(!wide.matches&&front){box.style.cssText=''}
+    else{
+      const hr=hero.getBoundingClientRect(),r=svg.getBoundingClientRect(),k=wide.matches?.9:1;
       Object.assign(box.style,{left:(r.left-hr.left+r.width*(1-k)/2)+'px',top:(r.top-hr.top+r.height*(1-k)/2)+'px',width:r.width*k+'px',height:r.height*k+'px'});
-    } else {
-      mob.hidden=!home; if(box.parentNode!==mob)mob.appendChild(box); box.style.cssText='';
+      tab.style.top=(r.top-hr.top+r.height*.42)+'px';
     }
+    if(K){const r=box.getBoundingClientRect();K.set('zoom',r.height>0?Math.min(1,r.width/r.height*1.15):1)}
     box.classList.toggle('on',home); H.classList.toggle('k3on',home);
+    if(!home&&front)setFront(false);
     if(!home&&K&&K.isOpen)K.toggle(false);
   }
   // гранули-розділи: щоразу випадковий набір (2 платформи + 5 розділів)
@@ -2191,7 +2227,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
     if(!orbs.length)return;
     const dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;if(!paused)phase+=dt*.22;
     const n=orbs.length,el=(now-oT)/1000,cl=closing?(now-closing)/1000:0,r=box.getBoundingClientRect(),asp=r.width/r.height;
-    const RX=Math.min(1.25,1.45*asp),RY=.45,RZ=1,pad=36;
+    const zm=K.zoom||1,RX=Math.min(1.25,1.45*asp)/zm,RY=.45/zm,RZ=1/zm,pad=36;
     orbs.forEach(o=>{
       const a=o.i/n*6.2832+phase,k0=Math.min(1,Math.max(0,(el-.15-o.i*.06)/.6)),k=closing?Math.max(0,1-cl/.35):1-Math.pow(1-k0,3),wob=Math.sin(now/900+o.i*1.7)*.05;
       const P=K.project(Math.cos(a)*RX*k,(Math.sin(a)*RY+wob+(o.i%2?.12:-.12))*k,Math.sin(a)*RZ*k);
@@ -2203,7 +2239,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
     if(closing&&cl>.4){orbs=[];ob.innerHTML='';of.innerHTML='';closing=0}
   }
   function onToggle(on){
-    const fx=wide.matches?hero.querySelector('.scene'):mob.querySelector('.k3fx');fx.classList.remove('pulse');void fx.offsetWidth;fx.classList.add('pulse');
+    const fx=wide.matches||!front?hero.querySelector('.scene'):box.querySelector('.k3fx');fx.classList.remove('pulse');void fx.offsetWidth;fx.classList.add('pulse');
     box.classList.toggle('open',on);
     if(on){deal();oT=performance.now();closing=0}else if(orbs.length)closing=performance.now();
   }
@@ -2211,8 +2247,9 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
   of.addEventListener('pointerdown',()=>{paused=true;setTimeout(()=>paused=false,2500)});
   of.addEventListener('click',e=>{const a=e.target.closest('a.k3o');if(a&&!a.target&&K&&K.isOpen)setTimeout(()=>K.toggle(false),50)});
   place();
-  K=Kapsula.mount(cv,{gyro:true,particles:true,tapOpen:true,onToggle,onFrame:layout,busy:()=>orbs.length>0});
-  if(!K){box.remove();mob.hidden=true;H.classList.remove('k3on');return}
+  K=Kapsula.mount(cv,{maxDpr:1.5,gyro:true,particles:true,tapOpen:true,onToggle,onFrame:layout,busy:()=>orbs.length>0});
+  if(!K){box.remove();tab.remove();H.classList.remove('k3on');return}
+  place();
   addEventListener('resize',place);wide.addEventListener&&wide.addEventListener('change',place);
   new MutationObserver(place).observe(hero,{attributes:true,attributeFilter:['class']});
   if('ResizeObserver' in window)new ResizeObserver(place).observe(svg);

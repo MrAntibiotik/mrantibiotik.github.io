@@ -115,6 +115,28 @@ async function upgrade(list) {
   }));
   return list;
 }
+// --- Безпека коментарів ---
+// Невидимі й «перевертні» символи (керування напрямком тексту, нульової ширини, керівні) — прибираємо:
+// ними маскують посилання й підміняють вигляд тексту.
+const INVIS = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u00ad\u061c\u115f\u1160\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0\ufff0-\ufffb]/g;
+// Посилання заборонені: адреси, домени (зокрема «сайт . com», «сайт [dot] com», «сайт точка ком»), телеграм/дискорд-запрошення, IP.
+const TLD = 'com|net|org|info|biz|ua|ru|by|kz|pl|cz|de|uk|us|eu|io|gg|me|tv|ly|be|to|cc|co|xyz|top|site|online|shop|store|app|dev|link|live|pro|club|fun|win|bet|vip|cash|money|su|рф|ру|укр|ком|орг|нет';
+const LINK_RX = [
+  /[a-zа-яіїєґ]{2,10}\s*:\s*\/\//i,                       // http:// https:// ftp:// тощо
+  /\bwww\s*\./i,
+  new RegExp('[\\p{L}\\p{N}-]{2,}\\s*(?:\\.|,|·|•|\\[\\s*(?:\\.|dot|крапка|точка)\\s*\\]|\\(\\s*(?:\\.|dot|крапка|точка)\\s*\\)|\\s(?:dot|крапка|точка)\\s)\\s*(?:' + TLD + ')(?![\\p{L}\\p{N}])', 'iu'),
+  /\b(?:t\.me|telegram\.me|discord\.gg|discord\s*\.\s*com\s*\/\s*invite|wa\.me|bit\.ly|goo\.gl|youtu\.be)\b/i,
+  /\b\d{1,3}(?:\s*\.\s*\d{1,3}){3}\b/,                     // IP-адреси
+  /[@＠]\s*[a-z0-9_]{4,}\s*(?:bot)?\b(?=.*(?:telegram|телеграм|тг|tg))/i
+];
+function cleanComment(raw) {
+  let t = String(raw || '').normalize('NFKC').replace(INVIS, '').replace(/\r\n?/g, '\n').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  return t;
+}
+const hasLink = t => LINK_RX.some(rx => rx.test(t));
+// Ліміт частоти: не більше CRATE коментарів за годину і не частіше одного на CGAP секунд від гравця
+const CRATE = 10, CGAP = 20;
+
 async function all() {
   const [h] = await L.redis([['HGETALL', KEY]]);
   const out = [];
@@ -193,8 +215,9 @@ async function handle(req, res) {
     if (req.method !== 'POST') return L.send(res, 405, { error: 'Метод не підтримується' });
     const who = await wgOwner(hid, htok);
     if (!who) return L.send(res, 401, { error: 'Увійди через Wargaming, щоб оцінювати реплеї.' });
-    const b = JSON.parse(await readBody(req) || '{}');
+    let b; try { b = JSON.parse(await readBody(req) || '{}'); } catch (e) { return L.send(res, 400, { error: 'Невірний запит.' }); }
     const rid = String(b.rid || ''), v = +b.v === 1 ? 1 : +b.v === -1 ? -1 : 0;
+    if (!/^[\w-]{3,80}$/.test(rid)) return L.send(res, 400, { error: 'Невірний реплей.' });
     const [raw] = await L.redis([['HGET', KEY, rid]]);
     if (!raw || JSON.parse(raw).st !== 'ok') return L.send(res, 404, { error: 'Реплей не знайдено.' });
     const uid = String(who.id);
@@ -208,8 +231,9 @@ async function handle(req, res) {
     if (req.method !== 'POST') return L.send(res, 405, { error: 'Метод не підтримується' });
     const who = await wgOwner(hid, htok);
     if (!who) return L.send(res, 401, { error: 'Увійди через Wargaming, щоб коментувати.' });
-    const b = JSON.parse(await readBody(req) || '{}');
+    let b; try { b = JSON.parse(await readBody(req) || '{}'); } catch (e) { return L.send(res, 400, { error: 'Невірний запит.' }); }
     const rid = String(b.rid || '');
+    if (!/^[\w-]{3,80}$/.test(rid)) return L.send(res, 400, { error: 'Невірний реплей.' });
     const [raw, craw] = await L.redis([['HGET', KEY, rid], ['GET', CKEY + rid]]);
     if (!raw || JSON.parse(raw).st !== 'ok') return L.send(res, 404, { error: 'Реплей не знайдено.' });
     let list = []; try { list = craw ? JSON.parse(craw) : []; } catch (e) {}
@@ -219,10 +243,19 @@ async function handle(req, res) {
       if (c.uid !== who.id && who.id !== ADMIN_ID) return L.send(res, 403, { error: 'Видаляти можна лише свої коментарі.' });
       list = list.filter(x => x !== c);
     } else {
-      const text = String(b.text || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+      if (typeof b.text !== 'string' || b.text.length > CLEN * 4) return L.send(res, 400, { error: 'Невірний коментар.' });
+      const text = cleanComment(b.text);
       if (!text) return L.send(res, 400, { error: 'Напиши коментар.' });
-      if (text.length > CLEN) return L.send(res, 400, { error: `Коментар задовгий: до ${CLEN} символів.` });
+      if ([...text].length > CLEN) return L.send(res, 400, { error: `Коментар задовгий: до ${CLEN} символів.` });
+      if (who.id !== ADMIN_ID && hasLink(text)) return L.send(res, 400, { error: 'Посилання в коментарях заборонені.' });
       if (list.filter(x => x.uid === who.id).length >= CMAX && who.id !== ADMIN_ID) return L.send(res, 429, { error: `Під одним реплеєм можна лишити не більше ${CMAX} коментарів.` });
+      if (list.length >= 200) return L.send(res, 429, { error: 'Під цим реплеєм уже забагато коментарів.' });
+      if (who.id !== ADMIN_ID) {
+        const [gap, n] = await L.redis([['SET', 'rpcg:' + who.id, '1', 'EX', String(CGAP), 'NX'], ['INCR', 'rpch:' + who.id]]);
+        if (+n === 1) await L.redis([['EXPIRE', 'rpch:' + who.id, '3600']]);
+        if (gap !== 'OK') return L.send(res, 429, { error: `Зачекай ${CGAP} секунд перед наступним коментарем.` });
+        if (+n > CRATE) return L.send(res, 429, { error: 'Забагато коментарів за годину. Спробуй пізніше.' });
+      }
       list.push({ id: crypto.randomBytes(6).toString('hex'), uid: who.id, nick: who.nick, text, at: Date.now() });
     }
     await L.redis([list.length ? ['SET', CKEY + rid, JSON.stringify(list)] : ['DEL', CKEY + rid]]);
@@ -310,4 +343,4 @@ async function handle(req, res) {
   return L.send(res, 400, { error: 'Невідома дія.' });
 }
 
-module.exports = { handle, parseReplay };
+module.exports = { handle, parseReplay, cleanComment, hasLink };

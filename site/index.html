@@ -1248,10 +1248,11 @@ function rpCm(x){const u=rpUser(),c=x.c||[],mine=u?c.filter(k=>k.uid===+u.id).le
   const list=c.map(k=>`<div class="rpcmi"><div class="rpcmh"><a class="rpnk" href="/wn8?p=${+k.uid}" data-pl="${+k.uid}"><b>${esc(k.nick)}</b></a><small>${rpWhen(k.at)}</small>${u&&(k.uid===+u.id||adm)?`<button type="button" class="rpcmx" data-cdel="${esc(k.id)}" title="Видалити коментар" aria-label="Видалити коментар">×</button>`:''}</div><p>${esc(k.text)}</p></div>`).join('');
   const form=!u?`<p class="rpcmn"><button type="button" class="lnk" data-cmlogin>Увійди через Wargaming</button>, щоб залишити коментар.</p>`
     :mine>=RPCMAX&&!adm?`<p class="rpcmn">Ти вже залишив ${RPCMAX} коментарі під цим реплеєм.</p>`
-    :`<form class="rpcmf" data-cmf><textarea maxlength="300" rows="2" placeholder="Твій коментар (до 300 символів)" aria-label="Коментар" required></textarea><button type="submit" class="pill cr">Надіслати</button></form>`;
+    :`<form class="rpcmf" data-cmf><textarea maxlength="300" rows="2" placeholder="Твій коментар (до 300 символів, без посилань)" aria-label="Коментар" required></textarea><button type="submit" class="pill cr">Надіслати</button></form>`;
   return `<div class="rpcm" data-rid="${esc(x.id)}"><div class="rpcmt">Коментарі${c.length?' · '+c.length:''}</div>${list}${form}</div>`}
 function rpCmRedraw(rid){const x=(RP.by||{})[rid]||(RP.items||[]).find(k=>k.id===rid);if(!x)return;document.querySelectorAll(`.rpcm[data-rid="${CSS.escape(rid)}"]`).forEach(el=>{el.outerHTML=rpCm(x)})}
-async function rpCmSend(rid,body){const u=rpUser();if(!u)return;const j=await rpApi('cmt',{method:'POST',headers:{...rpHdr(u),'Content-Type':'application/json'},body:JSON.stringify({rid,...body})});
+const RP_LINK=/[a-zа-яіїєґ]{2,10}\s*:\s*\/\/|\bwww\s*\.|[\p{L}\p{N}-]{2,}\s*(?:\.|,|\[\s*(?:\.|dot|крапка|точка)\s*\]|\s(?:dot|крапка|точка)\s)\s*(?:com|net|org|info|ua|ru|io|gg|me|tv|ly|be|to|cc|co|xyz|top|site|online|shop|app|dev|link|live|pro|рф|ру|укр|ком)(?![\p{L}\p{N}])|\bt\.me\b|discord\.gg/iu;
+async function rpCmSend(rid,body){const u=rpUser();if(!u)return;if(body.text&&+u.id!==CFG.MY_ID&&RP_LINK.test(body.text.normalize('NFKC')))throw new Error('Посилання в коментарях заборонені.');const j=await rpApi('cmt',{method:'POST',headers:{...rpHdr(u),'Content-Type':'application/json'},body:JSON.stringify({rid,...body})});
   const x=(RP.items||[]).find(k=>k.id===rid);if(x)x.c=j.c;if(RP.by&&RP.by[rid])RP.by[rid].c=j.c;rpCmRedraw(rid)}
 document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.closest('[data-cmf]');if(!f)return;e.preventDefault();
   const rid=f.closest('.rpcm').dataset.rid,ta=f.querySelector('textarea'),bt=f.querySelector('button'),text=ta.value.trim();if(!text)return;

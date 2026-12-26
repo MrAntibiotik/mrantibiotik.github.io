@@ -42,17 +42,28 @@ button.on{background:rgba(233,115,90,.18);border-color:var(--acc);color:var(--ac
 .st{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--mute)}
 /* живий фон: тепле сяйво, повільні промені, пил-гранули */
 .fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.fx:before{content:"";position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;
-  background:repeating-conic-gradient(from 0deg,transparent 0deg,rgba(233,115,90,.06) 4deg,transparent 9deg,transparent 15deg);
-  -webkit-mask:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 35%,transparent 70%);mask:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 35%,transparent 70%);
-  animation:fxr 80s linear infinite}
+.fx svg.rg{position:absolute;left:50%;top:50%;width:min(118%,560px);aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible}
+.fx svg.rg g{transform-box:view-box;transform-origin:50% 50%}
+.rg .r1{animation:fxr 40s linear infinite}
+.rg .r2{animation:fxr 26s linear infinite reverse}
+.rg .r3{animation:fxb 6s ease-in-out infinite}
+.rg .r4{animation:fxb 6s ease-in-out -3s infinite}
+.rg .d1{animation:fxr 14s linear infinite}
+.rg .d2{animation:fxr 21s linear infinite reverse}
+.rg .d3{animation:fxr 33s linear -8s infinite}
+.rg .wv circle{transform-box:view-box;transform-origin:50% 50%;opacity:0}
+.fx.pulse .rg .wv circle{animation:fxw 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+.fx.pulse .rg .wv circle:nth-child(2){animation-delay:.18s}
+.fx.pulse .r2{animation-duration:6s}
+@keyframes fxb{50%{transform:scale(1.045);opacity:.55}}
+@keyframes fxw{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 .fx:after{content:"";position:absolute;inset:-10%;background:radial-gradient(38% 30% at 50% 50%,rgba(233,115,90,.28),transparent 70%),radial-gradient(30% 25% at 30% 70%,rgba(217,185,143,.10),transparent 70%),radial-gradient(28% 22% at 72% 28%,rgba(180,74,54,.14),transparent 70%);animation:fxp 7s ease-in-out infinite alternate}
 .fx i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,240,225,.9),rgba(233,115,90,.5) 60%,transparent 70%);filter:blur(var(--b));opacity:0;animation:fxd var(--d) linear var(--w) infinite}
 .fx i.c{background:radial-gradient(circle at 35% 35%,#fff,rgba(243,236,226,.5) 60%,transparent 70%)}
 @keyframes fxr{to{transform:rotate(360deg)}}
 @keyframes fxp{from{opacity:.65;transform:scale(.95)}to{opacity:1;transform:scale(1.08)}}
 @keyframes fxd{0%{transform:translate(0,0);opacity:0}12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate(var(--x),-120px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.fx:before,.fx:after,.fx i{animation:none}.fx i{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.fx:after,.fx i,.rg g,.rg circle{animation:none!important}.fx i{opacity:.2}}
 #splash .fx{z-index:0}#splash canvas,#splash .t{position:relative;z-index:1}#splash .t{position:absolute}
 /* заставка */
 #splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .5s}
@@ -70,7 +81,16 @@ button.on{background:rgba(233,115,90,.18);border-color:var(--acc);color:var(--ac
 </header>
 <main>
   <div class="hero" id="hero">
-    <div class="fx"></div>
+    <div class="fx"><svg class="rg" viewBox="0 0 400 400" aria-hidden="true">
+<g class="r1"><circle cx="200" cy="200" r="180" fill="none" stroke="#f3ece2" stroke-width="1.5" stroke-dasharray="3 11" opacity=".45"/></g>
+<g class="r2"><circle cx="200" cy="200" r="150" fill="none" stroke="#d9785f" stroke-width="2.5" stroke-dasharray="90 40 10 40" opacity=".7"/></g>
+<g class="r3"><circle cx="200" cy="200" r="118" fill="none" stroke="rgba(243,236,226,.16)"/></g>
+<g class="r4"><circle cx="200" cy="200" r="70" fill="none" stroke="rgba(243,236,226,.12)"/></g>
+<g class="d1"><circle cx="200" cy="20" r="4" fill="#f3ece2" opacity=".75"/></g>
+<g class="d2"><circle cx="200" cy="82" r="3.5" fill="#d9785f"/></g>
+<g class="d3"><circle cx="350" cy="200" r="2.5" fill="#f3ece2" opacity=".5"/></g>
+<g class="wv"><circle cx="200" cy="200" r="118" fill="none" stroke="#d9785f" stroke-width="2"/><circle cx="200" cy="200" r="118" fill="none" stroke="#f3ece2" stroke-width="1"/></g>
+</svg></div>
     <div class="orbs back" id="ob"></div>
     <canvas id="cv" aria-label="3D-капсула: торкнись, утримуй або крути"></canvas>
     <div class="orbs front" id="of"></div>
@@ -100,8 +120,17 @@ button.on{background:rgba(233,115,90,.18);border-color:var(--acc);color:var(--ac
     <div class="st" id="st">…</div>
   </div>
 </main>
-<div id="splash" style="display:none"><div class="fx"></div><canvas></canvas><div class="t">MR ANTIBIOTIK</div></div>
-<script src="/js/kapsula.js?v=4"></script>
+<div id="splash" style="display:none"><div class="fx"><svg class="rg" viewBox="0 0 400 400" aria-hidden="true">
+<g class="r1"><circle cx="200" cy="200" r="180" fill="none" stroke="#f3ece2" stroke-width="1.5" stroke-dasharray="3 11" opacity=".45"/></g>
+<g class="r2"><circle cx="200" cy="200" r="150" fill="none" stroke="#d9785f" stroke-width="2.5" stroke-dasharray="90 40 10 40" opacity=".7"/></g>
+<g class="r3"><circle cx="200" cy="200" r="118" fill="none" stroke="rgba(243,236,226,.16)"/></g>
+<g class="r4"><circle cx="200" cy="200" r="70" fill="none" stroke="rgba(243,236,226,.12)"/></g>
+<g class="d1"><circle cx="200" cy="20" r="4" fill="#f3ece2" opacity=".75"/></g>
+<g class="d2"><circle cx="200" cy="82" r="3.5" fill="#d9785f"/></g>
+<g class="d3"><circle cx="350" cy="200" r="2.5" fill="#f3ece2" opacity=".5"/></g>
+<g class="wv"><circle cx="200" cy="200" r="118" fill="none" stroke="#d9785f" stroke-width="2"/><circle cx="200" cy="200" r="118" fill="none" stroke="#f3ece2" stroke-width="1"/></g>
+</svg></div><canvas></canvas><div class="t">MR ANTIBIOTIK</div></div>
+<script src="/js/kapsula.js?v=5"></script>
 <script>
 (function(){
   const $=id=>document.getElementById(id);
@@ -173,6 +202,7 @@ button.on{background:rgba(233,115,90,.18);border-color:var(--acc);color:var(--ac
     if(closing&&cl>.4){orbs=[];ob.innerHTML='';of.innerHTML='';closing=0}
   }
   function onToggle(on){
+    const fx=document.querySelector('.hero .fx');fx.classList.remove('pulse');void fx.offsetWidth;fx.classList.add('pulse');
     if(on){deal();oT=performance.now();closing=0}else if(orbs.length){closing=performance.now()}
     $('b2').classList.toggle('on',on);$('b2').textContent=on?'Закрити капсулу':'Відкрити капсулу';
   }

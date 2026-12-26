@@ -2218,6 +2218,13 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
 .svao .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.svao .ctl>*{flex:1;min-width:120px}
 .svao .ctl .svin,.svao .ctl .svsel{height:40px;font-size:14px}
 .svbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* iPhone збільшує сторінку, якщо в полі шрифт менший за 16 px — тому всі поля 16 px */
+@media(max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
+.svin,.svsel,.svta,.svao .ctl .svin,.svao .ctl .svsel{font-size:16px}
+#v-poslugy .glass,#v-poslugy .svc,#v-poslugy .svmi{overflow-wrap:anywhere;min-width:0;max-width:100%;box-sizing:border-box}
+#v-poslugy .svbtns .pill{max-width:100%;white-space:normal;text-align:center}
+.svcode{max-width:100%;font-size:clamp(20px,7vw,26px)}
+@media(max-width:640px){#v-poslugy .glass{padding:18px 16px}.svdl{grid-template-columns:1fr;gap:2px}.svdl dd{margin-bottom:8px}.svsteps{padding-left:22px}}
 .svq{margin-top:18px}.svq h3{margin:0 0 4px}.svq h4{margin:18px 0 6px;font-size:15px;color:var(--mute)}
 .svqr{display:grid;grid-template-columns:28px auto 1fr 1fr 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .svqr b{color:#f0c27a;text-align:center}.svqr code{font-weight:700}

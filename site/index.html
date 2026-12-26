@@ -1067,6 +1067,7 @@ article.rpc[data-rid]{cursor:pointer}article.rpc[data-rid]:focus-visible{outline
     <div class="glass svf" id="svform" hidden></div>
     <div class="glass svo" id="svord" hidden></div>
     <div class="svmine" id="svmine" hidden></div>
+    <div class="glass svq" id="svq" hidden></div>
   </div>
 </section>
 
@@ -2172,7 +2173,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
   }).catch(()=>{});
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#dl-exe,#dl-zip');if(a){const n=$('dln');if(n&&/\d/.test(n.textContent)){n.textContent=fmt(+n.textContent.replace(/\D/g,'')+1)}else{n.textContent='1';$('dlc').hidden=false}}});
 })();
-window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скриптів (Послуги) */
+window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скриптів (Послуги) */
 }
 </script>
 <style>
@@ -2217,15 +2218,28 @@ window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скрипті
 .svao .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.svao .ctl>*{flex:1;min-width:120px}
 .svao .ctl .svin,.svao .ctl .svsel{height:40px;font-size:14px}
 .svbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.svq{margin-top:18px}.svq h3{margin:0 0 4px}.svq h4{margin:18px 0 6px;font-size:15px;color:var(--mute)}
+.svqr{display:grid;grid-template-columns:28px auto 1fr 1fr 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.svqr b{color:#f0c27a;text-align:center}.svqr code{font-weight:700}
+@media(max-width:640px){.svqr{grid-template-columns:24px auto 1fr auto}.svqr span:nth-of-type(2),.svqr span:nth-of-type(3){display:none}}
+.svfile{padding-top:10px}
+.svbt{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0}
+.svbth{display:flex;gap:12px;align-items:center;padding:12px 14px;background-size:cover;background-position:center}
+.svbth img{width:120px;height:72px;object-fit:contain}.svbth div{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute)}.svbth b{font-size:17px;color:var(--cream)}
+.svwin{align-self:flex-start;margin-top:4px;padding:2px 10px;border-radius:12px;font-weight:600;background:rgba(243,236,226,.1);color:var(--cream)}.svwin.w{background:rgba(110,190,120,.25);color:#b6f0bf}.svwin.l{background:rgba(233,115,90,.25);color:#ffb3a5}
+.svbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;padding:10px 14px}
+.svbg div{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.22)}.svbg small{font-size:12px;color:var(--mute)}.svbg b{font-size:16px}.svbg em{font-style:normal;color:#f0c27a}
+.svbm{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
 </style>
 <script>/* Розділ «Послуги»: картки, форма заявки з вибором танка з ангару і пошуком гри в Steam, сторінка заявки з оплатою Donatello, панель власника */
 (function(){
-  const {api,rpUser,rpHdr,mkSrc,CFG}=window.SVX||{};if(!api)return;
+  const {api,rpUser,rpHdr,mkSrc,msSrc,CFG}=window.SVX||{};if(!api)return;
   const T=x=>window.t?t(x):x, E=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   const N=n=>Number(n||0).toLocaleString('uk-UA'), ROMN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
   const TYPN={HT:'ТТ',MT:'СТ',LT:'ЛТ',TD:'ПТ',SPG:'САУ'};
   const IC={s3m:'<path d="M5 18h14M7 14l2-6 3 4 3-4 2 6"/><circle cx="12" cy="5" r="1.4"/>',stank:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9v4l3.5-2z"/><path d="M8 21h8"/>',battle:'<path d="M3 16h18l-2 3.5H5zM6 16v-4h9l2 4M10 12V9.5h4M14 10.5h7"/>',replay:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z"/>',chal:'<path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',game:'<path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/>'};
   const DESC={s3m:'Добиваю три відмітки на обраному танку з мого ангару на стрімі. Остаточну вартість узгоджуємо — передоплата 1000 грн.',stank:'Окремий стрім на танку, який ти обереш з мого ангару.',battle:'Зіграю бій на обраному тобою танку з мого ангару. Можна замовити кілька боїв.',replay:'Розберу твій реплей на стрімі: позиції, рішення, помилки, що покращити.',chal:'Придумай челендж — умови, танк, обмеження. Ціну узгодимо після заявки.',game:'4 години стріму гри на твій вибір. Лише ігри зі Steam або безкоштовні — піратські копії не використовую.'};
+  const STQ={paid:'В черзі',acc:'В черзі',done:'Переглянуто'}, stn=o=>o.svc==='replay'&&STQ[o.st]?STQ[o.st]:STN[o.st]||o.st;
   const STN={new:'Очікує оплати',agree:'Ціну узгоджує стрімер',paid:'Оплачено',acc:'Прийнято в роботу',done:'Виконано',rej:'Відхилено'};
   const SV={cfg:null,rows:null,stats:null,pick:null,svc:null,game:null};
   const $$=id=>document.getElementById(id);
@@ -2250,6 +2264,16 @@ window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скрипті
   const mkImg=(r,m)=>m>0?`<img class="mk" src="${mkSrc(r[5],m)}" alt="" loading="lazy">`:'';
   const tkInfo=(r)=>{const s=SV.stats[r[0]]||{b:0,d:0,m:0};return {s,txt:`${s.b?N(s.d)+' '+T('сер. шкода'):T('ще без боїв')} · ${s.m?s.m+' '+(s.m===1?T('відмітка'):T('відмітки')):T('без відміток')}`}};
 
+  // післябойовий результат з реплею (як у розділі «Реплеї»)
+  const MOMN=['','III степінь','II степінь','I степінь','Майстер'];
+  function battle(m){
+    if(!m||!m.full)return '';
+    const dur=m.dur?Math.floor(m.dur/60)+' хв '+String(m.dur%60).padStart(2,'0')+' с':'—';
+    const cell=(k,v)=>`<div><small>${T(k)}</small><b>${v}</b></div>`;
+    const md=(m.mom?`<img src="${msSrc(m.mom)}" title="${MOMN[m.mom]}" alt="" width="34" height="34">`:'')+(m.marks?`<img src="${mkSrc(m.nation,m.marks)}" title="${T('Відмітки')}: ${m.marks}" alt="" width="34" height="34">`:'')+(m.ach||[]).map(([k,n])=>`<img src="/img/ach/${E(k)}.webp" title="${E(n)}" alt="${E(n)}" width="32" height="34" loading="lazy">`).join('');
+    return `<div class="svbt"><div class="svbth" style="background-image:linear-gradient(90deg,rgba(13,11,9,.92),rgba(13,11,9,.45)),url('/img/map/${E(m.mapCode)}.webp')">${m.img?`<img src="${E(String(m.img).replace(/^http:/,'https:'))}" alt="">`:''}<div><b>${ROMN[m.tier]||''} ${E(m.tankN||'')}</b><span>${E(m.map||'')} · ${E(m.date||'')}</span><span class="svwin ${m.win>0?'w':m.win<0?'l':''}">${m.win>0?T('Перемога'):m.win<0?T('Поразка'):T('Нічия')}</span></div></div>
+      <div class="svbg">${cell('Шкода','<em>'+N(m.dmg)+'</em>')}${cell('Асист: засвіт',N(m.radio))}${cell('Асист: гуслі',N(m.track))}${m.stun?cell('Асист: оглушення',N(m.stun)):''}${cell('Заблоковано бронею',N(m.blocked))}${cell('Засвічено',N(m.spot))}${cell('Знищено',N(m.kills))}${cell('Досвід',N(m.xp))}${cell('Тривалість',dur)}${cell('Гравець',E(m.player))}</div>${md?`<div class="svbm">${md}</div>`:''}</div>`;
+  }
   function renderList(){
     const c=SV.cfg; $$('svlist').innerHTML=Object.entries(c.svc).map(([id,s])=>`<button type="button" class="svc${SV.svc===id?' on':''}" data-svc="${id}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${IC[id]||''}</svg></i><b>${E(T(s.t))}</b><p>${E(T(DESC[id]||''))}</p><span class="pr">${E(priceTxt(id,s))}</span></button>`).join('');
   }
@@ -2278,7 +2302,8 @@ window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скрипті
       <div class="svrow"><input class="svin" id="svq" placeholder="${T('Пошук танка')}" autocomplete="off"><select class="svsel" id="svtr"><option value="">${T('Усі рівні')}</option>${ROMN.slice(1).map((x,i)=>`<option value="${i+1}">${x}</option>`).reverse().join('')}</select><select class="svsel" id="svty"><option value="">${T('Усі типи')}</option>${Object.entries(TYPN).map(([k,v])=>`<option value="${k}">${T(v)}</option>`).join('')}</select></div>
       <div class="svpick" id="svpick" hidden></div><div class="svtk" id="svtkg"><p class="svnote">${T('Завантажую ангар…')}</p></div>`;
     if(s.qty)h+=`<label class="svl">${T('Кількість боїв')}</label><input class="svin" id="svqty" type="number" min="1" max="20" value="1" inputmode="numeric">`;
-    if(s.replay)h+=`<label class="svl">${T('Посилання на реплей')}</label><input class="svin" id="svrep" placeholder="https://www.mrantibiotik.com/replays?r=…" inputmode="url"><p class="svnote">${T('Завантаж реплей у розділ «Реплеї» на цьому сайті й скопіюй посилання з його вікна, або дай посилання з wotreplays, WoT Inspector чи Google Drive.')}</p>`;
+    if(s.replay)h+=`<label class="svl">${T('Файл реплею (.wotreplay, до 50 МБ)')}</label><input class="svin svfile" id="svrf" type="file" accept=".wotreplay"><div class="svnote" id="svrfm">${T('Файл бачить і може скачати лише стрімер.')}</div>
+      <label class="svl">${T('…або посилання на реплей')}</label><input class="svin" id="svrep" placeholder="https://wotreplays.eu/…" inputmode="url"><p class="svnote">${T('Посилання з цього сайту, wotreplays, WoT Inspector чи Google Drive.')}</p>`;
     if(s.game)h+=`<label class="svl">${T('Гра зі Steam')}</label><input class="svin" id="svgq" placeholder="${T('Почни вводити назву гри')}" autocomplete="off"><div class="svg" id="svgr"></div><p class="svnote">${T('Лише ігри, що є в Steam, або безкоштовні. Піратські копії не використовую.')}</p>`;
     h+=`<label class="svl">${s.text?T('Умови челенджу'):T('Побажання (за бажанням)')}</label><textarea class="svta" id="svtx" maxlength="600" placeholder="${s.text?T('Що треба зробити, на якому танку, які обмеження'):T('Що важливо врахувати')}"></textarea>`;
     h+=`<label class="svl">${T('Як з тобою зв’язатися')}</label><div class="svrow"><select class="svsel" id="svct" style="flex:0 0 140px"><option value="telegram">Telegram</option><option value="discord">Discord</option></select><input class="svin" id="svcv" placeholder="@nickname" autocomplete="off"></div>`;
@@ -2303,7 +2328,15 @@ window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скрипті
     const b={svc:SV.svc,ct:$$('svct').value,cv:$$('svcv').value,text:$$('svtx').value};
     if(s.tank){if(!SV.pick&&s.tank===1){err.textContent=T('Обери танк з ангару.');return}if(SV.pick){const r=SV.rows.find(x=>x[0]===SV.pick);b.tank=SV.pick;b.tankN=ROMN[r[3]]+' '+r[1]}}
     if(s.qty)b.qty=+$$('svqty').value||1;
-    if(s.replay)b.replay=$$('svrep').value.trim();
+    if(s.replay){const f=$$('svrf').files[0];b.replay=$$('svrep').value.trim();
+      if(f){if(!/\.wotreplay$/i.test(f.name)){err.textContent=T('Потрібен файл з розширенням .wotreplay');return}if(f.size>50*1024*1024){err.textContent=T('Реплей більший за 50 МБ.');return}}
+      else if(!b.replay){err.textContent=T('Додай файл реплею або посилання на нього.');return}
+      if(f){const m=$$('svrfm'),btn0=$$('svgo');btn0.disabled=true;
+        try{const {uploadPresigned}=await import('/site/js/blob-client.js?v=2');
+          const name='poslugy/'+(f.name.replace(/[^\w.-]+/g,'_').replace(/\.wotreplay$/i,'')||'replay').slice(0,80)+'.wotreplay';
+          const up=await uploadPresigned(name,f,{access:'public',handleUploadUrl:'/api/page?v=sv&a=uptok',contentType:'application/octet-stream',onUploadProgress:p=>{m.textContent=T('Завантажую реплей')+'… '+Math.round(p.percentage)+'%'}});
+          b.file={url:up.url,size:f.size,name:f.name};m.textContent=T('Реплей завантажено ✓')}
+        catch(x){m.textContent='';err.textContent=x.message||T('Не вдалося завантажити реплей.');btn0.disabled=false;return}}}
     if(s.game){if(!SV.game){err.textContent=T('Обери гру зі Steam.');return}b.game=SV.game.id;b.gameN=SV.game.name;b.gameFree=SV.game.free}
     const btn=$$('svgo');btn.disabled=true;
     try{const u=me();const j=await sv('new',{method:'POST',headers:{'Content-Type':'application/json',...hdr(u)},body:JSON.stringify(b)});
@@ -2314,10 +2347,11 @@ window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скрипті
   function showOrder(o,k){
     const s=SV.cfg.svc[o.svc]||{t:o.svc},el=$$('svord');el.hidden=false;
     const link=location.origin+(window.LP||'')+'/poslugy?o='+o.c+'&k='+k;
-    let h=`<h3>${T('Заявка')} <span class="svst ${o.st}">${T(STN[o.st]||o.st)}</span></h3>
+    let h=`<h3>${T('Заявка')} <span class="svst ${o.st}">${T(stn(o))}</span></h3>
       <p class="svnote">${T('Код заявки — натисни, щоб скопіювати')}:</p><span class="svcode" data-copy="${o.c}" title="${T('Скопіювати')}">${o.c}</span>
-      <dl class="svdl"><dt>${T('Послуга')}</dt><dd>${E(T(s.t))}${o.qty>1?' × '+o.qty:''}</dd>${o.tankN?`<dt>${T('Танк')}</dt><dd>${E(o.tankN)}</dd>`:''}${o.gameN?`<dt>${T('Гра')}</dt><dd>${E(o.gameN)}</dd>`:''}${o.replay?`<dt>${T('Реплей')}</dt><dd>${E(o.replay)}</dd>`:''}${o.text?`<dt>${T('Опис')}</dt><dd>${E(o.text)}</dd>`:''}<dt>${T('Контакт')}</dt><dd>${E(o.ct==='discord'?'Discord ':'Telegram ')}${E(o.cv)}</dd>
+      <dl class="svdl"><dt>${T('Послуга')}</dt><dd>${E(T(s.t))}${o.qty>1?' × '+o.qty:''}</dd>${o.tankN?`<dt>${T('Танк')}</dt><dd>${E(o.tankN)}</dd>`:''}${o.gameN?`<dt>${T('Гра')}</dt><dd>${E(o.gameN)}</dd>`:''}${o.replay?`<dt>${T('Реплей')}</dt><dd>${E(o.replay)}</dd>`:''}${o.rfile?`<dt>${T('Реплей')}</dt><dd>${E(o.rfile.name||'.wotreplay')} · ${(o.rfile.size/1048576).toFixed(1)} МБ${o.rm&&o.rm.map?' · '+E(o.rm.map):''}${o.rm&&o.rm.player?' · '+E(o.rm.player):''}</dd>`:''}${o.svc==='replay'&&['paid','acc'].includes(o.st)?`<dt>${T('Черга')}</dt><dd id="svqpos">…</dd>`:''}${o.text?`<dt>${T('Опис')}</dt><dd>${E(o.text)}</dd>`:''}<dt>${T('Контакт')}</dt><dd>${E(o.ct==='discord'?'Discord ':'Telegram ')}${E(o.cv)}</dd>
       <dt>${T('Сума')}</dt><dd>${o.price?'<b>'+N(o.price)+' грн</b>'+(o.from?' ('+T('передоплата, остаточну ціну узгодимо')+')':''):T('узгоджуємо')}</dd>${o.reply?`<dt>${T('Відповідь стрімера')}</dt><dd>${E(o.reply)}</dd>`:''}</dl>`;
+    if(o.rm)h+=battle(o.rm);
     if(o.st==='new'){
       h+=`<ol class="svsteps"><li>${T('Скопіюй код')} <b>${o.c}</b>.</li><li>${T('Натисни «Оплатити на Donatello».')}</li><li>${T('Впиши суму')} <b>${N(o.price)} грн</b> ${T('і встав код у повідомлення до донату.')}</li><li>${T('Повернись сюди й натисни «Я оплатив — перевірити».')}</li></ol>`;
       if(o.under)h+=`<p class="sverr">${T('Знайшли донат із цим кодом, але сума менша')}: ${N(o.under.a)} грн. ${T('Доплати різницю з тим самим кодом або напиши стрімеру.')}</p>`;
@@ -2326,6 +2360,7 @@ window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скрипті
     else if(o.st==='paid') h+=`<p class="svnote">${T('Оплату отримано')}${o.paid?': '+N(o.paid.a)+' '+E(o.paid.cur==='UAH'?'грн':o.paid.cur):''}. ${T('Я зв’яжуся з тобою, щоб узгодити час.')}</p>`;
     h+=`<div class="svbtns"><button type="button" class="pill ol" data-copy="${E(link)}">${T('Скопіювати посилання на заявку')}</button><a class="pill ol" href="${window.LP||''}/poslugy">${T('Усі послуги')}</a></div>`;
     el.innerHTML=h;el.dataset.c=o.c;el.dataset.k=k;
+    if(o.svc==='replay'&&['paid','acc'].includes(o.st))queue().then(q=>{const p=$$('svqpos');const r=(q.wait||[]).find(x=>x.c===o.c);if(p)p.textContent=r?T('місце')+' '+r.pos+' '+T('з')+' '+q.wait.length:'—'});
     el.scrollIntoView({behavior:'smooth',block:'start'});
   }
   async function check(){
@@ -2343,7 +2378,7 @@ window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скрипті
     items.sort((a,b)=>b.at-a.at);
     if(!items.length){box.hidden=true;return}
     box.hidden=false;
-    box.innerHTML=`<h3>${T('Мої заявки')}</h3>`+items.map(o=>`<a class="svmi" href="${window.LP||''}/poslugy?o=${o.c}&k=${o.k}" data-ord="${o.c}" data-k="${o.k}"><code>${o.c}</code><span>${E(T((SV.cfg.svc[o.svc]||{}).t||o.svc))}</span><span class="svst ${o.st}">${T(STN[o.st]||o.st)}</span><span style="margin-left:auto;color:var(--mute);font-size:13px">${new Date(o.at).toLocaleDateString('uk-UA')}</span></a>`).join('');
+    box.innerHTML=`<h3>${T('Мої заявки')}</h3>`+items.map(o=>`<a class="svmi" href="${window.LP||''}/poslugy?o=${o.c}&k=${o.k}" data-ord="${o.c}" data-k="${o.k}"><code>${o.c}</code><span>${E(T((SV.cfg.svc[o.svc]||{}).t||o.svc))}</span><span class="svst ${o.st}">${T(stn(o))}</span><span style="margin-left:auto;color:var(--mute);font-size:13px">${new Date(o.at).toLocaleDateString('uk-UA')}</span></a>`).join('');
   }
   // ---- панель власника ----
   async function admin(){
@@ -2356,10 +2391,10 @@ window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скрипті
       ${(j.items||[]).map(o=>admRow(o)).join('')||`<p class="svnote">${T('Заявок ще немає.')}</p>`}`;
     if(!g||Date.now()-g.t>864e5)syncGarage(true);
   }
-  function admRow(o){const s=SV.cfg.svc[o.svc]||{t:o.svc};return `<div class="svao" data-ac="${o.c}"><div class="h"><code>${o.c}</code><span class="svst ${o.st}">${STN[o.st]||o.st}</span><b>${E(s.t)}${o.qty>1?' × '+o.qty:''}</b><span>${o.price?N(o.price)+' грн':'ціна ?'}${o.paid?' · 💸 '+N(o.paid.a)+' '+E(o.paid.cur||'')+(o.paid.manual?' (вручну)':''):''}</span><span style="margin-left:auto;color:var(--mute);font-size:12px">${new Date(o.at).toLocaleString('uk-UA')}</span></div>
+  function admRow(o){const s=SV.cfg.svc[o.svc]||{t:o.svc};return `<div class="svao" data-ac="${o.c}"><div class="h"><code>${o.c}</code><span class="svst ${o.st}">${stn(o)}</span><b>${E(s.t)}${o.qty>1?' × '+o.qty:''}</b><span>${o.price?N(o.price)+' грн':'ціна ?'}${o.paid?' · 💸 '+N(o.paid.a)+' '+E(o.paid.cur||'')+(o.paid.manual?' (вручну)':''):''}</span><span style="margin-left:auto;color:var(--mute);font-size:12px">${new Date(o.at).toLocaleString('uk-UA')}</span></div>
     <dl class="svdl">${o.tankN?`<dt>Танк</dt><dd>${E(o.tankN)}</dd>`:''}${o.gameN?`<dt>Гра</dt><dd>${E(o.gameN)}${o.game?` · <a href="https://store.steampowered.com/app/${+o.game}" target="_blank" rel="noopener">Steam</a>`:''}</dd>`:''}${o.replay?`<dt>Реплей</dt><dd><a href="${E(o.replay)}" target="_blank" rel="noopener nofollow">${E(o.replay)}</a></dd>`:''}${o.text?`<dt>Опис</dt><dd>${E(o.text)}</dd>`:''}<dt>Контакт</dt><dd>${E(o.ct)} <b>${E(o.cv)}</b>${o.nick?' · WG '+E(o.nick):''}</dd>${o.under?`<dt>Недоплата</dt><dd class="sverr">${N(o.under.a)} грн</dd>`:''}</dl>
-    <div class="ctl"><select class="svsel" data-f="st">${Object.entries(STN).map(([k,v])=>`<option value="${k}"${k===o.st?' selected':''}>${v}</option>`).join('')}</select><input class="svin" data-f="price" type="number" min="1" placeholder="Ціна, грн" value="${o.price||''}"><input class="svin" data-f="reply" placeholder="Відповідь гравцю (видно на сторінці заявки)" value="${E(o.reply)}"><input class="svin" data-f="note" placeholder="Нотатка для себе" value="${E(o.note)}"></div>
-    <div class="svbtns"><button type="button" class="pill cr" data-asave="${o.c}">Зберегти</button><a class="pill ol" href="${window.LP||''}/poslugy?o=${o.c}&k=${o.k}">Сторінка заявки</a><button type="button" class="pill ol" data-adel="${o.c}">Видалити</button></div></div>`}
+    ${o.rm?battle(o.rm):''}<div class="ctl"><select class="svsel" data-f="st">${Object.entries(STN).map(([k,v])=>`<option value="${k}"${k===o.st?' selected':''}>${v}</option>`).join('')}</select><input class="svin" data-f="price" type="number" min="1" placeholder="Ціна, грн" value="${o.price||''}"><input class="svin" data-f="reply" placeholder="Відповідь гравцю (видно на сторінці заявки)" value="${E(o.reply)}"><input class="svin" data-f="note" placeholder="Нотатка для себе" value="${E(o.note)}"></div>
+    <div class="svbtns"><button type="button" class="pill cr" data-asave="${o.c}">Зберегти</button><a class="pill ol" href="${window.LP||''}/poslugy?o=${o.c}&k=${o.k}">Сторінка заявки</a>${o.rfile?`<button type="button" class="pill ol" data-adl="${o.c}">Скачати реплей (${(o.rfile.size/1048576).toFixed(1)} МБ)</button>`:''}<button type="button" class="pill ol" data-adel="${o.c}">Видалити</button></div></div>`}
   async function syncGarage(quiet){
     const u=me(),m=$$('svam');if(!isAdm())return;
     try{const d=await api('tanks/stats/',{account_id:CFG.MY_ID,access_token:u.tok,in_garage:'1',fields:'tank_id,in_garage'});
@@ -2381,6 +2416,7 @@ window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скрипті
     if(e.target.id==='svtgc'){const j=await sv('tgchat',{headers:hdr(me())}).catch(x=>({error:x.message}));$$('svam').textContent=j.error?j.error:Object.keys(j.chats||{}).length?'Чати, що писали боту: '+Object.entries(j.chats).map(([k,v])=>v+' → '+k).join(', ')+'. Це число й є TG_CHAT_ID.':'Напиши своєму боту будь-яке повідомлення в Telegram і натисни ще раз.';return}
     const sa=e.target.closest('[data-asave]');if(sa){const row=sa.closest('.svao'),b={c:sa.dataset.asave};row.querySelectorAll('[data-f]').forEach(i=>b[i.dataset.f]=i.value);
       try{const j=await sv('set',{method:'POST',headers:{'Content-Type':'application/json',...hdr(me())},body:JSON.stringify(b)});row.outerHTML=admRow(j.o)}catch(err){alert(err.message)}return}
+    const dl=e.target.closest('[data-adl]');if(dl){try{const j=await sv('dl',{headers:hdr(me())},'&c='+dl.dataset.adl);const a=document.createElement('a');a.href=j.url+(j.url.includes('?')?'&':'?')+'download=1';a.download=j.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}catch(err){alert(err.message)}return}
     const sd=e.target.closest('[data-adel]');if(sd){if(!confirm('Видалити заявку '+sd.dataset.adel+'?'))return;try{await sv('set',{method:'POST',headers:{'Content-Type':'application/json',...hdr(me())},body:JSON.stringify({c:sd.dataset.adel,del:1})});sd.closest('.svao').remove()}catch(err){alert(err.message)}return}
     const mo=e.target.closest('[data-ord]');if(mo){e.preventDefault();history.pushState(null,'',mo.getAttribute('href'));openFromUrl();return}
   });
@@ -2398,9 +2434,19 @@ window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скрипті
     catch(e){const el=$$('svord');el.hidden=false;el.innerHTML=`<p class="sverr">${E(e.message)}</p>`}
   }
   setTimeout(()=>{const b=$$('svcab');if(b&&isAdm())b.hidden=false},1500);
+  let QP=null;
+  function queue(){return QP||(QP=sv('queue').catch(()=>({wait:[],done:[]})).finally(()=>setTimeout(()=>QP=null,15000)))}
+  async function renderQueue(){
+    const q=await queue(),box=$$('svq');
+    if(!(q.wait||[]).length&&!(q.done||[]).length){box.hidden=true;return}
+    let names={};try{if(!SV.all){const j=await fetch('/api/tanks').then(r=>r.json());SV.all={};(j.rows||[]).forEach(r=>SV.all[r[0]]=ROMN[r[3]]+' '+r[1])}names=SV.all}catch(e){}
+    const row=(x,i)=>`<div class="svqr"><b>${x.st==='done'?'✓':x.pos}</b><code>${x.c}</code><span>${E(x.who||T('Гравець'))}</span><span>${E(names[x.tank]||'')}</span><span>${E(x.map)}</span><span class="svst ${x.st==='done'?'done':'paid'}">${x.st==='done'?T('Переглянуто'):T('В черзі')}</span></div>`;
+    box.hidden=false;
+    box.innerHTML=`<h3>${T('Черга розборів реплеїв')}</h3><p class="svnote">${T('Оплачені реплеї в порядку оплати. Статус змінює стрімер.')}</p>${(q.wait||[]).map(row).join('')||`<p class="svnote">${T('Зараз черга порожня — твій реплей буде першим.')}</p>`}${(q.done||[]).length?`<h4>${T('Переглянуті')}</h4>`+q.done.map(row).join(''):''}`;
+  }
   window.svRender=async function(){
     try{await loadCfg()}catch(e){$$('svlist').innerHTML=`<p class="sverr">${E(e.message)}</p>`;return}
-    renderList();openFromUrl();mine();admin();
+    renderList();openFromUrl();mine();admin();renderQueue();
     if(new URLSearchParams(location.search).get('adm')&&isAdm())setTimeout(()=>$$('svadm').scrollIntoView({behavior:'smooth'}),400);
   };
 })();

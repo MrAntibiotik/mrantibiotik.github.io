@@ -343,4 +343,4 @@ async function handle(req, res) {
   return L.send(res, 400, { error: 'Невідома дія.' });
 }
 
-module.exports = { handle, parseReplay, cleanComment, hasLink };
+module.exports = { handle, parseReplay, cleanComment, hasLink, tankInfo };

@@ -14,6 +14,20 @@ const SVC = {                // ціни в грн; null — ціну узгод
   game:   { t: 'Стрім гри (4 години)',     p: 1000, game: 1 }
 };
 const ST = ['new', 'agree', 'paid', 'acc', 'done', 'rej'];
+const RMAX = 50 * 1024 * 1024;          // реплей для розбору — до 50 МБ
+const blobHost = u => { try { const x = new URL(u); return /\.blob\.vercel-storage\.com$/.test(x.host) && x.protocol === 'https:' ? x : null; } catch (e) { return null; } };
+async function replayMeta(url) {
+  const r = await fetch(url, { headers: { Range: 'bytes=0-' + (3 * 1024 * 1024 - 1) } });
+  const buf = Buffer.from(await r.arrayBuffer());
+  if (buf.length < 16 || buf.readUInt32LE(0) !== 0x11343212) throw new Error('Це не файл реплею World of Tanks.');
+  try {
+    const R = require('./_rp'), m = R.parseReplay(buf), t = await R.tankInfo(m.tank_id);
+    return { ...m, tank: m.tank_id, tankN: t.name, tier: t.tier, type: t.type, nation: t.nation, img: t.img, full: 1 };
+  }
+  catch (e) {   // бій не дограний до кінця — беремо хоча б перший блок
+    try { const n = buf.readUInt32LE(8); const a = JSON.parse(buf.slice(12, 12 + n).toString('utf8')); return { player: a.playerName || '', map: a.mapDisplayName || a.mapName || '', date: a.dateTime || '' }; } catch (e2) { return {}; }
+  }
+}
 
 const readBody = req => new Promise((ok, no) => { let b = ''; req.on('data', c => { b += c; if (b.length > 2e4) no(new Error('big')); }); req.on('end', () => ok(b)); req.on('error', no); });
 const clean = (s, n) => String(s == null ? '' : s).normalize('NFKC').replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, '').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
@@ -86,7 +100,7 @@ async function checkPaid(orders) {
   if (changed.length) await L.redis(changed.map(o => ['HSET', KEY, o.c, JSON.stringify(o)]));
   return changed;
 }
-const pub = o => ({ c: o.c, svc: o.svc, st: o.st, price: o.price, from: o.from, qty: o.qty, tank: o.tank, tankN: o.tankN, game: o.game, gameN: o.gameN, replay: o.replay, text: o.text, ct: o.ct, cv: o.cv, nick: o.nick, at: o.at, paid: o.paid ? { a: o.paid.a, cur: o.paid.cur } : null, under: o.under ? { a: o.under.a } : null, reply: o.reply || '' });
+const pub = o => ({ c: o.c, svc: o.svc, st: o.st, price: o.price, from: o.from, qty: o.qty, tank: o.tank, tankN: o.tankN, game: o.game, gameN: o.gameN, replay: o.replay, text: o.text, ct: o.ct, cv: o.cv, nick: o.nick, at: o.at, paid: o.paid ? { a: o.paid.a, cur: o.paid.cur } : null, under: o.under ? { a: o.under.a } : null, reply: o.reply || '', rm: o.rm || null, rfile: o.rf ? { size: o.rf.size, name: o.rf.name } : null });
 
 async function handle(req, res) {
   if (!L.hasDB) return L.send(res, 503, { error: 'Сховище не підключене.' });
@@ -114,6 +128,38 @@ async function handle(req, res) {
     } catch (e) { return L.send(res, 502, { error: 'Steam не відповідає, спробуй ще раз.' }); }
   }
 
+  if (a === 'uptok') {   // підписаний дозвіл на завантаження реплею (лише .wotreplay, до 50 МБ)
+    const ip = ipOf(req);
+    const [n] = await L.redis([['INCR', 'svup:' + ip]]); if (+n === 1) await L.redis([['EXPIRE', 'svup:' + ip, '3600']]);
+    if (+n > 10) return L.send(res, 429, { error: 'Забагато завантажень за годину. Спробуй пізніше.' });
+    let raw = ''; try { raw = await readBody(req); } catch (e) {}
+    let bd = {}; try { bd = JSON.parse(raw || '{}'); } catch (e) {}
+    const { handleUploadPresigned } = require('@vercel/blob/client');
+    const { issueSignedToken } = require('@vercel/blob');
+    try {
+      const out = await handleUploadPresigned({
+        request: req, body: bd,
+        getSignedToken: async (pathname) => {
+          if (!/^poslugy\/[\w.-]+\.wotreplay$/i.test(pathname)) throw new Error('Потрібен файл .wotreplay');
+          const opts = { allowedContentTypes: ['application/octet-stream'], maximumSizeInBytes: RMAX };
+          const token = await issueSignedToken({ operations: ['put'], validUntil: Date.now() + 20 * 60e3, ...opts });
+          return { token, urlOptions: { ...opts, addRandomSuffix: true } };
+        }
+      });
+      return L.send(res, 200, out);
+    } catch (e) { return L.send(res, 400, { error: String(e.message || e).replace(/^Vercel Blob: /, '') }); }
+  }
+
+  if (a === 'queue') {   // черга розборів реплеїв — бачать усі (без контактів і файлів)
+    const [h] = await L.redis([['HGETALL', KEY]]);
+    const arr = []; if (Array.isArray(h)) { for (let i = 0; i < h.length; i += 2) arr.push(h[i + 1]); } else if (h) arr.push(...Object.values(h));
+    const all = arr.map(v => { try { return JSON.parse(v); } catch (e) { return null; } }).filter(o => o && o.c && o.svc === 'replay' && ['paid', 'acc', 'done'].includes(o.st));
+    const wait = all.filter(o => o.st !== 'done').sort((x, y) => ((x.paid && x.paid.at) || x.at) - ((y.paid && y.paid.at) || y.at));
+    const done = all.filter(o => o.st === 'done').sort((x, y) => (y.doneAt || y.at) - (x.doneAt || x.at)).slice(0, 20);
+    const row = (o, i) => ({ c: o.c, pos: i + 1, st: o.st === 'done' ? 'done' : 'queue', who: (o.rm && o.rm.player) || o.nick || '', tank: (o.rm && o.rm.tank) || 0, map: (o.rm && o.rm.map) || '', at: o.at, doneAt: o.doneAt || 0 });
+    return L.send(res, 200, { wait: wait.map(row), done: done.map(row) });
+  }
+
   if (a === 'new') {
     if (req.method !== 'POST') return L.send(res, 405, { error: 'Метод не підтримується' });
     const b = await body(); if (!b) return L.send(res, 400, { error: 'Невірний запит.' });
@@ -132,7 +178,14 @@ async function handle(req, res) {
       else if (s.tank === 1) return L.send(res, 400, { error: 'Обери танк з ангару.' });
     }
     if (s.qty) o.qty = Math.max(1, Math.min(20, parseInt(b.qty, 10) || 1));
-    if (s.replay) {
+    if (s.replay && b.file && b.file.url) {
+      const u = blobHost(String(b.file.url));
+      if (!u || !/^\/poslugy\/[\w.-]+\.wotreplay$/i.test(u.pathname)) return L.send(res, 400, { error: 'Невірний файл реплею.' });
+      const size = parseInt(b.file.size, 10) || 0;
+      if (size > RMAX) { require('@vercel/blob').del(u.href).catch(() => {}); return L.send(res, 400, { error: 'Реплей більший за 50 МБ.' }); }
+      try { o.rm = await replayMeta(u.href); } catch (e) { require('@vercel/blob').del(u.href).catch(() => {}); return L.send(res, 400, { error: e.message }); }
+      o.rf = { url: u.href, size, name: clean(b.file.name, 120) };
+    } else if (s.replay) {
       const r = clean(b.replay, 200);
       if (!/^https:\/\/(www\.)?(mrantibiotik\.com\/[\w\-/?=&.%]*|wotreplays\.(eu|com|org|ru)\/[\w\-/?=&.%]*|replays\.wotinspector\.com\/[\w\-/?=&.%]*|drive\.google\.com\/[\w\-/?=&.%]*)$/i.test(r)) return L.send(res, 400, { error: 'Дай посилання на реплей: з цього сайту, wotreplays, WoT Inspector або Google Drive.' });
       o.replay = r;
@@ -205,13 +258,20 @@ async function handle(req, res) {
     const [raw] = await L.redis([['HGET', KEY, c]]);
     let o = null; try { o = raw && JSON.parse(raw); } catch (e) {}
     if (!o) return L.send(res, 404, { error: 'Заявку не знайдено.' });
-    if (b.del) { await L.redis([['HDEL', KEY, c]].concat(o.uid ? [['SREM', 'svu:' + o.uid, c]] : [])); return L.send(res, 200, { ok: true, del: true }); }
+    if (b.del) { if (o.rf) require('@vercel/blob').del(o.rf.url).catch(() => {}); await L.redis([['HDEL', KEY, c]].concat(o.uid ? [['SREM', 'svu:' + o.uid, c]] : [])); return L.send(res, 200, { ok: true, del: true }); }
     if (b.price !== undefined && b.price !== null && b.price !== '') { const p = parseInt(b.price, 10); if (p > 0 && p <= 100000) { o.price = p; o.from = 0; if (o.st === 'agree') o.st = 'new'; } }
-    if (ST.includes(b.st)) { if (b.st === 'paid' && !o.paid) o.paid = { a: o.price || 0, cur: 'UAH', manual: 1, at: Date.now() }; o.st = b.st; }
+    if (ST.includes(b.st)) { if (b.st === 'done' && o.st !== 'done') o.doneAt = Date.now(); if (b.st === 'paid' && !o.paid) o.paid = { a: o.price || 0, cur: 'UAH', manual: 1, at: Date.now() }; o.st = b.st; }
     if (b.note !== undefined) o.note = clean(b.note, 500);
     if (b.reply !== undefined) o.reply = clean(b.reply, 500);
     await L.redis([['HSET', KEY, c, JSON.stringify(o)]]);
     return L.send(res, 200, { ok: true, o: Object.assign(pub(o), { k: o.k, note: o.note || '', uid: o.uid || 0 }) });
+  }
+  if (a === 'dl') {   // посилання на файл реплею — лише власнику
+    const c = String(q.get('c') || '').toUpperCase();
+    const [raw] = await L.redis([['HGET', KEY, c]]);
+    let o = null; try { o = raw && JSON.parse(raw); } catch (e) {}
+    if (!o || !o.rf) return L.send(res, 404, { error: 'Файлу немає.' });
+    return L.send(res, 200, { url: o.rf.url, name: o.rf.name || (c + '.wotreplay') });
   }
   if (a === 'garage') {
     if (req.method !== 'POST') return L.send(res, 405, { error: 'Метод не підтримується' });

@@ -1,5 +1,5 @@
 // Реплеї гравців: завантаження у Vercel Blob, розбір .wotreplay, модерація лише для акаунта каналу.
-// Адреси (через /api/page?v=rp&a=...): token, submit, list, mine, admin, act;
+// Адреси (через /api/page?v=rp&a=...): token, submit, list, mine, admin, act, cmt (коментарі);
 // для програми «Різак» (ключ RIZAK_KEY у змінних Vercel, заголовок x-rizak-key): feed, cut.
 const crypto = require('crypto');
 const L = require('./_lib');
@@ -9,6 +9,9 @@ const HEAD_BYTES = 3 * 1024 * 1024;      // скільки читати з по�
 const ACH = require('./_ach.json');       // id нагороди з реплею -> [файл значка, назва]
 const PV = 2;                            // версія опису: старі записи перечитуються самі
 const KEY = 'rp';                        // Redis HASH: id -> JSON опису
+const CKEY = 'rpc:';                     // Redis STRING rpc:<id реплею> -> JSON масив коментарів
+const CMAX = 2;                          // скільки коментарів може лишити один гравець під одним реплеєм
+const CLEN = 300;                        // найдовший коментар, символів
 // Сховище підключене або старим ключем, або через OIDC (BLOB_STORE_ID) — так Vercel підключає нові сховища
 const hasBlob = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
@@ -136,7 +139,11 @@ async function handle(req, res) {
 
   if (a === 'list') {
     const items = (await upgrade((await all()).filter(x => x.st === 'ok'))).map(pub);
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
+    if (items.length) {
+      const cs = await L.redis(items.map(x => ['GET', CKEY + x.id]));
+      items.forEach((x, i) => { try { x.c = cs[i] ? JSON.parse(cs[i]) : []; } catch (e) { x.c = []; } });
+    }
+    res.setHeader('Cache-Control', q.get('t') ? 'no-store' : 'public, max-age=0, s-maxage=30');
     res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8');
     return res.end(JSON.stringify({ items, blob: hasBlob() }));
   }
@@ -165,6 +172,31 @@ async function handle(req, res) {
       return L.send(res, 200, { items: list.map(x => ({ ...pub(x), url: x.url, upId: x.up.id })), blob: hasBlob() });
     }
     return L.send(res, 200, { items: list.filter(x => x.up.id === who.id).map(pub), admin: who.id === ADMIN_ID, blob: hasBlob() });
+  }
+
+  if (a === 'cmt') {
+    if (req.method !== 'POST') return L.send(res, 405, { error: 'Метод не підтримується' });
+    const who = await wgOwner(hid, htok);
+    if (!who) return L.send(res, 401, { error: 'Увійди через Wargaming, щоб коментувати.' });
+    const b = JSON.parse(await readBody(req) || '{}');
+    const rid = String(b.rid || '');
+    const [raw, craw] = await L.redis([['HGET', KEY, rid], ['GET', CKEY + rid]]);
+    if (!raw || JSON.parse(raw).st !== 'ok') return L.send(res, 404, { error: 'Реплей не знайдено.' });
+    let list = []; try { list = craw ? JSON.parse(craw) : []; } catch (e) {}
+    if (b.op === 'del') {
+      const c = list.find(x => x.id === String(b.cid || ''));
+      if (!c) return L.send(res, 404, { error: 'Коментар не знайдено.' });
+      if (c.uid !== who.id && who.id !== ADMIN_ID) return L.send(res, 403, { error: 'Видаляти можна лише свої коментарі.' });
+      list = list.filter(x => x !== c);
+    } else {
+      const text = String(b.text || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+      if (!text) return L.send(res, 400, { error: 'Напиши коментар.' });
+      if (text.length > CLEN) return L.send(res, 400, { error: `Коментар задовгий: до ${CLEN} символів.` });
+      if (list.filter(x => x.uid === who.id).length >= CMAX && who.id !== ADMIN_ID) return L.send(res, 429, { error: `Під одним реплеєм можна лишити не більше ${CMAX} коментарів.` });
+      list.push({ id: crypto.randomBytes(6).toString('hex'), uid: who.id, nick: who.nick, text, at: Date.now() });
+    }
+    await L.redis([list.length ? ['SET', CKEY + rid, JSON.stringify(list)] : ['DEL', CKEY + rid]]);
+    return L.send(res, 200, { ok: true, c: list });
   }
 
   if (req.method !== 'POST') return L.send(res, 405, { error: 'Метод не підтримується' });
@@ -229,7 +261,7 @@ async function handle(req, res) {
     if (body.op === 'del') {
       const { del } = require('@vercel/blob');
       await del(it.url).catch(() => {});
-      await L.redis([['HDEL', KEY, rid]]);
+      await L.redis([['HDEL', KEY, rid], ['DEL', CKEY + rid]]);
       return L.send(res, 200, { ok: true });
     }
     if (body.op === 'ok') it.st = 'ok';

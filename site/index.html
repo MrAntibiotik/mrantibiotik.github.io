@@ -96,12 +96,14 @@ html.k3s #k3s{display:flex}html.k3s body{overflow:hidden}
 #k3 .ob{position:absolute;inset:0;pointer-events:none}#k3 .ob.f{z-index:3}#k3 .ob.b{z-index:0}
 #k3 .k3h{position:absolute;left:0;right:0;bottom:8px;z-index:2;text-align:center;font-size:12px;color:var(--mute);letter-spacing:.04em;pointer-events:none;transition:opacity .4s}
 #k3.open .k3h{opacity:0}
+#k3.mini .k3h{display:none}
+@media(max-width:440px){.bar .brand{font-size:0;gap:0}}
 .k3o{position:absolute;left:0;top:0;width:58px;margin:-29px 0 0 -29px;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none!important;color:var(--cream);pointer-events:auto;will-change:transform,opacity}
 .k3o i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 45%),var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 6px 18px rgba(0,0,0,.45),0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
 .k3o svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .k3o b{font-size:11px;font-weight:600;line-height:1.15;white-space:nowrap;text-shadow:0 1px 6px #000,0 0 2px #000}
 .ob.b .k3o{pointer-events:none}
-html.k3on .hero:not(.mini) .scene .fl{display:none}
+html.k3on .scene .fl{display:none}
 html.k3on .hero:not(.mini) .copy{position:relative;z-index:2;pointer-events:none}
 html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
 #k3>.k3fx{display:none;z-index:0}
@@ -109,6 +111,7 @@ html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
 /* телефон: капсула у фоні під заголовком, язичок збоку виносить її поверх тексту */
 @media(max-width:860px){
   #k3.back{opacity:.42;pointer-events:none}#k3.back .k3h{display:none}
+  #k3.back.mini{opacity:.7;pointer-events:auto}
   #k3.front{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;z-index:9000;opacity:1;background:rgba(13,11,9,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:k3in .35s ease}
   #k3.front>.k3fx{display:block}
   #k3.front .k3x{display:grid;place-items:center;position:absolute;z-index:5;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(243,236,226,.08);color:var(--cream);font-size:24px;line-height:1;cursor:pointer}
@@ -2208,18 +2211,20 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
     const home=!hero.classList.contains('mini');
     if(box.parentNode!==hero)hero.appendChild(box);
     if(wide.matches&&front){front=false;H.classList.remove('k3front')}
-    box.classList.toggle('front',!wide.matches&&front); box.classList.toggle('back',!wide.matches&&!front);
-    if(!wide.matches&&front){box.style.cssText=''}
+    const fr=!wide.matches&&front;
+    box.classList.toggle('front',fr); box.classList.toggle('back',!wide.matches&&!front); box.classList.toggle('mini',!home&&!fr);
+    if(fr){box.style.cssText=''}
     else{
-      const hr=hero.getBoundingClientRect(),r=svg.getBoundingClientRect(),k=wide.matches?.9:1;
+      const hr=hero.getBoundingClientRect(),r=svg.getBoundingClientRect(),k=wide.matches&&home?.9:1;
       Object.assign(box.style,{left:(r.left-hr.left+r.width*(1-k)/2)+'px',top:(r.top-hr.top+r.height*(1-k)/2)+'px',width:r.width*k+'px',height:r.height*k+'px'});
       tab.style.top=(r.top-hr.top+r.height*.42)+'px';
     }
-    if(K){const r=box.getBoundingClientRect();K.set('zoom',r.height>0?Math.min(1,r.width/r.height*1.15):1)}
-    box.classList.toggle('on',home); H.classList.toggle('k3on',home);
-    if(!home&&front)setFront(false);
-    if(!home&&K&&K.isOpen)K.toggle(false);
+    if(K){const r=box.getBoundingClientRect();K.set('zoom',r.height>0?Math.min(1,r.width/r.height*1.15):1);K.set('tapOpen',home||fr)}
+    box.classList.add('on'); H.classList.add('k3on');
+    if(!home&&!fr&&K&&K.isOpen)K.toggle(false);
   }
+  // на інших сторінках маленька капсула: на телефоні дотик розгортає її на весь екран
+  box.addEventListener('click',()=>{if(!wide.matches&&!front&&hero.classList.contains('mini'))setFront(true)});
   // гранули-розділи: щоразу випадковий набір (2 платформи + 5 розділів)
   const I={yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/>',tw:'<path d="M5 3.5h15v10l-4 4h-4l-3 3v-3H5z"/><path d="M11 8v4M15.5 8v4"/>',tt:'<path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.6 2.6 2.4 4 5 4.2"/>',ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#fff"/>',tg:'<path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.5M21 4 9 13.2v5.3l2.5-3.5"/>',wn8:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',tank:'<path d="M3 16h18l-2 3.5H5zM6 16v-4h9l2 4M10 12V9.5h4M14 10.5h7"/>',mods:'<path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/>',rp:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z" fill="#fff"/>',star:'<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"/>',doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',shirt:'<path d="m8 3.5-4.5 3 2 4 2-1V20h9V9.5l2 1 2-4-4.5-3c-.5 1.5-2 2.5-4 2.5s-3.5-1-4-2.5z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'};
   const POOL=[{t:'YouTube',h:'https://www.youtube.com/@mr_antibiotik',i:'yt',c:'#e62f2f',x:1},{t:'Twitch',h:'https://www.twitch.tv/mr_antibiotik',i:'tw',c:'#8a4dff',x:1},{t:'TikTok',h:'https://www.tiktok.com/@mr_antibiotik_',i:'tt',c:'#1d1d1f',x:1},{t:'Instagram',h:'https://www.instagram.com/mr_antibiotik_',i:'ig',c:'#d6337a',x:1},{t:'Telegram',h:'https://t.me/Mr_Antibiotik_YouTube',i:'tg',c:'#2a9fd8',x:1},

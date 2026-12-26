@@ -200,6 +200,7 @@ void main(){
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       if (PP) points(M, 1, now);
+      o.onFrame && o.onFrame(now);
     }
     function tween(key, to, ms, fn, delay) { S.tw.push({ key, from: null, to, ms, fn: fn || ease.io, t0: performance.now() + (delay || 0) }); kick(); }
     function step(now) {
@@ -223,7 +224,7 @@ void main(){
         if (frames >= 45) { const avg = acc / frames; info.fps = Math.round(1000 / avg); if (avg > 1000 / Math.min(o.fps, 60) * 1.6 && scale > .55) { scale *= .8; info.scale = +scale.toFixed(2); } else if (avg > 70 && scale <= .55) { slow++; if (slow > 2) { still = true; info.mode = 'static(slow)'; } } acc = 0; frames = 0; }
         void t0;
       }
-      if (vis && (!still || S.tw.length || S.e > 0 || S.gT >= 0 || Math.abs(S.sep - S.sepT) > .001)) raf = requestAnimationFrame(loop);
+      if (vis && ((o.busy && o.busy()) || !still || S.tw.length || S.e > 0 || S.gT >= 0 || Math.abs(S.sep - S.sepT) > .001)) raf = requestAnimationFrame(loop);
       else loop.p = 0;
     }
     function kick() { if (!raf && alive && vis) { last = 0; raf = requestAnimationFrame(loop); } }
@@ -249,12 +250,13 @@ void main(){
     }
 
     // --- взаємодія ---
+    let tapT = 0; const toggle = on => { if (busy || !PP) return; open(on); o.onToggle && o.onToggle(on); };
     let drag = false, pd = null, hold = 0, held = false, lx = 0, lt = 0;
     const onMove = e => { if (pd || still) return; const r = cv.getBoundingClientRect(); const x = ((e.clientX - r.left) / r.width - .5), y = ((e.clientY - r.top) / r.height - .5); S.ttx = Math.max(-.5, Math.min(.5, x * .7)); S.tty = Math.max(-.4, Math.min(.4, y * .6)); kick(); };
     function down(e) {
       if (e.button > 0) return;
       pd = { x: e.clientX, y: e.clientY, t: performance.now() }; lx = e.clientX; lt = pd.t; drag = false; held = false;
-      clearTimeout(hold); hold = setTimeout(() => { if (pd && !drag) { held = true; open(true); } }, 320);
+      clearTimeout(hold); if (!o.tapOpen) hold = setTimeout(() => { if (pd && !drag) { held = true; open(true); } }, 320);
     }
     function move(e) {
       if (!pd) return;
@@ -264,7 +266,12 @@ void main(){
     }
     function up(e) {
       if (!pd) return; clearTimeout(hold);
-      if (held) open(false); else if (!drag && e.type === 'pointerup' && performance.now() - pd.t < 320) burst();
+      if (held) open(false);
+      else if (!drag && e.type === 'pointerup' && performance.now() - pd.t < 320) {
+        if (!o.tapOpen) burst();
+        else if (tapT) { clearTimeout(tapT); tapT = 0; if (S.sepT > 0) toggle(false); burst(); }
+        else tapT = setTimeout(() => { tapT = 0; toggle(S.sepT === 0); }, 260);
+      }
       if (drag && performance.now() - lt > 80) S.vy = 0;
       pd = null; drag = false; held = false; kick();
     }
@@ -312,7 +319,9 @@ void main(){
 
     kick();
     return {
-      burst, open, splash, info, gyro: askGyro, needGyroPermission: needPerm,
+      burst, open, splash, info, gyro: askGyro, needGyroPermission: needPerm, toggle, kick,
+      get isOpen() { return S.sepT > 0; },
+      project(x, y, z) { const r = cv.getBoundingClientRect(), zz = CAM - z; return { x: (x / zz / TANH * r.height * .5) + r.width / 2, y: r.height / 2 - (y / zz / TANH * r.height * .5), s: CAM / zz, z }; },
       spin(v) { S.spin += v || 8; kick(); },
       set(k, v) { o[k] = v; if (k === 'still') { still = v; info.mode = v ? 'static' : 'live'; } kick(); },
       destroy() { alive = false; cancelAnimationFrame(raf); io && io.disconnect(); ro && ro.disconnect(); document.removeEventListener('visibilitychange', onVis); removeEventListener('deviceorientation', onOri); removeEventListener('pointermove', move); removeEventListener('pointermove', onMove); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); const x = gl.getExtension('WEBGL_lose_context'); x && x.loseContext(); }

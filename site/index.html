@@ -129,6 +129,15 @@ html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
 </style>
 <script>/* 3D-заставка: раз за візит, не для ботів і не в режимі «менше руху» */
 (function(){try{if(sessionStorage.getItem('k3s')||matchMedia('(prefers-reduced-motion: reduce)').matches||/bot|crawl|spider|slurp|google|bing|yandex|baidu|facebookexternalhit|telegram|whatsapp|discord|lighthouse|headless/i.test(navigator.userAgent))return;var c=document.createElement('canvas');if(!c.getContext('webgl'))return;sessionStorage.setItem('k3s','1');var h=document.documentElement;h.classList.add('k3s');setTimeout(function(){h.classList.remove('k3s')},4000)}catch(e){}})();</script>
+<style>
+.blg{display:inline-flex;align-items:center;gap:7px;flex:none;height:40px;padding:0 14px 0 7px;border-radius:999px;border:1px solid var(--line);background:rgba(243,236,226,.05);color:var(--cream);font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;max-width:170px}
+.blg:hover{border-color:#e9735a}
+.blg b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b3261e;color:#fff;font-size:9.5px;letter-spacing:.02em;flex:none}
+.blg.in b{background:linear-gradient(#e0806a,#b44a36);font-size:12px}
+.blg span{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:860px){.blg{padding:0;width:40px;justify-content:center}.blg span{display:none}}
+@media(min-width:1280px){.blg:not(.in){display:none}}
+</style>
 </head>
 <body>
 <div id="k3s" aria-hidden="true"><div class="k3fx"><svg class="rg" viewBox="0 0 400 400" aria-hidden="true"><g class="r1"><circle cx="200" cy="200" r="180" fill="none" stroke="#f3ece2" stroke-width="1.5" stroke-dasharray="3 11" opacity=".45"/></g><g class="r2"><circle cx="200" cy="200" r="150" fill="none" stroke="#d9785f" stroke-width="2.5" stroke-dasharray="90 40 10 40" opacity=".7"/></g><g class="r3"><circle cx="200" cy="200" r="118" fill="none" stroke="rgba(243,236,226,.16)"/></g><g class="r4"><circle cx="200" cy="200" r="70" fill="none" stroke="rgba(243,236,226,.12)"/></g><g class="d1"><circle cx="200" cy="20" r="4" fill="#f3ece2" opacity=".75"/></g><g class="d2"><circle cx="200" cy="82" r="3.5" fill="#d9785f"/></g><g class="d3"><circle cx="350" cy="200" r="2.5" fill="#f3ece2" opacity=".5"/></g><g class="wv"><circle cx="200" cy="200" r="118" fill="none" stroke="#d9785f" stroke-width="2"/><circle cx="200" cy="200" r="118" fill="none" stroke="#f3ece2" stroke-width="1"/></g></svg></div><canvas></canvas><div class="t" translate="no">MR ANTIBIOTIK</div></div>
@@ -266,6 +275,7 @@ html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
     </div></div>
     <details class="lsw" translate="no"><summary aria-label="Language"><span id="lcur">UA</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></summary><div class="lsl"><a href="/" hreflang="uk" data-l="uk">Українська</a><a href="/en" hreflang="en" data-l="en">English</a><a href="/cs" hreflang="cs" data-l="cs">Čeština</a><a href="/pl" hreflang="pl" data-l="pl">Polski</a><a href="/fr" hreflang="fr" data-l="fr">Français</a></div></details>
     <span class="wwrap"><a class="pill ol watch" id="watch" href="/links">Дивитись стрім</a><span class="wlist" id="wlist" hidden></span></span>
+    <button type="button" class="blg" id="blg" aria-label="Увійти через Wargaming"><b>WG</b><span>Увійти</span></button>
   </div>
   <div class="wrap copy">
     <div class="hstat" id="hstat" hidden><span>👁 <b id="hv">—</b> відвідувань</span><span>⬇ <b id="hd">—</b> завантажень <a href="/mods">модпака</a></span></div>
@@ -2254,6 +2264,25 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
   new MutationObserver(place).observe(hero,{attributes:true,attributeFilter:['class']});
   if('ResizeObserver' in window)new ResizeObserver(place).observe(svg);
   void still;
+})();
+</script>
+<script>/* кнопка входу у верхньому рядку: «Увійти» або нік → кабінет */
+(function(){
+  const b=document.getElementById('blg');if(!b)return;
+  const T=x=>window.t?t(x):x;
+  function upd(){
+    let u=null;try{u=JSON.parse(sessionStorage.getItem('wg'))}catch(e){}
+    const ok=u&&u.id&&(!u.exp||u.exp*1000>Date.now());
+    b.classList.toggle('in',!!ok);
+    if(ok){b.querySelector('b').textContent=(u.nick||'?').charAt(0).toUpperCase();b.querySelector('span').textContent=u.nick||T('Мій кабінет');b.setAttribute('aria-label',T('Мій кабінет')+': '+(u.nick||''))}
+    else{b.querySelector('b').textContent='WG';b.querySelector('span').textContent=T('Увійти');b.setAttribute('aria-label',T('Увійти через Wargaming'))}
+  }
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('in')){history.pushState(null,'',(window.LP||'')+'/me');dispatchEvent(new PopStateEvent('popstate'));return}
+    const l=document.getElementById('login');if(l)l.click();
+  });
+  upd();addEventListener('popstate',upd);addEventListener('storage',upd);addEventListener('focus',upd);
+  const h=document.querySelector('header.hero');h&&new MutationObserver(upd).observe(h,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 </body>

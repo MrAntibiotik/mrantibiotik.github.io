@@ -253,7 +253,6 @@ void main(){
     const onMove = e => { if (pd || still) return; const r = cv.getBoundingClientRect(); const x = ((e.clientX - r.left) / r.width - .5), y = ((e.clientY - r.top) / r.height - .5); S.ttx = Math.max(-.5, Math.min(.5, x * .7)); S.tty = Math.max(-.4, Math.min(.4, y * .6)); kick(); };
     function down(e) {
       if (e.button > 0) return;
-      if (o.gyro && !gyroOn) askGyro();
       pd = { x: e.clientX, y: e.clientY, t: performance.now() }; lx = e.clientX; lt = pd.t; drag = false; held = false;
       clearTimeout(hold); hold = setTimeout(() => { if (pd && !drag) { held = true; open(true); } }, 320);
     }
@@ -275,16 +274,33 @@ void main(){
       addEventListener('pointermove', onMove, { passive: true });
       cv.addEventListener('contextmenu', e => e.preventDefault());
     }
-    // гіроскоп
-    let gyroOn = false;
-    const onOri = e => { if (e.gamma == null) return; S.ttx = Math.max(-.5, Math.min(.5, e.gamma / 40 * .45)); S.tty = Math.max(-.4, Math.min(.4, ((e.beta || 45) - 45) / 40 * .35)); kick(); };
+    // гіроскоп: нахил рахується від того, як телефон тримали на початку (калібрування),
+    // а дозвіл на iPhone питаємо лише з «кліку» (pointerdown iOS не вважає жестом для дозволу)
+    let gyroOn = false, b0 = null, g0 = null, gSeen = 0;
+    const onOri = e => {
+      if (e.beta == null || e.gamma == null) return;
+      gSeen++; info.gyro = 'працює';
+      if (b0 === null) { b0 = e.beta; g0 = e.gamma; }
+      b0 += (e.beta - b0) * .004; g0 += (e.gamma - g0) * .004;          // повільно «забуває» стару позицію
+      const gx = e.gamma - g0, by = e.beta - b0;
+      S.ttx = Math.max(-.7, Math.min(.7, gx / 25 * .6)); S.tty = Math.max(-.6, Math.min(.6, by / 25 * .5)); kick();
+    };
     function askGyro() {
-      gyroOn = true;
       const D = window.DeviceOrientationEvent;
-      if (D && typeof D.requestPermission === 'function') D.requestPermission().then(s => { if (s === 'granted') addEventListener('deviceorientation', onOri); }).catch(() => {});
-      else addEventListener('deviceorientation', onOri);
+      if (!D) { info.gyro = 'немає датчика'; return Promise.resolve('none'); }
+      if (typeof D.requestPermission === 'function') {
+        return D.requestPermission().then(st => { info.gyro = st === 'granted' ? 'дозволено' : 'заборонено'; if (st === 'granted' && !gyroOn) { gyroOn = true; addEventListener('deviceorientation', onOri); } return st; })
+          .catch(err => { info.gyro = 'помилка: ' + err.message; return 'error'; });
+      }
+      if (!gyroOn) { gyroOn = true; addEventListener('deviceorientation', onOri); info.gyro = 'чекаю датчик'; setTimeout(() => { if (!gSeen) info.gyro = 'датчик мовчить'; }, 1500); }
+      return Promise.resolve('granted');
     }
-    if (o.gyro && !still && !(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function')) askGyro();
+    const needPerm = () => !!(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function');
+    info.gyro = o.gyro ? (needPerm() ? 'потрібен дозвіл' : '…') : 'вимкнено';
+    if (o.gyro && !still) {
+      if (needPerm()) cv.addEventListener('click', () => { if (!gyroOn) askGyro(); });
+      else askGyro();
+    }
 
     // пауза поза екраном / у фоновій вкладці
     const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { vis = es[0].isIntersecting && !document.hidden; vis ? kick() : 0; }) : null;
@@ -296,7 +312,7 @@ void main(){
 
     kick();
     return {
-      burst, open, splash, info,
+      burst, open, splash, info, gyro: askGyro, needGyroPermission: needPerm,
       spin(v) { S.spin += v || 8; kick(); },
       set(k, v) { o[k] = v; if (k === 'still') { still = v; info.mode = v ? 'static' : 'live'; } kick(); },
       destroy() { alive = false; cancelAnimationFrame(raf); io && io.disconnect(); ro && ro.disconnect(); document.removeEventListener('visibilitychange', onVis); removeEventListener('deviceorientation', onOri); removeEventListener('pointermove', move); removeEventListener('pointermove', onMove); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); const x = gl.getExtension('WEBGL_lose_context'); x && x.loseContext(); }

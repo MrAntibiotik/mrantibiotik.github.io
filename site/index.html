@@ -167,7 +167,7 @@ html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
 .hero .wrap.bar{position:relative;z-index:20}
 @media(max-width:860px){.hero{min-height:0}.copy{padding-top:40px;padding-bottom:140px}.copy .row{margin-bottom:24px}.scroll-cue{display:none}}
 .scene{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 72% 42%,rgba(217,120,95,.16),transparent 70%),radial-gradient(ellipse 80% 60% at 20% 10%,rgba(243,236,226,.06),transparent 70%),#0d0b09}
-.scene svg{position:absolute;right:max(-60px,calc(50% - 640px));top:50%;width:min(620px,56vw);height:auto;transform:translateY(-52%);opacity:.95}
+.scene svg{position:absolute;right:max(16px,calc(50% - 640px));top:50%;width:min(620px,46vw,calc(100vh - 120px));height:auto;transform:translateY(-52%);opacity:.95}
 .scene .sp1{transform-origin:50% 50%;animation:spin 90s linear infinite}
 .scene .sp2{transform-origin:50% 50%;animation:spin 60s linear infinite reverse}
 .scene .fl{animation:fl 6s ease-in-out infinite}
@@ -175,7 +175,7 @@ html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
 @keyframes fl{50%{transform:translateY(-8px)}}
 .scene g{transform-box:view-box}
 @media(prefers-reduced-motion:reduce){.scene .sp1{animation:spin 180s linear infinite!important}.scene .sp2{animation:spin 120s linear infinite reverse!important}.scene .fl{animation:fl 9s ease-in-out infinite!important}}
-@media(max-width:860px){.scene svg{right:50%;top:8%;width:min(520px,118vw);transform:translateX(50%);opacity:.32}}
+@media(max-width:860px){.scene svg{right:50%;top:8%;width:min(520px,96vw);transform:translateX(50%);opacity:.32}}
 .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,11,9,0) 60%,#0d0b09)}
 .hero>.wrap{width:100%}
 .bar{display:flex;align-items:center;gap:12px;padding:18px}
@@ -2218,8 +2218,11 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
     box.classList.toggle('front',fr); box.classList.toggle('back',!wide.matches&&!front); box.classList.toggle('mini',!home&&!fr);
     if(fr){box.style.cssText=''}
     else{
-      const hr=hero.getBoundingClientRect(),r=svg.getBoundingClientRect(),k=wide.matches&&home?.9:1;
-      Object.assign(box.style,{left:(r.left-hr.left+r.width*(1-k)/2)+'px',top:(r.top-hr.top+r.height*(1-k)/2)+'px',width:r.width*k+'px',height:r.height*k+'px'});
+      // квадрат з центром у центрі кілець, що повністю влазить в екран: капсула масштабується, а не обрізається
+      const hr=hero.getBoundingClientRect(),r=svg.getBoundingClientRect(),k=wide.matches&&home?.9:1,vw=document.documentElement.clientWidth;
+      const cx=r.left+r.width/2,cy=r.top+r.height/2,m=6;
+      const half=Math.max(30,Math.min(r.width*k/2,cx-Math.max(hr.left,0)-m,Math.min(hr.right,vw)-cx-m));
+      Object.assign(box.style,{left:(cx-half-hr.left)+'px',top:(cy-half-hr.top)+'px',width:half*2+'px',height:half*2+'px'});
       tab.style.top=(r.top-hr.top+r.height*.42)+'px';
     }
     if(K){const r=box.getBoundingClientRect();K.set('zoom',r.height>0?Math.min(1,r.width/r.height*1.15):1);K.set('tapOpen',home||fr)}

@@ -2129,7 +2129,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
 })();
 }
 </script>
-<script src="/js/kapsula.js?v=6"></script>
+<script src="/js/kapsula.js?v=7"></script>
 <script>/* 3D-капсула: заставка, лого, капсула на головній з гранулами-розділами */
 (function(){
   if(!window.Kapsula)return document.documentElement.classList.remove('k3s');
@@ -2150,7 +2150,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
   document.querySelectorAll('.brand img.lg,.sbrand img.lg').forEach(img=>{
     const w=document.createElement('span');w.className='lgw';img.replaceWith(w);w.appendChild(img);
     const c=document.createElement('canvas');w.appendChild(c);
-    const L=Kapsula.mount(c,{particles:false,interactive:false,idle:.6,fps:30,maxDpr:2});
+    const L=Kapsula.mount(c,{particles:false,interactive:false,fps:30,maxDpr:3,zoom:1.75,rim:.55,roll:true,idle:1.1});
     if(!L){c.remove();return}
     requestAnimationFrame(()=>w.classList.add('on'));
     w.parentNode.addEventListener('pointerenter',()=>L.spin(10));w.parentNode.addEventListener('pointerdown',()=>L.spin(14));

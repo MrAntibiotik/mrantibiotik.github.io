@@ -4,7 +4,7 @@
    розсипання на частинки (дотик), відкриття навпіл з гранулами (утримання). */
 (function () {
   'use strict';
-  const L = 0.78, R = 0.43, TH = 0.035, TANH = 0.5, CAM = 4.2, BASE_ROLL = -0.61; // -35° як у лого
+  const L = 0.78, R = 0.43, TH = 0.035, TANH = 0.5, CAM = 4.2, BASE_ROLL = 0.61; // 35°: як у лого — темна половина зліва внизу, помаранчева справа вгорі
 
   const VS_Q = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const FS_Q = `
@@ -13,7 +13,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 uRes; uniform mat3 uR; uniform float uSep, uShow, uPx;
+uniform vec2 uRes; uniform mat3 uR; uniform float uSep, uShow, uPx, uZoom, uRim;
 const float L=${L.toFixed(3)}, R=${R.toFixed(3)}, TH=${TH.toFixed(3)}, TANH=${TANH.toFixed(2)}, CAM=${CAM.toFixed(2)};
 float cap(vec3 q,float r){q.x-=clamp(q.x,-L,L);return length(q)-r;}
 vec3 hit; // x: відстань, y: матеріал, z: сире значення капсули (для внутрішньої поверхні)
@@ -46,12 +46,13 @@ vec3 shade(vec3 p,vec3 rd,vec3 h){
   col+=rf*(inner?.06:mix(.08,1.,fr));
   col+=vec3(1.)*pow(max(dot(n,normalize(L1-rd)),0.),inner?8.:110.)*(inner?.05:1.3);
   col+=vec3(1.,.42,.25)*pow(max(dot(n,L2),0.),2.)*.35*(h.y<.5?.6:1.);
+  if(!inner) col+=vec3(.95,.9,.84)*pow(1.-nv,2.2)*uRim;                                  // світлий контур (для маленького лого)
   if(!inner&&uSep<.01) col*=mix(.35,1.,smoothstep(.0,.014,abs(q.x)));                  // шов
   return col;
 }
 void main(){
   vec2 uv=(2.*gl_FragCoord.xy-uRes)/uRes.y;
-  vec3 ro=vec3(0.,0.,CAM), rd=normalize(vec3(uv*TANH,-1.));
+  vec3 ro=vec3(0.,0.,CAM), rd=normalize(vec3(uv*TANH/uZoom,-1.));
   float br=L+R+uSep+.08, b=dot(ro,rd), c=dot(ro,ro)-br*br, h=b*b-c;
   if(h<0.){gl_FragColor=vec4(0.);return;}
   h=sqrt(h); float t=max(-b-h,0.), t1=-b+h, md=1e9, mt=t; bool ok=false;
@@ -141,14 +142,14 @@ void main(){
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function mount(cv, o) {
-    o = Object.assign({ particles: true, gyro: false, interactive: true, idle: .35, fps: 60, maxDpr: 1.75, onFail: null }, o || {});
+    o = Object.assign({ zoom: 1, rim: 0, particles: true, gyro: false, interactive: true, idle: .35, fps: 60, maxDpr: 1.75, onFail: null }, o || {});
     let gl;
     try { gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' }); } catch (e) {}
     if (!gl) { o.onFail && o.onFail('webgl'); return null; }
     let PQ, PP;
     try { PQ = prog(gl, VS_Q, FS_Q); if (o.particles) PP = prog(gl, VS_P, FS_P); } catch (e) { console.warn('Kapsula', e); o.onFail && o.onFail('shader'); return null; }
     const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const U = n => gl.getUniformLocation(PQ, n), uq = { res: U('uRes'), R: U('uR'), sep: U('uSep'), show: U('uShow'), px: U('uPx') };
+    const U = n => gl.getUniformLocation(PQ, n), uq = { res: U('uRes'), R: U('uR'), sep: U('uSep'), show: U('uShow'), px: U('uPx'), zoom: U('uZoom'), rim: U('uRim') };
     let uP, bufS, bufG, NS = 0, NG = 0;
     if (PP) {
       const V = n => gl.getUniformLocation(PP, n);
@@ -159,7 +160,7 @@ void main(){
     }
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    const S = { yaw: .5, pitch: 0, vy: 0, vp: 0, tx: 0, ty: 0, ttx: 0, tty: 0, e: 0, show: 1, sep: 0, sepT: 0, gT: -1, gClose: 1e9, spin: 0, tw: [] };
+    const S = { roll: 0, yaw: o.roll ? .35 : .5, pitch: 0, vy: 0, vp: 0, tx: 0, ty: 0, ttx: 0, tty: 0, e: 0, show: 1, sep: 0, sepT: 0, gT: -1, gClose: 1e9, spin: 0, tw: [] };
     let scale = 1, W = 0, H = 0, alive = true, vis = true, raf = 0, last = 0, acc = 0, frames = 0, slow = 0, still = reduced();
     const info = { scale: 1, fps: 0, mode: still ? 'static' : 'live' };
 
@@ -174,7 +175,9 @@ void main(){
       // R = Rx(p)·Ry(y)·Rz(c), стовпцями (column-major) для GLSL
       const Rz = [cr, sr, 0, -sr, cr, 0, 0, 0, 1], Ry = [cy, 0, -sy, 0, 1, 0, sy, 0, cy], Rx = [1, 0, 0, 0, cp, sp, 0, -sp, cp];
       const m = (A, B) => { const o = new Array(9); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { let s = 0; for (let k = 0; k < 3; k++) s += A[k * 3 + j] * B[i * 3 + k]; o[i * 3 + j] = s; } return o; };
-      return new Float32Array(m(Rx, m(Ry, Rz)));
+      if (!o.roll) return new Float32Array(m(Rx, m(Ry, Rz)));
+      const ca = Math.cos(S.roll), sa = Math.sin(S.roll), Ra = [1, 0, 0, 0, ca, sa, 0, -sa, ca];   // обертання навколо власної осі капсули
+      return new Float32Array(m(Rx, m(Ry, m(Rz, Ra))));
     }
     function attrs(buf) {
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -196,7 +199,7 @@ void main(){
         gl.useProgram(PQ); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
         for (let i = 0; i < 4; i++) try { gl.disableVertexAttribArray(i); } catch (e) {}
         const A = gl.getAttribLocation(PQ, 'a'); gl.enableVertexAttribArray(A); gl.vertexAttribPointer(A, 2, gl.FLOAT, false, 0, 0);
-        gl.uniform2f(uq.res, W, H); gl.uniformMatrix3fv(uq.R, false, M); gl.uniform1f(uq.sep, S.sep); gl.uniform1f(uq.show, S.show); gl.uniform1f(uq.px, 2 * TANH / H);
+        gl.uniform2f(uq.res, W, H); gl.uniformMatrix3fv(uq.R, false, M); gl.uniform1f(uq.sep, S.sep); gl.uniform1f(uq.show, S.show); gl.uniform1f(uq.px, 2 * TANH / o.zoom / H); gl.uniform1f(uq.zoom, o.zoom); gl.uniform1f(uq.rim, o.rim);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       if (PP) points(M, 1, now);
@@ -206,7 +209,7 @@ void main(){
     function step(now) {
       const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
       if (!still) {
-        if (!drag) { S.yaw += (o.idle + S.spin) * dt + S.vy * dt; S.vy *= Math.pow(.04, dt); S.spin *= Math.pow(.15, dt); S.pitch += S.vp * dt; S.vp *= Math.pow(.04, dt); S.pitch *= Math.pow(.35, dt); }
+        if (!drag) { if (o.roll) { S.roll += (o.idle + S.spin) * dt; S.yaw = .35 + Math.sin(now / 2600) * .25; } else S.yaw += (o.idle + S.spin) * dt; S.yaw += S.vy * dt; S.vy *= Math.pow(.04, dt); S.spin *= Math.pow(.15, dt); S.pitch += S.vp * dt; S.vp *= Math.pow(.04, dt); S.pitch *= Math.pow(.35, dt); }
         S.tx += (S.ttx - S.tx) * Math.min(1, dt * 5); S.ty += (S.tty - S.ty) * Math.min(1, dt * 5);
       }
       S.sep += (S.sepT - S.sep) * Math.min(1, dt * (S.sepT > S.sep ? 7 : 9));

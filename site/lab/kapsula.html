@@ -130,7 +130,7 @@ button.on{background:rgba(233,115,90,.18);border-color:var(--acc);color:var(--ac
 <g class="d3"><circle cx="350" cy="200" r="2.5" fill="#f3ece2" opacity=".5"/></g>
 <g class="wv"><circle cx="200" cy="200" r="118" fill="none" stroke="#d9785f" stroke-width="2"/><circle cx="200" cy="200" r="118" fill="none" stroke="#f3ece2" stroke-width="1"/></g>
 </svg></div><canvas></canvas><div class="t">MR ANTIBIOTIK</div></div>
-<script src="/js/kapsula.js?v=5"></script>
+<script src="/js/kapsula.js?v=7"></script>
 <script>
 (function(){
   const $=id=>document.getElementById(id);
@@ -212,7 +212,7 @@ button.on{background:rgba(233,115,90,.18);border-color:var(--acc);color:var(--ac
   K=Kapsula.mount($('cv'),{gyro:true,particles:true,tapOpen:true,onToggle,onFrame:layout,busy:()=>orbs.length>0,onFail:()=>$('hero').classList.add('fail')});
   if(!K){ $('hero').classList.add('fail'); return; }
   // маленьке лого в шапці
-  const lg=$('lg'), L=Kapsula.mount(lg.querySelector('canvas'),{particles:false,interactive:false,idle:.6,fps:30,maxDpr:2});
+  const lg=$('lg'), L=Kapsula.mount(lg.querySelector('canvas'),{particles:false,interactive:false,fps:30,maxDpr:3,zoom:1.75,rim:.55,roll:true,idle:1.1});
   if(L){ requestAnimationFrame(()=>lg.classList.add('on'));
     lg.addEventListener('pointerenter',()=>L.spin(10)); lg.addEventListener('click',e=>{e.preventDefault();L.spin(14)}); }
   $('b1').onclick=()=>K.burst();

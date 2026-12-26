@@ -90,6 +90,7 @@ html.k3s #k3s{display:flex}html.k3s body{overflow:hidden}
 .lgw{position:relative;display:inline-block;width:34px;height:34px;flex:none}.lgw img,.lgw canvas{position:absolute;inset:0;width:100%;height:100%}
 .lgw canvas{opacity:0;transition:opacity .4s}.lgw.on canvas{opacity:1}.lgw.on img{opacity:0}
 /* капсула на головній */
+#k3c{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}#k3c>#k3{pointer-events:auto}html.k3front #k3c{overflow:visible;z-index:9000}
 #k3{position:absolute;z-index:1;display:none;-webkit-tap-highlight-color:transparent}
 #k3.on{display:block}
 #k3 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:pointer}
@@ -105,6 +106,7 @@ html.k3s #k3s{display:flex}html.k3s body{overflow:hidden}
 .ob.b .k3o{pointer-events:none}
 html.k3on .scene .fl{display:none}
 html.k3on .hero:not(.mini) .copy{position:relative;z-index:2;pointer-events:none}
+html.k3on .hero .wrap.bar{z-index:20}
 html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
 #k3>.k3fx{display:none;z-index:0}
 #k3 .k3x{display:none}
@@ -2194,6 +2196,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
   const cv=box.querySelector('canvas'),ob=box.querySelector('.ob.b'),of=box.querySelector('.ob.f');
   box.querySelectorAll('.k3fx').forEach(f=>dust(f,22));
   const wide=matchMedia('(min-width:861px)');
+  const clip=document.createElement('div');clip.id='k3c';hero.appendChild(clip); // обрізає капсулу по краях екрана, щоб сторінка не їздила вбік
   const tab=document.createElement('button');tab.type='button';tab.className='k3tab';tab.setAttribute('aria-label',T('Відкрити 3D-капсулу'));
   tab.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2 4 6l4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><img src="/logo.svg" alt="">';
   hero.appendChild(tab);
@@ -2209,7 +2212,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
   addEventListener('keydown',e=>{if(e.key==='Escape'&&front)box.querySelector('.k3x').click()});
   function place(){
     const home=!hero.classList.contains('mini');
-    if(box.parentNode!==hero)hero.appendChild(box);
+    if(box.parentNode!==clip)clip.appendChild(box);
     if(wide.matches&&front){front=false;H.classList.remove('k3front')}
     const fr=!wide.matches&&front;
     box.classList.toggle('front',fr); box.classList.toggle('back',!wide.matches&&!front); box.classList.toggle('mini',!home&&!fr);

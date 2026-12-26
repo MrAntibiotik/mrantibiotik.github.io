@@ -159,6 +159,7 @@ html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
   <a href="/about"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.5 12 21 12 21z"/></svg></span><span class="snt"><b>Про мене</b><small>Ветеран, бойовий медик</small></span></a>
   <a href="/donate"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2 2.6 5 3.3 5 1.6 5 3.6-2.2 3.1-5 3.1-5-1.2-5-3.1"/></svg></span><span class="snt"><b>Підтримати</b><small>Донати · частина на ЗСУ</small></span></a>
   <a href="/zvit"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13l2 2 4-4"/></svg></span><span class="snt"><b>Звіти по зборах</b><small>На що пішли донати</small></span></a>
+  <a href="/poslugy"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM9 7V5h6v2M4 12h16"/></svg></span><span class="snt"><b>Послуги</b><small>Стрім, бій, розбір реплею</small></span></a>
   <a href="/merch"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></span><span class="snt"><b>Мерч</b><small>Скоро</small></span></a>
 </nav>
 <div id="jserr" hidden style="position:sticky;top:0;z-index:99;background:#5a2a22;color:#f3ece2;padding:10px 16px;font:14px Inter,system-ui,sans-serif"></div>
@@ -829,7 +830,7 @@ article.rpc[data-rid]{cursor:pointer}article.rpc[data-rid]:focus-visible{outline
       <button class="pill cr" type="button" id="melogin">Увійти через Wargaming</button>
     </div>
     <div class="glass cab" id="cab" hidden>
-      <div class="mehd"><div><h3 id="menick">Мій кабінет</h3><p class="note" id="meinfo"></p></div><div class="mebt"><a class="pill cr" href="/pidsumky">Підсумки року ★</a><button class="pill ol" type="button" id="mejump">Повна статистика WN8 ↓</button><button class="pill ol" type="button" data-logout>Вийти з акаунта</button></div></div>
+      <div class="mehd"><div><h3 id="menick">Мій кабінет</h3><p class="note" id="meinfo"></p></div><div class="mebt"><a class="pill cr" href="/pidsumky">Підсумки року ★</a><a class="pill ol" href="/poslugy?adm=1" id="svcab" hidden>Заявки на послуги</a><button class="pill ol" type="button" id="mejump">Повна статистика WN8 ↓</button><button class="pill ol" type="button" data-logout>Вийти з акаунта</button></div></div>
       <div class="kp mek" id="mekp"></div>
       <h4 class="meh">Ресурси акаунта</h4>
       <div class="cres" id="cres"></div>
@@ -1058,6 +1059,17 @@ article.rpc[data-rid]{cursor:pointer}article.rpc[data-rid]:focus-visible{outline
   </div>
 </section>
 
+<section id="v-poslugy" data-view="poslugy" hidden>
+  <div class="wrap">
+    <div class="sh"><span class="ey">Послуги</span><h2>Замов у стрімера</h2><p>Стрім чи бій на моєму танку, розбір твого реплею, челендж або стрім гри. Оплата через Donatello одразу після заявки, підтвердження оплати — автоматично.</p></div>
+    <div class="svadm glass" id="svadm" hidden></div>
+    <div class="svgrid" id="svlist"></div>
+    <div class="glass svf" id="svform" hidden></div>
+    <div class="glass svo" id="svord" hidden></div>
+    <div class="svmine" id="svmine" hidden></div>
+  </div>
+</section>
+
 <section id="v-zvit" data-view="zvit" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Прозорість</span><h2>Звіти по зборах</h2><p id="zsum">Збори, які я відкривав для захисників і постраждалих: оголошення, повний текст, фото і звіти. Оригінали — на моїй сторінці у Facebook.</p></div>
@@ -1154,7 +1166,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(cons
 function count(b){const n=+b.dataset.n;if(reduce){b.textContent=fmt(n);return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 /* ---------- сторінки ---------- */
-const VIEWS={home:'',me:'Мій кабінет',pidsumky:'Підсумки року',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',zvit:'Звіти по зборах',replays:'Реплеї гравців',merch:'Мерч',links:'Де дивитись',donate:'Підтримати канал'};
+const VIEWS={home:'',me:'Мій кабінет',pidsumky:'Підсумки року',wn8:'Статистика WN8',tanks:'Танки',about:'Про мене',mods:'Модпак',zvit:'Звіти по зборах',replays:'Реплеї гравців',merch:'Мерч',poslugy:'Послуги',links:'Де дивитись',donate:'Підтримати канал'};
 const hero=$('top');
 let lastV='';
 function route(){
@@ -1163,7 +1175,7 @@ function route(){
   if(v==='tanks'&&window.tanksRoute)tanksRoute(sub);
   if(v==='zvit')setTimeout(()=>window.zRender&&window.zRender());
   if(v==='replays')setTimeout(()=>window.rpRender&&window.rpRender());
-  if(v==='pidsumky')setTimeout(()=>window.wrRender&&window.wrRender());
+  if(v==='pidsumky')setTimeout(()=>window.wrRender&&window.wrRender());if(v==='poslugy')setTimeout(()=>window.svRender&&window.svRender());
   if(v===lastV&&v==='tanks')return;
   lastV=v;
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
@@ -2160,7 +2172,238 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
   }).catch(()=>{});
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#dl-exe,#dl-zip');if(a){const n=$('dln');if(n&&/\d/.test(n.textContent)){n.textContent=fmt(+n.textContent.replace(/\D/g,'')+1)}else{n.textContent='1';$('dlc').hidden=false}}});
 })();
+window.SVX={api,rpUser,rpHdr,mkSrc,CFG}; /* для окремих скриптів (Послуги) */
 }
+</script>
+<style>
+.svgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:18px}
+.svc{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:18px;border:1px solid var(--line);background:rgba(38,31,25,.94);text-align:left;color:var(--cream);font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+.svc:hover,.svc.on{border-color:#e9735a}.svc.on{box-shadow:0 0 0 1px #e9735a inset}
+.svc i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(233,115,90,.14);color:#e9735a}
+.svc i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc b{font-size:17px}.svc p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+.svc .pr{margin-top:auto;font-weight:700;color:#f0c27a;font-size:16px}
+.svf h3,.svo h3{margin:0 0 4px;font-size:22px}.svf .sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.svl{display:block;font-size:13px;color:var(--mute);margin:16px 0 6px}
+.svin,.svsel,.svta{width:100%;box-sizing:border-box;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--cream);font:inherit;font-size:15px}
+.svta{height:auto;min-height:90px;padding:12px 14px;resize:vertical}
+.svrow{display:flex;gap:8px;flex-wrap:wrap}.svrow>*{flex:1;min-width:120px}
+.svtk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:420px;overflow:auto;margin-top:8px;padding:2px}
+.svt{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--cream);font:inherit;text-align:left;cursor:pointer}
+.svt.on{border-color:#e9735a;background:rgba(233,115,90,.14)}
+.svt img{width:100%;height:62px;object-fit:contain}.svt b{font-size:13px;line-height:1.2}.svt small{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.svt small img,.svpick img.mk{width:18px;height:18px}
+.svpick{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(233,115,90,.1);border:1px solid rgba(233,115,90,.4)}
+.svpick>img{width:96px;height:60px;object-fit:contain}.svpick div{font-size:14px;line-height:1.5}.svpick b{font-size:16px}
+.svg{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.svgm{display:flex;align-items:center;gap:10px;padding:6px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--cream);font:inherit;text-align:left;cursor:pointer}
+.svgm.on{border-color:#e9735a;background:rgba(233,115,90,.14)}.svgm img{width:92px;height:35px;object-fit:cover;border-radius:6px}
+.svgm span{flex:1;font-size:14px}.svgm em{font-style:normal;font-size:12px;color:var(--mute)}.svgm em.fr{color:#8fd39a}
+.svtot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.svtot b{font-size:22px;color:#f0c27a}.svnote{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5}
+.sverr{color:#ff8c7a;font-size:14px;margin-top:10px;min-height:1em}
+.svcode{display:inline-flex;align-items:center;gap:10px;font:700 26px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.3);border:1px dashed #e9735a;cursor:pointer}
+.svst{display:inline-block;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600;background:rgba(243,236,226,.08)}
+.svst.new,.svst.agree{background:rgba(240,194,122,.16);color:#f0c27a}.svst.paid,.svst.acc{background:rgba(110,190,120,.18);color:#8fd39a}.svst.done{background:rgba(110,190,120,.3);color:#b6f0bf}.svst.rej{background:rgba(233,115,90,.18);color:#ff8c7a}
+.svsteps{margin:14px 0;padding-left:20px;line-height:1.8;font-size:15px}.svsteps b{color:#f0c27a}
+.svdl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:12px 0}.svdl dt{color:var(--mute)}.svdl dd{margin:0;word-break:break-word}
+.svmine{margin-top:18px}.svmine h3{font-size:18px}
+.svmi{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;border:1px solid var(--line);margin:6px 0;color:var(--cream);text-decoration:none}
+.svmi code{font-weight:700}
+.svadm h3{margin:0 0 8px}.svadm .flags{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}
+.svadm .flags span{padding:3px 10px;border-radius:20px;background:rgba(243,236,226,.07)}
+.svao{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:rgba(0,0,0,.18)}
+.svao .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.svao .h code{font-weight:700;font-size:15px}
+.svao .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.svao .ctl>*{flex:1;min-width:120px}
+.svao .ctl .svin,.svao .ctl .svsel{height:40px;font-size:14px}
+.svbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+</style>
+<script>/* Розділ «Послуги»: картки, форма заявки з вибором танка з ангару і пошуком гри в Steam, сторінка заявки з оплатою Donatello, панель власника */
+(function(){
+  const {api,rpUser,rpHdr,mkSrc,CFG}=window.SVX||{};if(!api)return;
+  const T=x=>window.t?t(x):x, E=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const N=n=>Number(n||0).toLocaleString('uk-UA'), ROMN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+  const TYPN={HT:'ТТ',MT:'СТ',LT:'ЛТ',TD:'ПТ',SPG:'САУ'};
+  const IC={s3m:'<path d="M5 18h14M7 14l2-6 3 4 3-4 2 6"/><circle cx="12" cy="5" r="1.4"/>',stank:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9v4l3.5-2z"/><path d="M8 21h8"/>',battle:'<path d="M3 16h18l-2 3.5H5zM6 16v-4h9l2 4M10 12V9.5h4M14 10.5h7"/>',replay:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z"/>',chal:'<path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',game:'<path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/>'};
+  const DESC={s3m:'Добиваю три відмітки на обраному танку з мого ангару на стрімі. Остаточну вартість узгоджуємо — передоплата 1000 грн.',stank:'Окремий стрім на танку, який ти обереш з мого ангару.',battle:'Зіграю бій на обраному тобою танку з мого ангару. Можна замовити кілька боїв.',replay:'Розберу твій реплей на стрімі: позиції, рішення, помилки, що покращити.',chal:'Придумай челендж — умови, танк, обмеження. Ціну узгодимо після заявки.',game:'4 години стріму гри на твій вибір. Лише ігри зі Steam або безкоштовні — піратські копії не використовую.'};
+  const STN={new:'Очікує оплати',agree:'Ціну узгоджує стрімер',paid:'Оплачено',acc:'Прийнято в роботу',done:'Виконано',rej:'Відхилено'};
+  const SV={cfg:null,rows:null,stats:null,pick:null,svc:null,game:null};
+  const $$=id=>document.getElementById(id);
+  const sv=(a,opt,qs)=>fetch('/api/page?v=sv&a='+a+(qs||''),opt).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Помилка '+r.status));return j});
+  const me=()=>{try{return rpUser()}catch(e){return null}}, hdr=u=>u?rpHdr(u):{}, isAdm=()=>{const u=me();return u&&+u.id===CFG.MY_ID};
+  const store={get(){try{return JSON.parse(localStorage.getItem('svmy')||'[]')}catch(e){return[]}},add(c,k){try{const a=store.get().filter(x=>x.c!==c);a.unshift({c,k});localStorage.setItem('svmy',JSON.stringify(a.slice(0,30)))}catch(e){}}};
+  const priceTxt=(id,s)=>s.p==null?T('Ціна за домовленістю'):(s.from?T('від')+' '+N(s.p)+' грн':id==='battle'?N(s.p)+' грн '+T('за бій'):id==='game'?N(s.p)+' грн · 4 '+T('години'):N(s.p)+' грн');
+
+  async function loadCfg(){if(!SV.cfg)SV.cfg=await sv('cfg');return SV.cfg}
+  // мій ангар: танки + середня шкода + відмітки
+  async function loadTanks(){
+    if(SV.rows)return;
+    const [tj,st,ac]=await Promise.all([fetch('/api/tanks').then(r=>r.json()),api('tanks/stats/',{account_id:CFG.MY_ID,fields:'tank_id,all.battles,all.damage_dealt'}).catch(()=>null),api('tanks/achievements/',{account_id:CFG.MY_ID,fields:'tank_id,achievements.marksOnGun'}).catch(()=>null)]);
+    const by={};(tj.rows||[]).forEach(r=>by[r[0]]=r);
+    const S={};((st&&st[CFG.MY_ID])||[]).forEach(t=>{const b=(t.all||{}).battles||0;S[t.tank_id]={b,d:b?Math.round((t.all.damage_dealt||0)/b):0,m:0}});
+    ((ac&&ac[CFG.MY_ID])||[]).forEach(t=>{const m=((t.achievements||{}).marksOnGun)||0;(S[t.tank_id]=S[t.tank_id]||{b:0,d:0,m:0}).m=m});
+    SV.stats=S;
+    const g=SV.cfg&&SV.cfg.garage&&SV.cfg.garage.ids;
+    const ids=g&&g.length?g:Object.keys(S).filter(k=>S[k].b>0).map(Number);
+    SV.rows=ids.map(id=>by[id]).filter(Boolean).sort((a,b)=>b[3]-a[3]||((S[b[0]]||{}).b||0)-((S[a[0]]||{}).b||0));
+  }
+  const mkImg=(r,m)=>m>0?`<img class="mk" src="${mkSrc(r[5],m)}" alt="" loading="lazy">`:'';
+  const tkInfo=(r)=>{const s=SV.stats[r[0]]||{b:0,d:0,m:0};return {s,txt:`${s.b?N(s.d)+' '+T('сер. шкода'):T('ще без боїв')} · ${s.m?s.m+' '+(s.m===1?T('відмітка'):T('відмітки')):T('без відміток')}`}};
+
+  function renderList(){
+    const c=SV.cfg; $$('svlist').innerHTML=Object.entries(c.svc).map(([id,s])=>`<button type="button" class="svc${SV.svc===id?' on':''}" data-svc="${id}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${IC[id]||''}</svg></i><b>${E(T(s.t))}</b><p>${E(T(DESC[id]||''))}</p><span class="pr">${E(priceTxt(id,s))}</span></button>`).join('');
+  }
+  function tkGrid(){
+    const box=$$('svtkg');if(!box)return;
+    const q=($$('svq').value||'').trim().toLowerCase(),tr=+$$('svtr').value||0,ty=$$('svty').value;
+    const list=SV.rows.filter(r=>(!tr||r[3]===tr)&&(!ty||r[4]===ty)&&(!q||String(r[1]).toLowerCase().includes(q)||String(r[2]).toLowerCase().includes(q)));
+    box.innerHTML=list.slice(0,90).map(r=>{const {s}=tkInfo(r);return `<button type="button" class="svt${SV.pick===r[0]?' on':''}" data-tk="${r[0]}"><img src="${E(r[7])}" alt="" loading="lazy"><b>${ROMN[r[3]]} ${E(r[1])}</b><small>${s.b?N(s.d)+' '+T('шкоди'):T('без боїв')} ${mkImg(r,s.m)}${s.m?s.m+'★':''}</small></button>`}).join('')||`<p class="svnote">${T('Нічого не знайдено.')}</p>`;
+    $$('svtkn').textContent=T('Танків')+': '+list.length;
+  }
+  function pickBox(){
+    const r=SV.rows.find(x=>x[0]===SV.pick),el=$$('svpick');if(!el)return;
+    if(!r){el.hidden=true;return}
+    const {s}=tkInfo(r);el.hidden=false;
+    el.innerHTML=`<img src="${E(r[7])}" alt=""><div><b>${ROMN[r[3]]} ${E(r[1])}</b><br>${T('Середня шкода')}: <b>${s.b?N(s.d):'—'}</b> · ${T('боїв')}: ${N(s.b)}<br>${T('Відмітки')}: ${s.m?mkImg(r,s.m)+' <b>'+s.m+'</b>':T('ще немає')}</div>`;
+  }
+  function total(){
+    const s=SV.cfg.svc[SV.svc];let p=s.p;if(s.qty)p=s.p*Math.max(1,Math.min(20,+($$('svqty')||{}).value||1));
+    $$('svsum').innerHTML=p==null?T('Ціну узгодимо'):(s.from?T('Передоплата')+' ':'')+'<b>'+N(p)+' грн</b>';
+  }
+  async function openForm(id){
+    SV.svc=id;SV.pick=null;SV.game=null;renderList();
+    const s=SV.cfg.svc[id],f=$$('svform'),u=me();f.hidden=false;
+    let h=`<h3>${E(T(s.t))}</h3><p class="sub">${E(T(DESC[id]||''))}</p>`;
+    if(s.tank)h+=`<label class="svl">${s.tank===1?T('Обери танк з мого ангару'):T('Танк з мого ангару (за бажанням)')} <span id="svtkn"></span></label>
+      <div class="svrow"><input class="svin" id="svq" placeholder="${T('Пошук танка')}" autocomplete="off"><select class="svsel" id="svtr"><option value="">${T('Усі рівні')}</option>${ROMN.slice(1).map((x,i)=>`<option value="${i+1}">${x}</option>`).reverse().join('')}</select><select class="svsel" id="svty"><option value="">${T('Усі типи')}</option>${Object.entries(TYPN).map(([k,v])=>`<option value="${k}">${T(v)}</option>`).join('')}</select></div>
+      <div class="svpick" id="svpick" hidden></div><div class="svtk" id="svtkg"><p class="svnote">${T('Завантажую ангар…')}</p></div>`;
+    if(s.qty)h+=`<label class="svl">${T('Кількість боїв')}</label><input class="svin" id="svqty" type="number" min="1" max="20" value="1" inputmode="numeric">`;
+    if(s.replay)h+=`<label class="svl">${T('Посилання на реплей')}</label><input class="svin" id="svrep" placeholder="https://www.mrantibiotik.com/replays?r=…" inputmode="url"><p class="svnote">${T('Завантаж реплей у розділ «Реплеї» на цьому сайті й скопіюй посилання з його вікна, або дай посилання з wotreplays, WoT Inspector чи Google Drive.')}</p>`;
+    if(s.game)h+=`<label class="svl">${T('Гра зі Steam')}</label><input class="svin" id="svgq" placeholder="${T('Почни вводити назву гри')}" autocomplete="off"><div class="svg" id="svgr"></div><p class="svnote">${T('Лише ігри, що є в Steam, або безкоштовні. Піратські копії не використовую.')}</p>`;
+    h+=`<label class="svl">${s.text?T('Умови челенджу'):T('Побажання (за бажанням)')}</label><textarea class="svta" id="svtx" maxlength="600" placeholder="${s.text?T('Що треба зробити, на якому танку, які обмеження'):T('Що важливо врахувати')}"></textarea>`;
+    h+=`<label class="svl">${T('Як з тобою зв’язатися')}</label><div class="svrow"><select class="svsel" id="svct" style="flex:0 0 140px"><option value="telegram">Telegram</option><option value="discord">Discord</option></select><input class="svin" id="svcv" placeholder="@nickname" autocomplete="off"></div>`;
+    if(u)h+=`<p class="svnote">${T('Заявка прив’яжеться до твого акаунта WG')}: <b>${E(u.nick)}</b></p>`;
+    h+=`<div class="svtot"><span id="svsum"></span><button type="button" class="pill cr" id="svgo">${T('Надіслати заявку')}</button></div><div class="sverr" id="sverr"></div>
+      <p class="svnote">${s.p==null?T('Після заявки я напишу тобі й назву ціну. Оплатити можна буде тут, на сторінці заявки.'):T('Після заявки отримаєш код. Оплата через Donatello: впиши суму й код заявки в повідомлення — оплата підтвердиться автоматично.')}</p>`;
+    f.innerHTML=h;total();
+    f.scrollIntoView({behavior:'smooth',block:'start'});
+    if(s.tank){try{await loadTanks();tkGrid()}catch(e){$$('svtkg').innerHTML=`<p class="sverr">${T('Не вдалося завантажити ангар. Онови сторінку.')}</p>`}}
+  }
+  let gT=0;
+  async function steam(){
+    const q=$$('svgq').value.trim(),box=$$('svgr');
+    if(q.length<2){box.innerHTML='';return}
+    box.innerHTML=`<p class="svnote">${T('Шукаю в Steam…')}</p>`;
+    try{const j=await sv('steam',{},'&q='+encodeURIComponent(q));SV.gl=j.items||[];
+      box.innerHTML=SV.gl.map((g,i)=>`<button type="button" class="svgm${SV.game&&SV.game.id===g.id?' on':''}" data-gi="${i}"><img src="${E(g.img)}" alt="" loading="lazy"><span>${E(g.name)}</span><em class="${g.free?'fr':''}">${g.free?T('Безкоштовна'):N(g.price)+' '+E(g.cur==='UAH'?'грн':g.cur)}</em></button>`).join('')||`<p class="svnote">${T('У Steam нічого не знайдено.')}</p>`}
+    catch(e){box.innerHTML=`<p class="sverr">${E(e.message)}</p>`}
+  }
+  async function submit(){
+    const s=SV.cfg.svc[SV.svc],err=$$('sverr');err.textContent='';
+    const b={svc:SV.svc,ct:$$('svct').value,cv:$$('svcv').value,text:$$('svtx').value};
+    if(s.tank){if(!SV.pick&&s.tank===1){err.textContent=T('Обери танк з ангару.');return}if(SV.pick){const r=SV.rows.find(x=>x[0]===SV.pick);b.tank=SV.pick;b.tankN=ROMN[r[3]]+' '+r[1]}}
+    if(s.qty)b.qty=+$$('svqty').value||1;
+    if(s.replay)b.replay=$$('svrep').value.trim();
+    if(s.game){if(!SV.game){err.textContent=T('Обери гру зі Steam.');return}b.game=SV.game.id;b.gameN=SV.game.name;b.gameFree=SV.game.free}
+    const btn=$$('svgo');btn.disabled=true;
+    try{const u=me();const j=await sv('new',{method:'POST',headers:{'Content-Type':'application/json',...hdr(u)},body:JSON.stringify(b)});
+      store.add(j.o.c,j.k);$$('svform').hidden=true;SV.svc=null;renderList();
+      history.pushState(null,'',(window.LP||'')+'/poslugy?o='+j.o.c+'&k='+j.k);showOrder(j.o,j.k);mine()}
+    catch(e){err.textContent=e.message}finally{btn.disabled=false}
+  }
+  function showOrder(o,k){
+    const s=SV.cfg.svc[o.svc]||{t:o.svc},el=$$('svord');el.hidden=false;
+    const link=location.origin+(window.LP||'')+'/poslugy?o='+o.c+'&k='+k;
+    let h=`<h3>${T('Заявка')} <span class="svst ${o.st}">${T(STN[o.st]||o.st)}</span></h3>
+      <p class="svnote">${T('Код заявки — натисни, щоб скопіювати')}:</p><span class="svcode" data-copy="${o.c}" title="${T('Скопіювати')}">${o.c}</span>
+      <dl class="svdl"><dt>${T('Послуга')}</dt><dd>${E(T(s.t))}${o.qty>1?' × '+o.qty:''}</dd>${o.tankN?`<dt>${T('Танк')}</dt><dd>${E(o.tankN)}</dd>`:''}${o.gameN?`<dt>${T('Гра')}</dt><dd>${E(o.gameN)}</dd>`:''}${o.replay?`<dt>${T('Реплей')}</dt><dd>${E(o.replay)}</dd>`:''}${o.text?`<dt>${T('Опис')}</dt><dd>${E(o.text)}</dd>`:''}<dt>${T('Контакт')}</dt><dd>${E(o.ct==='discord'?'Discord ':'Telegram ')}${E(o.cv)}</dd>
+      <dt>${T('Сума')}</dt><dd>${o.price?'<b>'+N(o.price)+' грн</b>'+(o.from?' ('+T('передоплата, остаточну ціну узгодимо')+')':''):T('узгоджуємо')}</dd>${o.reply?`<dt>${T('Відповідь стрімера')}</dt><dd>${E(o.reply)}</dd>`:''}</dl>`;
+    if(o.st==='new'){
+      h+=`<ol class="svsteps"><li>${T('Скопіюй код')} <b>${o.c}</b>.</li><li>${T('Натисни «Оплатити на Donatello».')}</li><li>${T('Впиши суму')} <b>${N(o.price)} грн</b> ${T('і встав код у повідомлення до донату.')}</li><li>${T('Повернись сюди й натисни «Я оплатив — перевірити».')}</li></ol>`;
+      if(o.under)h+=`<p class="sverr">${T('Знайшли донат із цим кодом, але сума менша')}: ${N(o.under.a)} грн. ${T('Доплати різницю з тим самим кодом або напиши стрімеру.')}</p>`;
+      h+=`<div class="svbtns"><a class="pill cr" href="${E(SV.cfg.donatello)}" target="_blank" rel="noopener">${T('Оплатити на Donatello')}</a><button type="button" class="pill ol" id="svchk">${T('Я оплатив — перевірити')}</button></div><div class="sverr" id="svchkm"></div>`;
+    } else if(o.st==='agree') h+=`<p class="svnote">${T('Я напишу тобі й назву ціну. Тоді тут з’явиться кнопка оплати — збережи посилання на заявку.')}</p>`;
+    else if(o.st==='paid') h+=`<p class="svnote">${T('Оплату отримано')}${o.paid?': '+N(o.paid.a)+' '+E(o.paid.cur==='UAH'?'грн':o.paid.cur):''}. ${T('Я зв’яжуся з тобою, щоб узгодити час.')}</p>`;
+    h+=`<div class="svbtns"><button type="button" class="pill ol" data-copy="${E(link)}">${T('Скопіювати посилання на заявку')}</button><a class="pill ol" href="${window.LP||''}/poslugy">${T('Усі послуги')}</a></div>`;
+    el.innerHTML=h;el.dataset.c=o.c;el.dataset.k=k;
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  async function check(){
+    const el=$$('svord'),m=$$('svchkm');m.textContent=T('Перевіряю оплату…');
+    try{const j=await sv('chk',{headers:hdr(me())},'&c='+el.dataset.c+'&k='+el.dataset.k);
+      if(j.o.st==='new'&&!j.o.under){m.textContent=j.pay?T('Оплату ще не видно. Donatello інколи затримує на хвилину — спробуй ще раз трохи згодом. Перевір, що в повідомленні є код.'):T('Автоматична перевірка ще не налаштована — стрімер підтвердить оплату вручну.');return}
+      showOrder(j.o,el.dataset.k);mine()}catch(e){m.textContent=e.message}
+  }
+  async function mine(){
+    const box=$$('svmine'),u=me();let items=[];
+    const loc=store.get();
+    try{if(u){const j=await sv('mine',{headers:hdr(u)});items=j.items||[]}}catch(e){}
+    const have=new Set(items.map(x=>x.c));
+    for(const x of loc.slice(0,15))if(!have.has(x.c)){try{const j=await sv('get',{},'&c='+x.c+'&k='+x.k);items.push(Object.assign(j.o,{k:x.k}))}catch(e){}}
+    items.sort((a,b)=>b.at-a.at);
+    if(!items.length){box.hidden=true;return}
+    box.hidden=false;
+    box.innerHTML=`<h3>${T('Мої заявки')}</h3>`+items.map(o=>`<a class="svmi" href="${window.LP||''}/poslugy?o=${o.c}&k=${o.k}" data-ord="${o.c}" data-k="${o.k}"><code>${o.c}</code><span>${E(T((SV.cfg.svc[o.svc]||{}).t||o.svc))}</span><span class="svst ${o.st}">${T(STN[o.st]||o.st)}</span><span style="margin-left:auto;color:var(--mute);font-size:13px">${new Date(o.at).toLocaleDateString('uk-UA')}</span></a>`).join('');
+  }
+  // ---- панель власника ----
+  async function admin(){
+    const box=$$('svadm'),u=me();if(!isAdm()){box.hidden=true;return}
+    box.hidden=false;box.innerHTML=`<h3>${T('Заявки (бачиш лише ти)')}</h3><p class="svnote">${T('Завантажую…')}</p>`;
+    let j;try{j=await sv('adm',{headers:hdr(u)})}catch(e){box.innerHTML=`<p class="sverr">${E(e.message)}</p>`;return}
+    const g=SV.cfg.garage;
+    box.innerHTML=`<h3>${T('Заявки (бачиш лише ти)')}</h3><div class="flags"><span>Donatello: ${j.pay?'✅':'❌ DONATELLO_TOKEN'}</span><span>Telegram: ${j.tg?'✅':'❌ TG_BOT_TOKEN / TG_CHAT_ID'}</span><span>${T('Ангар')}: ${g?g.ids.length+' '+T('танків')+', '+new Date(g.t).toLocaleDateString('uk-UA'):T('не синхронізовано')}</span>${j.payErr?`<span class="sverr">${E(j.payErr)}</span>`:''}</div>
+      <div class="svbtns" style="margin-top:0"><button type="button" class="pill ol" id="svgar">${T('Оновити ангар')}</button><button type="button" class="pill ol" id="svtgt">${T('Тест Telegram')}</button><button type="button" class="pill ol" id="svtgc">${T('Знайти TG_CHAT_ID')}</button></div><div class="svnote" id="svam"></div>
+      ${(j.items||[]).map(o=>admRow(o)).join('')||`<p class="svnote">${T('Заявок ще немає.')}</p>`}`;
+    if(!g||Date.now()-g.t>864e5)syncGarage(true);
+  }
+  function admRow(o){const s=SV.cfg.svc[o.svc]||{t:o.svc};return `<div class="svao" data-ac="${o.c}"><div class="h"><code>${o.c}</code><span class="svst ${o.st}">${STN[o.st]||o.st}</span><b>${E(s.t)}${o.qty>1?' × '+o.qty:''}</b><span>${o.price?N(o.price)+' грн':'ціна ?'}${o.paid?' · 💸 '+N(o.paid.a)+' '+E(o.paid.cur||'')+(o.paid.manual?' (вручну)':''):''}</span><span style="margin-left:auto;color:var(--mute);font-size:12px">${new Date(o.at).toLocaleString('uk-UA')}</span></div>
+    <dl class="svdl">${o.tankN?`<dt>Танк</dt><dd>${E(o.tankN)}</dd>`:''}${o.gameN?`<dt>Гра</dt><dd>${E(o.gameN)}${o.game?` · <a href="https://store.steampowered.com/app/${+o.game}" target="_blank" rel="noopener">Steam</a>`:''}</dd>`:''}${o.replay?`<dt>Реплей</dt><dd><a href="${E(o.replay)}" target="_blank" rel="noopener nofollow">${E(o.replay)}</a></dd>`:''}${o.text?`<dt>Опис</dt><dd>${E(o.text)}</dd>`:''}<dt>Контакт</dt><dd>${E(o.ct)} <b>${E(o.cv)}</b>${o.nick?' · WG '+E(o.nick):''}</dd>${o.under?`<dt>Недоплата</dt><dd class="sverr">${N(o.under.a)} грн</dd>`:''}</dl>
+    <div class="ctl"><select class="svsel" data-f="st">${Object.entries(STN).map(([k,v])=>`<option value="${k}"${k===o.st?' selected':''}>${v}</option>`).join('')}</select><input class="svin" data-f="price" type="number" min="1" placeholder="Ціна, грн" value="${o.price||''}"><input class="svin" data-f="reply" placeholder="Відповідь гравцю (видно на сторінці заявки)" value="${E(o.reply)}"><input class="svin" data-f="note" placeholder="Нотатка для себе" value="${E(o.note)}"></div>
+    <div class="svbtns"><button type="button" class="pill cr" data-asave="${o.c}">Зберегти</button><a class="pill ol" href="${window.LP||''}/poslugy?o=${o.c}&k=${o.k}">Сторінка заявки</a><button type="button" class="pill ol" data-adel="${o.c}">Видалити</button></div></div>`}
+  async function syncGarage(quiet){
+    const u=me(),m=$$('svam');if(!isAdm())return;
+    try{const d=await api('tanks/stats/',{account_id:CFG.MY_ID,access_token:u.tok,in_garage:'1',fields:'tank_id,in_garage'});
+      const ids=((d&&d[CFG.MY_ID])||[]).filter(t=>t.in_garage).map(t=>t.tank_id);
+      const j=await sv('garage',{method:'POST',headers:{'Content-Type':'application/json',...hdr(u)},body:JSON.stringify({ids})});
+      SV.cfg.garage={t:Date.now(),ids};SV.rows=null;if(m)m.textContent='Ангар оновлено: '+j.n+' танків.'}
+    catch(e){if(m&&!quiet)m.textContent='Ангар: '+e.message}
+  }
+  document.addEventListener('click',async e=>{
+    const v=document.getElementById('v-poslugy');if(!v||!v.contains(e.target))return;
+    const c=e.target.closest('[data-svc]');if(c){openForm(c.dataset.svc);return}
+    const tk=e.target.closest('[data-tk]');if(tk){SV.pick=+tk.dataset.tk;tkGrid();pickBox();return}
+    const gi=e.target.closest('[data-gi]');if(gi){SV.game=SV.gl[+gi.dataset.gi];steamMark();return}
+    const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);const o=cp.textContent;cp.textContent=T('Скопійовано ✓');setTimeout(()=>cp.textContent=o,1300)}catch(err){}return}
+    if(e.target.id==='svgo')return submit();
+    if(e.target.id==='svchk')return check();
+    if(e.target.id==='svgar')return syncGarage(false);
+    if(e.target.id==='svtgt'){const j=await sv('tgtest',{headers:hdr(me())}).catch(x=>({error:x.message}));$$('svam').textContent=j.ok?'Тестове повідомлення надіслано в Telegram.':'Telegram: '+(j.description||j.error||'помилка');return}
+    if(e.target.id==='svtgc'){const j=await sv('tgchat',{headers:hdr(me())}).catch(x=>({error:x.message}));$$('svam').textContent=j.error?j.error:Object.keys(j.chats||{}).length?'Чати, що писали боту: '+Object.entries(j.chats).map(([k,v])=>v+' → '+k).join(', ')+'. Це число й є TG_CHAT_ID.':'Напиши своєму боту будь-яке повідомлення в Telegram і натисни ще раз.';return}
+    const sa=e.target.closest('[data-asave]');if(sa){const row=sa.closest('.svao'),b={c:sa.dataset.asave};row.querySelectorAll('[data-f]').forEach(i=>b[i.dataset.f]=i.value);
+      try{const j=await sv('set',{method:'POST',headers:{'Content-Type':'application/json',...hdr(me())},body:JSON.stringify(b)});row.outerHTML=admRow(j.o)}catch(err){alert(err.message)}return}
+    const sd=e.target.closest('[data-adel]');if(sd){if(!confirm('Видалити заявку '+sd.dataset.adel+'?'))return;try{await sv('set',{method:'POST',headers:{'Content-Type':'application/json',...hdr(me())},body:JSON.stringify({c:sd.dataset.adel,del:1})});sd.closest('.svao').remove()}catch(err){alert(err.message)}return}
+    const mo=e.target.closest('[data-ord]');if(mo){e.preventDefault();history.pushState(null,'',mo.getAttribute('href'));openFromUrl();return}
+  });
+  function steamMark(){document.querySelectorAll('#svgr .svgm').forEach((b,i)=>b.classList.toggle('on',SV.gl[i]&&SV.game&&SV.gl[i].id===SV.game.id))}
+  document.addEventListener('input',e=>{
+    if(e.target.id==='svq')tkGrid();
+    if(e.target.id==='svqty')total();
+    if(e.target.id==='svgq'){clearTimeout(gT);gT=setTimeout(steam,350)}
+  });
+  document.addEventListener('change',e=>{if(e.target.id==='svtr'||e.target.id==='svty')tkGrid()});
+  async function openFromUrl(){
+    const q=new URLSearchParams(location.search),c=q.get('o'),k=q.get('k')||'';
+    if(!c){$$('svord').hidden=true;return}
+    try{const j=await sv('get',{headers:hdr(me())},'&c='+encodeURIComponent(c)+'&k='+encodeURIComponent(k));if(k)store.add(j.o.c,k);showOrder(j.o,k)}
+    catch(e){const el=$$('svord');el.hidden=false;el.innerHTML=`<p class="sverr">${E(e.message)}</p>`}
+  }
+  setTimeout(()=>{const b=$$('svcab');if(b&&isAdm())b.hidden=false},1500);
+  window.svRender=async function(){
+    try{await loadCfg()}catch(e){$$('svlist').innerHTML=`<p class="sverr">${E(e.message)}</p>`;return}
+    renderList();openFromUrl();mine();admin();
+    if(new URLSearchParams(location.search).get('adm')&&isAdm())setTimeout(()=>$$('svadm').scrollIntoView({behavior:'smooth'}),400);
+  };
+})();
 </script>
 <script src="/js/kapsula.js?v=8"></script>
 <script>/* 3D-капсула: заставка, лого, капсула на головній з гранулами-розділами */
@@ -2234,7 +2477,7 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
   // гранули-розділи: щоразу випадковий набір (2 платформи + 5 розділів)
   const I={yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/>',tw:'<path d="M5 3.5h15v10l-4 4h-4l-3 3v-3H5z"/><path d="M11 8v4M15.5 8v4"/>',tt:'<path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.6 2.6 2.4 4 5 4.2"/>',ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#fff"/>',tg:'<path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.5M21 4 9 13.2v5.3l2.5-3.5"/>',wn8:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',tank:'<path d="M3 16h18l-2 3.5H5zM6 16v-4h9l2 4M10 12V9.5h4M14 10.5h7"/>',mods:'<path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/>',rp:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z" fill="#fff"/>',star:'<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"/>',doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',shirt:'<path d="m8 3.5-4.5 3 2 4 2-1V20h9V9.5l2 1 2-4-4.5-3c-.5 1.5-2 2.5-4 2.5s-3.5-1-4-2.5z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'};
   const POOL=[{t:'YouTube',h:'https://www.youtube.com/@mr_antibiotik',i:'yt',c:'#e62f2f',x:1},{t:'Twitch',h:'https://www.twitch.tv/mr_antibiotik',i:'tw',c:'#8a4dff',x:1},{t:'TikTok',h:'https://www.tiktok.com/@mr_antibiotik_',i:'tt',c:'#1d1d1f',x:1},{t:'Instagram',h:'https://www.instagram.com/mr_antibiotik_',i:'ig',c:'#d6337a',x:1},{t:'Telegram',h:'https://t.me/Mr_Antibiotik_YouTube',i:'tg',c:'#2a9fd8',x:1},
-    {t:'WN8',h:'/wn8',i:'wn8',c:'#c9763a'},{t:'Танки',h:'/tanks',i:'tank',c:'#7a6a55'},{t:'Модпак',h:'/mods',i:'mods',c:'#b4532f'},{t:'Реплеї',h:'/replays',i:'rp',c:'#a8452f'},{t:'Підсумки року',h:'/pidsumky',i:'star',c:'#d39a3a'},{t:'Звіти зборів',h:'/zvit',i:'doc',c:'#5f6e58'},{t:'Мерч',h:'/merch',i:'shirt',c:'#9a5b3f'},{t:'Про мене',h:'/about',i:'me',c:'#6b5a4c'},{t:'Підтримати',h:'/donate',i:'heart',c:'#d0493a'},{t:'Де дивитись',h:'/links',i:'eye',c:'#5a6b7a'}];
+    {t:'WN8',h:'/wn8',i:'wn8',c:'#c9763a'},{t:'Танки',h:'/tanks',i:'tank',c:'#7a6a55'},{t:'Модпак',h:'/mods',i:'mods',c:'#b4532f'},{t:'Реплеї',h:'/replays',i:'rp',c:'#a8452f'},{t:'Підсумки року',h:'/pidsumky',i:'star',c:'#d39a3a'},{t:'Звіти зборів',h:'/zvit',i:'doc',c:'#5f6e58'},{t:'Мерч',h:'/merch',i:'shirt',c:'#9a5b3f'},{t:'Послуги',h:'/poslugy',i:'star',c:'#c4573f'},{t:'Про мене',h:'/about',i:'me',c:'#6b5a4c'},{t:'Підтримати',h:'/donate',i:'heart',c:'#d0493a'},{t:'Де дивитись',h:'/links',i:'eye',c:'#5a6b7a'}];
   const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
   let K=null,orbs=[],oT=0,closing=0,phase=0,lastT=0,paused=false,prev=[];
   function deal(){

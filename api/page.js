@@ -19,11 +19,13 @@ const P = {
     'Звіти по благодійних зборах стрімера Mr Antibiotik (Дорошенко Руслан): тепловізори, РЕБ, евак-авто, ПНБ, детектори дронів для 254 батальйону 118 бр ТрО, Охматдит. Фото і посилання на публікації.'],
   replays: ['Реплеї гравців World of Tanks — найкращі бої · Mr Antibiotik',
     'Реплеї найкращих боїв World of Tanks від гравців: танк, карта, шкода, асист, фраги, медалі і результат. Завантаж свій реплей — найкращі бої потраплять у відео Mr Antibiotik.'],
-  merch: ['Мерч Mr Antibiotik — скоро', 'Мерч каналу Mr Antibiotik: перша лінійка скоро.']
+  merch: ['Мерч Mr Antibiotik — скоро', 'Мерч каналу Mr Antibiotik: перша лінійка скоро.'],
+  poslugy: ['Послуги стрімера Mr Antibiotik — стрім на три позначки, бій на танку, розбір реплею, челендж, стрім гри',
+    'Замов у стрімера Mr Antibiotik: стрім «три позначки», стрім чи бій на танку з його ангару, розбір свого реплею World of Tanks, челендж або 4-годинний стрім гри зі Steam. Оплата через Donatello.']
 };
 const T = require('./_tanks');
 const I = require('./_i18n');
-const SM_PAGES = ['', 'wn8', 'tanks', 'mods', 'about', 'links', 'donate', 'zvit', 'replays', 'merch'];
+const SM_PAGES = ['', 'wn8', 'tanks', 'mods', 'about', 'links', 'donate', 'zvit', 'replays', 'merch', 'poslugy'];
 const slug = r => r[0] + '-' + String(r[1]).replace(/[^0-9A-Za-zА-Яа-яЇїІіЄєҐґ]+/g, '-').replace(/^-|-$/g, '');
 const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 let tpl = null;
@@ -187,6 +189,7 @@ module.exports = async (req, res) => {
   if (v === 'wtr') return wtr(req, res);
   if (v === 'mywtr') return require('./_wtr')(req, res);
   if (v === 'yr') return require('./_yr')(req, res).catch(e => { res.statusCode = 500; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify({ error: e.message })); });
+  if (v === 'sv') return require('./_sv').handle(req, res).catch(e => { res.statusCode = 500; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify({ error: 'Помилка сервера: ' + e.message })); });
   if (v === 'rp') return require('./_rp').handle(req, res).catch(e => { res.statusCode = 500; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify({ error: 'Помилка сервера: ' + e.message })); });
   if (!tpl) tpl = fs.readFileSync(path.join(process.cwd(), 'site', 'index.html'), 'utf8');
   const lang = I.pick(new URL(req.url, BASE).searchParams.get('l'));

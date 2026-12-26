@@ -99,7 +99,7 @@
    "dest": "/api/page?v=&l=$1"
   },
   {
-   "src": "/(en|cs|pl|fr)/(wn8|tanks|mods|about|links|donate|zvit|replays|merch|me|pidsumky)/?",
+   "src": "/(en|cs|pl|fr)/(wn8|tanks|mods|about|links|donate|zvit|replays|merch|me|pidsumky|poslugy)/?",
    "dest": "/api/page?v=$2&l=$1"
   },
   {
@@ -131,6 +131,10 @@
   {
    "src": "/pidsumky",
    "dest": "/api/page?v=pidsumky"
+  },
+  {
+   "src": "/poslugy",
+   "dest": "/api/page?v=poslugy"
   },
   {
    "src": "/t/(.+)",

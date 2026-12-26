@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d0b09">
+<title>3D-капсула — демо · Mr Antibiotik</title>
+<link rel="icon" href="/logo.svg">
+<style>
+:root{--bg:#0d0b09;--bg2:#15110d;--ink:#f3ece2;--mute:#b5a895;--line:rgba(243,236,226,.13);--acc:#e9735a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(13,11,9,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.lg{width:34px;height:34px;display:block;position:relative}
+.lg canvas,.lg img{position:absolute;inset:0;width:100%;height:100%}
+.lg canvas{opacity:0;transition:opacity .4s}.lg.on canvas{opacity:1}.lg.on img{opacity:0}
+.nm{font-weight:700;letter-spacing:.06em;font-size:15px}
+.tag{margin-left:auto;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+main{max-width:860px;margin:0 auto;padding:16px}
+.hero{position:relative;height:min(64vh,460px);margin:6px 0 4px;border-radius:24px;overflow:hidden;
+  background:radial-gradient(60% 55% at 50% 52%,rgba(233,115,90,.16),transparent 70%),radial-gradient(40% 12% at 50% 88%,rgba(0,0,0,.55),transparent 70%),var(--bg2);border:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.hero canvas:active{cursor:grabbing}
+.hero img.fb{position:absolute;left:50%;top:50%;width:42%;max-width:220px;transform:translate(-50%,-50%);display:none}
+.hero.fail img.fb{display:block}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;color:var(--mute);pointer-events:none;letter-spacing:.04em}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;font-size:14px;color:var(--ink);background:rgba(243,236,226,.06);border:1px solid var(--line);border-radius:22px;padding:9px 16px;cursor:pointer}
+button:hover{border-color:var(--acc);color:var(--acc)}
+button.on{background:rgba(233,115,90,.18);border-color:var(--acc);color:var(--acc)}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;background:rgba(243,236,226,.03)}
+.card h2{font-size:15px;margin:0 0 6px}.card p,.card li{font-size:14px;color:var(--mute);margin:4px 0}
+.card ul{margin:0;padding-left:18px}
+.st{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--mute)}
+/* заставка */
+#splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+#splash canvas{width:min(70vmin,420px);height:min(70vmin,420px)}
+#splash .t{position:absolute;bottom:14vh;left:0;right:0;text-align:center;font-weight:700;letter-spacing:.3em;font-size:13px;color:var(--mute);opacity:0;transition:opacity .6s}
+#splash.txt .t{opacity:1}
+#splash.out{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <a class="lg" id="lg" href="#" aria-label="Mr Antibiotik"><img src="/logo.svg" alt="" width="34" height="34"><canvas></canvas></a>
+  <span class="nm">MR ANTIBIOTIK</span>
+  <span class="tag">демо, не на сайті</span>
+</header>
+<main>
+  <div class="hero" id="hero">
+    <canvas id="cv" aria-label="3D-капсула: торкнись, утримуй або крути"></canvas>
+    <img class="fb" src="/logo.svg" alt="">
+    <div class="hint">торкнись · утримуй · крути пальцем</div>
+  </div>
+  <div class="row">
+    <button id="b1">Розсипати</button>
+    <button id="b2">Відкрити навпіл</button>
+    <button id="b3">Заставка ще раз</button>
+    <button id="b4">Режим «менше руху»</button>
+  </div>
+  <div class="card">
+    <h2>Як гратися</h2>
+    <ul>
+      <li><b>Торкнись</b> капсули — вона розсиплеться на світні частинки й збереться назад.</li>
+      <li><b>Утримуй</b> палець — розкриється навпіл, висипаються гранули; відпусти — закриється.</li>
+      <li><b>Проведи вбік</b> — розкрутиться й крутитиметься за інерцією. Вертикальний свайп гортає сторінку.</li>
+      <li><b>Нахили телефон</b> — капсула нахиляється слідом (на iPhone після першого дотику спитає дозвіл на датчик руху).</li>
+      <li>Маленьке лого вгорі теж об'ємне: наведи чи торкнись — крутнеться.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Швидкодія</h2>
+    <p>Без сторонніх бібліотек: увесь 3D-код — один файл ≈ 15 КБ. Поза екраном і у фоновій вкладці анімація стоїть. Якщо телефон не тягне — якість знижується сама, а на зовсім слабких лишається нерухома 3D-картинка. Без WebGL показується звичайне лого.</p>
+    <div class="st" id="st">…</div>
+  </div>
+</main>
+<div id="splash" style="display:none"><canvas></canvas><div class="t">MR ANTIBIOTIK</div></div>
+<script src="/js/kapsula.js?v=1"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!window.Kapsula||!Kapsula.supported()){ $('hero').classList.add('fail'); $('st').textContent='WebGL недоступний — показується звичайне лого.'; return; }
+  const K=Kapsula.mount($('cv'),{gyro:true,particles:true,onFail:()=>$('hero').classList.add('fail')});
+  if(!K){ $('hero').classList.add('fail'); return; }
+  // маленьке лого в шапці
+  const lg=$('lg'), L=Kapsula.mount(lg.querySelector('canvas'),{particles:false,interactive:false,idle:.6,fps:30,maxDpr:2});
+  if(L){ requestAnimationFrame(()=>lg.classList.add('on'));
+    lg.addEventListener('pointerenter',()=>L.spin(10)); lg.addEventListener('click',e=>{e.preventDefault();L.spin(14)}); }
+  let op=false;
+  $('b1').onclick=()=>K.burst();
+  $('b2').onclick=()=>{op=!op;K.open(op);$('b2').classList.toggle('on',op);$('b2').textContent=op?'Закрити':'Відкрити навпіл'};
+  $('b4').onclick=()=>{const s=!$('b4').classList.contains('on');$('b4').classList.toggle('on',s);K.set('still',s);L&&L.set('still',s)};
+  // заставка (на сайті — раз за візит)
+  function splash(){
+    const sp=$('splash'); sp.style.display='flex'; sp.className='';
+    const S=Kapsula.mount(sp.querySelector('canvas'),{particles:true,interactive:false,idle:.8,points:2600});
+    if(!S){sp.style.display='none';return}
+    S.splash(1100);
+    const end=()=>{sp.classList.add('out');setTimeout(()=>{S.destroy();sp.style.display='none'},520);sp.onclick=null};
+    setTimeout(()=>sp.classList.add('txt'),700);
+    const t=setTimeout(end,1900); sp.onclick=()=>{clearTimeout(t);end()};
+  }
+  $('b3').onclick=splash;
+  if(!sessionStorage.getItem('k3s')){sessionStorage.setItem('k3s','1');splash()}
+  setInterval(()=>{$('st').textContent=`кадри/с: ${K.info.fps||'…'} · якість: ${Math.round(K.info.scale*100)}% · режим: ${K.info.mode} · екран: ${devicePixelRatio}x`},1000);
+})();
+</script>
+</body>
+</html>

@@ -53,6 +53,20 @@
    "dest": "/site/logo.svg"
   },
   {
+   "src": "/js/(kapsula\\.js)",
+   "dest": "/site/js/$1",
+   "headers": {
+    "Cache-Control": "public, max-age=300"
+   }
+  },
+  {
+   "src": "/lab/kapsula",
+   "dest": "/site/lab/kapsula.html",
+   "headers": {
+    "X-Robots-Tag": "noindex"
+   }
+  },
+  {
    "src": "/tb/([a-z0-9_\\-]+)\\.webp",
    "dest": "/api/page?v=img&t=$1&b=1"
   },
@@ -95,12 +109,16 @@
   {
    "src": "/(en|cs|pl|fr)/equip",
    "status": 301,
-   "headers": {"Location": "/$1/tanks"}
+   "headers": {
+    "Location": "/$1/tanks"
+   }
   },
   {
    "src": "/equip",
    "status": 301,
-   "headers": {"Location": "/tanks"}
+   "headers": {
+    "Location": "/tanks"
+   }
   },
   {
    "src": "/(wn8|tanks|mods|about|links|donate|zvit|replays|merch)",

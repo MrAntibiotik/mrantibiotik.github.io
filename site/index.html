@@ -694,8 +694,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .rpmd{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}.rpmd img{width:40px;height:40px;object-fit:contain}
 .rpf{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);padding:12px 16px;margin-top:auto}.rpact{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px}.rpsoc{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);transition:background .2s}.rpsoc:hover{background:rgba(243,236,226,.12)}.rpsoc svg{width:21px;height:21px}.rpsoc.yt{color:#ff5a4d}.rpsoc.ig{color:#f08bb4}
 .rpf .pill{min-height:36px;padding:0 14px;font-size:13px}
-.rpnk{color:inherit;text-decoration:none}.rpnk:hover b,.rpnk:focus-visible b{color:#e9735a;text-decoration:underline}
+.rpnk{display:inline-flex;align-items:center;gap:6px;color:#e9735a;text-decoration:none;border-bottom:1px dashed rgba(233,115,90,.55);padding-bottom:1px}.rpnk b{color:#e9735a!important}.rpnk::after{content:"";width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20h16v2H4zM6 18V10h3v8zm5 0V4h3v14zm5 0v-6h3v6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20h16v2H4zM6 18V10h3v8zm5 0V4h3v14zm5 0v-6h3v6z'/%3E%3C/svg%3E") center/contain no-repeat}.rpnk:hover,.rpnk:focus-visible{border-bottom-style:solid;border-bottom-color:#e9735a}.rpnk:hover b{text-decoration:none}
 .rpcm{border-top:1px solid var(--line);padding:12px 16px;display:grid;gap:10px}.rpcmt{font-size:13px;color:var(--mute);font-weight:600}.rpcmi{background:rgba(243,236,226,.05);border-radius:10px;padding:8px 10px}.rpcmh{display:flex;align-items:center;gap:8px;font-size:13px}.rpcmh small{color:var(--mute)}.rpcmi p{margin:4px 0 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.rpcmx{margin-left:auto;background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer;line-height:1}.rpcmx:hover{color:#e9735a}.rpcmf{display:grid;gap:8px}.rpcmf textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:58px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);padding:8px 10px;font:inherit;font-size:14px}.rpcmf button{justify-self:end}.rpcmn{margin:0;font-size:13px;color:var(--mute)}.rpcmn .lnk{background:none;border:0;padding:0;color:#e9735a;text-decoration:underline;cursor:pointer;font:inherit}
+article.rpc[data-rid]{cursor:pointer}article.rpc[data-rid]:focus-visible{outline:2px solid #e9735a;outline-offset:2px}
+.rpdlg{width:min(720px,calc(100vw - 20px));max-height:calc(100svh - 20px);padding:0;border:1px solid var(--line);border-radius:20px;background:#17120e;color:var(--ink);overflow:auto}.rpdlg::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}.rpdx{position:sticky;top:8px;float:right;margin:8px 8px -48px 0;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(23,18,14,.85);color:var(--ink);font-size:24px;cursor:pointer}.rpdb>article{border:0;border-radius:0;cursor:default}.rpdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:12px 16px}.rpdg div{background:rgba(243,236,226,.05);border-radius:10px;padding:8px 10px}.rpdg small{display:block;font-size:12px;color:var(--mute)}.rpdg b{font-size:16px;color:var(--cream)}.rpda{display:flex;flex-wrap:wrap;gap:10px;padding:4px 16px 12px}.rpda figure{margin:0;width:88px;text-align:center;font-size:11px;color:var(--mute)}.rpda img{width:52px;height:auto;display:block;margin:0 auto 4px}.rpdl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 16px 12px}
 .rpwho{min-width:0;flex:1}.rpwho b{display:block;color:var(--ink);font-size:14px;line-height:1.25;overflow-wrap:anywhere}
 .rpout{background:none;border:0;padding:4px;color:var(--cream);font:inherit;text-decoration:underline;cursor:pointer}.mebt{display:flex;flex-wrap:wrap;gap:8px}
 .rpclip{color:#a9dba9}
@@ -810,6 +812,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
   </div>
 </section>
+<dialog id="rpdlg" class="rpdlg" aria-label="Деталі реплею"><button type="button" class="rpdx" data-rpclose aria-label="Закрити">×</button><div class="rpdb"></div></dialog>
 <section id="v-tanks" data-view="tanks" hidden>
   <div class="wrap">
     <div class="sh rv"><span class="ey">Довідник</span><h2>Танки гри</h2><p>Знайди танк і подивись, скільки треба на Майстра й на 3 позначки, і характеристики.</p></div>
@@ -1228,7 +1231,8 @@ const RPSOC={yt:['YouTube','<path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.200 5 12
 const rpSoc=x=>['yt','ig'].filter(k=>x[k]).map(k=>`<a class="rpsoc ${k}" href="${esc(x[k])}" target="_blank" rel="noopener" title="Дивитись нарізку: ${RPSOC[k][0]}" aria-label="Дивитись нарізку: ${RPSOC[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${RPSOC[k][1]}</svg></a>`).join('');
 function rpCard(x){const m=x.m||{},alt=String(m.img||'').replace(/^http:/,'https:');
   const md=(m.mom?`<img src="${msSrc(m.mom)}" title="${RMOM[m.mom]||''}" alt="${RMOM[m.mom]||''}" width="40" height="40" loading="lazy">`:'')+(m.marks?`<img src="${mkSrc(m.nation,m.marks)}" title="Відмітки на стволі: ${m.marks}" alt="Відмітки на стволі: ${m.marks}" width="40" height="40" loading="lazy">`:'')+(m.ach||[]).map(([k,n])=>`<img src="/img/ach/${esc(k)}.webp" title="${esc(n)}" alt="${esc(n)}" width="38" height="40" loading="lazy">`).join('');
-  return `<article class="glass rpc rv on"><div class="rph"><img class="rpbg" src="/img/map/${esc(m.mapCode)}.webp" alt="" loading="lazy" onerror="this.remove()"><img class="rptk" src="/tb/${esc(rpTag(m))}.webp" data-alt="${esc(alt)}" onerror="this.onerror=null;this.src=this.dataset.alt" alt="${esc(m.tank)}" loading="lazy"><div class="rpn"><b>${esc(RW[m.tier]||'')} ${esc(m.tank||'')}</b><small title="${esc(rpDate(m.date))}">${esc(m.map||'')} · ${esc(String(m.date||'').split(' ')[0])}</small></div>${rpRes(m.win)}</div>
+  RP.by=RP.by||{};RP.by[x.id]=x;
+  return `<article class="glass rpc rv on" data-rid="${esc(x.id)}" tabindex="0" role="button" aria-label="Деталі реплею: ${esc(m.tank||'')}, ${esc(m.map||'')}"><div class="rph"><img class="rpbg" src="/img/map/${esc(m.mapCode)}.webp" alt="" loading="lazy" onerror="this.remove()"><img class="rptk" src="/tb/${esc(rpTag(m))}.webp" data-alt="${esc(alt)}" onerror="this.onerror=null;this.src=this.dataset.alt" alt="${esc(m.tank)}" loading="lazy"><div class="rpn"><b>${esc(RW[m.tier]||'')} ${esc(m.tank||'')}</b><small title="${esc(rpDate(m.date))}">${esc(m.map||'')} · ${esc(String(m.date||'').split(' ')[0])}</small></div>${rpRes(m.win)}</div>
   <div class="rps"><div class="hot"><b>${fmt(m.dmg||0)}</b><small>Шкода</small></div><div><b>${m.kills||0}</b><small>Фраги</small></div><div><b>${fmt(rpAst(m))}</b><small>Асист</small></div></div>
   ${md?`<div class="rpmd">${md}</div>`:''}
   <div class="rpf"><span class="rpwho">${m.pid?`<a class="rpnk" href="/wn8?p=${+m.pid}" data-pl="${+m.pid}" title="Статистика гравця ${esc(x.nick)}"><b>${esc(x.nick)}</b></a>`:`<b>${esc(x.nick)}</b>`}</span><span class="rpact">${rpSoc(x)||(x.clip?'<span class="rpclip">✓ Нарізка готова</span>':'')}</span></div></article>`}
@@ -1245,9 +1249,9 @@ function rpCm(x){const u=rpUser(),c=x.c||[],mine=u?c.filter(k=>k.uid===+u.id).le
     :mine>=RPCMAX&&!adm?`<p class="rpcmn">Ти вже залишив ${RPCMAX} коментарі під цим реплеєм.</p>`
     :`<form class="rpcmf" data-cmf><textarea maxlength="300" rows="2" placeholder="Твій коментар (до 300 символів)" aria-label="Коментар" required></textarea><button type="submit" class="pill cr">Надіслати</button></form>`;
   return `<div class="rpcm" data-rid="${esc(x.id)}"><div class="rpcmt">Коментарі${c.length?' · '+c.length:''}</div>${list}${form}</div>`}
-function rpCmRedraw(rid){const x=(RP.items||[]).find(k=>k.id===rid),el=document.querySelector(`.rpcm[data-rid="${CSS.escape(rid)}"]`);if(x&&el)el.outerHTML=rpCm(x)}
+function rpCmRedraw(rid){const x=(RP.by||{})[rid]||(RP.items||[]).find(k=>k.id===rid);if(!x)return;document.querySelectorAll(`.rpcm[data-rid="${CSS.escape(rid)}"]`).forEach(el=>{el.outerHTML=rpCm(x)})}
 async function rpCmSend(rid,body){const u=rpUser();if(!u)return;const j=await rpApi('cmt',{method:'POST',headers:{...rpHdr(u),'Content-Type':'application/json'},body:JSON.stringify({rid,...body})});
-  const x=(RP.items||[]).find(k=>k.id===rid);if(x)x.c=j.c;rpCmRedraw(rid)}
+  const x=(RP.items||[]).find(k=>k.id===rid);if(x)x.c=j.c;if(RP.by&&RP.by[rid])RP.by[rid].c=j.c;rpCmRedraw(rid)}
 document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.closest('[data-cmf]');if(!f)return;e.preventDefault();
   const rid=f.closest('.rpcm').dataset.rid,ta=f.querySelector('textarea'),bt=f.querySelector('button'),text=ta.value.trim();if(!text)return;
   bt.disabled=true;try{await rpCmSend(rid,{text})}catch(err){alert(err.message);bt.disabled=false}});
@@ -1308,6 +1312,29 @@ async function rpAdmin(u){const box=$('rpadm');box.hidden=false;box.innerHTML='<
       if(op==='del'&&!confirm('Видалити реплей разом із файлом? Це не можна скасувати.'))return;
       bt.disabled=true;try{await rpApi('act',{method:'POST',headers:{...rpHdr(u),'Content-Type':'application/json'},body:JSON.stringify({rid:tr.dataset.rid,op,clip:bt.dataset.clip==='1',yt:tr.querySelector('[data-l=yt]').value.trim(),ig:tr.querySelector('[data-l=ig]').value.trim()})});rpAdmin(u);rpLoad(true).then(()=>{rpList();rpHome()})}catch(err){alert(err.message);bt.disabled=false}}))}
   catch(e){box.hidden=true}}
+/* ---------- деталі реплею: натискання на картку відкриває вікно з усіма цифрами й коментарями ---------- */
+const rpDur=s=>s?Math.floor(s/60)+' хв '+String(s%60).padStart(2,'0')+' с':'—';
+function rpDetail(rid){const x=(RP.by||{})[rid]||(RP.items||[]).find(k=>k.id===rid);if(!x)return;const m=x.m||{},d=$('rpdlg');
+  const pub=(RP.items||[]).find(k=>k.id===rid);if(pub&&pub.c)x.c=pub.c;
+  const row=(k,v)=>`<div><small>${k}</small><b>${v}</b></div>`;
+  const ach=[m.mom?`<figure><img src="${msSrc(m.mom)}" alt=""><figcaption>${RMOM[m.mom]||''}</figcaption></figure>`:'',m.marks?`<figure><img src="${mkSrc(m.nation,m.marks)}" alt=""><figcaption>Відмітки: ${m.marks}</figcaption></figure>`:'',...(m.ach||[]).map(([k,n])=>`<figure><img src="/img/ach/${esc(k)}.webp" alt=""><figcaption>${esc(n)}</figcaption></figure>`)].join('');
+  d.querySelector('.rpdb').innerHTML=rpCard(x).replace(' tabindex="0" role="button"','').replace(/<div class="rpmd">[\s\S]*?<\/div>\s*(?=<div class="rpf">)/,'')+
+    `<div class="rpdg">${row('Шкода',fmt(m.dmg||0))}${row('Асист: засвіт',fmt(m.radio||0))}${row('Асист: гуслі',fmt(m.track||0))}${m.stun?row('Асист: оглушення',fmt(m.stun)):''}${row('Заблоковано бронею',fmt(m.blocked||0))}${row('Засвічено',fmt(m.spot||0))}${row('Знищено',fmt(m.kills||0))}${row('Досвід',fmt(m.xp||0))}${row('Тривалість',rpDur(m.dur))}${row('Дата',esc(rpDate(m.date)))}${m.server?row('Сервер',esc(m.server)):''}${m.ver?row('Версія гри',esc(m.ver)):''}</div>`+
+    (ach?`<div class="rpda">${ach}</div>`:'')+
+    `<div class="rpdl"><button type="button" class="pill ol" data-rplink="${esc(rid)}">Скопіювати посилання</button>${x.by&&x.by!==x.nick?`<span class="note">Завантажив ${esc(x.by)}</span>`:''}</div>`+
+    (x.st&&x.st!=='ok'?'<p class="note">Коментарі з’являться після публікації реплею.</p>':rpCm(x));
+  if(!d.open){d.showModal();RP.dlg=rid;const u=new URL(location.href);u.searchParams.set('r',rid);history.replaceState(history.state,'',u)}}
+function rpDetailClose(){const d=$('rpdlg');if(d.open)d.close()}
+$('rpdlg').addEventListener('close',()=>{RP.dlg=null;const u=new URL(location.href);if(u.searchParams.has('r')){u.searchParams.delete('r');history.replaceState(history.state,'',u)}});
+$('rpdlg').addEventListener('click',e=>{if(e.target===$('rpdlg')||e.target.closest('[data-rpclose]'))rpDetailClose()});
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('article.rpc[data-rid]');if(!c||c.closest('#rpdlg'))return;
+  if(e.target.closest('a,button,textarea,input,form,select,.rpcm'))return;rpDetail(c.dataset.rid)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('article.rpc[data-rid]')&&!e.target.closest('#rpdlg')){e.preventDefault();rpDetail(e.target.dataset.rid)}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rplink]');if(!b)return;
+  const url=location.origin+(window.LP||'')+'/replays?r='+encodeURIComponent(b.dataset.rplink);
+  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='Посилання скопійовано'},()=>prompt('Посилання на реплей:',url))});
+// посилання /replays?r=ID відкриває деталі одразу
+{const r0=new URLSearchParams(location.search).get('r');if(r0)rpLoad().then(()=>{if((RP.items||[]).some(k=>k.id===r0)){(RP.items||[]).forEach(k=>{RP.by=RP.by||{};RP.by[k.id]=k});rpDetail(r0)}})}
 function rpRender(){rpUpUI();rpLoad().then(rpList)}
 async function meReplays(u){const box=$('merp');if(!rpUser())return;
   try{const j=await rpApi('mine',{headers:rpHdr(rpUser())});box.hidden=false;

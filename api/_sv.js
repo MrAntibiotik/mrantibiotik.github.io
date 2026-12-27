@@ -59,7 +59,7 @@ function tgText(o, head) {
     o.price ? `Сума: ${o.price} грн` + (o.paid ? ` · оплачено ${o.paid.a} ${he(o.paid.cur || '')}` : '') : 'Ціна: узгодити',
     o.tankN ? `Танк: ${he(o.tankN)}` : '', o.gameN ? `Гра: ${he(o.gameN)}${o.game ? ` (store.steampowered.com/app/${o.game})` : ''}` : '',
     o.replay ? `Реплей: ${he(o.replay)}` : '', o.text ? `Опис: ${he(o.text)}` : '',
-    `Контакт: ${he(o.ct)} ${he(o.cv)}` + (o.nick ? ` · WG: ${he(o.nick)}` : ''), `${site}/poslugy?adm=1`];
+    (o.cv ? `Контакт: ${he(o.ct)} ${he(o.cv)}` : 'Контакт: не вказано') + (o.nick ? ` · WG: ${he(o.nick)}` : ''), `${site}/poslugy?adm=1`];
   return lines.filter(Boolean).join('\n');
 }
 
@@ -169,9 +169,10 @@ async function handle(req, res) {
     if (+n > 6) return L.send(res, 429, { error: 'Забагато заявок за годину. Спробуй пізніше або напиши в Telegram.' });
     const o = { svc: b.svc, at: Date.now() };
     const ct = b.ct === 'discord' ? 'discord' : 'telegram', cv = clean(b.cv, 40).replace(/^@/, '');
-    if (ct === 'telegram' && !/^[A-Za-z0-9_]{4,32}$/.test(cv)) return L.send(res, 400, { error: 'Вкажи нік у Telegram, наприклад @mr_antibiotik.' });
-    if (ct === 'discord' && !/^[A-Za-z0-9_.]{2,32}(#\d{4})?$/.test(cv)) return L.send(res, 400, { error: 'Вкажи нік у Discord.' });
-    o.ct = ct; o.cv = (ct === 'telegram' ? '@' : '') + cv;
+    // контакт не обов'язковий; якщо вказано — перевіряємо формат
+    if (cv && ct === 'telegram' && !/^[A-Za-z0-9_]{4,32}$/.test(cv)) return L.send(res, 400, { error: 'Нік у Telegram виглядає неправильно, наприклад @mr_antibiotik. Або залиш поле порожнім.' });
+    if (cv && ct === 'discord' && !/^[A-Za-z0-9_.]{2,32}(#\d{4})?$/.test(cv)) return L.send(res, 400, { error: 'Нік у Discord виглядає неправильно. Або залиш поле порожнім.' });
+    o.ct = cv ? ct : ''; o.cv = cv ? (ct === 'telegram' ? '@' : '') + cv : '';
     if (s.tank) {
       const t = parseInt(b.tank, 10);
       if (t > 0) { o.tank = t; o.tankN = clean(b.tankN, 60); }

@@ -2209,7 +2209,7 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
 .svst.new,.svst.agree{background:rgba(240,194,122,.16);color:#f0c27a}.svst.paid,.svst.acc{background:rgba(110,190,120,.18);color:#8fd39a}.svst.done{background:rgba(110,190,120,.3);color:#b6f0bf}.svst.rej{background:rgba(233,115,90,.18);color:#ff8c7a}
 .svsteps{margin:14px 0;padding-left:20px;line-height:1.8;font-size:15px}.svsteps b{color:#f0c27a}
 .svdl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:12px 0}.svdl dt{color:var(--mute)}.svdl dd{margin:0;word-break:break-word}
-.svmine{margin-top:18px}.svmine h3{font-size:18px}
+.svmine{margin-top:18px}.svmine h3{font-size:18px}.svmrow{display:flex;gap:8px;align-items:stretch}.svmrow .svmi{flex:1;margin:6px 0}.svx{flex:none;width:44px;margin:6px 0;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:16px;cursor:pointer}.svx:hover{border-color:#e9735a;color:#e9735a}
 .svmi{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;border:1px solid var(--line);margin:6px 0;color:var(--cream);text-decoration:none}
 .svmi code{font-weight:700}
 .svadm h3{margin:0 0 8px}.svadm .flags{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}
@@ -2254,7 +2254,7 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
   const $$=id=>document.getElementById(id);
   const sv=(a,opt,qs)=>fetch('/api/page?v=sv&a='+a+(qs||''),opt).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Помилка '+r.status));return j});
   const me=()=>{try{return rpUser()}catch(e){return null}}, hdr=u=>u?rpHdr(u):{}, isAdm=()=>{const u=me();return u&&+u.id===CFG.MY_ID};
-  const store={get(){try{return JSON.parse(localStorage.getItem('svmy')||'[]')}catch(e){return[]}},add(c,k){try{const a=store.get().filter(x=>x.c!==c);a.unshift({c,k});localStorage.setItem('svmy',JSON.stringify(a.slice(0,30)))}catch(e){}}};
+  const store={hidden(){try{return JSON.parse(localStorage.getItem('svhid')||'[]')}catch(e){return[]}},hide(c){try{const h=store.hidden();h.push(c);localStorage.setItem('svhid',JSON.stringify(h.slice(-100)))}catch(e){}},drop(c){try{localStorage.setItem('svmy',JSON.stringify(store.get().filter(x=>x.c!==c)))}catch(e){}},get(){try{return JSON.parse(localStorage.getItem('svmy')||'[]')}catch(e){return[]}},add(c,k){try{const a=store.get().filter(x=>x.c!==c);a.unshift({c,k});localStorage.setItem('svmy',JSON.stringify(a.slice(0,30)))}catch(e){}}};
   const priceTxt=(id,s)=>s.p==null?T('Ціна за домовленістю'):(s.from?T('від')+' '+N(s.p)+' грн':id==='battle'?N(s.p)+' грн '+T('за бій'):id==='game'?N(s.p)+' грн · 4 '+T('години'):N(s.p)+' грн');
 
   async function loadCfg(){if(!SV.cfg)SV.cfg=await sv('cfg');return SV.cfg}
@@ -2367,7 +2367,7 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
       h+=`<div class="svbtns"><a class="pill cr" href="${E(SV.cfg.donatello)}" target="_blank" rel="noopener">${T('Оплатити на Donatello')}</a><button type="button" class="pill ol" id="svchk">${T('Я оплатив — перевірити')}</button></div><div class="sverr" id="svchkm"></div>`;
     } else if(o.st==='agree') h+=`<p class="svnote">${T('Я напишу тобі й назву ціну. Тоді тут з’явиться кнопка оплати — збережи посилання на заявку.')}</p>`;
     else if(o.st==='paid') h+=`<p class="svnote">${T('Оплату отримано')}${o.paid?': '+N(o.paid.a)+' '+E(o.paid.cur==='UAH'?'грн':o.paid.cur):''}. ${T('Я зв’яжуся з тобою, щоб узгодити час.')}</p>`;
-    h+=`<div class="svbtns"><button type="button" class="pill ol" data-copy="${E(link)}">${T('Скопіювати посилання на заявку')}</button><a class="pill ol" href="${window.LP||''}/poslugy">${T('Усі послуги')}</a></div>`;
+    h+=`<div class="svbtns"><button type="button" class="pill ol" data-copy="${E(link)}">${T('Скопіювати посилання на заявку')}</button><a class="pill ol" href="${window.LP||''}/poslugy">${T('Усі послуги')}</a>${['new','agree'].includes(o.st)?`<button type="button" class="pill ol" data-scan="${o.c}" data-k="${E(k)}">${T('Скасувати заявку')}</button>`:''}</div>`;
     el.innerHTML=h;el.dataset.c=o.c;el.dataset.k=k;
     if(o.svc==='replay'&&['paid','acc'].includes(o.st))queue().then(q=>{const p=$$('svqpos');const r=(q.wait||[]).find(x=>x.c===o.c);if(p)p.textContent=r?T('місце')+' '+r.pos+' '+T('з')+' '+q.wait.length:'—'});
     el.scrollIntoView({behavior:'smooth',block:'start'});
@@ -2387,7 +2387,9 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
     items.sort((a,b)=>b.at-a.at);
     if(!items.length){box.hidden=true;return}
     box.hidden=false;
-    box.innerHTML=`<h3>${T('Мої заявки')}</h3>`+items.map(o=>`<a class="svmi" href="${window.LP||''}/poslugy?o=${o.c}&k=${o.k}" data-ord="${o.c}" data-k="${o.k}"><code>${o.c}</code><span>${E(T((SV.cfg.svc[o.svc]||{}).t||o.svc))}</span><span class="svst ${o.st}">${T(stn(o))}</span><span style="margin-left:auto;color:var(--mute);font-size:13px">${new Date(o.at).toLocaleDateString('uk-UA')}</span></a>`).join('');
+    const hid=store.hidden();items=items.filter(o=>!hid.includes(o.c));
+    if(!items.length){box.hidden=true;return}
+    box.innerHTML=`<h3>${T('Мої заявки')}</h3>`+items.map(o=>`<div class="svmrow"><a class="svmi" href="${window.LP||''}/poslugy?o=${o.c}&k=${o.k}" data-ord="${o.c}" data-k="${o.k}"><code>${o.c}</code><span>${E(T((SV.cfg.svc[o.svc]||{}).t||o.svc))}</span><span class="svst ${o.st}">${T(stn(o))}</span><span style="margin-left:auto;color:var(--mute);font-size:13px">${new Date(o.at).toLocaleDateString('uk-UA')}</span></a>${['new','agree'].includes(o.st)?`<button type="button" class="svx" data-scan="${o.c}" data-k="${o.k}" title="${T('Скасувати заявку')}" aria-label="${T('Скасувати заявку')}">✕</button>`:`<button type="button" class="svx" data-shide="${o.c}" title="${T('Прибрати зі списку')}" aria-label="${T('Прибрати зі списку')}">✕</button>`}</div>`).join('');
   }
   // ---- панель власника ----
   async function admin(){
@@ -2428,6 +2430,10 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
       try{const j=await sv('set',{method:'POST',headers:{'Content-Type':'application/json',...hdr(me())},body:JSON.stringify(b)});row.outerHTML=admRow(j.o)}catch(err){alert(err.message)}return}
     const dl=e.target.closest('[data-adl]');if(dl){try{const j=await sv('dl',{headers:hdr(me())},'&c='+dl.dataset.adl);const a=document.createElement('a');a.href=j.url+(j.url.includes('?')?'&':'?')+'download=1';a.download=j.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}catch(err){alert(err.message)}return}
     const sd=e.target.closest('[data-adel]');if(sd){if(!confirm('Видалити заявку '+sd.dataset.adel+'?'))return;try{await sv('set',{method:'POST',headers:{'Content-Type':'application/json',...hdr(me())},body:JSON.stringify({c:sd.dataset.adel,del:1})});sd.closest('.svao').remove()}catch(err){alert(err.message)}return}
+    const sc=e.target.closest('[data-scan]');if(sc){if(!confirm(T('Скасувати заявку')+' '+sc.dataset.scan+'? '+T('Її буде видалено.')))return;sc.disabled=true;
+      try{await sv('cancel',{method:'POST',headers:{'Content-Type':'application/json',...hdr(me())},body:JSON.stringify({c:sc.dataset.scan,k:sc.dataset.k})});store.drop(sc.dataset.scan);
+        const el=$$('svord');if(el.dataset.c===sc.dataset.scan){el.hidden=true;history.replaceState(null,'',(window.LP||'')+'/poslugy')}mine()}catch(err){alert(err.message);sc.disabled=false}return}
+    const sh=e.target.closest('[data-shide]');if(sh){store.hide(sh.dataset.shide);mine();return}
     const mo=e.target.closest('[data-ord]');if(mo){e.preventDefault();history.pushState(null,'',mo.getAttribute('href'));openFromUrl();return}
   });
   // після вибору гри список згортається в одну картку з кнопкою «Змінити»

@@ -229,6 +229,24 @@ async function handle(req, res) {
     return L.send(res, 200, { o: pub(o), pay: !!process.env.DONATELLO_TOKEN });
   }
 
+  if (a === 'cancel') {   // гравець скасовує свою неоплачену заявку (за кодом+ключем або через свій WG)
+    if (req.method !== 'POST') return L.send(res, 405, { error: 'Метод не підтримується' });
+    const b = await body(); if (!b) return L.send(res, 400, { error: 'Невірний запит.' });
+    const c = String(b.c || '').toUpperCase(), k = String(b.k || '');
+    if (!/^MA-\d{5}$/.test(c)) return L.send(res, 400, { error: 'Невірний код.' });
+    const [raw] = await L.redis([['HGET', KEY, c]]);
+    let o = null; try { o = raw && JSON.parse(raw); } catch (e) {}
+    if (!o || !o.k) return L.send(res, 404, { error: 'Заявку не знайдено.' });
+    const who = (hid && htok) ? await wgOwner(hid, htok) : null;
+    const ok = (k.length === o.k.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(o.k))) || (who && who.id === o.uid);
+    if (!ok) return L.send(res, 403, { error: 'Немає доступу до цієї заявки.' });
+    if (!['new', 'agree'].includes(o.st)) return L.send(res, 400, { error: 'Оплачену заявку скасувати тут не можна — напиши стрімеру.' });
+    if (o.rf) require('@vercel/blob').del(o.rf.url).catch(() => {});
+    await L.redis([['HDEL', KEY, c]].concat(o.uid ? [['SREM', 'svu:' + o.uid, c]] : []));
+    tg(tgText(o, '🗑 Скасовано гравцем'));
+    return L.send(res, 200, { ok: true });
+  }
+
   if (a === 'mine') {
     const who = await wgOwner(hid, htok); if (!who) return L.send(res, 401, { error: 'Увійди через Wargaming.' });
     const [cs] = await L.redis([['SMEMBERS', 'svu:' + who.id]]);

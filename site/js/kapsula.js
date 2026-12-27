@@ -324,7 +324,8 @@ void main(){
     return {
       burst, open, splash, info, gyro: askGyro, needGyroPermission: needPerm, toggle, kick,
       get isOpen() { return S.sepT > 0; }, get zoom() { return o.zoom; },
-      project(x, y, z) { const r = cv.getBoundingClientRect(), zz = CAM - z; return { x: (x / zz / TANH * o.zoom * r.height * .5) + r.width / 2, y: r.height / 2 - (y / zz / TANH * o.zoom * r.height * .5), s: CAM / zz, z }; },
+      // CSS zoom на <html> (сайт масштабує сторінку на великих екранах): розміри з getBoundingClientRect ділимо на нього
+      project(x, y, z) { const f = parseFloat(getComputedStyle(document.documentElement).zoom) || 1, r = cv.getBoundingClientRect(), W2 = r.width / f, H2 = r.height / f, zz = CAM - z; return { x: (x / zz / TANH * o.zoom * H2 * .5) + W2 / 2, y: H2 / 2 - (y / zz / TANH * o.zoom * H2 * .5), s: CAM / zz, z }; },
       spin(v) { S.spin += v || 8; kick(); },
       set(k, v) { o[k] = v; if (k === 'still') { still = v; info.mode = v ? 'static' : 'live'; } kick(); },
       destroy() { alive = false; cancelAnimationFrame(raf); io && io.disconnect(); ro && ro.disconnect(); document.removeEventListener('visibilitychange', onVis); removeEventListener('deviceorientation', onOri); removeEventListener('pointermove', move); removeEventListener('pointermove', onMove); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); const x = gl.getExtension('WEBGL_lose_context'); x && x.loseContext(); }

@@ -208,8 +208,8 @@ void main(){
     function tween(key, to, ms, fn, delay) { S.tw.push({ key, from: null, to, ms, fn: fn || ease.io, t0: performance.now() + (delay || 0) }); kick(); }
     function step(now) {
       const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
-      if (!still) {
-        if (!drag) { if (o.roll) { S.roll += (o.idle + S.spin) * dt; S.yaw = .35 + Math.sin(now / 2600) * .25; } else S.yaw += (o.idle + S.spin) * dt; S.yaw += S.vy * dt; S.vy *= Math.pow(.04, dt); S.spin *= Math.pow(.15, dt); S.pitch += S.vp * dt; S.vp *= Math.pow(.04, dt); S.pitch *= Math.pow(.35, dt); }
+      {
+        if (!drag) { if (o.roll) { S.roll += ((still ? 0 : o.idle) + S.spin) * dt; S.yaw = .35 + Math.sin(now / 2600) * .25; } else S.yaw += ((still ? 0 : o.idle) + S.spin) * dt; S.yaw += S.vy * dt; S.vy *= Math.pow(.04, dt); S.spin *= Math.pow(.15, dt); S.pitch += S.vp * dt; S.vp *= Math.pow(.04, dt); S.pitch *= Math.pow(.35, dt); }
         S.tx += (S.ttx - S.tx) * Math.min(1, dt * 5); S.ty += (S.tty - S.ty) * Math.min(1, dt * 5);
       }
       S.sep += (S.sepT - S.sep) * Math.min(1, dt * (S.sepT > S.sep ? 7 : 9));
@@ -227,7 +227,7 @@ void main(){
         if (frames >= 45) { const avg = acc / frames; info.fps = Math.round(1000 / avg); if (avg > 1000 / Math.min(o.fps, 60) * 1.6 && scale > .55) { scale *= .8; info.scale = +scale.toFixed(2); } else if (avg > 70 && scale <= .55) { slow++; if (slow > 2) { still = true; info.mode = 'static(slow)'; } } acc = 0; frames = 0; }
         void t0;
       }
-      if (vis && ((o.busy && o.busy()) || !still || S.tw.length || S.e > 0 || S.gT >= 0 || Math.abs(S.sep - S.sepT) > .001)) raf = requestAnimationFrame(loop);
+      if (vis && ((o.busy && o.busy()) || !still || drag || Math.abs(S.vy) > .02 || Math.abs(S.vp) > .02 || S.spin > .05 || S.tw.length || S.e > 0 || S.gT >= 0 || Math.abs(S.sep - S.sepT) > .001)) raf = requestAnimationFrame(loop);
       else loop.p = 0;
     }
     function kick() { if (!raf && alive && vis) { last = 0; raf = requestAnimationFrame(loop); } }
@@ -278,7 +278,7 @@ void main(){
       if (drag && performance.now() - lt > 80) S.vy = 0;
       pd = null; drag = false; held = false; kick();
     }
-    if (o.interactive && !still) {
+    if (o.interactive) {   // «менше руху» в системі вимикає лише самостійне обертання; дотики й кліки працюють
       cv.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: true });
       addEventListener('pointerup', up); addEventListener('pointercancel', up);
       addEventListener('pointermove', onMove, { passive: true });

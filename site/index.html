@@ -2416,7 +2416,8 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
     const v=document.getElementById('v-poslugy');if(!v||!v.contains(e.target))return;
     const c=e.target.closest('[data-svc]');if(c){openForm(c.dataset.svc);return}
     const tk=e.target.closest('[data-tk]');if(tk){SV.pick=+tk.dataset.tk;tkGrid();pickBox();return}
-    const gi=e.target.closest('[data-gi]');if(gi){SV.game=SV.gl[+gi.dataset.gi];steamMark();return}
+    const gi=e.target.closest('[data-gi]');if(gi){SV.game=SV.gl[+gi.dataset.gi];gamePicked();return}
+    if(e.target.closest('[data-gchg]')){SV.game=null;const q=$$('svgq');q.hidden=false;q.focus();steam();return}
     const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);const o=cp.textContent;cp.textContent=T('Скопійовано ✓');setTimeout(()=>cp.textContent=o,1300)}catch(err){}return}
     if(e.target.id==='svgo')return submit();
     if(e.target.id==='svchk')return check();
@@ -2429,6 +2430,12 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
     const sd=e.target.closest('[data-adel]');if(sd){if(!confirm('Видалити заявку '+sd.dataset.adel+'?'))return;try{await sv('set',{method:'POST',headers:{'Content-Type':'application/json',...hdr(me())},body:JSON.stringify({c:sd.dataset.adel,del:1})});sd.closest('.svao').remove()}catch(err){alert(err.message)}return}
     const mo=e.target.closest('[data-ord]');if(mo){e.preventDefault();history.pushState(null,'',mo.getAttribute('href'));openFromUrl();return}
   });
+  // після вибору гри список згортається в одну картку з кнопкою «Змінити»
+  function gamePicked(){
+    const g=SV.game,box=$$('svgr'),q=$$('svgq');if(!g||!box)return;
+    q.value=g.name;q.hidden=true;
+    box.innerHTML=`<div class="svgm on"><img src="${E(g.img)}" alt=""><span><b>${E(g.name)}</b></span><em class="${g.free?'fr':''}">${g.free?T('Безкоштовна'):N(g.price)+' '+E(g.cur==='UAH'?'грн':g.cur)}</em><button type="button" class="pill ol" data-gchg style="flex:none;padding:6px 14px;font-size:13px">${T('Змінити')}</button></div>`;
+  }
   function steamMark(){document.querySelectorAll('#svgr .svgm').forEach((b,i)=>b.classList.toggle('on',SV.gl[i]&&SV.game&&SV.gl[i].id===SV.game.id))}
   document.addEventListener('input',e=>{
     if(e.target.id==='svq')tkGrid();

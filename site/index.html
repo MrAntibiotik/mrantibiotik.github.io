@@ -2458,6 +2458,8 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
     renderList();openFromUrl();mine();admin();renderQueue();
     if(new URLSearchParams(location.search).get('adm')&&isAdm())setTimeout(()=>$$('svadm').scrollIntoView({behavior:'smooth'}),400);
   };
+  // пряме відкриття /poslugy: маршрутизатор міг спрацювати раніше, ніж завантажився цей скрипт
+  if(/\/poslugy\/?$/.test(location.pathname))window.svRender();
 })();
 </script>
 <script src="/js/kapsula.js?v=9"></script>

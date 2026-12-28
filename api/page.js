@@ -137,6 +137,16 @@ async function zphoto(req, res) {
 }
 async function zlistGet(req, res) {
   let v = '[]'; try { const [x] = await require('./_lib').redis([['GET', 'zvit']]); if (x) v = x; } catch (e) {}
+  try {   // доповнення з api/_zx.js: пост у кінець відповідного збору (без дублів за посиланням)
+    const list = JSON.parse(v);
+    for (const x of require('./_zx')) {
+      let g = list.find(g => x.m.test(g.t || ''));
+      if (!g) { g = { t: x.t, st: x.st, f: '', posts: [] }; list.push(g); }
+      const u = (x.post.u || '').replace(/[?#].*$/, '');
+      if (!g.posts.some(p => (p.u || '').replace(/[?#].*$/, '') === u)) g.posts.push(x.post);
+    }
+    v = JSON.stringify(list);
+  } catch (e) {}
   res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=60, stale-while-revalidate=600'); res.end(v);
 }
 // Прев'ю публікацій про мене: картинка статті (og:image) зменшена до WebP і закешована на CDN сайту

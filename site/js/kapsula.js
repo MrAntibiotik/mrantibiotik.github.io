@@ -85,6 +85,14 @@ void main(){
     l.yz=mat2(cs,-sn,sn,cs)*l.yz;
     w=uR*l; a=smoothstep(0.,.08,uE);
     vC=aK.x<.5?mix(vec3(.55,.48,.42),vec3(1.,.93,.85),uE):mix(vec3(1.,.42,.25),vec3(1.,.8,.6),uE*.6);
+  } else if(uMode>1.5){                            // нікнейм: частинки виходять з капсули, шикуються в напис, потім втягуються назад
+    float k=clamp(uE*1.35-aK.y*.35,0.,1.); k=k*k*(3.-2.*k);
+    vec3 st=uR*(aP*.18);
+    vec3 side=normalize(vec3(aK.y-.5,.35,aK.x-.5)+1e-3);
+    w=mix(st,aD,k)+side*sin(k*3.1416)*(.35+aK.y*.5);
+    a=smoothstep(0.,.25,uE);
+    float hx=fract(aK.x*7.13);
+    vC=mix(vec3(1.,.94,.86),vec3(1.,.55,.36),step(.55,hx)*.85);
   } else {                                         // гранули: висипаються зі щілини
     float per=1.7, st=uT-aK.y*per;
     float life=mod(st,per), born=uT-life;
@@ -97,7 +105,7 @@ void main(){
   if((uPass<.5&&w.z>0.)||(uPass>.5&&w.z<=0.)){gl_Position=vec4(9.);gl_PointSize=0.;return;}
   float z=CAM-w.z;
   gl_Position=vec4(w.x/z/TANH*uZoom*uRes.y/uRes.x,w.y/z/TANH*uZoom,0.,1.);
-  gl_PointSize=uSz*uRes.y*.5/TANH*uZoom/z*(uMode<.5?(.6+aK.y*.8):(.8+aK.y*.5));
+  gl_PointSize=uSz*uRes.y*.5/TANH*uZoom/z*(uMode<.5?(.6+aK.y*.8):uMode>1.5?(.85+aK.y*.3):(.8+aK.y*.5));
   vA=a; vM=uMode;
 }`;
   const FS_P = `
@@ -106,7 +114,7 @@ varying vec3 vC; varying float vA, vM;
 void main(){
   vec2 c=gl_PointCoord*2.-1.; c.y=-c.y; float r=dot(c,c);
   if(r>1.)discard;
-  if(vM<.5){ float g=pow(1.-r,2.); gl_FragColor=vec4(vC*g*vA,g*vA*.8); }
+  if(vM<.5||vM>1.5){ float g=pow(1.-r,vM>1.5?1.2:2.); gl_FragColor=vec4(vC*g*vA,g*vA*(vM>1.5?.95:.8)); }
   else { vec3 n=vec3(c,sqrt(1.-r)); float d=max(dot(n,normalize(vec3(-.5,.7,.6))),0.);
     vec3 col=vC*(.25+d*.9)+pow(max(n.z,0.),24.)*.25; float a=smoothstep(1.,.8,r)*vA; gl_FragColor=vec4(col*a,a); }
 }`;
@@ -160,7 +168,7 @@ void main(){
     }
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    const S = { roll: 0, yaw: o.roll ? .35 : .5, pitch: 0, vy: 0, vp: 0, tx: 0, ty: 0, ttx: 0, tty: 0, e: 0, show: 1, sep: 0, sepT: 0, gT: -1, gClose: 1e9, spin: 0, tw: [] };
+    const S = { te: 0, roll: 0, yaw: o.roll ? .35 : .5, pitch: 0, vy: 0, vp: 0, tx: 0, ty: 0, ttx: 0, tty: 0, e: 0, show: 1, sep: 0, sepT: 0, gT: -1, gClose: 1e9, spin: 0, tw: [] };
     let scale = 1, W = 0, H = 0, alive = true, vis = true, raf = 0, last = 0, acc = 0, frames = 0, slow = 0, still = reduced();
     const info = { scale: 1, fps: 0, mode: still ? 'static' : 'live' };
 
@@ -189,6 +197,7 @@ void main(){
     function points(M, pass, now) {
       gl.useProgram(PP); gl.uniformMatrix3fv(uP.R, false, M); gl.uniform2f(uP.res, W, H); gl.uniform1f(uP.pass, pass); gl.uniform1f(uP.zoom, o.zoom);
       if (S.e > .001 && S.e < 1.5) { attrs(bufS); gl.uniform1f(uP.mode, 0); gl.uniform1f(uP.E, S.e); gl.uniform1f(uP.sz, .028); gl.drawArrays(gl.POINTS, 0, NS); }
+      if (S.te > .001 && bufT) { attrs(bufT); gl.uniform1f(uP.mode, 2); gl.uniform1f(uP.E, S.te); gl.uniform1f(uP.sz, .024); gl.drawArrays(gl.POINTS, 0, NT); }
       if (S.gT >= 0) { attrs(bufG); gl.uniform1f(uP.mode, 1); gl.uniform1f(uP.T, (now - S.gT) / 1000); gl.uniform1f(uP.close, S.gClose === 1e9 ? 1e9 : (S.gClose - S.gT) / 1000); gl.uniform1f(uP.sz, .05); gl.drawArrays(gl.POINTS, 0, NG); }
     }
     function draw(now) {
@@ -227,18 +236,52 @@ void main(){
         if (frames >= 45) { const avg = acc / frames; info.fps = Math.round(1000 / avg); if (avg > 1000 / Math.min(o.fps, 60) * 1.6 && scale > .55) { scale *= .8; info.scale = +scale.toFixed(2); } else if (avg > 70 && scale <= .55) { slow++; if (slow > 2) { still = true; info.mode = 'static(slow)'; } } acc = 0; frames = 0; }
         void t0;
       }
-      if (vis && ((o.busy && o.busy()) || !still || drag || Math.abs(S.vy) > .02 || Math.abs(S.vp) > .02 || S.spin > .05 || S.tw.length || S.e > 0 || S.gT >= 0 || Math.abs(S.sep - S.sepT) > .001)) raf = requestAnimationFrame(loop);
+      if (vis && ((o.busy && o.busy()) || !still || busy || drag || Math.abs(S.vy) > .02 || Math.abs(S.vp) > .02 || S.spin > .05 || S.tw.length || S.e > 0 || S.gT >= 0 || Math.abs(S.sep - S.sepT) > .001)) raf = requestAnimationFrame(loop);
       else loop.p = 0;
     }
     function kick() { if (!raf && alive && vis) { last = 0; raf = requestAnimationFrame(loop); } }
+
+    // --- нікнейм із частинок: точки тексту в площині екрана (світові координати) ---
+    let bufT = null, NT = 0;
+    function textBuffer() {
+      const nick = o.nick || 'MR ANTIBIOTIK', asp = W / H || 1;
+      const lines = asp < 1.25 && nick.includes(' ') ? nick.split(' ') : [nick];
+      const c = document.createElement('canvas'), x = c.getContext('2d'), fs = 120;
+      x.font = `800 ${fs}px Inter, "Segoe UI", system-ui, sans-serif`;
+      const tw = Math.max(...lines.map(l => x.measureText(l).width)), lh = fs * 1.05;
+      c.width = Math.ceil(tw + 20); c.height = Math.ceil(lh * lines.length + 20);
+      x.font = `800 ${fs}px Inter, "Segoe UI", system-ui, sans-serif`; x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      lines.forEach((l, i) => x.fillText(l, c.width / 2, 10 + lh * (i + .5)));
+      const im = x.getImageData(0, 0, c.width, c.height).data, pts = [];
+      const zt = .55, dist = CAM - zt, halfW = dist * TANH / o.zoom * asp * .8, halfH = dist * TANH / o.zoom * .42;
+      const sc = Math.min(2 * halfW / c.width, 2 * halfH / c.height);
+      let step = 3; for (;;) { pts.length = 0; for (let y = 0; y < c.height; y += step) for (let xx = 0; xx < c.width; xx += step) if (im[(y * c.width + xx) * 4 + 3] > 140) pts.push(xx, y); if (pts.length / 2 <= 2600 || step > 8) break; step++; }
+      NT = pts.length / 2;
+      const src = surfacePoints(NT), d = new Float32Array(NT * 8), r = rnd(5);
+      for (let i = 0; i < NT; i++) {
+        const o8 = i * 8, j = (r() - .5) * step * sc * .5;
+        d[o8] = src[o8]; d[o8 + 1] = src[o8 + 1]; d[o8 + 2] = src[o8 + 2];
+        d[o8 + 3] = (pts[i * 2] - c.width / 2) * sc + j; d[o8 + 4] = -(pts[i * 2 + 1] - c.height / 2) * sc + j; d[o8 + 5] = zt + (r() - .5) * .04;
+        d[o8 + 6] = pts[i * 2] / c.width; d[o8 + 7] = r();
+      }
+      bufT = bufT || gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufT); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
+    }
 
     // --- дії ---
     let busy = false;
     function burst() {
       if (!PP || busy || S.sep > .05) { S.spin += 9; kick(); return; }
-      busy = true; tween('e', 1, 750, ease.out); tween('show', 0, 160, ease.out);
-      tween('e', 0, 1000, ease.io, 1100); tween('show', 1, 260, ease.io, 1900);
-      setTimeout(() => { busy = false; S.e = 0; }, 2200);
+      busy = true;
+      let txt = o.nick !== false; if (txt) { try { textBuffer(); } catch (e) { txt = false; } }
+      tween('e', 1, 750, ease.out); tween('show', 0, 160, ease.out);
+      if (txt) {   // напис тримається ~1 с, потім усе втягується в капсулу
+        tween('te', 1, 1000, ease.io, 120);
+        tween('te', 0, 950, ease.io, 2200); tween('e', 0, 1000, ease.io, 2150); tween('show', 1, 260, ease.io, 2950);
+        setTimeout(() => { busy = false; S.e = 0; S.te = 0; }, 3300);
+      } else {
+        tween('e', 0, 1000, ease.io, 1100); tween('show', 1, 260, ease.io, 1900);
+        setTimeout(() => { busy = false; S.e = 0; }, 2200);
+      }
     }
     function open(on) {
       if (!PP || busy) return;

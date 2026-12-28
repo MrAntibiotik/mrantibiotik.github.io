@@ -2487,7 +2487,7 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
   if(/\/poslugy\/?$/.test(location.pathname))window.svRender();
 })();
 </script>
-<script src="/js/kapsula.js?v=11"></script>
+<script src="/js/kapsula.js?v=12"></script>
 <script>/* 3D-капсула: заставка, лого, капсула на головній з гранулами-розділами */
 (function(){
   if(!window.Kapsula)return document.documentElement.classList.remove('k3s');
@@ -2594,7 +2594,7 @@ window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скри
   of.addEventListener('pointerdown',()=>{paused=true;setTimeout(()=>paused=false,2500)});
   of.addEventListener('click',e=>{const a=e.target.closest('a.k3o');if(a&&!a.target&&K&&K.isOpen)setTimeout(()=>K.toggle(false),50)});
   place();
-  K=Kapsula.mount(cv,{maxDpr:1.5,gyro:true,particles:true,tapOpen:true,onToggle,onFrame:layout,busy:()=>orbs.length>0});
+  K=Kapsula.mount(cv,{maxDpr:2,gyro:true,particles:true,tapOpen:true,onToggle,onFrame:layout,busy:()=>orbs.length>0});
   if(!K){box.remove();tab.remove();H.classList.remove('k3on');return}
   place();
   addEventListener('resize',place);wide.addEventListener&&wide.addEventListener('change',place);

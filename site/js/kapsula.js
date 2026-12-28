@@ -23,7 +23,7 @@ float map(vec3 p){
   vec3 b=q-vec3(uSep,0.,0.); float cb=cap(b,R*1.035); float db=max(max(cb,-cb-2.*TH),-b.x);
   if(da<db){hit=vec3(da,0.,ca);return da;} hit=vec3(db,1.,cb);return db;
 }
-vec3 nrm(vec3 p){vec2 e=vec2(.0015,-.0015);
+vec3 nrm(vec3 p){vec2 e=vec2(.0008,-.0008);
   return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
 vec3 env(vec3 d){
   vec3 c=mix(vec3(.02,.016,.013),vec3(.16,.12,.10),clamp(d.y*.5+.5,0.,1.));
@@ -32,11 +32,13 @@ vec3 env(vec3 d){
   c+=vec3(.5,.45,.4)*smoothstep(.6,.95,-d.x)*smoothstep(.5,0.,abs(d.y-.1))*.35;
   return c;
 }
-vec3 shade(vec3 p,vec3 rd,vec3 h){
+vec3 shade(vec3 p,vec3 rd,vec3 h,float pw){
   vec3 n=nrm(p); map(p); h=hit; vec3 q=p*uR;
   bool inner=h.z<-TH;
   float g=clamp(q.y/R*.5+.5,0.,1.);
-  vec3 base=h.y<.5?mix(vec3(.035,.028,.024),vec3(.10,.085,.075),g):mix(vec3(.42,.08,.04),vec3(.78,.24,.14),g);
+  vec3 cD=mix(vec3(.035,.028,.024),vec3(.10,.085,.075),g), cO=mix(vec3(.42,.08,.04),vec3(.78,.24,.14),g);
+  float m=uSep<.01&&!inner?smoothstep(-pw,pw,q.x):h.y;                                     // плавний (згладжений) перехід кольору на шві
+  vec3 base=mix(cD,cO,m);
   if(inner) base=mix(base,vec3(.55,.5,.45),.35);
   vec3 L1=normalize(vec3(-.5,.8,.6)), L2=normalize(vec3(.8,.15,-.55));
   float nv=max(dot(n,-rd),0.), dif=max(dot(n,L1),0.);
@@ -45,9 +47,9 @@ vec3 shade(vec3 p,vec3 rd,vec3 h){
   vec3 rf=env(reflect(rd,n));
   col+=rf*(inner?.06:mix(.08,1.,fr));
   col+=vec3(1.)*pow(max(dot(n,normalize(L1-rd)),0.),inner?8.:110.)*(inner?.05:1.3);
-  col+=vec3(1.,.42,.25)*pow(max(dot(n,L2),0.),2.)*.35*(h.y<.5?.6:1.);
+  col+=vec3(1.,.42,.25)*pow(max(dot(n,L2),0.),2.)*.35*mix(.6,1.,m);
   if(!inner) col+=vec3(.95,.9,.84)*pow(1.-nv,2.2)*uRim;                                  // світлий контур (для маленького лого)
-  if(!inner&&uSep<.01) col*=mix(.35,1.,smoothstep(.0,.014,abs(q.x)));                  // шов
+  if(!inner&&uSep<.01) col*=mix(.35,1.,smoothstep(.0,.014+pw,abs(q.x)));                  // шов
   return col;
 }
 void main(){
@@ -56,15 +58,15 @@ void main(){
   float br=L+R+uSep+.08, b=dot(ro,rd), c=dot(ro,ro)-br*br, h=b*b-c;
   if(h<0.){gl_FragColor=vec4(0.);return;}
   h=sqrt(h); float t=max(-b-h,0.), t1=-b+h, md=1e9, mt=t; bool ok=false;
-  for(int i=0;i<72;i++){
+  for(int i=0;i<96;i++){
     float d=map(ro+rd*t);
     if(d<md){md=d;mt=t;}
-    if(d<.0008*t){ok=true;break;}
+    if(d<.0004*t){ok=true;break;}
     t+=d; if(t>t1)break;
   }
   float px=uPx*mt*1.4, a=1.;
   if(!ok){ if(md>px){gl_FragColor=vec4(0.);return;} a=1.-md/px; t=mt; }
-  vec3 col=shade(ro+rd*t,rd,hit);
+  vec3 col=shade(ro+rd*t,rd,hit,uPx*t*1.2);
   col=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14);                                       // ACES
   col=pow(clamp(col,0.,1.),vec3(1./2.2));
   a*=uShow; gl_FragColor=vec4(col*a,a);
@@ -150,7 +152,7 @@ void main(){
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function mount(cv, o) {
-    o = Object.assign({ zoom: 1, rim: 0, particles: true, gyro: false, interactive: true, idle: .35, fps: 60, maxDpr: 1.75, onFail: null }, o || {});
+    o = Object.assign({ zoom: 1, rim: 0, particles: true, gyro: false, interactive: true, idle: .35, fps: 60, maxDpr: 2, onFail: null }, o || {});
     let gl;
     try { gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' }); } catch (e) {}
     if (!gl) { o.onFail && o.onFail('webgl'); return null; }
@@ -169,11 +171,13 @@ void main(){
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     const S = { te: 0, roll: 0, yaw: o.roll ? .35 : .5, pitch: 0, vy: 0, vp: 0, tx: 0, ty: 0, ttx: 0, tty: 0, e: 0, show: 1, sep: 0, sepT: 0, gT: -1, gClose: 1e9, spin: 0, tw: [] };
-    let scale = 1, W = 0, H = 0, alive = true, vis = true, raf = 0, last = 0, acc = 0, frames = 0, slow = 0, still = reduced();
+    // якість: на звичайних моніторах (DPR 1) малюємо з запасом — 1.5× — щоб краї й шов були гладкі; знижуємо, лише якщо стабільно гальмує, і повертаємо назад
+    const baseDpr = Math.min(devicePixelRatio || 1, o.maxDpr), SMAX = Math.min(1.5, 2.5 / baseDpr);
+    let scale = SMAX, W = 0, H = 0, alive = true, vis = true, raf = 0, last = 0, acc = 0, frames = 0, slow = 0, still = reduced();
     const info = { scale: 1, fps: 0, mode: still ? 'static' : 'live' };
 
     function resize() {
-      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, o.maxDpr) * scale;
+      const r = cv.getBoundingClientRect(), d = baseDpr * scale;
       const w = Math.max(2, Math.round(r.width * d)), h = Math.max(2, Math.round(r.height * d));
       if (w !== W || h !== H) { W = cv.width = w; H = cv.height = h; }
     }
@@ -233,7 +237,7 @@ void main(){
         const t0 = performance.now(); step(now); draw(now); lastDraw = now;
         // адаптивна якість: якщо кадри повільні — зменшуємо роздільність
         acc += now - (loop.p || now); loop.p = now; frames++;
-        if (frames >= 45) { const avg = acc / frames; info.fps = Math.round(1000 / avg); if (avg > 1000 / Math.min(o.fps, 60) * 1.6 && scale > .55) { scale *= .8; info.scale = +scale.toFixed(2); } else if (avg > 70 && scale <= .55) { slow++; if (slow > 2) { still = true; info.mode = 'static(slow)'; } } acc = 0; frames = 0; }
+        if (frames >= 45) { const avg = acc / frames, tgt = 1000 / Math.min(o.fps, 60); info.fps = Math.round(1000 / avg); if (document.hidden) {} else if (avg > tgt * 1.6 && scale > .6) { scale = Math.max(.6, scale * .85); } else if (avg < tgt * 1.2 && scale < SMAX) { scale = Math.min(SMAX, scale * 1.12); } else if (avg > 70 && scale <= .6) { slow++; if (slow > 3) { still = true; info.mode = 'static(slow)'; } } info.scale = +scale.toFixed(2); acc = 0; frames = 0; }
         void t0;
       }
       if (vis && ((o.busy && o.busy()) || !still || busy || drag || Math.abs(S.vy) > .02 || Math.abs(S.vp) > .02 || S.spin > .05 || S.tw.length || S.e > 0 || S.gT >= 0 || Math.abs(S.sep - S.sepT) > .001)) raf = requestAnimationFrame(loop);

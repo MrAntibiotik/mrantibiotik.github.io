@@ -142,7 +142,15 @@ html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
 .blg.in b{background:linear-gradient(#e0806a,#b44a36);font-size:12px}
 .blg span{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:860px){.blg{padding:0;width:40px;justify-content:center}.blg span{display:none}}
-@media(min-width:1280px){.blg:not(.in){display:none}}
+/* ПК: один рядок — зліва пошук WN8, справа UA · Підтримати · Дивитись стрім · Увійти; лічильники — у бічному меню */
+@media(min-width:1280px){
+  .bar .hfind{order:0;flex:0 1 560px;margin:0;padding:0;background:none;border:0;box-shadow:none}
+  .bar .hfind .hfl,.bar .hfind .hfa,.bar .hfind .hfh{display:none!important}
+  .bar .lsw{order:1;margin-left:auto}.bar .midw{order:2;margin-left:0!important}.bar .mid{margin-left:0!important}.bar .wwrap{order:3}.bar .blg{order:4}
+  .menu.side .hstat{display:flex!important;visibility:visible!important;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0 12px 12px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
+  .menu.side .hstat span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(243,236,226,.04);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+  .menu.side .hstat a{color:inherit}
+}
 </style>
 </head>
 <body>
@@ -153,6 +161,7 @@ html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
   <a href="#me"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="snt"><b>Мій кабінет</b><small>Ресурси, ангар, моя WN8</small></span></a>
   <a href="/pidsumky"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="snt"><b>Підсумки року</b><small>Твій рік у танках</small></span></a>
   <a href="/wn8"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></svg></span><span class="snt"><b>Статистика WN8</b><small>Будь-який гравець</small></span></a>
+  <a href="/wn8?p=594803760"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M9 20V9M14 20v-5M19 20V5"/><circle cx="19" cy="5" r="1.6"/></svg></span><span class="snt"><b>Статистика Mr Antibiotik</b><small>Мої бої та WN8</small></span></a>
   <a href="/tanks"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="13.5" width="17" height="5.5" rx="2.75"/><path d="M6 13.5l1.5-4h7l1.5 4M11 9.5V7h10"/></svg></span><span class="snt"><b>Танки</b><small>Відмітки й Майстер</small></span></a>
   <a href="/mods"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><span class="snt"><b>Модпак</b><small>Моди українською</small></span></a>
   <a href="/replays"><span class="sni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span><span class="snt"><b>Реплеї</b><small>Найкращі бої гравців</small></span></a>
@@ -296,7 +305,7 @@ html.k3on .hero:not(.mini) .copy>*{pointer-events:auto}
       <small class="hfh">Вхід — на офіційному сайті Wargaming: відкриває «Мій кабінет» (гараж, боні, золото) і зберігає історію сесій.</small>
     </div>
     <script>/* на широкому екрані пошук статистики стоїть у верхньому рядку між «Підтримати» і «Дивитись стрім» */
-    (()=>{const f=document.querySelector('.hfind'),h=f.nextElementSibling,st=document.getElementById('hstat'),q=matchMedia('(min-width:1280px)'),m=()=>{if(q.matches){document.querySelector('.bar .wwrap').before(f);document.querySelector('.midw').append(st)}else{h.before(f);document.getElementById('herolive').before(st)}};m();q.addEventListener('change',m)})()</script>
+    (()=>{const f=document.querySelector('.hfind'),h=f.nextElementSibling,st=document.getElementById('hstat'),q=matchMedia('(min-width:1280px)'),m=()=>{if(q.matches){document.querySelector('.bar .midw').before(f);document.querySelector('.menu.side .sbrand').after(st)}else{h.before(f);document.getElementById('herolive').before(st)}};m();q.addEventListener('change',m)})()</script>
     <div class="row hrow"><a class="pill ol" href="/links">Де дивитись стріми</a></div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span></span></div>

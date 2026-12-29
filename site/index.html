@@ -535,7 +535,12 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .bld .di b{color:var(--cream);font-size:14.5px}.bld .di small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
 .bld .di .ef{color:var(--up)}
 .bld .sp{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11.5px;color:#e9c46a;border:1px solid rgba(233,196,106,.45)}
-.bld h5{font:600 13.5px Inter,sans-serif;color:var(--cream);margin:4px 0 0}
+.bld .bpane{display:grid;gap:10px;min-width:0}
+.bld h5{font:600 14px Inter,sans-serif;color:var(--cream);margin:12px 0 0;line-height:1.35}
+.bld .fi.nt0{grid-template-columns:minmax(0,1fr)}
+.bld .di>div,.bld .fi>div{min-width:0;overflow-wrap:anywhere}
+.bld .tg{white-space:normal}
+.bld .lgd .tg{white-space:nowrap}
 .bld .fm{display:grid;gap:6px}
 .bld .fi{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--ink);padding:6px 10px;border:1px solid var(--line);border-radius:12px}
 .bld .fi img{width:32px;height:32px}.bld .fi small{display:block;color:var(--mute);font-size:12px;overflow-wrap:anywhere}
@@ -1939,7 +1944,7 @@ function bdBuild(t,i){
   let h='<div class="lgd">Тип: <span class="tg exp">Експериментальне</span><span class="tg imp">Удосконалене</span><span class="tg tro">Трофейне</span><span class="tg std">Звичайне</span></div><div class="dv">'+b.d.map(x=>`<div class="di ${x.c||''}">${ico(x)}<div><b>${esc(x.n)}</b>${x.sp?`<span class="sp">спецслот: ${esc(x.sp)}</span>`:''}<small><span class="tg ${x.c}">${esc(x.t)}</span>${esc(x.v)}</small><small class="ef">${esc(x.e.join(' · '))}</small>${x.vr&&x.vr.length?`<div class="vr"><small>Якщо немає:</small>${x.vr.map(y=>`<small><span class="tg ${y.c}">${esc(y.t)}</span>${y.fb?esc(y.fb)+' — ':''}${esc(y.e)}</small>`).join('')}</div>`:''}</div></div>`).join('')+'</div>';
   if(b.s2)h+=`<p class="nt">Категорія 2-го слота (Польова модернізація): <b>${esc(b.s2)}</b>.</p>`;
   if(b.fm&&b.fm.length){
-    h+=`<h5>${b.tree?'Модернізація: що досліджувати першим':'Польова модернізація: парні модифікації'}</h5><div class="fm">`+b.fm.map(f=>b.tree?`<div class="fi"><span></span><div>${esc(f.n)}<small>${esc(f.d)}</small></div></div>`:`<div class="fi">${f.i?fmImg(f.i,''):'<span></span>'}<div>${esc(FMN[f.i]||f.i||'')}<small>${esc(f.d)}</small><small>замість «${esc(FMN[f.o]||f.o||'')}»</small></div></div>`).join('')+'</div>';
+    h+=`<h5>${b.tree?'Модернізація: що досліджувати першим':'Польова модернізація: парні модифікації'}</h5><div class="fm">`+b.fm.map(f=>b.tree?`<div class="fi nt0"><div>${esc(f.n)}<small>${esc(f.d)}</small></div></div>`:`<div class="fi${f.i?'':' nt0'}">${f.i?fmImg(f.i,''):''}<div>${esc(FMN[f.i]||f.i||'')}<small>${esc(f.d)}</small><small>замість «${esc(FMN[f.o]||f.o||'')}»</small></div></div>`).join('')+'</div>';
   }
   if(t.cs&&t.cs.length)h+='<h5>Спорядження</h5><div class="sk">'+t.cs.map(c=>`<div><b>${esc(c.n)}</b>${c.e?` <span>— ${esc(c.e)}</span>`:''}</div>`).join('')+'</div>';
   h+='<h5>Навички екіпажу (за пріоритетом)</h5><div class="sk">'+b.sk.map(([r,l])=>`<div><span>${esc(r)}:</span> ${esc(l.join(' → '))}</div>`).join('')+'</div>';

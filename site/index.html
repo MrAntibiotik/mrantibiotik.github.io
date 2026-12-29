@@ -1921,7 +1921,7 @@ const MECH=`<details><summary>Як працюють засвіт і маскув
 <li><b>Пасивний засвіт</b> — нерухомо в кущах, без пострілів: працюють огляд, маскування стоячи й кущі. <b>Активний</b> — у русі (виїхав-засвітив-сховався): працюють оптика, малошумна система вихлопу, командирський прилад, маскування в русі. Маскувальну сітку й стереотрубу в збірках не використовуємо.</li>
 <li><b>Поліпшене радіообладнання</b>: ворог світиться на 1,5–2 с довше, а ти зникаєш на 1,5–2 с швидше. «Шосте відчуття» загоряється через 3 с після засвіту.</li>
 <li><b>Типи обладнання</b> (як у грі за кольором підсвітки): <span class="tg exp">Експериментальне</span> (рівні Т1–Т3, поєднує два ефекти), <span class="tg imp">Удосконалене</span> (за бони), <span class="tg tro">Трофейне</span> (звичайне й поліпшене), <span class="tg std">Звичайне</span>. Удосконалене сильніше за звичайне навіть у спецслоті.</li><li><b>Спецслот</b>: лише звичайне обладнання в слоті своєї категорії дає більший бонус (напр. досилач 10% → 11,5%).</li><li><b>Точність</b> — розкид на 100 м повністю зведеного кола; на 300 м коло втричі більше. Менше значення — точніше.</li>
-</ul><p class="nt">Значення маскування — як у грі з екіпажем 100%, без камуфляжу; «після» — з камуфляжем, повною Польовою модернізацією та вказаними навичками.</p></details>`;
+</ul><p class="nt">Значення маскування — як у грі з екіпажем 100%, без камуфляжу; «після» — з камуфляжем, повною Польовою модернізацією, вказаними навичками та доппайком (+10% до бонусу екіпажу).</p></details>`;
 function bdBuild(t,i){
   const b=t.b[i];if(!b)return '';
   const OV={imp:'improved',exp:'experimental_3_level',tro:'trophy_2_level'};
@@ -1931,6 +1931,7 @@ function bdBuild(t,i){
   if(b.fm&&b.fm.length){
     h+=`<h5>${b.tree?'Модернізація: що досліджувати першим':'Польова модернізація: парні модифікації'}</h5><div class="fm">`+b.fm.map(f=>b.tree?`<div class="fi"><span></span><div>${esc(f.n)}<small>${esc(f.d)}</small></div></div>`:`<div class="fi">${f.i?fmImg(f.i,''):'<span></span>'}<div>${esc(FMN[f.i]||f.i||'')}<small>${esc(f.d)}</small><small>замість «${esc(FMN[f.o]||f.o||'')}»</small></div></div>`).join('')+'</div>';
   }
+  if(t.cs&&t.cs.length)h+='<h5>Спорядження</h5><div class="sk">'+t.cs.map(c=>`<div><b>${esc(c.n)}</b>${c.e?` <span>— ${esc(c.e)}</span>`:''}</div>`).join('')+'</div>';
   h+='<h5>Навички екіпажу (за пріоритетом)</h5><div class="sk">'+b.sk.map(([r,l])=>`<div><span>${esc(r)}:</span> ${esc(l.join(' → '))}</div>`).join('')+'</div>';
   h+='<h5>До → після</h5><table><colgroup><col class="c1"><col><col><col></colgroup><thead><tr><th>Показник</th><th>Базово</th><th>Зі збіркою</th><th>Різниця</th></tr></thead><tbody>'+BMET.filter(([k])=>k!=='viewS'||b.s.viewS>b.s.view+1).map(([k,lab,dir,d])=>{const a=t.s0[k],z=b.s[k];if(a==null||z==null)return '';const df=z-a;const good=df*dir>0.0001,bad=df*dir<-0.0001;const pc=a?df/a*100:0;return `<tr><td>${lab}</td><td>${bnum(a,d)}</td><td>${bnum(z,d)}</td><td class="${good?'up':bad?'dn':''}">${Math.abs(pc)<0.05?'—':(pc>0?'+':'−')+bnum(Math.abs(pc),1)+'%'}</td></tr>`}).join('')+'</tbody></table>';
   h+='<div class="why"><h5>Чому так</h5>'+b.why.map(p=>`<p>${esc(p)}</p>`).join('')+'</div>';

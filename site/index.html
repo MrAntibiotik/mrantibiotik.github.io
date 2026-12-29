@@ -511,6 +511,33 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .tkm .spec div{padding:10px 12px;border:1px solid var(--line);border-radius:12px}
 .tkm .spec b{display:block;color:var(--cream);font-variant-numeric:tabular-nums}
 .tkm .spec span{font-size:12px;color:var(--mute)}
+.bld{display:grid;gap:14px}
+.bld .btabs{display:flex;gap:6px;flex-wrap:wrap}
+.bld .btabs button{min-height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:rgba(13,11,9,.5);color:var(--mute);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.bld .btabs button[aria-selected="true"]{color:var(--cream);border-color:rgba(217,120,95,.6);background:linear-gradient(180deg,rgba(217,120,95,.22),rgba(217,120,95,.08))}
+.bld .dv{display:grid;gap:8px}
+.bld .di{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:rgba(13,11,9,.5);border:1px solid var(--line)}
+.bld .di img{width:46px;height:46px}
+.bld .di b{color:var(--cream);font-size:14.5px}.bld .di small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+.bld .di .ef{color:var(--up)}
+.bld .sp{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11.5px;color:#e9c46a;border:1px solid rgba(233,196,106,.45)}
+.bld h5{font:600 13.5px Inter,sans-serif;color:var(--cream);margin:4px 0 0}
+.bld .fm{display:grid;gap:6px}
+.bld .fi{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--ink);padding:6px 10px;border:1px solid var(--line);border-radius:12px}
+.bld .fi img{width:32px;height:32px}.bld .fi small{display:block;color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+.bld .sk{display:grid;gap:6px;font-size:13px}
+.bld .sk div{padding:6px 10px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.bld .sk span{color:var(--mute)}
+.bld table{width:100%;min-width:0;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;table-layout:fixed}.bld col.c1{width:46%}
+.bld td,.bld th{padding:6px 6px;font:13px Inter,system-ui,sans-serif;border-bottom:1px solid var(--line);text-align:right;white-space:normal;overflow-wrap:anywhere;width:auto;min-width:0}
+.bld th{color:var(--mute);font-weight:500}.bld td:first-child{font-weight:500;font-size:13px;padding-left:6px}.bld td:first-child,.bld th:first-child{text-align:left;color:var(--ink)}
+.bld .up{color:var(--up)}.bld .dn{color:var(--dn)}
+.bld .why p,.bld .nt{font-size:13.5px;line-height:1.55;color:var(--ink);margin:0 0 6px}
+.bld .nt{color:var(--mute)}
+.bld details{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:rgba(13,11,9,.35)}
+.bld summary{cursor:pointer;font-weight:600;color:var(--cream);font-size:14px}
+.bld details p,.bld details li{font-size:13.5px;line-height:1.55;color:var(--ink)}
+.bld details ul{padding-left:18px;margin:6px 0}
+@media(max-width:560px){.bld td,.bld th{padding:5px 3px;font-size:12px}}
 .tkm .eq{display:grid;gap:8px}
 .tkm .eq div{padding:10px 12px;border:1px solid var(--line);border-radius:12px}
 .tkm .eq b{color:var(--cream)}
@@ -1820,7 +1847,8 @@ async function tkOpen(id){
     <h4>Характеристики (топова комплектація)</h4><div class="spec" id="tspec"><div><span>Завантажую…</span></div></div>
     <div class="lnk"><button class="pill ol" type="button" id="tcopy">Скопіювати посилання</button></div>`;
   $('tkmb').innerHTML=head()+rest;
-  eqLoad().then(()=>{if(TK.open!==id)return;const h=eqBlock(id);if(h)$('teq').innerHTML='<h4>Рекомендоване обладнання</h4>'+h});
+  bdLoad(id).then(t=>{if(TK.open!==id)return;if(t&&t.b){$('teq').innerHTML='<h4>Збірки обладнання</h4>'+bdRender(t);const bx=$('teq').querySelector('.bld');if(bx)bx._t=t;return}
+    eqLoad().then(()=>{if(TK.open!==id)return;const h=eqBlock(id);if(h)$('teq').innerHTML='<h4>Рекомендоване обладнання</h4>'+h})});
   $('tcopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.origin+LP+'/t/'+slug(r)).then(()=>{$('tcopy').textContent='Скопійовано ✓'})});
   try{
     const v=(await api('encyclopedia/vehicles/',{tank_id:id,fields:'images.big_icon,modules_tree,default_profile'}))[id];
@@ -1870,6 +1898,41 @@ const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
 
 const EQN={rammer:'Гарматний досилач',aimingStabilizer:'Стабілізатор вертикальної наводки',enhancedAimDrives:'Посилені механізми наводки',improvedVentilation:'Поліпшена вентиляція',coatedOptics:'Просвітлена оптика',commandersView:'Командирський оглядовий прилад',stereoscope:'Стереотруба',camouflageNet:'Маскувальна сітка',additionalInvisibilityDevice:'Малошумна система вихлопу',turbocharger:'Турбонагнітач',grousers:'Додаткові ґрунтозачепи',improvedRotationMechanism:'Поліпшені механізми повороту',antifragmentationLining:'Протиосколковий підбій',extraHealthReserve:'Поліпшене загартування',improvedConfiguration:'Змінене компонування',improvedRadioCommunication:'Поліпшене радіообладнання',improvedSights:'Поліпшений приціл',modernizedAimDrivesAimingStabilizer:'Система керування вогнем',modernizedExtraHealthReserveAntifragmentationLining:'Комплекс поліпшення живучості',modernizedImprovedSightsEnhancedAimDrives:'Система підвищення влучності',modernizedTurbochargerRotationMechanism:'Система підвищення рухливості',radar:'Радар',stealthRadar:'Радар прихованості',removedRpmLimiter:'Знятий обмежувач обертів'};
 const FMN={additionalGrousers:'Додаткові ґрунтозачепи',betterFriction:'Легкосплавні вузли кріплення',improvedAimingHandling:'Нові механізми наведення',improvedCamouflage:'Поліпшене маскування',improvedChassisDurability:'Посилена ходова',improvedChassisStability:'Стабілізація ходової',improvedEnginePower:'Форсування двигуна',improvedGunBreech:'Поліпшений затвор',improvedLightFilters:'Антиблікове покриття фар',improvedMuzzleBreak:'Поліпшене дульне гальмо',improvedObservationDevice:'Налаштування оглядових приладів',improvedProjectileRifling:'Поліпшені нарізи ствола',improvedReflexScopes:'Поліпшені коліматорні приціли',improvedScope:'Поліпшений приціл',improvedSelfRepairingTracks:'Самовідновлення гусениць',improvedSelfRepairingWheels:'Самовідновлення коліс',improvedSharpnessVisor:'Чіткіші оглядові щілини',improvedSpallingResistance:'Захист від уламків',improvedSpeedIndicator:'Налаштування системи вприскування',improvedSpeedIndicatorBackwards:'Налаштування заднього ходу',improvedTurretRingStability:'Стабілізація погона башти',improvedTurretTurningWheels:'Поліпшені механізми повороту башти',increasedSensitivityOptics:'Чутливіша оптика',increasedThickness:'Потовщена броня',reinforcedInteriorModules:'Підвищена міцність модулів',reinforcedStructure:'Посилена конструкція'};
+
+// ===== Збірки VIII–XI: дві збірки на танк, розраховані з файлів гри =====
+const BD={};
+const bdLoad=id=>BD[id]||(BD[id]=fetch('/site/data/b/'+id+'.json').then(r=>r.ok?r.json():null).catch(()=>null));
+const BMET=[['dpm','Шкода за хвилину',1,0],['reload','Перезаряджання / досилання, с',-1,2],['aim','Зведення, с',-1,2],['aimFull','Зведення після руху й повороту, с',-1,1],['acc','Розкид на 100 м',-1,3],['view','Огляд, м',1,0],['viewS','Огляд стоячи (стереотруба), м',1,0],['camS','Маскування стоячи, %',1,1],['camM','Маскування в русі, %',1,1],['camF','Маскування після пострілу, %',1,1],['pw','Питома потужність, к.с./т',1,1],['spd','Макс. швидкість, км/год',1,0],['trav','Поворот корпусу, °/с',1,1],['trot','Поворот башти, °/с',1,1],['hp','Міцність',1,0]];
+const bnum=(x,d)=>Number(x).toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d});
+const MECH=`<details><summary>Як працюють засвіт і маскування</summary>
+<ul>
+<li><b>Ліміт 445 м.</b> Сам ти засвічуєш ціль не далі 445 м, навіть якщо огляд 500+ м. Союзний засвіт видно в межах дальності промальовування (≈564 м), далі — лише маркер на мінікарті.</li>
+<li><b>Формула.</b> Дистанція засвіту = 50 + (огляд − 50) × (1 − маскування цілі), але не більше 445 м. Ближче 50 м танк видно завжди. Приклад: огляд 445 м, маскування 30% → 50 + 395 × 0,7 ≈ 327 м.</li>
+<li><b>Огляд понад 445 м</b> не додає дальності, але «пробиває» маскування: з оглядом 500 м ціль із 15% маскування видно з ≈432 м, а з оглядом 445 м — лише з ≈386 м.</li>
+<li><b>Маскування.</b> Стоячи воно вище, ніж у русі (у ЛТ — однакове). Постріл множить маскування на коефіцієнт гармати (часто 0,1–0,25) — після пострілу тебе бачать майже як у чистому полі.</li>
+<li><b>Кущі й дерева</b> маскують, лише якщо стоять між тобою та ворогом. Кілька шарів рослинності («подвійні кущі») сумуються — за двома кущами тебе світять значно ближче.</li>
+<li><b>Правило 15 м.</b> Рослинність ближче 15 м від твого танка після пострілу перестає тебе маскувати, а ти бачиш крізь неї. Стань 15+ м позаду куща — тоді кущ маскує і після пострілу.</li>
+<li><b>Пасивний засвіт</b> — нерухомо в кущах, без пострілів: працюють маскувальна сітка, стереотруба, маскування стоячи. <b>Активний</b> — у русі (виїхав-засвітив-сховався): працюють оптика, малошумна система вихлопу, командирський прилад, маскування в русі.</li>
+<li><b>Поліпшене радіообладнання</b>: ворог світиться на 1,5–2 с довше, а ти зникаєш на 1,5–2 с швидше. «Шосте відчуття» загоряється через 3 с після засвіту.</li>
+<li><b>Спецслот</b>: обладнання стандартного класу в слоті своєї категорії дає більший бонус (напр. досилач 10% → 11,5%). Бонове обладнання сильніше за стандартне навіть у спецслоті.</li>
+</ul><p class="nt">Значення маскування — як у грі з екіпажем 100%, без камуфляжу; «після» — з камуфляжем, повною Польовою модернізацією та вказаними навичками.</p></details>`;
+function bdBuild(t,i){
+  const b=t.b[i];if(!b)return '';
+  let h='<div class="dv">'+b.d.map(x=>`<div class="di">${eqImg(x.a,'')}<div><b>${esc(x.n)}</b>${x.sp?`<span class="sp">спецслот: ${esc(x.sp)}</span>`:''}<small>${esc(x.t)}: ${esc(x.v)}</small><small class="ef">${esc(x.e.join(' · '))}</small>${x.alt&&x.alt.length?`<small>Альтернатива: ${esc(x.alt.join(', '))}</small>`:''}</div></div>`).join('')+'</div>';
+  if(b.s2)h+=`<p class="nt">Категорія 2-го слота (Польова модернізація): <b>${esc(b.s2)}</b>.</p>`;
+  if(b.fm&&b.fm.length){
+    h+=`<h5>${b.tree?'Модернізація: що досліджувати першим':'Польова модернізація: парні модифікації'}</h5><div class="fm">`+b.fm.map(f=>b.tree?`<div class="fi"><span></span><div>${esc(f.n)}<small>${esc(f.d)}</small></div></div>`:`<div class="fi">${f.i?fmImg(f.i,''):'<span></span>'}<div>${esc(FMN[f.i]||f.i||'')}<small>${esc(f.d)}</small><small>замість «${esc(FMN[f.o]||f.o||'')}»</small></div></div>`).join('')+'</div>';
+  }
+  h+='<h5>Навички екіпажу (за пріоритетом)</h5><div class="sk">'+b.sk.map(([r,l])=>`<div><span>${esc(r)}:</span> ${esc(l.join(' → '))}</div>`).join('')+'</div>';
+  h+='<h5>До → після</h5><table><colgroup><col class="c1"><col><col><col></colgroup><thead><tr><th>Показник</th><th>Базово</th><th>Зі збіркою</th><th>Різниця</th></tr></thead><tbody>'+BMET.filter(([k])=>k!=='viewS'||b.s.viewS>b.s.view+1).map(([k,lab,dir,d])=>{const a=t.s0[k],z=b.s[k];if(a==null||z==null)return '';const df=z-a;const good=df*dir>0.0001,bad=df*dir<-0.0001;const pc=a?df/a*100:0;return `<tr><td>${lab}</td><td>${bnum(a,d)}</td><td>${bnum(z,d)}</td><td class="${good?'up':bad?'dn':''}">${Math.abs(pc)<0.05?'—':(pc>0?'+':'−')+bnum(Math.abs(pc),1)+'%'}</td></tr>`}).join('')+'</tbody></table>';
+  h+='<div class="why"><h5>Чому так</h5>'+b.why.map(p=>`<p>${esc(p)}</p>`).join('')+'</div>';
+  return h;
+}
+function bdRender(t){
+  let h='<div class="bld"><div class="btabs" role="tablist">'+t.b.map((b,i)=>`<button type="button" role="tab" data-bi="${i}" aria-selected="${i===0}">${esc(b.t)}</button>`).join('')+'</div><div class="bpane">'+bdBuild(t,0)+'</div>'+t.nt.map(n=>`<p class="nt">${esc(n)}</p>`).join('')+MECH+'</div>';
+  return h;
+}
+document.addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('.bld .btabs button');if(!bt)return;const box=bt.closest('.bld');const t=box&&box._t;if(!t)return;box.querySelectorAll('.btabs button').forEach(x=>x.setAttribute('aria-selected',x===bt));box.querySelector('.bpane').innerHTML=bdBuild(t,+bt.dataset.bi)});
 const EQ={d:null,p:null,view:[],shown:0};
 function eqLoad(){if(!EQ.p)EQ.p=fetch('/site/data/equip.json').then(r=>r.json()).then(j=>{EQ.d=j;return j}).catch(()=>{EQ.p=null;return null});return EQ.p}
 const eqImg=(n,c)=>`<img class="${c||'eqm'}" src="/site/img/eq/${esc(n)}.webp" alt="${esc(EQN[n]||n)}" title="${esc(EQN[n]||n)}" width="46" height="46" loading="lazy">`;

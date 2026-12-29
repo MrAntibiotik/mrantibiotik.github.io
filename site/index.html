@@ -518,6 +518,12 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .bld .dv{display:grid;gap:8px}
 .bld .di{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:rgba(13,11,9,.5);border:1px solid var(--line)}
 .bld .di img{width:46px;height:46px}
+.bld .eqi{position:relative;width:46px;height:46px;display:block}.bld .eqi img{position:absolute;inset:0;width:46px;height:46px}
+.bld .di.imp{border-color:rgba(172,80,255,.55);box-shadow:inset 3px 0 0 #ac50ff}.bld .di.exp{border-color:rgba(255,174,77,.55);box-shadow:inset 3px 0 0 #ffae4d}.bld .di.tro{border-color:rgba(254,51,140,.55);box-shadow:inset 3px 0 0 #fe338c}
+.bld .tg{display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.bld .tg.imp{color:#c48bff}.bld .tg.exp{color:#ffb766}.bld .tg.tro{color:#ff66a6}.bld .tg.std{color:var(--mute)}
+.bld .vr{margin-top:4px;display:grid;gap:2px}.bld .vr small{color:var(--mute)}
+.bld .lgd{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mute);align-items:center}
 .bld .di b{color:var(--cream);font-size:14.5px}.bld .di small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
 .bld .di .ef{color:var(--up)}
 .bld .sp{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11.5px;color:#e9c46a;border:1px solid rgba(233,196,106,.45)}
@@ -1902,7 +1908,7 @@ const FMN={additionalGrousers:'Додаткові ґрунтозачепи',bett
 // ===== Збірки VIII–XI: дві збірки на танк, розраховані з файлів гри =====
 const BD={};
 const bdLoad=id=>BD[id]||(BD[id]=fetch('/site/data/b/'+id+'.json').then(r=>r.ok?r.json():null).catch(()=>null));
-const BMET=[['dpm','Шкода за хвилину',1,0],['reload','Перезаряджання / досилання, с',-1,2],['aim','Зведення, с',-1,2],['aimFull','Зведення після руху й повороту, с',-1,1],['acc','Розкид на 100 м',-1,3],['view','Огляд, м',1,0],['viewS','Огляд стоячи (стереотруба), м',1,0],['camS','Маскування стоячи, %',1,1],['camM','Маскування в русі, %',1,1],['camF','Маскування після пострілу, %',1,1],['pw','Питома потужність, к.с./т',1,1],['spd','Макс. швидкість, км/год',1,0],['trav','Поворот корпусу, °/с',1,1],['trot','Поворот башти, °/с',1,1],['hp','Міцність',1,0]];
+const BMET=[['dpm','Шкода за хвилину',1,0],['acc','Точність: розкид на 100 м, м',-1,3],['reload','Перезаряджання / досилання, с',-1,2],['aim','Зведення, с',-1,2],['aimFull','Зведення після руху й повороту, с',-1,1],['view','Огляд, м',1,0],['viewS','Огляд стоячи (стереотруба), м',1,0],['camS','Маскування стоячи, %',1,1],['camM','Маскування в русі, %',1,1],['camF','Маскування після пострілу, %',1,1],['pw','Питома потужність, к.с./т',1,1],['spd','Макс. швидкість, км/год',1,0],['trav','Поворот корпусу, °/с',1,1],['trot','Поворот башти, °/с',1,1],['hp','Міцність',1,0]];
 const bnum=(x,d)=>Number(x).toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d});
 const MECH=`<details><summary>Як працюють засвіт і маскування</summary>
 <ul>
@@ -1914,11 +1920,13 @@ const MECH=`<details><summary>Як працюють засвіт і маскув
 <li><b>Правило 15 м.</b> Рослинність ближче 15 м від твого танка після пострілу перестає тебе маскувати, а ти бачиш крізь неї. Стань 15+ м позаду куща — тоді кущ маскує і після пострілу.</li>
 <li><b>Пасивний засвіт</b> — нерухомо в кущах, без пострілів: працюють маскувальна сітка, стереотруба, маскування стоячи. <b>Активний</b> — у русі (виїхав-засвітив-сховався): працюють оптика, малошумна система вихлопу, командирський прилад, маскування в русі.</li>
 <li><b>Поліпшене радіообладнання</b>: ворог світиться на 1,5–2 с довше, а ти зникаєш на 1,5–2 с швидше. «Шосте відчуття» загоряється через 3 с після засвіту.</li>
-<li><b>Спецслот</b>: обладнання стандартного класу в слоті своєї категорії дає більший бонус (напр. досилач 10% → 11,5%). Бонове обладнання сильніше за стандартне навіть у спецслоті.</li>
+<li><b>Типи обладнання</b> (як у грі за кольором підсвітки): <span class="tg exp">Експериментальне</span> (рівні Т1–Т3, поєднує два ефекти), <span class="tg imp">Удосконалене</span> (за бони), <span class="tg tro">Трофейне</span> (звичайне й поліпшене), <span class="tg std">Звичайне</span>. Удосконалене сильніше за звичайне навіть у спецслоті.</li><li><b>Спецслот</b>: лише звичайне обладнання в слоті своєї категорії дає більший бонус (напр. досилач 10% → 11,5%).</li><li><b>Точність</b> — розкид на 100 м повністю зведеного кола; на 300 м коло втричі більше. Менше значення — точніше.</li>
 </ul><p class="nt">Значення маскування — як у грі з екіпажем 100%, без камуфляжу; «після» — з камуфляжем, повною Польовою модернізацією та вказаними навичками.</p></details>`;
 function bdBuild(t,i){
   const b=t.b[i];if(!b)return '';
-  let h='<div class="dv">'+b.d.map(x=>`<div class="di">${eqImg(x.a,'')}<div><b>${esc(x.n)}</b>${x.sp?`<span class="sp">спецслот: ${esc(x.sp)}</span>`:''}<small>${esc(x.t)}: ${esc(x.v)}</small><small class="ef">${esc(x.e.join(' · '))}</small>${x.alt&&x.alt.length?`<small>Альтернатива: ${esc(x.alt.join(', '))}</small>`:''}</div></div>`).join('')+'</div>';
+  const OV={imp:'improved',exp:'experimental_3_level',tro:'trophy_2_level'};
+  const ico=x=>`<span class="eqi">${eqImg(x.a,'')}${OV[x.c]?`<img src="/site/img/eq/ov/${OV[x.c]}.webp" alt="" width="46" height="46" loading="lazy">`:''}</span>`;
+  let h='<div class="lgd">Тип: <span class="tg exp">Експериментальне</span><span class="tg imp">Удосконалене</span><span class="tg tro">Трофейне</span><span class="tg std">Звичайне</span></div><div class="dv">'+b.d.map(x=>`<div class="di ${x.c||''}">${ico(x)}<div><b>${esc(x.n)}</b>${x.sp?`<span class="sp">спецслот: ${esc(x.sp)}</span>`:''}<small><span class="tg ${x.c}">${esc(x.t)}</span>${esc(x.v)}</small><small class="ef">${esc(x.e.join(' · '))}</small>${x.vr&&x.vr.length?`<div class="vr"><small>Якщо немає:</small>${x.vr.map(y=>`<small><span class="tg ${y.c}">${esc(y.t)}</span>${y.fb?esc(y.fb)+' — ':''}${esc(y.e)}</small>`).join('')}</div>`:''}</div></div>`).join('')+'</div>';
   if(b.s2)h+=`<p class="nt">Категорія 2-го слота (Польова модернізація): <b>${esc(b.s2)}</b>.</p>`;
   if(b.fm&&b.fm.length){
     h+=`<h5>${b.tree?'Модернізація: що досліджувати першим':'Польова модернізація: парні модифікації'}</h5><div class="fm">`+b.fm.map(f=>b.tree?`<div class="fi"><span></span><div>${esc(f.n)}<small>${esc(f.d)}</small></div></div>`:`<div class="fi">${f.i?fmImg(f.i,''):'<span></span>'}<div>${esc(FMN[f.i]||f.i||'')}<small>${esc(f.d)}</small><small>замість «${esc(FMN[f.o]||f.o||'')}»</small></div></div>`).join('')+'</div>';

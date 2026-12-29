@@ -501,6 +501,14 @@ tr.det .in{position:sticky;left:16px;max-width:calc(100vw - 90px)}
 .tkm .hd img{width:100%;height:clamp(150px,26vw,250px);object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
 .tkm h3{font-size:clamp(28px,4vw,40px);padding-right:40px}
 .tkm .tags{margin-top:10px}
+.tkm .hd{position:sticky;top:-24px;z-index:4;margin:-24px -26px 0;padding:24px 26px 10px;background:#1c1713;border-radius:18px 18px 0 0;transition:padding .2s}
+.tkm .hd .x{top:14px;right:14px}
+.tkm .hd.stk{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 64px 10px 26px;border-bottom:1px solid var(--line);border-radius:0;box-shadow:0 10px 18px -12px rgba(0,0,0,.7)}
+.tkm .hd.stk img{height:64px;width:auto;max-width:130px;filter:none}
+.tkm .hd.stk h3{font-size:22px;padding-right:0}
+.tkm .hd.stk .tags{margin-top:4px;transform:scale(.9);transform-origin:left center}
+.tkm .hd.stk .x{top:50%;transform:translateY(-50%)}
+@media(max-width:700px){.tkm .hd.stk{grid-template-columns:minmax(0,1fr) auto;padding:8px 58px 8px 14px}.tkm .hd.stk img{height:46px;max-width:90px}.tkm .hd.stk h3{font-size:18px}.tkm .hd.stk .tags{display:none}}
 .tkm h4{font:600 15px Inter,sans-serif;color:var(--cream);margin:22px 0 10px}
 .tkm .thr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tkm .thr div{padding:10px;border:1px solid var(--line);border-radius:12px;text-align:center}
@@ -1853,6 +1861,8 @@ async function tkOpen(id){
     <h4>Характеристики (топова комплектація)</h4><div class="spec" id="tspec"><div><span>Завантажую…</span></div></div>
     <div class="lnk"><button class="pill ol" type="button" id="tcopy">Скопіювати посилання</button></div>`;
   $('tkmb').innerHTML=head()+rest;
+  {const hd=$('tkmb').querySelector('.hd'),xb=$('tkmb').querySelector('.x');if(hd&&xb)hd.appendChild(xb);
+   const sc=$('tkm');sc.scrollTop=0;sc.onscroll=()=>{const h=$('tkmb').querySelector('.hd');if(!h)return;const on=h.classList.contains('stk');if(!on&&sc.scrollTop>260)h.classList.add('stk');else if(on&&sc.scrollTop<30)h.classList.remove('stk')}}
   bdLoad(id).then(t=>{if(TK.open!==id)return;if(t&&t.b){$('teq').innerHTML='<h4>Збірки обладнання</h4>'+bdRender(t);const bx=$('teq').querySelector('.bld');if(bx)bx._t=t;return}
     eqLoad().then(()=>{if(TK.open!==id)return;const h=eqBlock(id);if(h)$('teq').innerHTML='<h4>Рекомендоване обладнання</h4>'+h})});
   $('tcopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.origin+LP+'/t/'+slug(r)).then(()=>{$('tcopy').textContent='Скопійовано ✓'})});

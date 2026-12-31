@@ -33,6 +33,8 @@ a{color:inherit;text-decoration:none}
 .js .win.rv{transform:none}.js .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 .dlc{display:block;margin:10px 0 4px;color:var(--ink)}.dlc b{color:var(--cream)}
+.shm{display:block;margin:10px 0 0;color:#9be29b;font-weight:600}
+#mp-share svg{flex:none}
 .hstat{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:#efe5d6}.hstat span{padding:5px 12px;border-radius:999px;background:rgba(23,19,15,.45);border:1px solid var(--line)}.hstat b{color:var(--cream)}.hstat i,.hstat em{font-style:normal}@media(max-width:860px){.hstat{justify-content:center}}
 .hkp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;align-self:stretch;width:100%}.hkp:empty{display:none}.hkp span{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--line)}.hkp b{font-weight:600;font-size:20px;line-height:1.15;color:var(--cream);font-variant-numeric:tabular-nums}.hkp b em{font-style:normal}.hkp small{font-size:12px;color:var(--mute)}@media(max-width:860px){.tiles .tile.big .hkp{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}.hkp b{font-size:17px}}
 .brand .lg{width:30px!important;height:30px;flex:none}.side .sbrand .lg{width:38px;height:38px;flex:none}.side .sbrand span{display:block}
@@ -1029,8 +1031,11 @@ article.rpc[data-rid]{cursor:pointer}article.rpc[data-rid]:focus-visible{outline
         <div class="row">
           <a class="pill cr" id="dl-exe" href="/api/dl?p=/site/dl/MrAntibiotik_ModPack_2.4.2.2_v1.2.5.exe">Завантажити інсталятор</a>
           <a class="pill ol" id="dl-zip" href="/api/dl?p=/site/dl/MrAntibiotik_ModPack_2.4.2.2_v1.2.5.zip">ZIP для ручного встановлення</a>
+          <button class="pill ol" id="mp-share" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" stroke="currentColor" stroke-width="1.7"/></svg><span>Поділитися</span></button>
         </div>
+        <small class="shm" id="shm" role="status" aria-live="polite" hidden>Посилання скопійовано</small>
         <small class="dlc" id="dlc" hidden>⬇ Завантажень модпака: <b id="dln">—</b></small>
+        <small class="dlc" id="shc" hidden>↗ Поділилися модпаком: <b id="shn">—</b></small>
         <small>Мова інсталятора й модів — українська, англійська, чеська, польська або французька: обираєш на першому кроці.</small>
         <small>Інсталятор без цифрового підпису: якщо Windows покаже «Захищено ПК», натисни «Докладніше» → «Виконати все одно».</small>
       </div>
@@ -2275,7 +2280,22 @@ if(location.hash.slice(1).split('/')[0]==='me')meView();
   fetch('/api/stats'+hit).then(r=>r.json()).then(d=>{
     if(d.visits||d.dl){$('hv').textContent=fmt(d.visits);$('hd').textContent=fmt(d.dl);$('hstat').hidden=false}
     if(d.dl){$('dln').textContent=fmt(d.dl);$('dlc').hidden=false}
+    if(d.sh){$('shn').textContent=fmt(d.sh);$('shc').hidden=false}
   }).catch(()=>{});
+  /* поділитися модпаком: системне меню або копія посилання; лічильник — лише число */
+  const sb=$('mp-share');
+  if(sb)sb.addEventListener('click',async()=>{
+    const url=location.origin+(window.LP||'')+'/mods',T=window.t||(x=>x);
+    const bump=()=>{fetch('/api/stats?share=1').catch(()=>{});const n=$('shn');n.textContent=fmt((+String(n.textContent).replace(/\D/g,'')||0)+1);$('shc').hidden=false};
+    const done=()=>{const m=$('shm');m.textContent=T('Посилання скопійовано');m.hidden=false;clearTimeout(sb._t);sb._t=setTimeout(()=>{m.hidden=true},3000)};
+    if(navigator.share){try{await navigator.share({title:T('Модпак Mr Antibiotik для World of Tanks'),text:T('Модпак Mr Antibiotik для World of Tanks'),url});bump()}catch(e){if(e&&e.name==='AbortError')return;copy()}return}
+    copy();
+    async function copy(){
+      let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
+      if(!ok){const ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
+      if(ok){done();bump()}else{prompt(T('Скопіюй посилання:'),url);bump()}
+    }
+  });
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#dl-exe,#dl-zip');if(a){const n=$('dln');if(n&&/\d/.test(n.textContent)){n.textContent=fmt(+n.textContent.replace(/\D/g,'')+1)}else{n.textContent='1';$('dlc').hidden=false}}});
 })();
 window.SVX={api,rpUser,rpHdr,mkSrc,msSrc,CFG}; /* для окремих скриптів (Послуги) */

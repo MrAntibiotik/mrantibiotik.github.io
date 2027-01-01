@@ -928,8 +928,8 @@ article.rpc[data-rid]{cursor:pointer}article.rpc[data-rid]:focus-visible{outline
 <style>
 .wr{max-width:980px;margin:0 auto}
 .wrst{position:relative;min-height:min(72svh,620px);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 80% 20%,rgba(217,120,95,.18),transparent 70%),linear-gradient(160deg,#1d1712,#0f0c0a);border:1px solid var(--line)}
-.wrsl{position:absolute;inset:0;overflow-y:auto;padding:clamp(22px,5vw,56px);display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;transform:translateX(40px);transition:opacity .45s,transform .45s;pointer-events:none}
-.wrsl.on{opacity:1;transform:none;pointer-events:auto}.wrsl.out{transform:translateX(-40px)}
+.wrsl{position:absolute;inset:0;overflow-y:auto;padding:clamp(22px,5vw,56px);display:flex;flex-direction:column;justify-content:flex-start;gap:14px;opacity:0;transform:translateX(40px);transition:opacity .45s,transform .45s;pointer-events:none}
+.wrsl>:first-child{margin-top:auto}.wrsl>:last-child{margin-bottom:auto}.wrsl.on{opacity:1;transform:none;pointer-events:auto}.wrsl.out{transform:translateX(-40px)}
 .wrsl .wk{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .wrsl .wbig{font:800 clamp(54px,12vw,128px)/1 Inter,system-ui,sans-serif;color:var(--cream);letter-spacing:-.03em}
 .wrsl .wbig.cr{color:#e9735a}.wrsl .wmid{font:800 clamp(26px,5vw,48px)/1.1 Inter,system-ui,sans-serif;color:var(--cream)}

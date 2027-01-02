@@ -40,6 +40,16 @@ const ytNum = (txt) => {
 async function first(...fns) { const er = []; for (const f of fns) { try { const v = await f(); if (v) return v; er.push('null' + (ytNum.dbg ? ':' + ytNum.dbg : '')); ytNum.dbg = ''; } catch (e) { er.push(String(e && e.message || e).slice(0, 60)); } } throw new Error(er.join(' | ')); }
 const num = s => { const n = Number(String(s).replace(/[^\d]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
 
+// Social Blade: запасне джерело, коли YouTube чи Instagram не віддають число серверу Vercel.
+// YouTube там округлений (5.86K), Instagram точний (4,861). Береться лише число, що стоїть поруч зі словом.
+async function sb(url, word) {
+  const h = await (await get(url, { headers: { Accept: 'text/html' } }, 8000)).text();
+  const txt = h.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ');
+  const val = (n, k) => { const x = Number(String(n).replace(/,/g, '')) * ({ K: 1e3, M: 1e6 }[String(k || '').toUpperCase()] || 1); return x >= 10 ? Math.round(x) : null; };
+  const m = txt.match(new RegExp(word + '\\s*:?\\s*([\\d][\\d,.]*)\\s*([KM])?\\b', 'i')) || txt.match(new RegExp('([\\d][\\d,.]*)\\s*([KM])?\\s*' + word, 'i'));
+  return m ? val(m[1], m[2]) : null;
+}
+
 const SRC = {
   async yt() {
     const k = process.env.YT_API_KEY;
@@ -60,7 +70,8 @@ const SRC = {
         const h = await (await get(`https://www.youtube.com/@${ACC.yt.handle}?hl=en&gl=US`, { headers: { Cookie: 'SOCS=CAI; CONSENT=YES+cb' } })).text();
         const i = h.indexOf('pageHeaderRenderer');
         return ytNum(i > 0 ? h.slice(i, i + 60000) : h);
-      }
+      },
+      () => sb(`https://socialblade.com/youtube/handle/${ACC.yt.handle}`, 'subscribers')
     );
   },
   async tw() {
@@ -100,7 +111,8 @@ const SRC = {
     const pick = j => j && j.data && j.data.user && j.data.user.edge_followed_by ? j.data.user.edge_followed_by.count : null;
     return first(
       async () => pick(await (await get(`https://www.instagram.com/api/v1/users/web_profile_info/?username=${ACC.ig}`, { headers: { 'x-ig-app-id': '936619743392459' } })).json()),
-      async () => pick(await (await get(`https://i.instagram.com/api/v1/users/web_profile_info/?username=${ACC.ig}`, { headers: { 'x-ig-app-id': '936619743392459', 'User-Agent': 'Instagram 219.0.0.12.117 Android' } })).json())
+      async () => pick(await (await get(`https://i.instagram.com/api/v1/users/web_profile_info/?username=${ACC.ig}`, { headers: { 'x-ig-app-id': '936619743392459', 'User-Agent': 'Instagram 219.0.0.12.117 Android' } })).json()),
+      () => sb(`https://socialblade.com/instagram/user/${ACC.ig}`, 'followers')
     );
   }
 };
